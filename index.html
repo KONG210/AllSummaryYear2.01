@@ -1668,7 +1668,7 @@ function bvaDescHTML(sp){
 }
 const numsOK = (v, a) => { if (numsOf(v) === numsOf(a)) return true;
   const v2 = String(v).replace(/(\d),(?=\d{3}(?!\d))/g, "$1"); return numsOf(v2) === numsOf(a); };
-const ansOK = (v, a, kind) => String(v).trim() !== "" && String(a).split("||").some(x => kind === "r" ? rngOK(String(v).replace(/,/g, ""), x) : kind === "n" ? numsOK(v, x) : txtOf(v) === txtOf(x));
+const ansOK = (v, a, kind) => String(v).trim() !== "" && String(a).split("||").some(x => kind === "r" ? rngOK(String(v).replace(/(\d),(?=\d{3}(?!\d))/g, "$1"), x) : kind === "n" ? numsOK(v, x) : txtOf(v) === txtOf(x));
 const ansShow = a => String(a).split("||")[0];
 const rngOK = (v, a) => { const n = (String(v).match(/\d+/g) || []).join(","), t = (a.match(/\d+/g) || []).join(",");
   if (a[0] === "<"){ const b = a.startsWith("<=") ? +t : +t - 1; return /<=|≤/.test(v) ? n === String(b) : /</.test(v) ? n === String(b + 1) : n === String(b); }
@@ -1763,7 +1763,7 @@ function renderUtest(arg){
       ins.forEach(x => { const i = +x.dataset.i, a = answers[i], v = x.value;
         const good = ansOK(v, a, kinds[i]);
         x.classList.toggle("ok", good); x.classList.toggle("no", !good); if (good) ok++;
-        x.parentElement.querySelector(".fix").textContent = good ? "" : "✓ " + ansShow(a); });
+        x.parentElement.querySelector(".fix").textContent = good ? "" : "✓ " + ansShow(a) + (/^invalid/.test(x.closest("tr")?.cells[0]?.textContent || "") && kinds[i] === "n" && !/,/.test(ansShow(a)) ? " (ค่าขอบ)" : ""); });
       const all = ok === ins.length;
       document.getElementById("ures").innerHTML = all ? `<span style="color:var(--good)">ถูกครบทุกช่อง 🎉</span>` : `ถูก ${ok}/${ins.length} ช่อง · ช่องสีแดงมีค่าที่ถูกเขียนไว้ใต้ช่อง`;
       if (!counted){ counted = true; const s2 = st[mode] || {ok:0, n:0}; s2.n++; if (all) s2.ok++; st[mode] = s2; store.set("dst-ut", st); markDay(); app.querySelector(".calcStat").textContent = `ถูกครบ ${s2.ok}/${s2.n} ข้อ`; }
