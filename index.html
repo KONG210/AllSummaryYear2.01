@@ -1173,23 +1173,40 @@ async function renderExam(topicArg){
 function startExam(qs, mins, subIds, topicName){
   const K = ["ก","ข","ค","ง","จ"], ans = new Array(qs.length).fill(null);
   const end = Date.now() + mins * 60000, t0 = Date.now();
-  let armed = false, finished = false;
-  app.innerHTML = `<div class="phead"><div><h1>ข้อสอบจำลอง</h1><p>${qs.length} ข้อ · ${mins} นาที · เปลี่ยนคำตอบได้จนกว่าจะกดส่ง</p></div></div>
+  let armed = false, finished = false, instant = store.get("dst-exam-instant", true);
+  const shown = new Array(qs.length).fill(false);
+  app.innerHTML = `<div class="phead"><div><h1>ข้อสอบจำลอง</h1><p>${qs.length} ข้อ · ${mins} นาที · <span id="emode"></span></p></div>
+      <div class="fchips"><button class="fchip" id="einst" style="--c1:var(--mint);--c2:var(--mint)" aria-pressed="${instant}">เฉลยทันทีเมื่อกดตอบ</button></div></div>
     <div class="examBar"><span class="clk" id="eclk">${fmt(mins * 60)}</span><span class="meter"><i id="em"></i></span><span>ตอบแล้ว <b id="ed">0</b>/${qs.length}</span><button class="btn pri" id="esub" style="height:38px">ส่งข้อสอบ</button><p class="warnTx" id="ewarn" hidden></p></div>
     <div class="quiz" id="quiz" style="--c1:var(--grape);--c2:var(--coral);max-width:none">${qs.map((q, i) => `<div class="qcard" style="${q.cv}" data-i="${i}"><div class="qn">ข้อ ${i + 1} · ${esc(q.srcLabel)}</div><p class="qt">${esc(q.q)}</p>
       ${q.code ? codeBlock(q.code) : ""}<div class="opts">${q.c.map((o, j) => `<button class="opt" data-j="${j}"><span class="k">${K[j]}</span><span>${esc(o)}</span></button>`).join("")}</div></div>`).join("")}</div>
     <div id="eres"></div>`;
   const bar = document.querySelector(".examBar"), hdr = document.querySelector("header.top"); bar.style.top = (hdr.offsetHeight + 8) + "px";
+  const modeTx = () => { document.getElementById("emode").textContent = instant ? "กดตอบแล้วเห็นเฉลยทันที (เปลี่ยนคำตอบไม่ได้)" : "เปลี่ยนคำตอบได้จนกว่าจะกดส่ง แล้วค่อยเห็นเฉลย"; };
+  modeTx();
+  document.getElementById("einst").onclick = e => { instant = !instant; store.set("dst-exam-instant", instant); e.currentTarget.setAttribute("aria-pressed", instant); modeTx();
+    if (instant) ans.forEach((a, i) => { if (a !== null) reveal(i); }); };
+  function reveal(i){
+    if (shown[i]) return; shown[i] = true;
+    const q = qs[i], a = ans[i], ok = a === q.a, card = app.querySelector(`.qcard[data-i="${i}"]`);
+    card.querySelectorAll(".opt").forEach((x, j) => { x.disabled = true; x.classList.remove("sel"); if (j === q.a) x.classList.add("right"); else if (j === a) x.classList.add("wrong"); else x.classList.add("dim"); });
+    const fb = document.createElement("div"); fb.className = "fb " + (ok ? "ok" : "no");
+    fb.innerHTML = ok ? `<p class="h">✓ ถูก</p><p>${esc(q.why[q.a])}</p>`
+      : (a === null ? `<p class="h">— ไม่ได้ตอบ</p>` : `<p class="h">✗ คุณเลือกข้อ ${K[a]}</p><p><b>ทำไมข้อ ${K[a]} ผิด:</b> ${esc(q.why[a])}</p>`) +
+        `<div class="ans"><p><b>เฉลย: ข้อ ${K[q.a]}. ${esc(q.c[q.a])}</b></p><p>${esc(q.why[q.a])}</p></div>`;
+    card.appendChild(fb);
+  }
   const ed = document.getElementById("ed"), em = document.getElementById("em"), clk = document.getElementById("eclk"), warn = document.getElementById("ewarn"), sub = document.getElementById("esub");
   app.querySelectorAll(".qcard").forEach(card => {
     const i = +card.dataset.i;
     card.querySelectorAll(".opt").forEach(b => b.onclick = () => {
-      if (finished) return;
+      if (finished || shown[i]) return;
       ans[i] = +b.dataset.j;
       card.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", x === b));
       const done = ans.filter(a => a !== null).length;
       ed.textContent = done; em.style.width = (done / qs.length * 100) + "%";
       if (armed){ armed = false; warn.hidden = true; sub.textContent = "ส่งข้อสอบ"; }
+      if (instant){ reveal(i); setWrong(qs[i].key, ans[i] !== qs[i].a); }
     });
   });
   const tickE = () => {
@@ -1206,18 +1223,13 @@ function startExam(qs, mins, subIds, topicName){
   };
   function finish(timeout){
     if (finished) return; finished = true; clearInterval(examTimer);
+    const ib = document.getElementById("einst"); if (ib) ib.closest(".fchips").remove();
     let score = 0; const by = {};
     qs.forEach((q, i) => {
       const a = ans[i], ok = a === q.a; if (ok) score++;
       const b = by[q.cid] || (by[q.cid] = {q, n:0, ok:0}); b.n++; if (ok) b.ok++;
       setWrong(q.key, !ok);
-      const card = app.querySelector(`.qcard[data-i="${i}"]`);
-      card.querySelectorAll(".opt").forEach((x, j) => { x.disabled = true; x.classList.remove("sel"); if (j === q.a) x.classList.add("right"); else if (j === a) x.classList.add("wrong"); else x.classList.add("dim"); });
-      const fb = document.createElement("div"); fb.className = "fb " + (ok ? "ok" : "no");
-      fb.innerHTML = ok ? `<p class="h">✓ ถูก</p><p>${esc(q.why[q.a])}</p>`
-        : (a === null ? `<p class="h">— ไม่ได้ตอบ</p>` : `<p class="h">✗ คุณเลือกข้อ ${K[a]}</p><p><b>ทำไมข้อ ${K[a]} ผิด:</b> ${esc(q.why[a])}</p>`) +
-          `<div class="ans"><p><b>เฉลย: ข้อ ${K[q.a]}. ${esc(q.c[q.a])}</b></p><p>${esc(q.why[q.a])}</p></div>`;
-      card.appendChild(fb);
+      reveal(i);
     });
     markDay();
     const used = Math.round((Date.now() - t0) / 1000), pct = Math.round(score / qs.length * 100);
