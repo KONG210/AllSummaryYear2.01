@@ -1569,7 +1569,9 @@ function renderLearn(codeArg){
 /* ---------- unit test drill (BVA like Lab 12, white-box like Lab 10) ---------- */
 const numsOf = v => (String(v).replace(/[−–]/g, "-").match(/-?\d+(\.\d+)?/g) || []).map(Number).sort((a, b) => a - b).join(",");
 const txtOf = v => String(v).trim().toLowerCase().replace(/["'`]/g, "").replace(/\s+/g, "").replace(/baht|บาท/g, "").replace(/^unknow$|^invalid$|^error.*$/, "unknown");
-function genBVA(){
+const LAB12 = {name:"ค่าตั๋วตามอายุ (โจทย์ Lab 12)", unit:"อายุ (ปี)", lo:0, hi:200, ranges:[{a:0, b:11, r:"Free"}, {a:12, b:17, r:"100 Baht"}, {a:18, b:60, r:"200 Baht"}, {a:61, b:200, r:"100 Baht"}]};
+function genBVA(fixed, short){
+  if (fixed) return bvaFrom(fixed.name, fixed.unit, fixed.lo, fixed.hi, fixed.ranges, short);
   const S = pick([
     {name:"ค่าตั๋วตามอายุ", unit:"อายุ (ปี)", res:["Free", "50 Baht", "100 Baht", "150 Baht", "200 Baht"], lo:0, hi:[100, 120, 150, 200]},
     {name:"ค่าจอดรถตามจำนวนชั่วโมง", unit:"ชั่วโมง", res:["Free", "20 Baht", "40 Baht", "60 Baht", "100 Baht"], lo:0, hi:[24, 48, 72]},
@@ -1581,12 +1583,16 @@ function genBVA(){
   const cs = [...cuts].sort((a, b) => a - b), bounds = [lo, ...cs, hi + 1];
   const res = S.ordered ? S.res.slice(0, k) : shuffle(S.res).slice(0, k);
   const ranges = []; for (let i = 0; i < k; i++) ranges.push({a: bounds[i], b: bounds[i + 1] - 1, r: res[i]});
+  return bvaFrom(S.name, S.unit, lo, hi, ranges, short);
+}
+function bvaFrom(name, unit, lo, hi, ranges, short){
+  const S = {name, unit};
   const rows = [{name:`Low (< ${lo})`, cells:[`${lo - 1}, ${lo}`, `${lo - 1}`, `${lo - 1}`, "Unknown"]}];
   ranges.forEach(g => rows.push({name:`${g.a} – ${g.b}`, cells:[`${g.a - 1}, ${g.a}, ${g.a + 1} / ${g.b - 1}, ${g.b}, ${g.b + 1}`, `${g.a}, ${g.a + 1} / ${g.b - 1}, ${g.b}`, `${g.a}, ${g.b}`, g.r]}));
   rows.push({name:`High (> ${hi})`, cells:[`${hi}, ${hi + 1}`, `${hi + 1}`, `${hi + 1}`, "Unknown"]});
   const reduced = [lo - 1, ...ranges.flatMap(g => [g.a, g.b]), hi + 1];
-  return {text:`<b>${S.name}</b> (${S.unit}) · ช่วงที่ถูกต้อง ${lo}–${hi}<br>${ranges.map(g => `${g.a}–${g.b} = <b>${g.r}</b>`).join(" · ")} · นอกช่วงนี้ = <b>Unknown</b><br><span style="color:var(--muted);font-size:14px">กรอกตาราง BVA แบบ Lab 12 · ตัวเลขคั่นด้วย , หรือ / ก็ได้ ลำดับไม่สำคัญ</span>`,
-    table:{cols:["All Cases", "Belonging Cases", "Reduced Class", "Expected Result"], rows}, kinds:["n", "n", "n", "t"],
+  return {text:`<b>${S.name}</b> (${S.unit}) · ช่วงที่ถูกต้อง ${lo}–${hi}<br>${ranges.map(g => `${g.a}–${g.b} = <b>${g.r}</b>`).join(" · ")} · นอกช่วงนี้ = <b>Unknown</b><br><span style="color:var(--muted);font-size:14px">${short ? "โหมดย่อ: กรอกแค่ Reduced + Expected" : "กรอกตาราง BVA แบบ Lab 12 เต็มตาราง"} · ตัวเลขคั่นด้วย , หรือ / ก็ได้ ลำดับไม่สำคัญ</span>`,
+    table: short ? {cols:["Reduced Class", "Expected Result"], rows: rows.map(r => ({name: r.name, cells: r.cells.slice(2)}))} : {cols:["All Cases", "Belonging Cases", "Reduced Class", "Expected Result"], rows}, kinds: short ? ["n", "t"] : ["n", "n", "n", "t"],
     steps:[`แบ่ง class: Low (&lt; ${lo}) · ${ranges.map(g => `${g.a}–${g.b}`).join(" · ")} · High (&gt; ${hi})`,
       `All Cases = ขอบ −1, ขอบ, ขอบ +1 ทั้งขอบล่างและขอบบนของแต่ละ class (class Low/High มีขอบเดียว)`,
       `Belonging = เก็บเฉพาะค่าที่อยู่ใน class นั้นจริง`, `Reduced = ขอบล่าง + ขอบบนของ class`,
@@ -1617,16 +1623,18 @@ function genWB(){
   return {code, dec:4, ins:ins.map(([w, x]) => `shipping_fee(${w}, ${x ? "True" : "False"})`), outs:ins.map(([w, x]) => f(w, x)),
     paths:[`D1 T → -1`, `D1 F, D2 T, D4 F → ${F3}`, `D1 F, D2 F, D3 T, D4 F → ${F2}`, `D1 F, D2 F, D3 F, D4 F → ${F1}`, `D1 F, D2 F, D3 F, D4 T → ${F1 + E}`]};
 }
-function renderUtest(){
+function renderUtest(arg){
   setCrumbs([{t:"Software Engineering Lab", href:"#sel"}, {t:"ฝึก Unit Test"}]);
-  let mode = store.get("dst-ut-mode", "bva");
+  let mode = arg === "lab12" ? "bva" : arg === "wb" ? "wb" : store.get("dst-ut-mode", "bva");
+  let src = arg === "lab12" ? "lab12" : store.get("dst-ut-src", "rand"), short = store.get("dst-ut-short", false);
   const st = store.get("dst-ut", {});
   const draw = () => {
     const answers = [], kinds = [];
     let body = "", steps = [];
     if (mode === "bva"){
-      const P = genBVA(); steps = P.steps;
-      body = `<p class="prob">${P.text}</p><div class="ctabWrap"><table class="ctab"><thead><tr><th>Class</th>${P.table.cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${P.table.rows.map(r => `<tr><td>${esc(r.name)}</td>${r.cells.map((a, j) => { answers.push(a); kinds.push(P.kinds[j]); return `<td><input class="cin${j < 2 ? " wide" : ""}" data-i="${answers.length - 1}" autocomplete="off" spellcheck="false"><div class="fix"></div></td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
+      const P = genBVA(src === "lab12" ? LAB12 : null, short); steps = P.steps;
+      body = `<div class="fchips" style="margin:0 0 12px"><button class="fchip opt1" style="--c1:var(--grape);--c2:var(--grape)" data-v="lab12" aria-pressed="${src === "lab12"}">โจทย์ Lab 12 (ข้อเดิม)</button><button class="fchip opt1" style="--c1:var(--grape);--c2:var(--grape)" data-v="rand" aria-pressed="${src === "rand"}">สุ่มโจทย์ใหม่</button><button class="fchip opt2" style="--c1:var(--mint);--c2:var(--mint)" aria-pressed="${short}">โหมดย่อ (Reduced + Expected)</button></div>
+        <p class="prob">${P.text}</p><div class="ctabWrap"><table class="ctab"><thead><tr><th>Class</th>${P.table.cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${P.table.rows.map(r => `<tr><td>${esc(r.name)}</td>${r.cells.map((a, j) => { answers.push(a); kinds.push(P.kinds[j]); return `<td><input class="cin${j < 2 && !short ? " wide" : ""}" data-i="${answers.length - 1}" autocomplete="off" spellcheck="false"><div class="fix"></div></td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
     } else {
       const W = genWB();
       steps = [`นับ decision: ${W.dec} จุด → independent paths = ${W.dec} + 1 = <b>${W.dec + 1}</b>`, ...W.paths.map((t, i) => `Path ${i + 1}: ${t}`), `ผลของแต่ละ input ไล่ตามโค้ดทีละบรรทัด`];
@@ -1656,7 +1664,9 @@ function renderUtest(){
     };
     document.getElementById("ustep").onclick = e => { const b = document.getElementById("usteps"); if (b.innerHTML){ b.innerHTML = ""; e.currentTarget.textContent = "ดูวิธีทำ"; return; } b.innerHTML = `<div class="steps"><ol>${steps.map(t => `<li>${t}</li>`).join("")}</ol></div>`; e.currentTarget.textContent = "ซ่อนวิธีทำ"; };
     document.getElementById("unew").onclick = draw;
-    app.querySelectorAll(".fchip").forEach(b => b.onclick = () => { mode = b.dataset.k; store.set("dst-ut-mode", mode); draw(); });
+    app.querySelectorAll(".fchip[data-k]").forEach(b => b.onclick = () => { mode = b.dataset.k; store.set("dst-ut-mode", mode); draw(); });
+    app.querySelectorAll(".fchip.opt1").forEach(b => b.onclick = () => { src = b.dataset.v; store.set("dst-ut-src", src); draw(); });
+    app.querySelectorAll(".fchip.opt2").forEach(b => b.onclick = () => { short = !short; store.set("dst-ut-short", short); draw(); });
   };
   draw();
   scrollTo(0, 0);
@@ -1719,7 +1729,7 @@ function route(){
   if (h === "cards") return renderCards();
   if (h === "exam" || h.startsWith("exam:")) return renderExam(h.startsWith("exam:") ? h.slice(5) : null);
   if (h === "calc") return renderCalc();
-  if (h === "utest") return renderUtest();
+  if (h === "utest" || h.startsWith("utest:")) return renderUtest(h.startsWith("utest:") ? h.slice(6) : null);
   if (h === "learn" || /^learn-\d+$/.test(h)) return renderLearn(h.startsWith("learn-") ? +h.slice(6) : 0);
   if (h === "paper" || /^paper-\d+$/.test(h)) return renderPaper(h.startsWith("paper-") ? +h.slice(6) : 0);
   if (h === "code") return renderCodeList();
