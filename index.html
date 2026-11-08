@@ -582,6 +582,11 @@ a.chap:hover .num{background:var(--c1)}
 .chapters.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:1100px){.chapters.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.chapters.n4{grid-template-columns:minmax(0,1fr)}}
+.chapters.n5{grid-template-columns:repeat(6,minmax(0,1fr))}
+.chapters.n5 > *{grid-column:span 2}
+.chapters.n5 > :nth-child(4),.chapters.n5 > :nth-child(5){grid-column:span 3}
+@media (max-width:1000px){.chapters.n5{grid-template-columns:repeat(2,minmax(0,1fr))}.chapters.n5 > *{grid-column:auto!important}}
+@media (max-width:600px){.chapters.n5{grid-template-columns:minmax(0,1fr)}}
 .grpSub{margin:0 0 12px 22px;color:var(--muted);font-size:14px}
 .chapGrp .chapters{margin-top:10px}
 </style>
@@ -610,7 +615,7 @@ a.chap:hover .num{background:var(--c1)}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script>
-const CHAP_GROUPS = {q2:{t:"Quiz 2 · DFD + Git", s:"สอบ อ. 10 พ.ย. 10.45 (Sec 2) · พ. 11 พ.ย. 11.15 (Sec 1) · closed-book"}};
+const CHAP_GROUPS = {q2:{t:"Quiz 2 · DFD + Git + Unit Test", s:"สอบ อ. 10 พ.ย. 10.45 (Sec 2) · พ. 11 พ.ย. 11.15 (Sec 1) · closed-book"}};
 const SUBJECTS = [
   {id:"web", code:"ITDS241", short:"WEB", name:"Web Technologies and Applications", c:["--sky","--grape"], kind:"สอบเขียนโค้ด", chapters:[
     {id:"web-09", num:"L9", title:"Node.js Part I", sub:"Modules, Path/URL/FS, HTTP server, routing", st:"ready"},
@@ -647,7 +652,8 @@ const SUBJECTS = [
     {id:"sel-q2", grp:"q2", num:"Q2", title:"ภาพรวม + ชุดรวมก่อนสอบ", sub:"รูปแบบสอบ, แผน 3 วัน, ลิงก์แบบฝึกแยกเรื่อง, ชุดรวมก่อนสอบ", st:"ready"},
     {id:"sel-q2a", grp:"q2", num:"Q2 · 1", title:"DFD Understanding", sub:"สัญลักษณ์, ระดับ, วิธีอ่าน · แบบฝึกอ่าน level 0 / level 1 / แยกองค์ประกอบ", st:"ready"},
     {id:"sel-q2b", grp:"q2", num:"Q2 · 2", title:"Error Detection in DFD", sub:"black hole, miracle, gray hole, flow ต้องห้าม, balancing · หาจุดผิด 4 ชุด", st:"ready"},
-    {id:"sel-q2c", grp:"q2", num:"Q2 · 3", title:"Git Functions", sub:"Lab 9 + Cheat Sheet · โจทย์สถานการณ์, อ่านผล git status", st:"ready"}]},
+    {id:"sel-q2c", grp:"q2", num:"Q2 · 3", title:"Git Functions", sub:"Lab 9 + Cheat Sheet · โจทย์สถานการณ์, อ่านผล git status", st:"ready"},
+    {id:"sel-q2d", grp:"q2", num:"Q2 · 4", title:"Unit Test", sub:"Lab 12 BVA + Lab 10 white-box · แบบฝึก BVA, ECP, path analysis", st:"ready"}]},
   {id:"arch", code:"ITDS211", short:"ARC", name:"Computer Architecture & OS", c:["--grape","--pink"], kind:"ทฤษฎี", chapters:[
     {id:"arch-8", num:"Ch 8", title:"Parallel Processors from Client to Cloud", sub:"Flynn, vector/SIMD, multithreading, SMP, GPU, cluster", st:"ready"}]},
   {id:"sys", code:"ITDS212", short:"SYS", name:"Computer System Lab", c:["--pink","--grape"], kind:"Lab", chapters:[
@@ -738,7 +744,7 @@ function renderSubject(s){
   s.chapters.forEach(c => { const g = c.grp || ""; let sec = sections.find(x => x.g === g); if (!sec){ sec = {g, list:[]}; sections.push(sec); } sec.list.push(c); });
   let k = 0;
   const rows = sections.length > 1 || sections[0]?.g
-    ? sections.map(sec => { const G = CHAP_GROUPS[sec.g]; return `<div class="chapGrp">${`<div class="groupLbl">${G ? esc(G.t) : "บทเรียน"}</div>${G && G.s ? `<p class="grpSub">${esc(G.s)}</p>` : ""}`}<div class="chapters${sec.list.length === 4 ? " n4" : ""}">${sec.list.map(c => tile(c, k++)).join("")}</div></div>`; }).join("")
+    ? sections.map(sec => { const G = CHAP_GROUPS[sec.g]; return `<div class="chapGrp">${`<div class="groupLbl">${G ? esc(G.t) : "บทเรียน"}</div>${G && G.s ? `<p class="grpSub">${esc(G.s)}</p>` : ""}`}<div class="chapters${sec.list.length === 4 ? " n4" : ""}${sec.list.length === 5 ? " n5" : ""}">${sec.list.map(c => tile(c, k++)).join("")}</div></div>`; }).join("")
     : null;
   const done = s.chapters.filter(c => isRead(c.id)).length;
   app.innerHTML = `<section class="subjHead pop" style="${cv(s)}">
@@ -921,7 +927,7 @@ async function loadQuiz(sid){ if (!quizCache[sid]) quizCache[sid] = JSON.parse(a
 const PLAN = {
  "2026-11-02":["web-09"], "2026-11-03":["web-10","net-q3-quick"], "2026-11-04":["net-q3","#calc","web-11"], "2026-11-05":["#learn","#paper","#calc","net-q3-quiz"],
  "2026-11-06":["Quiz 3 Network (เน้นคำนวณ)","net-q3-quick"], "2026-11-07":["Project: วางแผน + ทำ backend","net-ais"], "2026-11-08":["sel-q2a","sel-q2b","net-4"],
- "2026-11-09":["sel-q2c","sel-q2a-quiz","sel-q2b-quiz","sel-q2c-quiz"], "2026-11-10":["sel-q2-quick","sel-q2-quiz","Quiz 2 SE Lab 10.45 น."], "2026-11-11":["web-12","web-13","wlab-12"], "2026-11-12":["se-10","web-13-quiz"],
+ "2026-11-09":["sel-q2c","sel-q2d","sel-q2a-quiz","sel-q2b-quiz","sel-q2c-quiz","sel-q2d-quiz"], "2026-11-10":["sel-q2-quick","sel-q2-quiz","Quiz 2 SE Lab 10.45 น."], "2026-11-11":["web-12","web-13","wlab-12"], "2026-11-12":["se-10","web-13-quiz"],
  "2026-11-13":["se-11","sel-9"], "2026-11-14":["Project: ทำ feature หลัก","net-5"], "2026-11-15":["net-5-quiz","net-5-quick"],
  "2026-11-16":["Project: ทำ feature ที่เหลือ"], "2026-11-17":["Project: ทดสอบ + แก้ bug"], "2026-11-18":["Project: ส่งงาน (เป้าหมาย)"],
  "2026-11-19":["se-12"], "2026-11-20":["se-13","Project: กำหนดส่ง 23:55"], "2026-11-21":["sel-10","arch-8"],

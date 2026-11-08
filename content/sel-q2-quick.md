@@ -43,4 +43,6 @@
 | `.gitignore` | กันไฟล์ตาม pattern เช่น `*.log`, `logs/` |
 
 ## Unit test
-⚠️ รอไฟล์ · ทวน Lab 10 Testing
+- BVA: ขอบ −1, ขอบ, ขอบ +1 → Belonging → **Reduced = ขอบล่าง + ขอบบน** · Lab 12: −1, 0, 11, 12, 17, 18, 60, 61, 200, 201
+- ECP: ตัวแทน 1 ค่าต่อ class
+- White-box: paths = decisions + 1 (Lab 10 = 4: `[]`, `[5]`, `[30]`, `[70]`)

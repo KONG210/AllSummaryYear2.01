@@ -1,0 +1,23 @@
+# Unit Test · สรุปก่อนสอบ
+
+## Black-box (Lab 12)
+- **ECP:** แบ่ง class valid/invalid · ตัวแทน 1 ค่าต่อ class
+- **BVA:** ขอบ −1, ขอบ, ขอบ +1 → Belonging → **Reduced = ขอบล่าง + ขอบบน** · class invalid เหลือ 1 ค่า
+
+| Class | Reduced | Expected |
+|---|---|---|
+| Low < 0 | −1 | Unknown |
+| 0–11 | 0, 11 | Free |
+| 12–17 | 12, 17 | 100 |
+| 18–60 | 18, 60 | 200 |
+| 61–200 | 61, 200 | 100 |
+| High > 200 | 201 | Unknown |
+
+## White-box (Lab 10)
+- **independent paths = decisions + 1** (Lab 10: C1 for, C2 age<12, C3 age<60 → **4**)
+- path: `[]` → 0 · `[5]` → 50 · `[30]` → 100 · `[70]` → 70
+- linearly independent: ทุก path เพิ่ม segment ใหม่ · รวมกันครอบคลุมทุก segment
+- ช่องโหว่: ไม่ตรวจ input (อายุติดลบได้ 50 บาท)
+
+## จำ
+- black-box ดู spec · white-box ดูโค้ด · BVA ใช้กับค่าเรียงลำดับได้

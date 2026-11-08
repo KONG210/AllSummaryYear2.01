@@ -9,7 +9,7 @@
 | **1. DFD Understanding** | [Quiz 2 · DFD Understanding](#sel-q2a) | สัญลักษณ์, ระดับ, วิธีอ่าน · แบบฝึก 3 ชุด (อ่าน level 0, อ่าน level 1, แยกองค์ประกอบจากโจทย์) |
 | **2. Error detection in DFD** | [Quiz 2 · Error Detection](#sel-q2b) | กฎจับผิด + checklist · แบบฝึก 4 ชุด (หาจุดผิด 2 แผนภาพ, balancing 2 ชุด) |
 | **3. Git functions** | [Quiz 2 · Git Functions](#sel-q2c) | Lab 9 + Cheat Sheet · แบบฝึก 3 ชุด (สถานการณ์, คำสั่ง cheat sheet, อ่านผล git) |
-| **4. Unit test** | ⚠️ รอไฟล์ | ระหว่างนี้ทวน [Lab 10 Testing](#sel-10) และ [L13 Testing](#se-13) |
+| **4. Unit test** | [Quiz 2 · Unit Test](#sel-q2d) | Lab 10 white-box + Lab 12 BVA · แบบฝึก 5 ชุด (BVA 2, ECP 1, path analysis 2) |
 
 > ⭐ ทุกบทมีแท็บ **แบบฝึกหัด** (ปรนัย) ของเรื่องนั้นแยกกัน · แท็บแบบฝึกหัดของหน้านี้เป็น **ชุดรวม** ไว้ทดสอบก่อนสอบ
 
@@ -18,7 +18,7 @@
 | วัน | ทำอะไร |
 |---|---|
 | **ส. 8 พ.ย.** | อ่าน DFD Understanding + Error Detection แล้วทำแบบฝึกในบท (ปิดเฉลยก่อน) |
-| **อา. 9 พ.ย.** | Git Functions + แบบฝึกหัดปรนัยครบ 3 เรื่อง · ข้อไหนผิดทวนในสมุดข้อที่ผิด |
+| **อา. 9 พ.ย.** | Git Functions + Unit Test + แบบฝึกหัดปรนัยครบ 4 เรื่อง · ข้อไหนผิดทวนในสมุดข้อที่ผิด |
 | **จ. 10 พ.ย. เช้า** | สรุปก่อนสอบของหน้านี้ + ชุดรวม แล้วไปสอบ 10.45 |
 
 ## สรุปเร็วทุกเรื่อง
@@ -29,6 +29,5 @@
 
 **Git:** init/status/add/commit/log/diff · clone/push/fetch/pull · branch/checkout/merge · reset/stash/rm/mv/.gitignore/rebase
 
-## Unit test
+**Unit test:** BVA ขอบ −1/ขอบ/+1 → reduced = ขอบล่าง+บน (Lab 12: −1, 0, 11, 12, 17, 18, 60, 61, 200, 201) · white-box paths = decisions + 1 (Lab 10 = 4)
 
-> ⚠️ **ยังรอไฟล์ Unit test ของแล็บ** ส่งมาแล้วจะทำบทแยกพร้อมแบบฝึก
