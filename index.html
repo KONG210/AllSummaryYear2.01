@@ -1072,7 +1072,17 @@ async function examPool(ids){
   }
   return pool;
 }
-async function renderExam(){
+const EXAM_TOPICS = [
+  {k:"q2", t:"Quiz 2 SE Lab (4 เรื่อง)", sub:"sel", ch:["sel-q2a","sel-q2b","sel-q2c","sel-q2d"]},
+  {k:"sel-q2a", t:"DFD Understanding", sub:"sel", ch:["sel-q2a"]},
+  {k:"sel-q2b", t:"DFD Error Detection", sub:"sel", ch:["sel-q2b"]},
+  {k:"sel-q2c", t:"Git Functions", sub:"sel", ch:["sel-q2c"]},
+  {k:"sel-q2d", t:"Unit Test", sub:"sel", ch:["sel-q2d","sel-10"]},
+  {k:"net-q3", t:"Network Quiz 3 (คำนวณ)", sub:"net", ch:["net-q3","net-4"]},
+  {k:"nlab", t:"Network Lab 10–13", sub:"nlab", ch:["nlab-10","nlab-11","nlab-12","nlab-13"]}
+];
+const examActive = () => location.hash === "#exam" || location.hash.startsWith("#exam:");
+async function renderExam(topicArg){
   clearInterval(examTimer);
   setCrumbs([{t:"ข้อสอบจำลอง"}]);
   const subs = SUBJECTS.filter(s => s.chapters.some(c => c.st === "ready"));
@@ -1081,25 +1091,31 @@ async function renderExam(){
   if (!sel.size) sel = new Set(["web"]);
   const hist = store.get("dst-exam-hist", []);
   const LENS = [[10, 15], [20, 30], [30, 45]];
+  let topic = EXAM_TOPICS.find(t => t.k === topicArg) || null;
   const draw = async () => {
-    const pool = await examPool([...sel]);
-    if (location.hash !== "#exam") return;
+    let pool = topic ? (await examPool([topic.sub])).filter(q => topic.ch.includes(q.cid)) : await examPool([...sel]);
+    if (!examActive()) return;
     app.innerHTML = `<div class="phead"><div><h1>ข้อสอบจำลอง</h1><p>สุ่มข้อจากแบบฝึกหัดทุกบทของวิชาที่เลือก ตอบให้ครบก่อนหมดเวลา แล้วค่อยดูเฉลยทีเดียวตอนส่ง</p></div></div>
-      <div class="panel"><h3>1. เลือกวิชา</h3><div class="fchips" style="margin:0">${subs.map(s => `<button class="fchip" style="${cv(s)}" data-id="${s.id}" aria-pressed="${sel.has(s.id)}">${s.short}</button>`).join("")}</div>
-        <p class="note">มีในคลัง ${pool.length} ข้อ</p></div>
+      <div class="panel"><h3>1. เลือกขอบเขต</h3>
+        <p class="note" style="margin:0 0 8px">ชุดเฉพาะเรื่อง</p>
+        <div class="fchips" style="margin:0 0 12px">${EXAM_TOPICS.map(t => `<button class="fchip tpc" style="--c1:var(--grape);--c2:var(--grape)" data-k="${t.k}" aria-pressed="${!!topic && topic.k === t.k}">${esc(t.t)}</button>`).join("")}</div>
+        <p class="note" style="margin:0 0 8px">หรือทั้งวิชา (เลือกได้หลายวิชา)</p>
+        <div class="fchips" style="margin:0">${subs.map(s => `<button class="fchip sbj" style="${cv(s)}" data-id="${s.id}" aria-pressed="${!topic && sel.has(s.id)}">${s.short}</button>`).join("")}</div>
+        <p class="note">${topic ? `ชุด <b>${esc(topic.t)}</b> · ` : ""}มีในคลัง ${pool.length} ข้อ</p></div>
       <div class="panel"><h3>2. จำนวนข้อ</h3><div class="seg">${LENS.map(([q, m]) => `<button data-n="${q}" aria-pressed="${n === q}">${q} ข้อ<small>${m} นาที</small></button>`).join("")}</div></div>
       <div class="startRow"><button class="btn pri" id="go" ${pool.length ? "" : "disabled"}>เริ่มทำข้อสอบ</button><span class="note" style="color:var(--muted);font-size:14px">${pool.length < n ? `คลังมีไม่ถึง ${n} ข้อ จะได้ ${pool.length} ข้อ` : "ระหว่างทำจะยังไม่เฉลย"}</span></div>
       ${hist.length ? `<div class="panel" style="margin-top:20px"><h3>ผลครั้งก่อน</h3><div class="hist">${hist.slice(0, 5).map(h => `<div><span>${esc(h.d)} · ${esc(h.subs)}</span><b>${h.sc}/${h.n}</b></div>`).join("")}</div></div>` : ""}`;
-    app.querySelectorAll(".fchip").forEach(b => b.onclick = () => { const id = b.dataset.id; if (sel.has(id)){ if (sel.size > 1) sel.delete(id); } else sel.add(id); save(); draw(); });
+    app.querySelectorAll(".fchip.sbj").forEach(b => b.onclick = () => { const id = b.dataset.id; if (topic){ topic = null; sel = new Set([id]); } else if (sel.has(id)){ if (sel.size > 1) sel.delete(id); } else sel.add(id); history.replaceState(null, "", "#exam"); save(); draw(); });
+    app.querySelectorAll(".fchip.tpc").forEach(b => b.onclick = () => { topic = topic && topic.k === b.dataset.k ? null : EXAM_TOPICS.find(t => t.k === b.dataset.k); history.replaceState(null, "", topic ? "#exam:" + topic.k : "#exam"); draw(); });
     app.querySelectorAll(".seg button").forEach(b => b.onclick = () => { n = +b.dataset.n; save(); app.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
-    document.getElementById("go").onclick = () => startExam(shuffle(pool).slice(0, n), (LENS.find(l => l[0] === n) || LENS[1])[1], [...sel]);
+    document.getElementById("go").onclick = () => startExam(shuffle(pool).slice(0, n), (LENS.find(l => l[0] === n) || LENS[1])[1], [...sel], topic ? topic.t : null);
   };
   const save = () => store.set("dst-exam-cfg", {subs:[...sel], n});
   app.innerHTML = `<div class="loading"><i></i><i></i><i></i></div>`;
   await draw();
   scrollTo(0, 0);
 }
-function startExam(qs, mins, subIds){
+function startExam(qs, mins, subIds, topicName){
   const K = ["ก","ข","ค","ง","จ"], ans = new Array(qs.length).fill(null);
   const end = Date.now() + mins * 60000, t0 = Date.now();
   let armed = false, finished = false;
@@ -1122,7 +1138,7 @@ function startExam(qs, mins, subIds){
     });
   });
   const tickE = () => {
-    if (location.hash !== "#exam"){ clearInterval(examTimer); return; }
+    if (!examActive()){ clearInterval(examTimer); return; }
     const left = Math.max(0, Math.round((end - Date.now()) / 1000));
     clk.textContent = fmt(left); clk.classList.toggle("low", left <= 60);
     if (left === 0) finish(true);
@@ -1150,7 +1166,7 @@ function startExam(qs, mins, subIds){
     });
     markDay();
     const used = Math.round((Date.now() - t0) / 1000), pct = Math.round(score / qs.length * 100);
-    const names = subIds.map(id => SUBJECTS.find(s => s.id === id).short).join(", ");
+    const names = topicName || subIds.map(id => SUBJECTS.find(s => s.id === id).short).join(", ");
     const hist = store.get("dst-exam-hist", []);
     hist.unshift({d: new Date().toLocaleDateString("th-TH", {day:"numeric", month:"short"}) + " " + new Date().toLocaleTimeString("th-TH", {hour:"2-digit", minute:"2-digit"}), sc: score, n: qs.length, subs: names});
     store.set("dst-exam-hist", hist.slice(0, 10));
@@ -1549,6 +1565,103 @@ function renderLearn(codeArg){
   scrollTo(0, 0);
 }
 
+
+/* ---------- unit test drill (BVA like Lab 12, white-box like Lab 10) ---------- */
+const numsOf = v => (String(v).replace(/[−–]/g, "-").match(/-?\d+(\.\d+)?/g) || []).map(Number).sort((a, b) => a - b).join(",");
+const txtOf = v => String(v).trim().toLowerCase().replace(/["'`]/g, "").replace(/\s+/g, "").replace(/baht|บาท/g, "").replace(/^unknow$|^invalid$|^error.*$/, "unknown");
+function genBVA(){
+  const S = pick([
+    {name:"ค่าตั๋วตามอายุ", unit:"อายุ (ปี)", res:["Free", "50 Baht", "100 Baht", "150 Baht", "200 Baht"], lo:0, hi:[100, 120, 150, 200]},
+    {name:"ค่าจอดรถตามจำนวนชั่วโมง", unit:"ชั่วโมง", res:["Free", "20 Baht", "40 Baht", "60 Baht", "100 Baht"], lo:0, hi:[24, 48, 72]},
+    {name:"เกรดจากคะแนนสอบ", unit:"คะแนน", res:["F", "D", "C", "B", "A"], lo:0, hi:[100], ordered:true},
+    {name:"ส่วนลดตามจำนวนชิ้นที่ซื้อ", unit:"จำนวนชิ้น", res:["0%", "5%", "10%", "15%", "20%"], lo:1, hi:[50, 99, 100], ordered:true}
+  ]);
+  const hi = pick(S.hi), k = rnd(3, 4), lo = S.lo;
+  const cuts = new Set(); while (cuts.size < k - 1){ const c = rnd(lo + 3, hi - 3); if ([...cuts].every(x => Math.abs(x - c) >= 3)) cuts.add(c); }
+  const cs = [...cuts].sort((a, b) => a - b), bounds = [lo, ...cs, hi + 1];
+  const res = S.ordered ? S.res.slice(0, k) : shuffle(S.res).slice(0, k);
+  const ranges = []; for (let i = 0; i < k; i++) ranges.push({a: bounds[i], b: bounds[i + 1] - 1, r: res[i]});
+  const rows = [{name:`Low (< ${lo})`, cells:[`${lo - 1}, ${lo}`, `${lo - 1}`, `${lo - 1}`, "Unknown"]}];
+  ranges.forEach(g => rows.push({name:`${g.a} – ${g.b}`, cells:[`${g.a - 1}, ${g.a}, ${g.a + 1} / ${g.b - 1}, ${g.b}, ${g.b + 1}`, `${g.a}, ${g.a + 1} / ${g.b - 1}, ${g.b}`, `${g.a}, ${g.b}`, g.r]}));
+  rows.push({name:`High (> ${hi})`, cells:[`${hi}, ${hi + 1}`, `${hi + 1}`, `${hi + 1}`, "Unknown"]});
+  const reduced = [lo - 1, ...ranges.flatMap(g => [g.a, g.b]), hi + 1];
+  return {text:`<b>${S.name}</b> (${S.unit}) · ช่วงที่ถูกต้อง ${lo}–${hi}<br>${ranges.map(g => `${g.a}–${g.b} = <b>${g.r}</b>`).join(" · ")} · นอกช่วงนี้ = <b>Unknown</b><br><span style="color:var(--muted);font-size:14px">กรอกตาราง BVA แบบ Lab 12 · ตัวเลขคั่นด้วย , หรือ / ก็ได้ ลำดับไม่สำคัญ</span>`,
+    table:{cols:["All Cases", "Belonging Cases", "Reduced Class", "Expected Result"], rows}, kinds:["n", "n", "n", "t"],
+    steps:[`แบ่ง class: Low (&lt; ${lo}) · ${ranges.map(g => `${g.a}–${g.b}`).join(" · ")} · High (&gt; ${hi})`,
+      `All Cases = ขอบ −1, ขอบ, ขอบ +1 ทั้งขอบล่างและขอบบนของแต่ละ class (class Low/High มีขอบเดียว)`,
+      `Belonging = เก็บเฉพาะค่าที่อยู่ใน class นั้นจริง`, `Reduced = ขอบล่าง + ขอบบนของ class`,
+      `Reduced test cases ทั้งหมด (${reduced.length} ค่า): <b>${reduced.join(", ")}</b>`]};
+}
+function genWB(){
+  const fam = pick(["loop", "grade", "fee"]);
+  if (fam === "loop"){
+    const A = rnd(8, 15), B = rnd(40, 65), P = shuffle([30, 50, 70, 100, 120]).slice(0, 3);
+    const f = xs => xs.reduce((t, x) => t + (x < A ? P[0] : x < B ? P[1] : P[2]), 0);
+    const ins = [[], [A - 3], [Math.round((A + B) / 2)], [B + 5], [A - 1, A, B - 1, B]];
+    const code = `def calculate_total(ages):\n    total = 0\n    for age in ages:          # D1\n        if age < ${A}:          # D2\n            price = ${P[0]}\n        elif age < ${B}:        # D3\n            price = ${P[1]}\n        else:\n            price = ${P[2]}\n        total += price\n    return total`;
+    return {code, dec:3, ins:ins.map(x => `calculate_total([${x.join(", ")}])`), outs:ins.map(f),
+      paths:[`ไม่เข้า loop → <code>[]</code> → 0`, `D2 T: age &lt; ${A} → ${P[0]}`, `D2 F, D3 T: ${A} ≤ age &lt; ${B} → ${P[1]}`, `D2 F, D3 F: age ≥ ${B} → ${P[2]}`]};
+  }
+  if (fam === "grade"){
+    const A = pick([80, 85]), B = A - 10, C = B - 10;
+    const f = x => x >= A ? "A" : x >= B ? "B" : x >= C ? "C" : "F";
+    const ins = [A + 3, B, C + 5, C - 1, A - 1];
+    const code = `def grade(score):\n    if score >= ${A}:         # D1\n        return "A"\n    elif score >= ${B}:       # D2\n        return "B"\n    elif score >= ${C}:       # D3\n        return "C"\n    else:\n        return "F"`;
+    return {code, dec:3, ins:ins.map(x => `grade(${x})`), outs:ins.map(f),
+      paths:[`D1 T → "A"`, `D1 F, D2 T → "B"`, `D1 F, D2 F, D3 T → "C"`, `D1 F, D2 F, D3 F → "F"`]};
+  }
+  const M = rnd(1, 3), H = rnd(5, 10), F1 = pick([30, 40]), F2 = pick([60, 80]), F3 = pick([120, 150]), E = pick([20, 50]);
+  const f = (w, x) => w <= 0 ? -1 : (w > H ? F3 : w > M ? F2 : F1) + (x ? E : 0);
+  const ins = [[0, false], [H + 2, false], [M + 1, false], [M, false], [M, true]];
+  const code = `def shipping_fee(weight, express):\n    if weight <= 0:           # D1\n        return -1\n    fee = ${F1}\n    if weight > ${H}:          # D2\n        fee = ${F3}\n    elif weight > ${M}:        # D3\n        fee = ${F2}\n    if express:               # D4\n        fee += ${E}\n    return fee`;
+  return {code, dec:4, ins:ins.map(([w, x]) => `shipping_fee(${w}, ${x ? "True" : "False"})`), outs:ins.map(([w, x]) => f(w, x)),
+    paths:[`D1 T → -1`, `D1 F, D2 T, D4 F → ${F3}`, `D1 F, D2 F, D3 T, D4 F → ${F2}`, `D1 F, D2 F, D3 F, D4 F → ${F1}`, `D1 F, D2 F, D3 F, D4 T → ${F1 + E}`]};
+}
+function renderUtest(){
+  setCrumbs([{t:"Software Engineering Lab", href:"#sel"}, {t:"ฝึก Unit Test"}]);
+  let mode = store.get("dst-ut-mode", "bva");
+  const st = store.get("dst-ut", {});
+  const draw = () => {
+    const answers = [], kinds = [];
+    let body = "", steps = [];
+    if (mode === "bva"){
+      const P = genBVA(); steps = P.steps;
+      body = `<p class="prob">${P.text}</p><div class="ctabWrap"><table class="ctab"><thead><tr><th>Class</th>${P.table.cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${P.table.rows.map(r => `<tr><td>${esc(r.name)}</td>${r.cells.map((a, j) => { answers.push(a); kinds.push(P.kinds[j]); return `<td><input class="cin${j < 2 ? " wide" : ""}" data-i="${answers.length - 1}" autocomplete="off" spellcheck="false"><div class="fix"></div></td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
+    } else {
+      const W = genWB();
+      steps = [`นับ decision: ${W.dec} จุด → independent paths = ${W.dec} + 1 = <b>${W.dec + 1}</b>`, ...W.paths.map((t, i) => `Path ${i + 1}: ${t}`), `ผลของแต่ละ input ไล่ตามโค้ดทีละบรรทัด`];
+      const fld = (label, a, kind) => { answers.push(a); kinds.push(kind); return `<label class="fld"><span>${label}</span><input class="cin" data-i="${answers.length - 1}" autocomplete="off" spellcheck="false"><span class="fix"></span></label>`; };
+      body = `<p class="prob">วิเคราะห์โค้ดแบบ <b>white-box</b> (แนว Lab 10)</p><pre style="background:var(--code-bg);color:var(--code-ink);border-radius:14px;padding:14px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.6">${esc(W.code)}</pre>
+        <div class="fgrid">${fld("จำนวน decision", W.dec, "n")}${fld("จำนวน independent paths", W.dec + 1, "n")}</div>
+        <p class="prob" style="margin-top:14px">ผลลัพธ์ (expected) ของ test case แต่ละตัว</p>
+        <div class="fgrid">${W.ins.map((x, i) => fld(`<code>${esc(x)}</code>`, W.outs[i], "t")).join("")}</div>`;
+    }
+    const sc = st[mode] || {ok:0, n:0};
+    app.innerHTML = `<div class="phead"><div><h1>ฝึก Unit Test</h1><p>โจทย์สุ่มใหม่ทุกครั้ง แนวเดียวกับ Lab 12 (BVA) และ Lab 10 (white-box) · กรอกแล้วกดตรวจ</p></div><a class="btn" href="#sel-q2d" style="text-decoration:none;color:inherit">อ่านวิธีคิด</a></div>
+      <div class="calcTop"><div class="fchips"><button class="fchip" style="--c1:var(--sun);--c2:var(--sun)" data-k="bva" aria-pressed="${mode === "bva"}">BVA (Lab 12)</button><button class="fchip" style="--c1:var(--sun);--c2:var(--sun)" data-k="wb" aria-pressed="${mode === "wb"}">White-box (Lab 10)</button></div><span class="calcStat">ถูกครบ ${sc.ok}/${sc.n} ข้อ</span></div>
+      <div class="panel">${body}
+        <div class="calcBtns"><button class="btn pri" id="uchk">ตรวจคำตอบ</button><button class="btn" id="ustep">ดูวิธีทำ</button><button class="btn" id="unew">โจทย์ใหม่</button></div>
+        <div class="calcRes" id="ures"></div><div id="usteps"></div></div>`;
+    const ins = [...app.querySelectorAll(".cin")];
+    let counted = false;
+    document.getElementById("uchk").onclick = () => {
+      let ok = 0;
+      ins.forEach(x => { const i = +x.dataset.i, a = answers[i], v = x.value;
+        const good = v.trim() !== "" && (kinds[i] === "n" ? numsOf(v) === numsOf(a) : txtOf(v) === txtOf(a));
+        x.classList.toggle("ok", good); x.classList.toggle("no", !good); if (good) ok++;
+        x.parentElement.querySelector(".fix").textContent = good ? "" : "✓ " + a; });
+      const all = ok === ins.length;
+      document.getElementById("ures").innerHTML = all ? `<span style="color:var(--good)">ถูกครบทุกช่อง 🎉</span>` : `ถูก ${ok}/${ins.length} ช่อง · ช่องสีแดงมีค่าที่ถูกเขียนไว้ใต้ช่อง`;
+      if (!counted){ counted = true; const s2 = st[mode] || {ok:0, n:0}; s2.n++; if (all) s2.ok++; st[mode] = s2; store.set("dst-ut", st); markDay(); app.querySelector(".calcStat").textContent = `ถูกครบ ${s2.ok}/${s2.n} ข้อ`; }
+    };
+    document.getElementById("ustep").onclick = e => { const b = document.getElementById("usteps"); if (b.innerHTML){ b.innerHTML = ""; e.currentTarget.textContent = "ดูวิธีทำ"; return; } b.innerHTML = `<div class="steps"><ol>${steps.map(t => `<li>${t}</li>`).join("")}</ol></div>`; e.currentTarget.textContent = "ซ่อนวิธีทำ"; };
+    document.getElementById("unew").onclick = draw;
+    app.querySelectorAll(".fchip").forEach(b => b.onclick = () => { mode = b.dataset.k; store.set("dst-ut-mode", mode); draw(); });
+  };
+  draw();
+  scrollTo(0, 0);
+}
+
 /* ---------- study timer ---------- */
 const T = {mode:25, left:25 * 60, end:0, run:false, h:null};
 const timer = document.getElementById("timer"), clock = document.getElementById("clock"), tlbl = document.getElementById("tlbl"), tgo = document.getElementById("tgo");
@@ -1599,13 +1712,14 @@ fab.onclick = () => scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
 function route(){
   const h = location.hash.slice(1);
   readbar.style.width = "0";
-  document.querySelectorAll(".tool[data-t]").forEach(a => a.classList.toggle("on", a.dataset.t === h || (a.dataset.t === "code" && h.startsWith("code-"))));
+  document.querySelectorAll(".tool[data-t]").forEach(a => a.classList.toggle("on", a.dataset.t === h || (a.dataset.t === "code" && h.startsWith("code-")) || (a.dataset.t === "exam" && h.startsWith("exam:"))));
   if (!h) return renderHome();
   if (h === "wrong") return renderWrong();
   if (h === "search") return renderSearch();
   if (h === "cards") return renderCards();
-  if (h === "exam") return renderExam();
+  if (h === "exam" || h.startsWith("exam:")) return renderExam(h.startsWith("exam:") ? h.slice(5) : null);
   if (h === "calc") return renderCalc();
+  if (h === "utest") return renderUtest();
   if (h === "learn" || /^learn-\d+$/.test(h)) return renderLearn(h.startsWith("learn-") ? +h.slice(6) : 0);
   if (h === "paper" || /^paper-\d+$/.test(h)) return renderPaper(h.startsWith("paper-") ? +h.slice(6) : 0);
   if (h === "code") return renderCodeList();

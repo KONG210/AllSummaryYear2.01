@@ -11,6 +11,8 @@
 | **3. Git functions** | [Quiz 2 · Git Functions](#sel-q2c) | Lab 9 + Cheat Sheet · แบบฝึก 3 ชุด (สถานการณ์, คำสั่ง cheat sheet, อ่านผล git) |
 | **4. Unit test** | [Quiz 2 · Unit Test](#sel-q2d) | Lab 10 white-box + Lab 12 BVA · แบบฝึก 5 ชุด (BVA 2, ECP 1, path analysis 2) |
 
+> 🎯 **สอบจำลอง (จับเวลา):** [Quiz 2 รวม 4 เรื่อง](#exam:q2) · [DFD Understanding](#exam:sel-q2a) · [DFD Error](#exam:sel-q2b) · [Git](#exam:sel-q2c) · [Unit Test](#exam:sel-q2d) · ฝึกโจทย์สุ่มแบบ Lab: [ฝึก Unit Test](#utest)
+
 > ⭐ ทุกบทมีแท็บ **แบบฝึกหัด** (ปรนัย) ของเรื่องนั้นแยกกัน · แท็บแบบฝึกหัดของหน้านี้เป็น **ชุดรวม** ไว้ทดสอบก่อนสอบ
 
 ## แผน 3 วันก่อนสอบ (Section 2)
