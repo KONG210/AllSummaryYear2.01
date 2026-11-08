@@ -447,6 +447,14 @@ a.task:hover{border-color:var(--grape);transform:translateY(-2px)}
 .ctab tr:last-child td{border-bottom:0}
 .ctab .cin{height:38px;min-width:96px}
 .ctab .cin.wide{min-width:250px}
+.dfdWrap{overflow-x:auto;margin:10px 0 12px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.dfdWrap .dfd{min-width:500px;max-width:660px;margin:0 auto}
+.dfdNote{margin:4px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+.exq{border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:var(--surface);margin:0 0 12px;font-size:15.5px;line-height:1.7}
+.exq .ext{font-weight:700;color:var(--grape);font-size:17px;margin-bottom:4px}
+.exq ul{margin:6px 0 4px;padding-left:22px}.exq li{margin:2px 0}.exq li b{color:var(--ink)}
+.exq .exn{font-size:13.5px;color:var(--muted);margin-top:6px}
+.ctab .cin.cls{min-width:110px}
 .calcBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .calcRes{margin-top:12px;font-weight:600}
 .steps{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--sunk);font-size:15px;line-height:1.75;animation:popIn .4s var(--pop) both}
@@ -869,6 +877,53 @@ async function renderChapter(hit, mode){
   if (pendingSec){ const target = hs.find(h => h.textContent.trim() === pendingSec.replace(/^\d+\.\s*/, "").trim() || h.textContent.includes(pendingSec)); pendingSec = null; if (target) setTimeout(() => target.scrollIntoView({behavior: reduce ? "auto" : "smooth"}), 120); }
 }
 
+
+/* ---------- DFD text -> picture ---------- */
+let dfdN = 0;
+function dfdSvg(src){
+  const re = /^(.+?)\s*--(.*?)-->\s*(.+)$/, N = {}, order = [], E = [], notes = [];
+  const node = tok => { tok = tok.trim(); let m, id, n;
+    if ((m = tok.match(/^\((\S+)\s*(.*)\)$/))){ id = "p" + m[1]; n = {t:"p", num:m[1], label:m[2]}; }
+    else if ((m = tok.match(/^\[(\S+)\s*(.*)\]$/))){ id = "d" + m[1]; n = {t:"d", num:m[1], label:m[2]}; }
+    else { id = "e" + tok; n = {t:"e", num:"", label:tok}; }
+    if (!N[id]){ n.id = id; N[id] = n; order.push(id); } else if (n.label && !N[id].label) N[id].label = n.label;
+    return id; };
+  for (const L of src.split("\n")){ const m = L.match(re); if (m) E.push({a:node(m[1]), b:node(m[3]), label:m[2].trim()}); else if (L.trim()) notes.push(L.trim().replace(/^\((.*)\)$/, "$1")); }
+  if (!E.length) return null;
+  const hasP = order.some(id => N[id].t === "p"), col = {};
+  order.forEach(id => { const n = N[id]; col[id] = n.t === "p" ? 1 : n.t === "d" ? 2 : (!hasP && !E.some(e => e.a === id) ? 2 : 0); });
+  const W = 660, X = [105, 330, 545], cols = [[], [], []]; order.forEach(id => cols[col[id]].push(id));
+  const rows = Math.max(...cols.map(c => c.length)), H = Math.max(140, rows * 96 + 24);
+  cols.forEach((c, ci) => c.forEach((id, k) => { const n = N[id]; n.x = X[ci]; n.y = H / 2 + (k - (c.length - 1) / 2) * 96;
+    n.w = n.t === "e" ? Math.max(110, n.label.length * 8.2 + 24) : Math.max(140, n.label.length * 7.6 + 56); n.h = n.t === "e" ? 46 : 38; }));
+  const R = 47, mk = "dah" + (++dfdN);
+  const edge = (n, tx, ty) => { const dx = tx - n.x, dy = ty - n.y, L = Math.hypot(dx, dy) || 1;
+    if (n.t === "p") return [n.x + dx / L * R, n.y + dy / L * R];
+    const sc = Math.min(dx ? n.w / 2 / Math.abs(dx) : 1e9, dy ? n.h / 2 / Math.abs(dy) : 1e9); return [n.x + dx * sc, n.y + dy * sc]; };
+  const o = [`<svg class="dfd" viewBox="0 0 ${W} ${H}" role="img" aria-label="DFD" xmlns="http://www.w3.org/2000/svg"><defs><marker id="${mk}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>`];
+  const lab = [];
+  E.forEach(e => { const A = N[e.a], B = N[e.b], both = E.some(f => f.a === e.b && f.b === e.a);
+    const dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy) || 1, px = -dy / L, py = dx / L, off = both ? 11 : 0;
+    let [ax, ay] = edge(A, B.x + px * off, B.y + py * off), [bx, by] = edge(B, A.x + px * off, A.y + py * off);
+    ax += px * off; ay += py * off; bx += px * off; by += py * off;
+    o.push(`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="currentColor" stroke-width="1.6" marker-end="url(#${mk})"/>`);
+    if (e.label){ const tw = e.label.length * 6.7 + 12, sh = !both && Math.hypot(bx - ax, by - ay) < tw + 36, sg = py > 0 ? -1 : 1, lo2 = both ? 14 : sh ? 13 * sg : 0;
+      const mx = (ax + bx) / 2 + px * lo2, my = (ay + by) / 2 + py * lo2;
+      lab.push(`<rect x="${(mx - tw / 2).toFixed(1)}" y="${(my - 10).toFixed(1)}" width="${tw.toFixed(1)}" height="19" rx="4" class="lbg"/><text x="${mx.toFixed(1)}" y="${(my + 4).toFixed(1)}" text-anchor="middle" class="fl">${esc(e.label)}</text>`); } });
+  o.push(...lab);
+  order.forEach(id => { const n = N[id], x = n.x, y = n.y;
+    if (n.t === "p"){
+      const w = n.label.split(/\s+/).filter(Boolean), h = Math.ceil(w.length / 2), ls = w.length > 1 ? [w.slice(0, h).join(" "), w.slice(h).join(" ")] : w;
+      o.push(`<circle cx="${x}" cy="${y}" r="${R}" class="pr"/><text x="${x}" y="${y - (ls.length ? 13 : -4)}" text-anchor="middle" class="pn">${esc(n.num)}</text>` + ls.map((t, i) => `<text x="${x}" y="${y + 5 + i * 15}" text-anchor="middle" class="nl">${esc(t)}</text>`).join(""));
+    } else if (n.t === "e"){
+      o.push(`<rect x="${x - n.w / 2}" y="${y - n.h / 2}" width="${n.w}" height="${n.h}" class="en"/><text x="${x}" y="${y + 5}" text-anchor="middle" class="nl b">${esc(n.label)}</text>`);
+    } else { const l = x - n.w / 2, t = y - n.h / 2, r = x + n.w / 2, b = y + n.h / 2;
+      o.push(`<rect x="${l}" y="${t}" width="${n.w}" height="${n.h}" class="dsbg"/><path d="M${r},${t} H${l} V${b} H${r}" class="ds"/><line x1="${l + 34}" y1="${t}" x2="${l + 34}" y2="${b}" class="ds"/><text x="${l + 17}" y="${y + 5}" text-anchor="middle" class="pn">${esc(n.num)}</text><text x="${l + 34 + (n.w - 34) / 2}" y="${y + 5}" text-anchor="middle" class="nl">${esc(n.label)}</text>`); } });
+  o.push("</svg>");
+  return `<div class="dfdWrap">${o.join("")}${notes.map(t => `<p class="dfdNote">${esc(t)}</p>`).join("")}</div>`;
+}
+const codeBlock = c => dfdSvg(c) || `<pre>${esc(c)}</pre>`;
+
 function renderQuiz(qs, c, s, opts = {}){
   const box = document.getElementById("quiz");
   if (!qs.length){ box.innerHTML = opts.empty || `<div class="empty"><div class="ico">📝</div><p>บทนี้ยังไม่มีแบบฝึกหัด</p></div>`; return; }
@@ -876,7 +931,7 @@ function renderQuiz(qs, c, s, opts = {}){
   let done = 0, score = 0;
   box.innerHTML = `<div class="qbar"><span>ทำแล้ว <b id="qd">0</b>/${qs.length}</span><span class="meter"><i id="qm"></i></span><span>ถูก <b id="qs">0</b> ข้อ</span>${track && best[c.id] != null ? `<span class="chip c">สถิติดีสุด ${best[c.id]}/${qs.length}</span>` : ""}</div>` +
     qs.map((q, i) => `<div class="qcard pop" style="--i:${Math.min(i, 8)};${q.cv || ""}" data-i="${i}"><div class="qn">${q.srcLabel ? `<a class="src" href="#${q.srcId}">${esc(q.srcLabel)}</a> · ` : ""}ข้อ ${i + 1}</div><p class="qt">${esc(q.q)}</p>
-      ${q.code ? `<pre>${esc(q.code)}</pre>` : ""}
+      ${q.code ? codeBlock(q.code) : ""}
       <div class="opts">${q.c.map((o, j) => `<button class="opt" data-j="${j}"><span class="k">${K[j]}</span><span>${esc(o)}</span></button>`).join("")}</div></div>`).join("") +
     `<div id="qres"></div>`;
   box.querySelectorAll(".qcard").forEach(card => {
@@ -1122,7 +1177,7 @@ function startExam(qs, mins, subIds, topicName){
   app.innerHTML = `<div class="phead"><div><h1>ข้อสอบจำลอง</h1><p>${qs.length} ข้อ · ${mins} นาที · เปลี่ยนคำตอบได้จนกว่าจะกดส่ง</p></div></div>
     <div class="examBar"><span class="clk" id="eclk">${fmt(mins * 60)}</span><span class="meter"><i id="em"></i></span><span>ตอบแล้ว <b id="ed">0</b>/${qs.length}</span><button class="btn pri" id="esub" style="height:38px">ส่งข้อสอบ</button><p class="warnTx" id="ewarn" hidden></p></div>
     <div class="quiz" id="quiz" style="--c1:var(--grape);--c2:var(--coral);max-width:none">${qs.map((q, i) => `<div class="qcard" style="${q.cv}" data-i="${i}"><div class="qn">ข้อ ${i + 1} · ${esc(q.srcLabel)}</div><p class="qt">${esc(q.q)}</p>
-      ${q.code ? `<pre>${esc(q.code)}</pre>` : ""}<div class="opts">${q.c.map((o, j) => `<button class="opt" data-j="${j}"><span class="k">${K[j]}</span><span>${esc(o)}</span></button>`).join("")}</div></div>`).join("")}</div>
+      ${q.code ? codeBlock(q.code) : ""}<div class="opts">${q.c.map((o, j) => `<button class="opt" data-j="${j}"><span class="k">${K[j]}</span><span>${esc(o)}</span></button>`).join("")}</div></div>`).join("")}</div>
     <div id="eres"></div>`;
   const bar = document.querySelector(".examBar"), hdr = document.querySelector("header.top"); bar.style.top = (hdr.offsetHeight + 8) + "px";
   const ed = document.getElementById("ed"), em = document.getElementById("em"), clk = document.getElementById("eclk"), warn = document.getElementById("ewarn"), sub = document.getElementById("esub");
@@ -1570,32 +1625,60 @@ function renderLearn(codeArg){
 const numsOf = v => (String(v).replace(/[−–]/g, "-").match(/-?\d+(\.\d+)?/g) || []).map(Number).sort((a, b) => a - b).join(",");
 const txtOf = v => String(v).trim().toLowerCase().replace(/["'`]/g, "").replace(/\s+/g, "").replace(/baht|บาท/g, "").replace(/^unknow$|^invalid$|^error.*$/, "unknown");
 let lastBVA = null;
-const LAB12 = {name:"ค่าตั๋วตามอายุ (โจทย์ Lab 12)", unit:"อายุ (ปี)", lo:0, hi:200, ranges:[{a:0, b:11, r:"Free"}, {a:12, b:17, r:"100 Baht"}, {a:18, b:60, r:"200 Baht"}, {a:61, b:200, r:"100 Baht"}]};
-function genBVA(fixed, short){
-  if (fixed) return bvaFrom(fixed.name, fixed.unit, fixed.lo, fixed.hi, fixed.ranges, short);
-  const S = pick([
-    {name:"ค่าตั๋วตามอายุ", unit:"อายุ (ปี)", res:["Free", "50 Baht", "100 Baht", "150 Baht", "200 Baht"], lo:0, hi:[100, 120, 150, 200]},
-    {name:"ค่าจอดรถตามจำนวนชั่วโมง", unit:"ชั่วโมง", res:["Free", "20 Baht", "40 Baht", "60 Baht", "100 Baht"], lo:0, hi:[24, 48, 72]},
-    {name:"เกรดจากคะแนนสอบ", unit:"คะแนน", res:["F", "D", "C", "B", "A"], lo:0, hi:[100], ordered:true},
-    {name:"ส่วนลดตามจำนวนชิ้นที่ซื้อ", unit:"จำนวนชิ้น", res:["0%", "5%", "10%", "15%", "20%"], lo:1, hi:[50, 99, 100], ordered:true}
-  ]);
-  const hi = pick(S.hi), k = rnd(3, 4), lo = S.lo;
-  const cuts = new Set(); while (cuts.size < k - 1){ const c = rnd(lo + 3, hi - 3); if ([...cuts].every(x => Math.abs(x - c) >= 3)) cuts.add(c); }
-  const cs = [...cuts].sort((a, b) => a - b), bounds = [lo, ...cs, hi + 1];
-  const res = S.ordered ? S.res.slice(0, k) : shuffle(S.res).slice(0, k);
-  const ranges = []; for (let i = 0; i < k; i++) ranges.push({a: bounds[i], b: bounds[i + 1] - 1, r: res[i]});
-  return bvaFrom(S.name, S.unit, lo, hi, ranges, short);
+const LAB12 = {name:"ค่าตั๋วตามอายุ (โจทย์ Lab 12)", unit:"อายุ (ปี)", lo:0, hi:200, ranges:[{a:0, b:11, r:"Free"}, {a:12, b:17, r:"100 Baht"}, {a:18, b:60, r:"200 Baht"}, {a:61, b:200, r:"100 Baht"}],
+  desc:{title:"Exercise 5 (Homework)", intro:"Test cases for national park tickets, where the cost is based on age, using Boundary Value Analysis technique with expected results", bullets:[["Children under the age of 12", "Free"], ["Adults (aged 18–60)", "200 Baht"], ["Visitors under 18 and older than 60", "100 Baht"]]}};
+const BVA_SC = [
+  {name:"ค่าตั๋วตามอายุ", unit:"อายุ (ปี)", res:["Free", "50 Baht", "100 Baht", "150 Baht", "200 Baht"], lo:0, hi:[100, 120, 150, 200], dup:true,
+    make:k => { const c = rnd(5, 12), t = rnd(15, 19), a = rnd(55, 65), cuts = k === 4 ? [c + 1, t + 1, a + 1] : [c + 1, a + 1];
+      const pr = [pick(["Free", "50 Baht"]), ...shuffle(["80 Baht", "100 Baht", "120 Baht"]).slice(0, 2).sort((x, y) => parseInt(x) - parseInt(y)), pick(["150 Baht", "200 Baht", "250 Baht"])];
+      const res = k === 4 ? [pr[0], pr[1], pr[3], Math.random() < .6 ? pr[1] : pr[2]] : [pr[0], pr[3], pr[1]]; return {cuts, res}; },
+    intro:pl => `Test cases for ${pl} tickets, where the cost is based on age, using Boundary Value Analysis technique with expected results`, places:["national park", "museum", "zoo", "water park", "cinema"],
+    nouns:{3:["Children", "Adults", "Seniors"], 4:["Children", "Teenagers", "Adults", "Seniors"]},
+    one:(i, k, g, nn) => i === 0 ? `${nn} under the age of ${g.b + 1}` : i === k - 1 ? `${nn} (aged ${g.a} and older)` : `${nn} (aged ${g.a}–${g.b})`,
+    part:(i, k, g) => i === 0 ? `under ${g.b + 1}` : i === k - 1 ? `older than ${g.a - 1}` : `aged ${g.a}–${g.b}`, many:"Visitors", join:" and "},
+  {name:"ค่าจอดรถตามจำนวนชั่วโมง", unit:"ชั่วโมง", res:["Free", "20 Baht", "40 Baht", "60 Baht", "100 Baht"], lo:0, hi:[24, 48, 72], ordered:true,
+    intro:pl => `Test cases for ${pl} parking fees, where the fee is based on parking time (hours), using Boundary Value Analysis technique with expected results`, places:["shopping mall", "hospital", "airport", "condo"],
+    one:(i, k, g) => i === 0 ? `Parking less than ${g.b + 1} hours` : i === k - 1 ? `Parking ${g.a} hours or more` : `Parking ${g.a}–${g.b} hours`},
+  {name:"เกรดจากคะแนนสอบ", unit:"คะแนน", res:["F", "D", "C", "B", "A"], lo:0, hi:[100], ordered:true,
+    intro:pl => `Test cases for ${/^[aeiou]/i.test(pl) ? "an" : "a"} ${pl} grading system, where the grade is based on the exam score, using Boundary Value Analysis technique with expected results`, places:["university", "school", "online course"],
+    one:(i, k, g) => i === 0 ? `Score below ${g.b + 1}` : `Score ${g.a}–${g.b}`},
+  {name:"ส่วนลดตามจำนวนชิ้นที่ซื้อ", unit:"จำนวนชิ้น", res:["0%", "5%", "10%", "15%", "20%"], lo:1, hi:[50, 99, 100], ordered:true,
+    intro:pl => `Test cases for ${/^[aeiou]/i.test(pl) ? "an" : "a"} ${pl} discount, where the discount is based on the number of items bought, using Boundary Value Analysis technique with expected results`, places:["bookstore", "coffee shop", "online shop"],
+    one:(i, k, g) => i === 0 ? `Buying fewer than ${g.b + 1} items` : i === k - 1 ? `Buying ${g.a} items or more` : `Buying ${g.a}–${g.b} items`, resW:r => `${r} discount`}
+];
+function bvaDescHTML(sp){
+  const d = sp.desc || {intro:sp.name, bullets:sp.ranges.map(g => [`${g.a}–${g.b}`, g.r])};
+  return `<div class="exq">${d.title ? `<div class="ext">${esc(d.title)}</div>` : ""}<div>${esc(d.intro)}</div><ul>${d.bullets.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join("")}</ul><div class="exn">ค่าที่ระบบรับ: ${esc(sp.unit)} ${sp.lo}–${sp.hi} · ค่านอกช่วงนี้ Expected = <b>Unknown</b></div></div>`;
 }
-function bvaFrom(name, unit, lo, hi, ranges, short){
+const rngOK = (v, a) => { const n = (String(v).match(/\d+/g) || []).join(","), t = (a.match(/\d+/g) || []).join(",");
+  if (a[0] === "<") return /</.test(v) ? n === t : n === String(+t - 1);
+  if (a[0] === ">") return />/.test(v) ? n === t : n === String(+t + 1);
+  return n === t; };
+function genBVA(fixed, short){
+  if (fixed) return bvaFrom(fixed.name, fixed.unit, fixed.lo, fixed.hi, fixed.ranges, short, fixed.desc);
+  const S = pick(BVA_SC);
+  const hi = pick(S.hi), k = rnd(3, 4), lo = S.lo;
+  const MK = S.make ? S.make(k) : null;
+  const cuts = new Set(MK ? MK.cuts : []); while (cuts.size < k - 1){ const c = rnd(lo + 3, hi - 3); if ([...cuts].every(x => Math.abs(x - c) >= 3)) cuts.add(c); }
+  const cs = [...cuts].sort((a, b) => a - b).slice(0, k - 1), bounds = [lo, ...cs, hi + 1];
+  const res = MK ? MK.res : S.ordered ? S.res.slice(0, k) : shuffle(S.res).slice(0, k);
+  const ranges = []; for (let i = 0; i < k; i++) ranges.push({a: bounds[i], b: bounds[i + 1] - 1, r: res[i]});
+  // group ranges that share a result into one bullet (like the slide)
+  const groups = []; ranges.forEach((g, i) => { const G = groups.find(x => x.r === g.r); if (G) G.idx.push(i); else groups.push({r:g.r, idx:[i]}); });
+  const nouns = S.nouns ? S.nouns[k] : [];
+  const bullets = groups.map(G => [G.idx.length === 1 ? S.one(G.idx[0], k, ranges[G.idx[0]], nouns[G.idx[0]]) : `${S.many} ${G.idx.map(i => S.part(i, k, ranges[i])).join(S.join)}`, S.resW ? S.resW(G.r) : G.r]);
+  return bvaFrom(S.name, S.unit, lo, hi, ranges, short, {intro:S.intro(pick(S.places)), bullets});
+}
+function bvaFrom(name, unit, lo, hi, ranges, short, desc){
   const S = {name, unit};
-  const rows = [{name:`Low (< ${lo})`, cells:[`${lo - 1}, ${lo}`, `${lo - 1}`, `${lo - 1}`, "Unknown"]}];
-  ranges.forEach(g => rows.push({name:`${g.a} – ${g.b}`, cells:[`${g.a - 1}, ${g.a}, ${g.a + 1} / ${g.b - 1}, ${g.b}, ${g.b + 1}`, `${g.a}, ${g.a + 1} / ${g.b - 1}, ${g.b}`, `${g.a}, ${g.b}`, g.r]}));
-  rows.push({name:`High (> ${hi})`, cells:[`${hi}, ${hi + 1}`, `${hi + 1}`, `${hi + 1}`, "Unknown"]});
+  const rows = [{name:"invalid (ต่ำ)", cells:[`< ${lo}`, `${lo - 1}, ${lo}`, `${lo - 1}`, `${lo - 1}`, "Unknown"]}];
+  ranges.forEach((g, i) => rows.push({name:`valid ${i + 1}`, cells:[`${g.a} – ${g.b}`, `${g.a - 1}, ${g.a}, ${g.a + 1} / ${g.b - 1}, ${g.b}, ${g.b + 1}`, `${g.a}, ${g.a + 1} / ${g.b - 1}, ${g.b}`, `${g.a}, ${g.b}`, g.r]}));
+  rows.push({name:"invalid (สูง)", cells:[`> ${hi}`, `${hi}, ${hi + 1}`, `${hi + 1}`, `${hi + 1}`, "Unknown"]});
   const reduced = [lo - 1, ...ranges.flatMap(g => [g.a, g.b]), hi + 1];
-  lastBVA = {name, unit, lo, hi, ranges};
-  return {spec: lastBVA, text:`<b>${S.name}</b> (${S.unit}) · ช่วงที่ถูกต้อง ${lo}–${hi}<br>${ranges.map(g => `${g.a}–${g.b} = <b>${g.r}</b>`).join(" · ")} · นอกช่วงนี้ = <b>Unknown</b><br><span style="color:var(--muted);font-size:14px">${short ? "โหมดย่อ: กรอกแค่ Reduced + Expected" : "กรอกตาราง BVA แบบ Lab 12 เต็มตาราง"} · ตัวเลขคั่นด้วย , หรือ / ก็ได้ ลำดับไม่สำคัญ</span>`,
-    table: short ? {cols:["Reduced Class", "Expected Result"], rows: rows.map(r => ({name: r.name, cells: r.cells.slice(2)}))} : {cols:["All Cases", "Belonging Cases", "Reduced Class", "Expected Result"], rows}, kinds: short ? ["n", "t"] : ["n", "n", "n", "t"],
-    steps:[`แบ่ง class: Low (&lt; ${lo}) · ${ranges.map(g => `${g.a}–${g.b}`).join(" · ")} · High (&gt; ${hi})`,
+  lastBVA = {name, unit, lo, hi, ranges, desc};
+  return {spec: lastBVA, text:`${bvaDescHTML(lastBVA)}<span style="color:var(--muted);font-size:14px">${short ? "โหมดย่อ: กรอก Class + Reduced + Expected" : "กรอกตาราง BVA แบบ Lab 12 เต็มตาราง"} · ช่อง Class เขียนช่วง เช่น <code>12 – 17</code>, <code>&lt; 0</code>, <code>&gt; 200</code> · ตัวเลขคั่นด้วย , หรือ / ก็ได้ ลำดับไม่สำคัญ</span>`,
+    table: short ? {cols:["Class", "Reduced Class", "Expected Result"], rows: rows.map(r => ({name: r.name, cells: [r.cells[0], ...r.cells.slice(3)]}))} : {cols:["Class", "All Cases", "Belonging Cases", "Reduced Class", "Expected Result"], rows}, kinds: short ? ["r", "n", "t"] : ["r", "n", "n", "n", "t"],
+    steps:[`แปลงโจทย์เป็นช่วง: ${ranges.map(g => `${g.a}–${g.b} = ${esc(g.r)}`).join(" · ")}`, `แบ่ง class: Low (&lt; ${lo}) · ${ranges.map(g => `${g.a}–${g.b}`).join(" · ")} · High (&gt; ${hi})`,
       `All Cases = ขอบ −1, ขอบ, ขอบ +1 ทั้งขอบล่างและขอบบนของแต่ละ class (class Low/High มีขอบเดียว)`,
       `Belonging = เก็บเฉพาะค่าที่อยู่ใน class นั้นจริง`, `Reduced = ขอบล่าง + ขอบบนของ class`,
       `Reduced test cases ทั้งหมด (${reduced.length} ค่า): <b>${reduced.join(", ")}</b>`]};
@@ -1635,8 +1718,8 @@ function renderUtest(arg){
     let body = "", steps = [];
     if (mode === "bva"){
       const P = genBVA(src === "lab12" ? LAB12 : null, short); steps = P.steps;
-      body = `<div class="fchips" style="margin:0 0 12px"><button class="fchip opt1" style="--c1:var(--grape);--c2:var(--grape)" data-v="lab12" aria-pressed="${src === "lab12"}">โจทย์ Lab 12 (ข้อเดิม)</button><button class="fchip opt1" style="--c1:var(--grape);--c2:var(--grape)" data-v="rand" aria-pressed="${src === "rand"}">สุ่มโจทย์ใหม่</button><button class="fchip opt2" style="--c1:var(--mint);--c2:var(--mint)" aria-pressed="${short}">โหมดย่อ (Reduced + Expected)</button><a class="btn" href="#bvalearn" style="text-decoration:none;color:inherit;height:38px">🧑‍🏫 สอนทำโจทย์นี้ทีละขั้น</a></div>
-        <p class="prob">${P.text}</p><div class="ctabWrap"><table class="ctab"><thead><tr><th>Class</th>${P.table.cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${P.table.rows.map(r => `<tr><td>${esc(r.name)}</td>${r.cells.map((a, j) => { answers.push(a); kinds.push(P.kinds[j]); return `<td><input class="cin${j < 2 && !short ? " wide" : ""}" data-i="${answers.length - 1}" autocomplete="off" spellcheck="false"><div class="fix"></div></td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
+      body = `<div class="fchips" style="margin:0 0 12px"><button class="fchip opt1" style="--c1:var(--grape);--c2:var(--grape)" data-v="lab12" aria-pressed="${src === "lab12"}">โจทย์ Lab 12 (ข้อเดิม)</button><button class="fchip opt1" style="--c1:var(--grape);--c2:var(--grape)" data-v="rand" aria-pressed="${src === "rand"}">สุ่มโจทย์ใหม่</button><button class="fchip opt2" style="--c1:var(--mint);--c2:var(--mint)" aria-pressed="${short}">โหมดย่อ (Class + Reduced + Expected)</button><a class="btn" href="#bvalearn" style="text-decoration:none;color:inherit;height:38px">🧑‍🏫 สอนทำโจทย์นี้ทีละขั้น</a></div>
+        <p class="prob">${P.text}</p><div class="ctabWrap"><table class="ctab"><thead><tr><th>#</th>${P.table.cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${P.table.rows.map(r => `<tr><td>${esc(r.name)}</td>${r.cells.map((a, j) => { answers.push(a); kinds.push(P.kinds[j]); return `<td><input class="cin${j === 0 ? " cls" : (j === 1 || j === 2) && !short ? " wide" : ""}" data-i="${answers.length - 1}" autocomplete="off" spellcheck="false"><div class="fix"></div></td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
     } else {
       const W = genWB();
       steps = [`นับ decision: ${W.dec} จุด → independent paths = ${W.dec} + 1 = <b>${W.dec + 1}</b>`, ...W.paths.map((t, i) => `Path ${i + 1}: ${t}`), `ผลของแต่ละ input ไล่ตามโค้ดทีละบรรทัด`];
@@ -1657,7 +1740,7 @@ function renderUtest(arg){
     document.getElementById("uchk").onclick = () => {
       let ok = 0;
       ins.forEach(x => { const i = +x.dataset.i, a = answers[i], v = x.value;
-        const good = v.trim() !== "" && (kinds[i] === "n" ? numsOf(v) === numsOf(a) : txtOf(v) === txtOf(a));
+        const good = v.trim() !== "" && (kinds[i] === "r" ? rngOK(v, a) : kinds[i] === "n" ? numsOf(v) === numsOf(a) : txtOf(v) === txtOf(a));
         x.classList.toggle("ok", good); x.classList.toggle("no", !good); if (good) ok++;
         x.parentElement.querySelector(".fix").textContent = good ? "" : "✓ " + a; });
       const all = ok === ins.length;
@@ -1679,8 +1762,11 @@ function renderUtest(arg){
 function buildBvaLesson(sp){
   const {lo, hi, ranges} = sp, k = ranges.length, S = [];
   const nRows = k + 2;
-  S.push({tag:"เริ่ม", title:"อ่านโจทย์และวางแผน", body:`<p><b>${esc(sp.name)}</b> · ช่วงที่ระบบรับได้คือ <b>${lo}–${hi}</b> แบ่งผลลัพธ์เป็น ${k} ช่วง: ${ranges.map(g => `${g.a}–${g.b} = <b>${esc(g.r)}</b>`).join(" · ")} · ค่านอกช่วง = <b>Unknown</b></p>
-    <p>เราจะทำตาราง BVA ทีละขั้น:</p><p>① แบ่ง class (valid + invalid)<br>② ทำ class <b>Low</b><br>③ ทำ class ที่ถูกต้องทีละช่วง: All Cases → Belonging → Reduced → Expected<br>④ ทำ class <b>High</b><br>⑤ สรุป test case ที่ต้องใช้จริง</p>`});
+  S.push({tag:"เริ่ม", title:"อ่านโจทย์และวางแผน", body:`${bvaDescHTML(sp)}
+    <p>เราจะทำตาราง BVA ทีละขั้น:</p><p>⓪ แปลงโจทย์เป็นช่วงตัวเลข<br>① แบ่ง class (valid + invalid)<br>② ทำ class <b>Low</b><br>③ ทำ class ที่ถูกต้องทีละช่วง: All Cases → Belonging → Reduced → Expected<br>④ ทำ class <b>High</b><br>⑤ สรุป test case ที่ต้องใช้จริง</p>`});
+  const r0 = ranges[0];
+  S.push({tag:"⓪ แปลงโจทย์", title:"แปลงข้อความเป็นช่วงตัวเลข", body:`<p>โจทย์เขียนเป็นคำ ต้องแปลงเป็น <b>ช่วงจำนวนเต็ม [ต่ำสุด – สูงสุด]</b> ก่อน</p><p>• "under / less than / below <b>N</b>" = <b>ไม่รวม N</b> → ถึง N − 1<br>• "aged A–B" = รวมทั้ง A และ B<br>• "older than N" = เริ่มที่ N + 1 · "N and older / or more" = เริ่มที่ N<br>• ถ้ามีหลายช่วงได้ผลเหมือนกัน (เช่น "under 18 and older than 60") ให้แยกเป็น <b>คนละ class</b></p><p>ลองช่วงแรก: เริ่มที่ ${lo} สิ้นสุดที่เท่าไร?</p>`,
+    ask:`ช่วงแรก (${esc(r0.r)}) = ${lo} ถึง ?`, ans:String(r0.b), kind:"n", hint:`${r0.b + 1} ไม่นับรวม → ลบ 1`, ok:`ช่วงทั้งหมดคือ ${ranges.map(g => `<b>${g.a}–${g.b}</b> = ${esc(g.r)}`).join(" · ")}`});
   S.push({tag:"① แบ่ง class", title:"ตารางนี้มีทั้งหมดกี่ class", body:`<p><b>ECP</b> ก่อน: นอกจาก ${k} ช่วงที่ถูกต้อง ต้องมี class <b>invalid</b> อีก 2 อัน คือ</p><p>• <b>Low</b> = ต่ำกว่าช่วง (&lt; ${lo})<br>• <b>High</b> = สูงกว่าช่วง (&gt; ${hi})</p>`,
     ask:"จำนวน class ทั้งหมด = ?", ans:String(nRows), kind:"n", hint:`${k} ช่วงที่ถูกต้อง + Low + High = ${k} + 2`, ok:`${k} + 2 = <b>${nRows}</b> class (แต่ละ class = 1 แถวในตาราง)`, show:{classes:true}});
   // Low
