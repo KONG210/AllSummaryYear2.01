@@ -1660,7 +1660,7 @@ const BVA_SC = [
 ];
 function bvaDescHTML(sp){
   const d = sp.desc || {intro:sp.name, bullets:sp.ranges.map(g => [`${g.a}–${g.b}`, g.r])};
-  return `<div class="exq">${d.title ? `<div class="ext">${esc(d.title)}</div>` : ""}<div>${esc(d.intro)}</div><ul>${d.bullets.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join("")}</ul><div class="exn">ค่าที่ระบบรับ: ${esc(sp.unit)} ${sp.lo}–${sp.hi} · ค่านอกช่วงนี้ Expected = <b>Unknown</b></div></div>`;
+  return `<div class="exq">${d.title ? `<div class="ext">${esc(d.title)}</div>` : ""}<div>${esc(d.intro)}</div><ul>${d.bullets.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join("")}</ul><div class="exn">ค่าที่ระบบรับ: ${esc(sp.unit)} ${sp.lo}–${sp.hi} · ค่านอกช่วงนี้ Expected = <b>Error : Invalid input</b></div></div>`;
 }
 const rngOK = (v, a) => { const n = (String(v).match(/\d+/g) || []).join(","), t = (a.match(/\d+/g) || []).join(",");
   if (a[0] === "<") return /</.test(v) ? n === t : n === String(+t - 1);
@@ -1683,9 +1683,9 @@ function genBVA(fixed, short){
 }
 function bvaFrom(name, unit, lo, hi, ranges, short, desc){
   const S = {name, unit};
-  const rows = [{name:"invalid (ต่ำ)", cells:[`< ${lo}`, `${lo - 1}, ${lo}`, `${lo - 1}`, `${lo - 1}`, "Unknown"]}];
+  const rows = [{name:"invalid (ต่ำ)", cells:[`< ${lo}`, `${lo - 1}, ${lo}`, `${lo - 1}`, `${lo - 1}`, "Error : Invalid input"]}];
   ranges.forEach((g, i) => rows.push({name:`valid ${i + 1}`, cells:[`${g.a} – ${g.b}`, `${g.a - 1}, ${g.a}, ${g.a + 1} / ${g.b - 1}, ${g.b}, ${g.b + 1}`, `${g.a}, ${g.a + 1} / ${g.b - 1}, ${g.b}`, `${g.a}, ${g.b}`, g.r]}));
-  rows.push({name:"invalid (สูง)", cells:[`> ${hi}`, `${hi}, ${hi + 1}`, `${hi + 1}`, `${hi + 1}`, "Unknown"]});
+  rows.push({name:"invalid (สูง)", cells:[`> ${hi}`, `${hi}, ${hi + 1}`, `${hi + 1}`, `${hi + 1}`, "Error : Invalid input"]});
   const reduced = [lo - 1, ...ranges.flatMap(g => [g.a, g.b]), hi + 1];
   lastBVA = {name, unit, lo, hi, ranges, desc};
   return {spec: lastBVA, text:`${bvaDescHTML(lastBVA)}<span style="color:var(--muted);font-size:14px">${short ? "โหมดย่อ: กรอก Class + Reduced + Expected" : "กรอกตาราง BVA แบบ Lab 12 เต็มตาราง"} · ช่อง Class เขียนช่วง เช่น <code>12 – 17</code>, <code>&lt; 0</code>, <code>&gt; 200</code> · ตัวเลขคั่นด้วย , หรือ / ก็ได้ ลำดับไม่สำคัญ</span>`,
@@ -1787,7 +1787,7 @@ function buildBvaLesson(sp){
   S.push({tag:"② Low", title:"Belonging Cases ของ Low", body:`<p>Belonging = เก็บ <b>เฉพาะค่าที่อยู่ใน class นี้จริง</b> จาก All Cases (${lo - 1}, ${lo})</p><p>ค่าไหนน้อยกว่า ${lo}?</p>`,
     ask:"Belonging ของ Low = ?", ans:`${lo - 1}`, kind:"n", cell:[0, 1], hint:`${lo} ไม่ได้ต่ำกว่า ${lo} → ตัดทิ้ง`, ok:`<b>${lo - 1}</b> (${lo} เป็นของ class ${ranges[0].a}–${ranges[0].b})`});
   S.push({tag:"② Low", title:"Reduced + Expected ของ Low", body:`<p>Reduced = เหลือค่าที่ติดขอบภายใน class · Low มีค่าเดียวอยู่แล้ว → <b>${lo - 1}</b></p><p>ค่า ${lo - 1} อยู่นอกช่วงที่ระบบรับ → Expected = ?</p>`,
-    ask:"Expected ของ Low = ?", ans:"Unknown", kind:"t", cell:[0, 3], fill:[[0, 2, `${lo - 1}`]], hint:"ค่านอกช่วงทั้งหมดในโจทย์นี้ให้ผลเหมือนกัน", ok:`Reduced = <b>${lo - 1}</b> · Expected = <b>Unknown</b>`});
+    ask:"Expected ของ Low = ?", ans:"Error : Invalid input", kind:"t", cell:[0, 3], fill:[[0, 2, `${lo - 1}`]], hint:"ค่านอกช่วงทั้งหมดในโจทย์นี้ให้ผลเหมือนกัน", ok:`Reduced = <b>${lo - 1}</b> · Expected = <b>Error : Invalid input</b>`});
   // valid ranges
   ranges.forEach((g, i) => {
     const r = i + 1;
@@ -1807,7 +1807,7 @@ function buildBvaLesson(sp){
   S.push({tag:"④ High", title:`All Cases ของ High (> ${hi})`, body:`<p>class High มีแค่ <b>ขอบล่าง</b> ที่ชนกับค่าสูงสุดของช่วง (${hi})</p><p>ขอบอยู่ระหว่าง <b>${hi}</b> กับ <b>${hi + 1}</b></p>`,
     ask:"All Cases ของ High = ?", ans:`${hi}, ${hi + 1}`, kind:"n", cell:[H, 0], ok:`<b>${hi}, ${hi + 1}</b>`});
   S.push({tag:"④ High", title:"Belonging + Reduced ของ High", body:`<p>ค่าไหนมากกว่า ${hi}? ค่านั้นคือทั้ง Belonging และ Reduced</p>`,
-    ask:"Reduced ของ High = ?", ans:`${hi + 1}`, kind:"n", cell:[H, 2], fill:[[H, 1, `${hi + 1}`], [H, 3, "Unknown"]], ok:`Belonging = Reduced = <b>${hi + 1}</b> · Expected = <b>Unknown</b>`});
+    ask:"Reduced ของ High = ?", ans:`${hi + 1}`, kind:"n", cell:[H, 2], fill:[[H, 1, `${hi + 1}`], [H, 3, "Error : Invalid input"]], ok:`Belonging = Reduced = <b>${hi + 1}</b> · Expected = <b>Error : Invalid input</b>`});
   const red = [lo - 1, ...ranges.flatMap(g => [g.a, g.b]), hi + 1];
   S.push({tag:"⑤ สรุป", title:"Reduced test cases ทั้งหมดมีกี่ค่า", body:`<p>นับค่าใน Reduced Class ทุกแถว: Low 1 + ช่วงที่ถูกต้อง ${k} × 2 + High 1</p>`,
     ask:"จำนวน test case = ?", ans:String(red.length), kind:"n", ok:`1 + ${k} × 2 + 1 = <b>${red.length}</b> ค่า: <b>${red.join(", ")}</b>`});

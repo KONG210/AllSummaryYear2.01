@@ -6,12 +6,12 @@
 
 | Class | Reduced | Expected |
 |---|---|---|
-| Low < 0 | −1 | Unknown |
+| Low < 0 | −1 | Error : Invalid input |
 | 0–11 | 0, 11 | Free |
 | 12–17 | 12, 17 | 100 |
 | 18–60 | 18, 60 | 200 |
 | 61–200 | 61, 200 | 100 |
-| High > 200 | 201 | Unknown |
+| High > 200 | 201 | Error : Invalid input |
 
 ## White-box (Lab 10)
 - **independent paths = decisions + 1** (Lab 10: C1 for, C2 age<12, C3 age<60 → **4**)
