@@ -565,6 +565,23 @@ a.task:hover{border-color:var(--grape);transform:translateY(-2px)}
 .nAdd input:focus{border-style:solid;border-color:var(--grape)}
 .nSave{font-size:13px;color:var(--muted);margin-left:auto}
 .btn.danger{color:var(--coral)}.btn.danger.arm{background:var(--coral);color:#fff;border-color:var(--coral)}
+
+.wbLab h3{margin:18px 0 8px;font-size:16.5px}.wbLab h3:first-child{margin-top:0}
+.wbCode{background:var(--code-bg);color:var(--code-ink);border-radius:14px;padding:14px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.55;margin:0}
+.wbHead{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:18px}.wbHead h3{margin:0}.wbHead .btn{height:38px;font-size:14px}
+.wbFcWrap{overflow-x:auto;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.wbfc{display:block;width:100%;min-width:520px;max-width:680px;margin:0 auto;height:auto;color:var(--ink)}
+.wbfc .nd{fill:var(--surface);stroke:currentColor;stroke-width:1.6}
+.wbfc .nt{font-family:var(--mono);font-size:12px;fill:currentColor}
+.wbfc .nid{font-size:12.5px;font-weight:700;fill:var(--grape)}
+.wbfc .tf{font-size:11px;font-weight:700;fill:var(--muted)}
+.wbfc .sn{fill:var(--surface);stroke:var(--coral);stroke-width:1.4}.wbfc .snt{font-size:10.5px;font-weight:700;fill:var(--coral)}
+.wbTa{width:100%;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.7;padding:10px 12px;outline:none;resize:vertical}
+.wbTa:focus{border-color:var(--grape)}
+.wbGrid th,.wbGrid td{text-align:center;padding:4px}.wbGrid td:first-child{text-align:left;white-space:nowrap;font-weight:600}
+.wx{width:34px;height:34px;border-radius:8px;border:2px solid var(--line);background:var(--surface);color:var(--grape);font-weight:800;font-size:15px;cursor:pointer}
+.wx.on{border-color:var(--grape);background:color-mix(in srgb,var(--grape) 12%,var(--surface))}
+.wbLab .opt.sel{border-color:var(--grape)}
 .lrnSide{margin-top:12px;color:var(--muted);font-size:13.5px}
 .lrnNav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 .lrnNav .btn{height:40px;font-size:14px}
@@ -1879,7 +1896,7 @@ function renderUtest(arg){
     app.innerHTML = `<div class="phead"><div><h1>ฝึก Unit Test</h1><p>โจทย์สุ่มใหม่ทุกครั้ง แนวเดียวกับ Lab 12 (BVA) และ Lab 10 (white-box) · กรอกแล้วกดตรวจ</p></div><a class="btn" href="#sel-q2d" style="text-decoration:none;color:inherit">อ่านวิธีคิด</a></div>
       <div class="calcTop"><div class="fchips"><button class="fchip" style="--c1:var(--sun);--c2:var(--sun)" data-k="bva" aria-pressed="${mode === "bva"}">BVA (Lab 12)</button><button class="fchip" style="--c1:var(--sun);--c2:var(--sun)" data-k="wb" aria-pressed="${mode === "wb"}">White-box (Lab 10)</button></div><span class="calcStat">ถูกครบ ${sc.ok}/${sc.n} ข้อ</span></div>
       <div class="panel">${body}
-        <div class="calcBtns"><button class="btn pri" id="uchk">ตรวจคำตอบ</button><button class="btn" id="ustep">ดูวิธีทำ</button><button class="btn" id="unew">โจทย์ใหม่</button></div>
+        <div class="calcBtns"><button class="btn pri" id="uchk">ตรวจคำตอบ</button><button class="btn" id="ustep">ดูวิธีทำ</button>${mode === "wb" ? `<a class="btn" href="#wblab" style="text-decoration:none;color:inherit">ฝึกแบบใบงาน Lab 10 (path + segment) →</a>` : ""}<button class="btn" id="unew">โจทย์ใหม่</button></div>
         <div class="calcRes" id="ures"></div><div id="usteps"></div></div>
       ${mode === "bva" ? `<div class="panel utPdf"><h3>📄 ดาวน์โหลดใบงาน BVA เป็น PDF (ทำบนกระดาษ)</h3><p>ได้โจทย์แบบสไลด์พร้อมตารางเปล่าให้เขียน หน้าละ 2 ข้อ · เลือกแนบเฉลยไว้ท้ายไฟล์ได้</p>
         <div class="row"><select id="pn" aria-label="จำนวนข้อ">${[2, 4, 6, 10].map(n => `<option value="${n}" ${n === 4 ? "selected" : ""}>${n} ข้อ</option>`).join("")}</select>
@@ -1994,6 +2011,145 @@ function renderDfdErr(){
       document.getElementById("dnext").focus({preventScroll:true});
     });
     document.getElementById("dnext").onclick = () => { draw(); scrollTo(0, 0); };
+  };
+  draw();
+  scrollTo(0, 0);
+}
+
+
+/* ---------- White-box drill in the Lab 10 format ---------- */
+// graph templates: nodes {id, x, y, t}; edges [n, from, to, points, label]; paths = edge lists
+function wbTemplate(kind, fixed){
+  if (kind === "loop3"){
+    const C = fixed ? {fn:"calculate_total_price", xs:"ages", x:"age", acc:"total", v:"price", a:12, b:60, p:[50, 100, 70], bad:"ไม่ตรวจข้อมูลนำเข้า เช่น age = -5 ถูกมองว่า -5 < 12 เป็นจริง จึงคิดราคา 50 บาท ทั้งที่อายุติดลบไม่ได้"} : pick([
+      {fn:"calculate_total_price", xs:"ages", x:"age", acc:"total", v:"price", a:rnd(10, 15), b:rnd(55, 65), p:[pick([0, 30, 50]), pick([100, 120, 150]), pick([60, 70, 80])], bad:"ไม่ตรวจข้อมูลนำเข้า เช่นอายุติดลบ (−5 < ขอบแรก จึงได้ราคาเด็ก) หรืออายุมากเกินจริง"},
+      {fn:"total_shipping", xs:"weights", x:"w", acc:"total", v:"fee", a:rnd(1, 3), b:rnd(5, 10), p:[pick([30, 40]), pick([60, 80]), pick([120, 150])], bad:"ไม่ตรวจข้อมูลนำเข้า เช่นน้ำหนัก 0 หรือติดลบก็ยังคิดค่าส่งขั้นต่ำ"},
+      {fn:"total_fine", xs:"days_late", x:"d", acc:"total", v:"fine", a:rnd(3, 5), b:rnd(10, 15), p:[pick([5, 10]), pick([20, 30]), pick([50, 100])], bad:"ไม่ตรวจข้อมูลนำเข้า เช่นจำนวนวันติดลบก็ยังถูกคิดค่าปรับ"}]);
+    const code = `def ${C.fn}(${C.xs}):\n    ${C.acc} = 0\n\n    for ${C.x} in ${C.xs}:\n        if ${C.x} < ${C.a}:\n            ${C.v} = ${C.p[0]}\n        elif ${C.x} < ${C.b}:\n            ${C.v} = ${C.p[1]}\n        else:\n            ${C.v} = ${C.p[2]}\n\n        ${C.acc} += ${C.v}\n\n    return ${C.acc}`;
+    return {code, W:670, H:580, bad:C.bad,
+      nodes:[{id:"S1", x:280, y:40, t:`${C.acc} = 0`}, {id:"C1", x:280, y:130, t:`for ${C.x} in ${C.xs}`}, {id:"S6", x:475, y:130, t:`return ${C.acc}`},
+        {id:"C2", x:280, y:230, t:`${C.x} < ${C.a}`}, {id:"S2", x:120, y:320, t:`${C.v} = ${C.p[0]}`}, {id:"C3", x:420, y:320, t:`${C.x} < ${C.b}`},
+        {id:"S3", x:420, y:410, t:`${C.v} = ${C.p[1]}`}, {id:"S4", x:585, y:410, t:`${C.v} = ${C.p[2]}`}, {id:"S5", x:280, y:500, t:`${C.acc} += ${C.v}`}],
+      edges:[[1, "S1", "C1", [[280, 57], [280, 100]]], [2, "C1", "S6", [[360, 130], [410, 130]], "F"], [3, "C1", "C2", [[280, 160], [280, 200]], "T"],
+        [4, "C2", "S2", [[200, 230], [120, 230], [120, 303]], "T"], [5, "S2", "S5", [[120, 337], [120, 500], [215, 500]]], [6, "C2", "C3", [[360, 230], [420, 230], [420, 290]], "F"],
+        [7, "C3", "S3", [[420, 350], [420, 393]], "T"], [8, "S3", "S5", [[420, 427], [420, 455], [300, 455], [300, 483]]], [9, "C3", "S4", [[500, 320], [585, 320], [585, 393]], "F"],
+        [10, "S4", "S5", [[585, 427], [585, 500], [345, 500]]], [11, "S5", "C1", [[280, 517], [280, 550], [30, 550], [30, 130], [200, 130]]]],
+      paths:[[1, 2], [1, 3, 4, 5, 11, 2], [1, 3, 6, 7, 8, 11, 2], [1, 3, 6, 9, 10, 11, 2]], dec:3,
+      wrong:["total ไม่ได้กำหนดค่าเริ่มต้นก่อนใช้", "ลูป for จะทำงานไม่รู้จบเมื่อ list ว่าง", "ควรใช้ if แยกกันทั้ง 3 ตัวแทน elif"]};
+  }
+  if (kind === "loop2"){
+    const C = pick([
+      {fn:"sum_capped", xs:"scores", x:"s", acc:"total", lim:rnd(80, 100), bad:"ไม่ตรวจข้อมูลนำเข้า เช่นคะแนนติดลบถูกนำมาบวกตรงๆ ทำให้ผลรวมผิด"},
+      {fn:"total_hours", xs:"shifts", x:"h", acc:"hours", lim:rnd(8, 12), bad:"ไม่ตรวจข้อมูลนำเข้า เช่นชั่วโมงติดลบถูกนำมาบวกตรงๆ"},
+      {fn:"sum_points", xs:"points", x:"p", acc:"total", lim:rnd(50, 200), bad:"ไม่ตรวจข้อมูลนำเข้า เช่นค่าติดลบหรือชนิดข้อมูลไม่ใช่ตัวเลข"}]);
+    const code = `def ${C.fn}(${C.xs}):\n    ${C.acc} = 0\n\n    for ${C.x} in ${C.xs}:\n        if ${C.x} > ${C.lim}:\n            ${C.x} = ${C.lim}\n\n        ${C.acc} += ${C.x}\n\n    return ${C.acc}`;
+    return {code, W:620, H:490, bad:C.bad,
+      nodes:[{id:"S1", x:280, y:40, t:`${C.acc} = 0`}, {id:"C1", x:280, y:130, t:`for ${C.x} in ${C.xs}`}, {id:"S4", x:475, y:130, t:`return ${C.acc}`},
+        {id:"C2", x:280, y:230, t:`${C.x} > ${C.lim}`}, {id:"S2", x:140, y:320, t:`${C.x} = ${C.lim}`}, {id:"S3", x:280, y:410, t:`${C.acc} += ${C.x}`}],
+      edges:[[1, "S1", "C1", [[280, 57], [280, 100]]], [2, "C1", "S4", [[360, 130], [410, 130]], "F"], [3, "C1", "C2", [[280, 160], [280, 200]], "T"],
+        [4, "C2", "S2", [[200, 230], [140, 230], [140, 303]], "T"], [5, "S2", "S3", [[140, 337], [140, 410], [215, 410]]], [6, "C2", "S3", [[360, 230], [430, 230], [430, 410], [345, 410]], "F"],
+        [7, "S3", "C1", [[280, 427], [280, 460], [30, 460], [30, 130], [200, 130]]]],
+      paths:[[1, 2], [1, 3, 4, 5, 7, 2], [1, 3, 6, 7, 2]], dec:2,
+      wrong:["ไม่มีช่องโหว่ เพราะมีการจำกัดค่าสูงสุดแล้ว", "ลูป for จะทำงานไม่รู้จบ", "return อยู่ผิดที่ ควรอยู่ในลูป"]};
+  }
+  // "chain": if / elif / elif / else (no loop)
+  const C = pick([
+    {fn:"grade", x:"score", v:"g", t:[rnd(78, 82), rnd(68, 72), rnd(55, 62)], r:['"A"', '"B"', '"C"', '"F"'], bad:"ไม่ตรวจช่วงของคะแนน เช่น score = 150 ได้ \"A\" หรือ score = -10 ได้ \"F\" ทั้งที่ควรเป็น invalid"},
+    {fn:"discount_rate", x:"amount", v:"rate", t:[rnd(4, 6) * 1000, rnd(1, 2) * 1000, 500], r:["20", "10", "5", "0"], bad:"ไม่ตรวจยอดซื้อ เช่น amount ติดลบหรือ 0 ก็ยังได้ผลลัพธ์ปกติ (0) แทนที่จะแจ้ง error"},
+    {fn:"bmi_level", x:"bmi", v:"level", t:[30, 25, 18], r:['"obese"', '"over"', '"normal"', '"under"'], bad:"ไม่ตรวจค่า bmi เช่นค่าติดลบหรือ 0 ถูกจัดเป็น \"under\" ทั้งที่เป็นค่าที่เป็นไปไม่ได้"}]);
+  const code = `def ${C.fn}(${C.x}):\n    if ${C.x} >= ${C.t[0]}:\n        ${C.v} = ${C.r[0]}\n    elif ${C.x} >= ${C.t[1]}:\n        ${C.v} = ${C.r[1]}\n    elif ${C.x} >= ${C.t[2]}:\n        ${C.v} = ${C.r[2]}\n    else:\n        ${C.v} = ${C.r[3]}\n\n    return ${C.v}`;
+  return {code, W:660, H:450, bad:C.bad,
+    nodes:[{id:"C1", x:280, y:50, t:`${C.x} >= ${C.t[0]}`}, {id:"S1", x:470, y:50, t:`${C.v} = ${C.r[0]}`}, {id:"C2", x:280, y:140, t:`${C.x} >= ${C.t[1]}`}, {id:"S2", x:470, y:140, t:`${C.v} = ${C.r[1]}`},
+      {id:"C3", x:280, y:230, t:`${C.x} >= ${C.t[2]}`}, {id:"S3", x:470, y:230, t:`${C.v} = ${C.r[2]}`}, {id:"S4", x:280, y:320, t:`${C.v} = ${C.r[3]}`}, {id:"S5", x:280, y:410, t:`return ${C.v}`}],
+    edges:[[1, "C1", "S1", [[360, 50], [405, 50]], "T"], [2, "S1", "S5", [[535, 50], [630, 50], [630, 397], [345, 397]]], [3, "C1", "C2", [[280, 80], [280, 110]], "F"],
+      [4, "C2", "S2", [[360, 140], [405, 140]], "T"], [5, "S2", "S5", [[535, 140], [605, 140], [605, 410], [345, 410]]], [6, "C2", "C3", [[280, 170], [280, 200]], "F"],
+      [7, "C3", "S3", [[360, 230], [405, 230]], "T"], [8, "S3", "S5", [[535, 230], [580, 230], [580, 423], [345, 423]]], [9, "C3", "S4", [[280, 260], [280, 303]], "F"],
+      [10, "S4", "S5", [[280, 337], [280, 393]]]],
+    paths:[[1, 2], [3, 4, 5], [3, 6, 7, 8], [3, 6, 9, 10]], dec:3,
+    wrong:["ไม่มีช่องโหว่ เพราะมี else รองรับทุกกรณีแล้ว", "ควรใช้ while แทน if", "ตัวแปรผลลัพธ์อาจไม่มีค่าเมื่อ return"]};
+}
+function wbFlowSvg(T, showNums){
+  const o = [`<svg class="wbfc" viewBox="0 0 ${T.W} ${T.H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="flow chart"><defs><marker id="wbah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>`];
+  T.edges.forEach(([n, , , pts, lab]) => {
+    o.push(`<polyline points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#wbah)"/>`);
+    if (lab){ const [a, b] = pts; const dx = Math.sign(b[0] - a[0]), dy = Math.sign(b[1] - a[1]); o.push(`<text x="${a[0] + dx * 12 + (dy ? 9 : 0)}" y="${a[1] + dy * 14 + (dx ? -6 : 0)}" class="tf">${lab}</text>`); }
+    if (showNums){ let best = 0, bi = 0; for (let i = 0; i < pts.length - 1; i++){ const L = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); if (L > best){ best = L; bi = i; } }
+      let mx = (pts[bi][0] + pts[bi + 1][0]) / 2, my = (pts[bi][1] + pts[bi + 1][1]) / 2;
+      if (best < 60){ if (pts[bi][0] === pts[bi + 1][0]) mx += 16; else my -= 14; }
+      o.push(`<circle cx="${mx}" cy="${my}" r="10" class="sn"/><text x="${mx}" y="${my + 4}" text-anchor="middle" class="snt">${n}</text>`); }
+  });
+  T.nodes.forEach(nd => { const {x, y} = nd;
+    if (nd.id[0] === "C") o.push(`<polygon points="${x},${y - 30} ${x + 80},${y} ${x},${y + 30} ${x - 80},${y}" class="nd"/>`);
+    else o.push(`<rect x="${x - 65}" y="${y - 17}" width="130" height="34" rx="5" class="nd"/>`);
+    o.push(`<text x="${x}" y="${y + 4}" text-anchor="middle" class="nt"${nd.t.length > 15 ? ` style="font-size:${Math.max(9, 12 - (nd.t.length - 15) * .45)}px"` : ""}>${esc(nd.t)}</text><text x="${nd.id[0] === "C" ? x - 30 : x - 69}" y="${y - (nd.id[0] === "C" ? 22 : 21)}" text-anchor="end" class="nid">${nd.id}</text>`);
+  });
+  o.push("</svg>");
+  return o.join("");
+}
+function wbPathNodes(T, path){
+  const E = Object.fromEntries(T.edges.map(e => [e[0], e]));
+  const seq = [E[path[0]][1]]; path.forEach(n => seq.push(E[n][2])); return seq;
+}
+const wbTok = v => (String(v).toUpperCase().match(/[SC]\s*\d+/g) || []).map(t => t.replace(/\s+/g, ""));
+function wbNormPath(toks){ if (!toks.length) return ""; const f = toks[0]; return toks.filter((t, i) => i === 0 || t !== f).join("-"); }
+function renderWbLab(arg){
+  setCrumbs([{t:"Software Engineering Lab", href:"#sel"}, {t:"ฝึก White-box แบบ Lab 10"}]);
+  let src = arg === "lab10" ? "lab10" : store.get("dst-wb-src", "rand"), showFc = store.get("dst-wb-fc", true);
+  const st = store.get("dst-wblab", {ok:0, n:0});
+  const draw = () => {
+    const T = src === "lab10" ? wbTemplate("loop3", true) : wbTemplate(pick(["loop3", "loop2", "chain"]), false);
+    const N = T.paths.length, NE = T.edges.length, keyPaths = T.paths.map(pth => wbPathNodes(T, pth));
+    const eOpts = shuffle([T.bad, ...T.wrong]);
+    app.innerHTML = `<div class="phead"><div><h1>ฝึก White-box แบบ Lab 10</h1><p>ทำครบ 5 ข้อแบบใบงาน: a. flow chart · b. จำนวน independent path · c. path ทั้งหมด · d. linearly independent set · e. ช่องโหว่</p></div><a class="btn" href="#sel-q2d" style="text-decoration:none;color:inherit">อ่านวิธีคิด</a></div>
+      <div class="calcTop"><div class="fchips" style="margin:0"><button class="fchip" data-v="lab10" style="--c1:var(--grape);--c2:var(--grape)" aria-pressed="${src === "lab10"}">โจทย์ Lab 10 (ข้อเดิม)</button><button class="fchip" data-v="rand" style="--c1:var(--grape);--c2:var(--grape)" aria-pressed="${src === "rand"}">สุ่มโค้ดใหม่</button></div><span class="calcStat">ถูกครบ ${st.ok}/${st.n} ชุด</span></div>
+      <div class="panel wbLab">
+        <h3>Code</h3><pre class="wbCode">${esc(T.code)}</pre>
+        <div class="wbHead"><h3>a. Flow chart</h3><button class="btn" id="wfc">${showFc ? "ซ่อนผังงาน (ลองวาดเองก่อน)" : "ดูผังงาน"}</button></div>
+        <div class="wbFcWrap" id="wfcbox" ${showFc ? "" : "hidden"}>${wbFlowSvg(T, true)}<p class="lrnSide">ตัวเลขในวงกลม = หมายเลข segment (ใช้ในข้อ d) · S = statement · C = condition · ในข้อสอบต้องวาดเอง</p></div>
+        <h3>b. คำนวณจำนวนของ Independent Path</h3>
+        <div class="lrnRow"><input class="cin" id="wb" style="max-width:120px" autocomplete="off"><div class="fix" id="wbfix"></div></div>
+        <h3>c. ระบุ Path ที่เป็นไปได้ทั้งหมด</h3>
+        <p class="lrnSide" style="margin:0 0 6px">เขียน path ละบรรทัด เช่น <code>S1 – C1 – S6</code> (ใช้ชื่อ S/C ตามผังงาน ลำดับ path ไม่สำคัญ)</p>
+        <textarea class="wbTa" id="wc" rows="5" spellcheck="false"></textarea><div id="wcfix"></div>
+        <h3>d. ระบุ Linearly Independent Set of Paths</h3>
+        <p class="lrnSide" style="margin:0 0 6px">กดช่องเพื่อใส่ X ว่าแต่ละ path ผ่าน segment ไหนบ้าง (เติมเท่าจำนวน path ที่หาได้ แถวที่ว่างจะไม่นับ)</p>
+        <div class="ctabWrap"><table class="ctab wbGrid"><thead><tr><th></th>${Array.from({length:NE}, (_, i) => `<th>${i + 1}</th>`).join("")}</tr></thead>
+          <tbody>${Array.from({length:5}, (_, r) => `<tr><td>Path ${r + 1}</td>${Array.from({length:NE}, (_, c) => `<td><button class="wx" data-r="${r}" data-c="${c + 1}" aria-label="Path ${r + 1} segment ${c + 1}"></button></td>`).join("")}</tr>`).join("")}</tbody></table></div><div id="wdfix"></div>
+        <h3>e. หากเป็น Tester คิดว่าอะไรคือช่องโหว่ของ source code นี้</h3>
+        <div class="opts" id="we">${eOpts.map((t, j) => `<button class="opt" data-j="${j}"><span class="k">${["ก", "ข", "ค", "ง"][j]}</span><span>${esc(t)}</span></button>`).join("")}</div>
+        <div class="calcBtns" style="margin-top:16px"><button class="btn pri" id="wchk">ตรวจคำตอบ</button><button class="btn" id="wnew">โจทย์ใหม่</button></div>
+        <div class="calcRes" id="wres"></div><div id="wkey"></div>
+      </div>`;
+    let eSel = null;
+    app.querySelectorAll("#we .opt").forEach(b => b.onclick = () => { if (b.disabled) return; eSel = +b.dataset.j; app.querySelectorAll("#we .opt").forEach(x => x.classList.toggle("sel", x === b)); });
+    app.querySelectorAll(".wx").forEach(b => b.onclick = () => { b.classList.toggle("on"); b.textContent = b.classList.contains("on") ? "X" : ""; });
+    document.getElementById("wfc").onclick = e => { showFc = !showFc; store.set("dst-wb-fc", showFc); document.getElementById("wfcbox").hidden = !showFc; e.currentTarget.textContent = showFc ? "ซ่อนผังงาน (ลองวาดเองก่อน)" : "ดูผังงาน"; };
+    let counted = false;
+    document.getElementById("wchk").onclick = () => {
+      const res = [];
+      const bv = document.getElementById("wb"), okB = numsOf(bv.value) === String(N);
+      bv.classList.toggle("ok", okB); bv.classList.toggle("no", !okB); document.getElementById("wbfix").textContent = okB ? "" : `✓ ${N} (decision ${T.dec} จุด + 1)`; res.push(okB);
+      const want = keyPaths.map(k => wbNormPath(k)).sort(), got = document.getElementById("wc").value.split("\n").map(l => wbNormPath(wbTok(l))).filter(Boolean).sort();
+      const okC = want.length === got.length && want.every((w, i) => w === got[i]); res.push(okC);
+      document.getElementById("wcfix").innerHTML = `<div class="lrnFb ${okC ? "ok" : "no"}"><span class="h">${okC ? "✓ ถูก" : "ยังไม่ครบ/ไม่ตรง"}</span>${okC ? "" : `<br>${keyPaths.map((k, i) => `Path ${i + 1} : ${k.join(" – ")}`).join("<br>")}`}</div>`;
+      const rows = Array.from({length:5}, (_, r) => [...app.querySelectorAll(`.wx.on[data-r="${r}"]`)].map(b => +b.dataset.c).sort((a, b) => a - b).join(",")).filter(Boolean).sort();
+      const wantD = T.paths.map(pth => [...pth].sort((a, b) => a - b).join(",")).sort();
+      const okD = rows.length === wantD.length && rows.every((r, i) => r === wantD[i]); res.push(okD);
+      document.getElementById("wdfix").innerHTML = `<div class="lrnFb ${okD ? "ok" : "no"}"><span class="h">${okD ? "✓ ถูก" : "ยังไม่ตรง"}</span>${okD ? "" : `<br>${T.paths.map((pth, i) => `Path ${i + 1} : Segment (${pth.join(",")})`).join("<br>")}`}</div>`;
+      const okE = eSel !== null && eOpts[eSel] === T.bad; res.push(okE);
+      app.querySelectorAll("#we .opt").forEach((x, j) => { x.disabled = true; x.classList.remove("sel"); if (eOpts[j] === T.bad) x.classList.add("right"); else if (j === eSel) x.classList.add("wrong"); else x.classList.add("dim"); });
+      const all = res.every(Boolean), nOk = res.filter(Boolean).length;
+      document.getElementById("wres").innerHTML = all ? `<span style="color:var(--good)">ถูกครบทุกข้อ 🎉</span>` : `ถูก ${nOk}/4 ข้อ (b–e) · ดูเฉลยด้านล่าง`;
+      document.getElementById("wkey").innerHTML = `<div class="steps"><b>เฉลยเต็ม</b><ol>
+        <li><b>b.</b> decision = ${T.dec} จุด (${T.nodes.filter(x => x.id[0] === "C").map(x => x.id).join(", ")}) → independent path = ${T.dec} + 1 = <b>${N}</b></li>
+        <li><b>c.</b><br>${keyPaths.map((k, i) => `Path ${i + 1} : ${k.join(" – ")}`).join("<br>")}</li>
+        <li><b>d.</b><br>${T.paths.map((pth, i) => `Path ${i + 1} : Segment (${pth.join(",")})`).join("<br>")}<br><span style="color:var(--muted)">ทุก path เพิ่ม segment ใหม่ที่ path ก่อนหน้าไม่มี และรวมกันครอบคลุมครบ ${NE} segment</span></li>
+        <li><b>e.</b> ${esc(T.bad)}</li></ol></div>`;
+      document.getElementById("wfcbox").hidden = false; document.getElementById("wfc").textContent = "ซ่อนผังงาน (ลองวาดเองก่อน)"; showFc = true;
+      if (!counted){ counted = true; st.n++; if (all) st.ok++; store.set("dst-wblab", st); markDay(); app.querySelector(".calcStat").textContent = `ถูกครบ ${st.ok}/${st.n} ชุด`; }
+    };
+    document.getElementById("wnew").onclick = () => { draw(); scrollTo(0, 0); };
+    app.querySelectorAll(".fchip[data-v]").forEach(b => b.onclick = () => { src = b.dataset.v; store.set("dst-wb-src", src); draw(); });
   };
   draw();
   scrollTo(0, 0);
@@ -2288,6 +2444,7 @@ function route(){
   if (h === "wrong") return renderWrong();
   if (h === "notes") return renderNotes();
   if (h === "dfderr") return renderDfdErr();
+  if (h === "wblab" || h.startsWith("wblab:")) return renderWbLab(h.startsWith("wblab:") ? h.slice(6) : null);
   if (h === "search") return renderSearch();
   if (h === "cards") return renderCards();
   if (h === "exam" || h.startsWith("exam:")) return renderExam(h.startsWith("exam:") ? h.slice(5) : null);
