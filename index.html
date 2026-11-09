@@ -527,6 +527,39 @@ a.task:hover{border-color:var(--grape);transform:translateY(-2px)}
 .lrnTab td.e{color:var(--line)}
 .lrnTab td.now{background:color-mix(in srgb,var(--sun) 22%,transparent);outline:2px solid var(--sun);outline-offset:-2px}
 .lrnTab .ord{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--sky);color:#fff;font-size:11px;margin-right:6px}
+
+.nTop{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.nTop .nSearch{flex:1 1 220px;height:44px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;outline:none}
+.nTop .nSearch:focus{border-color:var(--grape)}
+.nStat{font-size:13.5px;color:var(--muted);margin:-8px 0 14px}
+.nGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.nCard{text-align:left;display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;min-height:120px;transition:border-color .2s,transform .2s}
+.nCard:hover{border-color:var(--grape);transform:translateY(-2px)}
+.nCard h3{margin:0;font-size:16.5px;font-weight:600;display:flex;gap:6px;align-items:baseline}
+.nCard h3 .pin{color:var(--sun)}
+.nCard p{margin:0;color:var(--muted);font-size:14px;line-height:1.55;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.nCard .meta{margin-top:auto;display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.nTag{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--sunk);color:var(--ink);font-size:12px;font-weight:600}
+.nEmpty{padding:36px 16px;text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:16px}
+.nEd{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:16px 18px}
+.nEd .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.nEd .nTitle{flex:1 1 240px;font:inherit;font-size:20px;font-weight:600;border:0;border-bottom:2px solid var(--line);background:transparent;color:var(--ink);padding:6px 2px;outline:none}
+.nEd .nTitle:focus{border-color:var(--grape)}
+.nEd select{height:40px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:0 10px}
+.nEd textarea{width:100%;min-height:180px;resize:vertical;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15.5px;line-height:1.7;padding:12px 14px;outline:none}
+.nEd textarea:focus{border-color:var(--grape)}
+.nEd h4{margin:16px 0 8px;font-size:15px}
+.nItem{display:flex;gap:10px;align-items:center;padding:4px 0}
+.nItem input[type=checkbox]{width:20px;height:20px;accent-color:var(--grape);flex:none}
+.nItem .t{flex:1;min-width:0;font:inherit;font-size:15px;border:0;border-bottom:1px solid transparent;background:transparent;color:var(--ink);padding:6px 2px;outline:none}
+.nItem .t:focus{border-color:var(--line)}
+.nItem.isdone .t{text-decoration:line-through;color:var(--muted)}
+.nItem .x{width:32px;height:32px;border-radius:10px;border:0;background:transparent;color:var(--muted);font-size:18px;cursor:pointer;flex:none}
+.nItem .x:hover{background:var(--sunk);color:var(--coral)}
+.nAdd{display:flex;gap:8px;margin-top:6px}.nAdd input{flex:1;min-width:0;height:40px;border-radius:12px;border:2px dashed var(--line);background:transparent;color:var(--ink);font:inherit;padding:0 12px;outline:none}
+.nAdd input:focus{border-style:solid;border-color:var(--grape)}
+.nSave{font-size:13px;color:var(--muted);margin-left:auto}
+.btn.danger{color:var(--coral)}.btn.danger.arm{background:var(--coral);color:#fff;border-color:var(--coral)}
 .lrnSide{margin-top:12px;color:var(--muted);font-size:13.5px}
 .lrnNav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 .lrnNav .btn{height:40px;font-size:14px}
@@ -608,6 +641,7 @@ a.chap:hover .num{background:var(--c1)}
     <a class="tool" href="#code" data-t="code" aria-label="ฝึกเขียนโค้ด"><span class="ic">{}</span><span class="tx">ฝึกโค้ด</span></a>
     <a class="tool" href="#cards" data-t="cards" aria-label="Flashcard"><span class="ic">▤</span><span class="tx">Flashcard</span></a>
     <a class="tool" href="#wrong" data-t="wrong" aria-label="ข้อที่ทำผิด"><span class="ic">✎</span><span class="tx">ข้อที่ผิด</span><span class="cnt" id="wcnt"></span></a>
+    <a class="tool" href="#notes" data-t="notes" aria-label="สมุดโน้ต"><span class="ic">✐</span><span class="tx">โน้ต</span></a>
     <button class="tool" id="tbtn" aria-label="จับเวลาอ่าน"><span class="ic">◷</span><span class="tx" id="tlbl">จับเวลา</span></button>
     <button class="tool" id="theme" aria-label="สลับธีม"><span class="ic" id="thIc">🌓</span></button>
   </div>
@@ -1779,6 +1813,147 @@ function renderUtest(arg){
 }
 
 
+
+/* ---------- notes (สมุดโน้ต) ---------- */
+const NOTES = {mode:null, uid:null, db:null, map:{}, ready:null, unsub:null, loaded:false, err:null, view:null, timers:{}};
+function notesInit(){
+  if (NOTES.ready) return NOTES.ready;
+  NOTES.ready = (async () => {
+    try {
+      if (window.claude && typeof claude.use === "function"){
+        const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
+        const uid = db && user && typeof user.id === "function" ? await user.id() : null;
+        if (db && uid){ NOTES.db = db; NOTES.uid = uid; NOTES.mode = "cloud"; return; }
+      }
+    } catch(e){}
+    NOTES.mode = "local"; NOTES.map = store.get("dst-notes", {}); NOTES.loaded = true;
+  })();
+  return NOTES.ready;
+}
+const notesCol = () => NOTES.db.collection("data/users/" + NOTES.uid);
+function notesListen(){
+  if (NOTES.mode !== "cloud" || NOTES.unsub) return;
+  const to = setTimeout(() => { if (!NOTES.loaded){ NOTES.err = "โหลดโน้ตไม่สำเร็จ ลองเปิดหน้านี้ใหม่อีกครั้ง"; notesRefresh(); } }, 10000);
+  NOTES.unsub = notesCol().onSnapshot(snap => {
+    clearTimeout(to); NOTES.err = null;
+    const m = {}; snap.docs.forEach(d => { if (d.id.startsWith("note_")){ const v = d.data() || {}; m[d.id] = v; } });
+    // keep notes with unsaved local edits as they are on screen
+    Object.keys(NOTES.timers).forEach(id => { if (NOTES.map[id]) m[id] = NOTES.map[id]; });
+    if (NOTES.view === "edit" && NOTES.editing && NOTES.map[NOTES.editing] && m[NOTES.editing]) m[NOTES.editing] = NOTES.map[NOTES.editing];
+    NOTES.map = m; NOTES.loaded = true; notesRefresh();
+  }, e => { clearTimeout(to); NOTES.err = "โหลดโน้ตไม่สำเร็จ (" + (e && e.code || "error") + ")"; notesRefresh(); });
+}
+function notesRefresh(){ if (location.hash === "#notes" && NOTES.view === "list") drawNotesList(); }
+function notesPersist(id){
+  const n = NOTES.map[id]; delete NOTES.timers[id];
+  if (NOTES.mode === "cloud"){
+    const st = document.getElementById("nsave"); if (st) st.textContent = "กำลังบันทึก…";
+    return notesCol().doc(id).set(n).then(() => { const s2 = document.getElementById("nsave"); if (s2 && !NOTES.timers[id]) s2.textContent = "บันทึกแล้ว ✓"; })
+      .catch(e => { const s2 = document.getElementById("nsave"); if (s2) s2.textContent = "บันทึกไม่สำเร็จ (" + (e && e.code || "error") + ")"; });
+  }
+  store.set("dst-notes", NOTES.map); const s2 = document.getElementById("nsave"); if (s2) s2.textContent = "บันทึกแล้ว ✓";
+}
+function notesSaveSoon(id){
+  NOTES.map[id].ts = Date.now();
+  clearTimeout(NOTES.timers[id]); NOTES.timers[id] = setTimeout(() => notesPersist(id), 700);
+  const st = document.getElementById("nsave"); if (st) st.textContent = "กำลังพิมพ์…";
+}
+function notesFlush(){ Object.keys(NOTES.timers).forEach(id => { clearTimeout(NOTES.timers[id]); notesPersist(id); }); }
+addEventListener("hashchange", notesFlush);
+addEventListener("pagehide", notesFlush);
+function notesDelete(id){
+  clearTimeout(NOTES.timers[id]); delete NOTES.timers[id]; delete NOTES.map[id];
+  if (NOTES.mode === "cloud") return notesCol().doc(id).delete().catch(() => {});
+  store.set("dst-notes", NOTES.map);
+}
+const subjTags = () => SUBJECTS.map(x => [x.id, x.short + " · " + x.code]);
+const tagName = id => { const x = SUBJECTS.find(y => y.id === id); return x ? x.short : ""; };
+const nDate = ts => ts ? new Date(ts).toLocaleDateString("th-TH", {day:"numeric", month:"short"}) + " " + new Date(ts).toLocaleTimeString("th-TH", {hour:"2-digit", minute:"2-digit"}) : "";
+let nFilter = "all", nQuery = "";
+async function renderNotes(){
+  setCrumbs([{t:"สมุดโน้ต"}]);
+  NOTES.view = "list";
+  app.innerHTML = `<div class="phead"><div><h1>สมุดโน้ต</h1><p>จดสิ่งที่ต้องอ่าน เช็กลิสต์ก่อนสอบ หรือสูตรที่อยากจำ</p></div></div><div class="loading"><i></i><i></i><i></i></div>`;
+  await notesInit();
+  if (location.hash !== "#notes") return;
+  notesListen();
+  drawNotesList();
+  scrollTo(0, 0);
+}
+function newNote(withList){
+  const id = "note_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  NOTES.map[id] = {title:"", body:"", subj: nFilter !== "all" ? nFilter : "", items: withList ? [] : [], list: !!withList, pin:false, ts:Date.now(), created:Date.now()};
+  notesPersist(id);
+  drawNoteEditor(id);
+}
+function drawNotesList(){
+  NOTES.view = "list"; NOTES.editing = null;
+  const all = Object.entries(NOTES.map);
+  const q = nQuery.trim().toLowerCase();
+  const list = all.filter(([, n]) => (nFilter === "all" || n.subj === nFilter) &&
+      (!q || (n.title + " " + n.body + " " + (n.items || []).map(i => i.t).join(" ")).toLowerCase().includes(q)))
+    .sort((a, b) => (b[1].pin ? 1 : 0) - (a[1].pin ? 1 : 0) || (b[1].ts || 0) - (a[1].ts || 0));
+  const used = [...new Set(all.map(([, n]) => n.subj).filter(Boolean))];
+  const stat = NOTES.mode === "cloud" ? "☁️ บันทึกในบัญชีของคุณ เปิดจากเครื่องไหนก็เห็น · เป็นของคุณคนเดียว คนอื่นที่เปิดเว็บนี้มองไม่เห็น" : "💾 บันทึกไว้ในเบราว์เซอร์เครื่องนี้ (ถ้าล้างข้อมูลเบราว์เซอร์ โน้ตจะหาย)";
+  app.innerHTML = `<div class="phead"><div><h1>สมุดโน้ต</h1><p>จดสิ่งที่ต้องอ่าน เช็กลิสต์ก่อนสอบ หรือสูตรที่อยากจำ</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="nnew">+ โน้ตใหม่</button><button class="btn" id="nnewl">☑ เช็กลิสต์ใหม่</button></div></div>
+    <p class="nStat">${stat}</p>
+    ${NOTES.err ? `<div class="nEmpty" style="border-color:var(--coral);color:var(--coral);margin-bottom:12px">${esc(NOTES.err)}</div>` : ""}
+    <div class="nTop"><input class="nSearch" id="nq" type="search" placeholder="ค้นหาในโน้ต…" value="${esc(nQuery)}"></div>
+    ${used.length ? `<div class="fchips"><button class="fchip" data-f="all" style="--c1:var(--grape);--c2:var(--grape)" aria-pressed="${nFilter === "all"}">ทั้งหมด (${all.length})</button>${used.map(id => `<button class="fchip" data-f="${esc(id)}" style="--c1:var(--grape);--c2:var(--grape)" aria-pressed="${nFilter === id}">${esc(tagName(id))} (${all.filter(([, n]) => n.subj === id).length})</button>`).join("")}</div>` : ""}
+    ${!NOTES.loaded ? `<div class="loading"><i></i><i></i><i></i></div>` : list.length ? `<div class="nGrid">${list.map(([id, n]) => {
+      const it = n.items || [], dn = it.filter(i => i.d).length;
+      const snip = n.body ? n.body.slice(0, 220) : it.slice(0, 4).map(i => (i.d ? "☑ " : "☐ ") + i.t).join("\n");
+      return `<button class="nCard" data-id="${esc(id)}"><h3>${n.pin ? `<span class="pin">★</span>` : ""}<span>${esc(n.title || "ไม่มีชื่อ")}</span></h3>${snip ? `<p>${esc(snip)}</p>` : ""}<div class="meta">${n.subj ? `<span class="nTag">${esc(tagName(n.subj))}</span>` : ""}${it.length ? `<span>☑ ${dn}/${it.length}</span>` : ""}<span>${nDate(n.ts)}</span></div></button>`; }).join("")}</div>`
+    : `<div class="nEmpty">${all.length ? "ไม่เจอโน้ตที่ตรงกับคำค้นนี้" : "ยังไม่มีโน้ต · กด <b>+ โน้ตใหม่</b> หรือ <b>☑ เช็กลิสต์ใหม่</b> เพื่อเริ่มจด"}</div>`}`;
+  document.getElementById("nnew").onclick = () => newNote(false);
+  document.getElementById("nnewl").onclick = () => newNote(true);
+  const nq = document.getElementById("nq");
+  nq.oninput = () => { nQuery = nq.value; const pos = nq.selectionStart; drawNotesList(); const n2 = document.getElementById("nq"); n2.focus(); try{ n2.setSelectionRange(pos, pos); }catch(e){} };
+  app.querySelectorAll(".fchip[data-f]").forEach(b => b.onclick = () => { nFilter = b.dataset.f; drawNotesList(); });
+  app.querySelectorAll(".nCard").forEach(c => c.onclick = () => drawNoteEditor(c.dataset.id));
+}
+function drawNoteEditor(id){
+  const n = NOTES.map[id]; if (!n) return drawNotesList();
+  NOTES.view = "edit"; NOTES.editing = id;
+  n.items = n.items || [];
+  app.innerHTML = `<div class="phead"><div><h1>สมุดโน้ต</h1><p>พิมพ์แล้วบันทึกให้เอง ไม่ต้องกดเซฟ</p></div><button class="btn" id="nback">← กลับรายการโน้ต</button></div>
+    <div class="nEd">
+      <div class="row"><input class="nTitle" id="nt" placeholder="ชื่อโน้ต" value="${esc(n.title)}" maxlength="120">
+        <select id="ns" aria-label="วิชา"><option value="">ไม่ระบุวิชา</option>${subjTags().map(([v, l]) => `<option value="${esc(v)}" ${n.subj === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></div>
+      <textarea id="nb" placeholder="จดอะไรก็ได้…">${esc(n.body)}</textarea>
+      <h4>เช็กลิสต์</h4>
+      <div id="nitems"></div>
+      <div class="nAdd"><input id="nadd" placeholder="+ เพิ่มรายการ แล้วกด Enter" maxlength="200"></div>
+      <div class="row" style="margin:16px 0 0"><button class="btn" id="npin">${n.pin ? "★ ปักหมุดอยู่" : "☆ ปักหมุด"}</button><button class="btn danger" id="ndel">ลบโน้ตนี้</button><span class="nSave" id="nsave">${NOTES.mode === "cloud" ? "บันทึกในบัญชี" : "บันทึกในเครื่องนี้"}</span></div>
+    </div>`;
+  const items = document.getElementById("nitems");
+  const drawItems = () => {
+    items.innerHTML = n.items.map((it, i) => `<div class="nItem${it.d ? " isdone" : ""}" data-i="${i}"><input type="checkbox" ${it.d ? "checked" : ""} aria-label="เสร็จแล้ว"><input class="t" value="${esc(it.t)}" maxlength="200"><button class="x" aria-label="ลบรายการ">×</button></div>`).join("");
+    items.querySelectorAll(".nItem").forEach(row => { const i = +row.dataset.i;
+      row.querySelector("input[type=checkbox]").onchange = e => { n.items[i].d = e.target.checked; row.classList.toggle("isdone", e.target.checked); notesSaveSoon(id); };
+      row.querySelector(".t").oninput = e => { n.items[i].t = e.target.value; notesSaveSoon(id); };
+      row.querySelector(".t").onkeydown = e => { if (e.key === "Enter"){ e.preventDefault(); document.getElementById("nadd").focus(); } };
+      row.querySelector(".x").onclick = () => { n.items.splice(i, 1); notesSaveSoon(id); drawItems(); }; });
+  };
+  drawItems();
+  const tb = document.getElementById("nb");
+  const grow = () => { tb.style.height = "auto"; tb.style.height = Math.max(180, tb.scrollHeight + 4) + "px"; };
+  grow();
+  document.getElementById("nt").oninput = e => { n.title = e.target.value; notesSaveSoon(id); };
+  document.getElementById("ns").onchange = e => { n.subj = e.target.value; notesSaveSoon(id); };
+  tb.oninput = () => { n.body = tb.value; grow(); notesSaveSoon(id); };
+  const add = document.getElementById("nadd");
+  add.onkeydown = e => { if (e.key === "Enter" && add.value.trim()){ e.preventDefault(); n.items.push({t:add.value.trim(), d:false}); add.value = ""; notesSaveSoon(id); drawItems(); add.focus(); } };
+  document.getElementById("npin").onclick = e => { n.pin = !n.pin; e.currentTarget.textContent = n.pin ? "★ ปักหมุดอยู่" : "☆ ปักหมุด"; notesSaveSoon(id); };
+  const del = document.getElementById("ndel"); let armed = false;
+  del.onclick = () => { if (!armed){ armed = true; del.classList.add("arm"); del.textContent = "กดอีกครั้งเพื่อลบ"; setTimeout(() => { if (armed && del.isConnected){ armed = false; del.classList.remove("arm"); del.textContent = "ลบโน้ตนี้"; } }, 4000); return; }
+    notesDelete(id); drawNotesList(); };
+  document.getElementById("nback").onclick = () => { notesFlush(); const e2 = NOTES.map[id]; if (e2 && !e2.title.trim() && !e2.body.trim() && !(e2.items || []).length) notesDelete(id); drawNotesList(); scrollTo(0, 0); };
+  if (!n.title && !n.body) document.getElementById(n.list ? "nadd" : "nt").focus();
+  scrollTo(0, 0);
+}
+
 /* ---------- guided BVA tutorial ---------- */
 function buildBvaLesson(sp){
   const {lo, hi, ranges} = sp, k = ranges.length, S = [];
@@ -1926,6 +2101,7 @@ function route(){
   document.querySelectorAll(".tool[data-t]").forEach(a => a.classList.toggle("on", a.dataset.t === h || (a.dataset.t === "code" && h.startsWith("code-")) || (a.dataset.t === "exam" && h.startsWith("exam:"))));
   if (!h) return renderHome();
   if (h === "wrong") return renderWrong();
+  if (h === "notes") return renderNotes();
   if (h === "search") return renderSearch();
   if (h === "cards") return renderCards();
   if (h === "exam" || h.startsWith("exam:")) return renderExam(h.startsWith("exam:") ? h.slice(5) : null);
