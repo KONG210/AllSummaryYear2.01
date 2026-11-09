@@ -570,6 +570,22 @@ a.task:hover{border-color:var(--grape);transform:translateY(-2px)}
 .lrnNav .btn{height:40px;font-size:14px}
 
 /* pdf export */
+
+.pdfStage .bvaSheet{padding:40px 46px}
+.bvaSheet .bq{margin-bottom:16px}
+.bvaSheet .bq ul{margin:2px 0 4px;padding-left:22px}.bvaSheet .bq li{margin:0}
+.bvaSheet .sm{font-size:12.5px;color:#555;margin:0 0 4px}
+.bvaSheet table.bt{margin:6px 0 4px;font-size:13px}
+.bvaSheet table.bt th{font-size:12.5px;padding:5px 7px;height:auto}
+.bvaSheet table.bt td{height:44px;padding:4px 7px;font-size:12px;line-height:1.35;font-family:var(--mono)}
+.bvaSheet.showAns table.bt td{color:var(--pr)}
+.utPdf{margin-top:18px}
+.utPdf h3{margin:0 0 4px;font-size:17px}
+.utPdf p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.utPdf .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.utPdf select{height:42px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:0 10px}
+.utPdf label.ck{display:inline-flex;gap:6px;align-items:center;font-size:14.5px}
+.utPdf label.ck input{width:18px;height:18px;accent-color:var(--grape)}
 .pdfStage{position:fixed;left:-10000px;top:0;width:794px;pointer-events:none}
 .pdfStage .paper{max-width:none;min-width:0;width:794px;min-height:1123px;margin:0;border-radius:0;box-shadow:none;padding:46px 50px;font-size:14.5px;line-height:1.7}
 .pdfStage .paper th,.pdfStage .paper td{height:40px;padding:6px 8px}
@@ -1514,6 +1530,70 @@ async function downloadPaperPdf(codes, withKey, btn, statusEl){
   finally { btn.disabled = false; btn.textContent = label; }
 }
 
+
+/* ---------- generic: HTML pages -> PDF, then save ---------- */
+async function pagesToPdf(htmls, onStep){
+  await loadScript(LIBS.h2c); await loadScript(LIBS.jspdf);
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF({unit:"mm", format:"a4", orientation:"portrait", compress:true});
+  const stage = document.createElement("div"); stage.className = "pdfStage"; document.body.appendChild(stage);
+  try{
+    for (let k = 0; k < htmls.length; k++){
+      onStep && onStep(k + 1, htmls.length);
+      stage.innerHTML = htmls[k];
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      const canvas = await html2canvas(stage.firstElementChild, {scale:2, backgroundColor:"#ffffff", logging:false, useCORS:true});
+      const W = 210, H = 297, ratio = canvas.height / canvas.width;
+      let w = W, h = W * ratio; if (h > H){ h = H; w = H / ratio; }
+      if (k) pdf.addPage();
+      pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", (W - w) / 2, 0, w, h);
+    }
+  } finally { stage.remove(); }
+  return pdf;
+}
+async function savePdf(pdf, name, say){
+  const blob = pdf.output("blob");
+  let dl = null; try{ dl = window.claude && await claude.use("downloads"); }catch(e){}
+  if (dl){
+    try{ await dl.save({filename:name, data:blob}); say("บันทึกแล้ว ✓"); markDay(); }
+    catch(e){ say(e && e.code === "declined" ? "ยกเลิกการบันทึก" : e && e.code === "rate_limited" ? "มีหน้าต่างบันทึกเปิดอยู่ ลองใหม่อีกครั้ง" : "บันทึกไม่ได้ในหน้านี้"); }
+  } else {
+    try{ pdf.save(name); say("ดาวน์โหลดแล้ว ✓ (ถ้าไฟล์ไม่ขึ้น ลองเปิดหน้านี้ในเบราว์เซอร์)"); markDay(); }catch(e){ say("ดาวน์โหลดไม่ได้ในหน้านี้"); }
+  }
+}
+
+/* ---------- BVA worksheet (printable) ---------- */
+function bvaSheetProblem(P, no){
+  const sp = P.spec, d = sp.desc || {intro:sp.name, bullets:sp.ranges.map(g => [`${g.a}–${g.b}`, g.r])};
+  const rows = P.full.rows;
+  return `<div class="bq"><p class="q"><b>ข้อ ${no}.</b> ${d.title ? `<b>${esc(d.title)}</b> · ` : ""}${esc(d.intro)}</p>
+    <ul>${d.bullets.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join("")}</ul>
+    <p class="sm">${d.note ? esc(d.note) + " · " : ""}ค่าที่ระบบรับ: ${esc(sp.unit)} ${sp.lo}–${sp.hi} · ค่านอกช่วง Expected = Error: Invalid input</p>
+    <table class="bt"><thead><tr><th style="width:15%">Class</th><th style="width:31%">All Cases</th><th style="width:22%">Belonging Cases</th><th style="width:14%">Reduced Class</th><th>Expected Result</th></tr></thead>
+    <tbody>${rows.map(r => `<tr>${r.cells.map(c => `<td class="ans">${esc(ansShow(c))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+function bvaSheetPages(probs, showAns, setNo){
+  const pages = [];
+  for (let i = 0; i < probs.length; i += 2){
+    const first = i === 0;
+    pages.push(`<article class="paper bvaSheet${showAns ? " showAns" : ""}">
+      <div class="ph"><span>ITDS262 Software Engineering Lab · Unit Test (BVA) ฝึก${showAns ? " · เฉลย" : ""}</span><span>ชุด ${setNo} · หน้า ${i / 2 + 1}/${Math.ceil(probs.length / 2)}</span></div>
+      ${first && !showAns ? `<div class="nm">ชื่อ-นามสกุล....................................................รหัสนักศึกษา..........................Section..........</div>
+      <p class="sm" style="margin-bottom:12px">คำสั่ง: ใช้ Boundary Value Analysis เขียนตารางให้ครบทุกช่อง (Class, All Cases, Belonging Cases, Reduced Class, Expected Result) · class invalid ด้านต่ำเขียนแบบ <b>&lt;= ค่า</b></p>` : ""}
+      ${probs.slice(i, i + 2).map((P, j) => bvaSheetProblem(P, i + j + 1)).join("")}
+    </article>`);
+  }
+  return pages;
+}
+function bvaSheetSet(n, withFixed){
+  const keep = lastBVA, out = [];
+  if (withFixed){ out.push(genBVA(EX7, false)); if (n > 1) out.push(genBVA(LAB12, false)); }
+  while (out.length < n) out.push(genBVA(null, false));
+  lastBVA = keep;
+  out.forEach(P => P.full = P.table);
+  return out;
+}
+
 /* ---------- exam paper (VLSM + VLAN, printable) ---------- */
 function mulberry(a){ return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function genPaper(code){
@@ -1800,7 +1880,12 @@ function renderUtest(arg){
       <div class="calcTop"><div class="fchips"><button class="fchip" style="--c1:var(--sun);--c2:var(--sun)" data-k="bva" aria-pressed="${mode === "bva"}">BVA (Lab 12)</button><button class="fchip" style="--c1:var(--sun);--c2:var(--sun)" data-k="wb" aria-pressed="${mode === "wb"}">White-box (Lab 10)</button></div><span class="calcStat">ถูกครบ ${sc.ok}/${sc.n} ข้อ</span></div>
       <div class="panel">${body}
         <div class="calcBtns"><button class="btn pri" id="uchk">ตรวจคำตอบ</button><button class="btn" id="ustep">ดูวิธีทำ</button><button class="btn" id="unew">โจทย์ใหม่</button></div>
-        <div class="calcRes" id="ures"></div><div id="usteps"></div></div>`;
+        <div class="calcRes" id="ures"></div><div id="usteps"></div></div>
+      ${mode === "bva" ? `<div class="panel utPdf"><h3>📄 ดาวน์โหลดใบงาน BVA เป็น PDF (ทำบนกระดาษ)</h3><p>ได้โจทย์แบบสไลด์พร้อมตารางเปล่าให้เขียน หน้าละ 2 ข้อ · เลือกแนบเฉลยไว้ท้ายไฟล์ได้</p>
+        <div class="row"><select id="pn" aria-label="จำนวนข้อ">${[2, 4, 6, 10].map(n => `<option value="${n}" ${n === 4 ? "selected" : ""}>${n} ข้อ</option>`).join("")}</select>
+          <label class="ck"><input type="checkbox" id="pfix" checked> รวม Exercise 7 + Lab 12</label>
+          <label class="ck"><input type="checkbox" id="pkey" checked> แนบเฉลยท้ายไฟล์</label>
+          <button class="btn pri" id="pdl">ดาวน์โหลด PDF</button><span class="calcStat" id="pst"></span></div></div>` : ""}`;
     const ins = [...app.querySelectorAll(".cin")];
     let counted = false;
     document.getElementById("uchk").onclick = () => {
@@ -1815,6 +1900,19 @@ function renderUtest(arg){
     };
     document.getElementById("ustep").onclick = e => { const b = document.getElementById("usteps"); if (b.innerHTML){ b.innerHTML = ""; e.currentTarget.textContent = "ดูวิธีทำ"; return; } b.innerHTML = `<div class="steps"><ol>${steps.map(t => `<li>${t}</li>`).join("")}</ol></div>`; e.currentTarget.textContent = "ซ่อนวิธีทำ"; };
     document.getElementById("unew").onclick = draw;
+    const pdl = document.getElementById("pdl");
+    if (pdl) pdl.onclick = async () => {
+      const n = +document.getElementById("pn").value, fix = document.getElementById("pfix").checked, key = document.getElementById("pkey").checked;
+      const st2 = document.getElementById("pst"), say = t => { st2.textContent = t; };
+      const label = pdl.textContent; pdl.disabled = true;
+      try{
+        const setNo = rnd(100, 999), probs = bvaSheetSet(n, fix);
+        const pages = [...bvaSheetPages(probs, false, setNo), ...(key ? bvaSheetPages(probs, true, setNo) : [])];
+        const pdf = await pagesToPdf(pages, (i, m) => say(`กำลังสร้างหน้า ${i}/${m}…`));
+        await savePdf(pdf, `ใบงาน_BVA_${n}ข้อ_ชุด${setNo}${key ? "_พร้อมเฉลย" : ""}.pdf`, say);
+      }catch(e){ say("สร้าง PDF ไม่สำเร็จ (โหลดไลบรารีไม่ได้) ลองใหม่อีกครั้ง"); }
+      finally { pdl.disabled = false; pdl.textContent = label; }
+    };
     app.querySelectorAll(".fchip[data-k]").forEach(b => b.onclick = () => { mode = b.dataset.k; store.set("dst-ut-mode", mode); draw(); });
     app.querySelectorAll(".fchip.opt1").forEach(b => b.onclick = () => { src = b.dataset.v; store.set("dst-ut-src", src); draw(); });
     app.querySelectorAll(".fchip.opt2").forEach(b => b.onclick = () => { short = !short; store.set("dst-ut-short", short); draw(); });
