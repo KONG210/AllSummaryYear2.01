@@ -449,6 +449,11 @@ a.task:hover{border-color:var(--grape);transform:translateY(-2px)}
 .ctab .cin.wide{min-width:250px}
 .dfdWrap{overflow-x:auto;margin:10px 0 12px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .dfdWrap .dfd{min-width:500px;max-width:660px;margin:0 auto}
+.dfd .badE{color:var(--coral);stroke:var(--coral)}
+.dfd .badN{stroke:var(--coral);stroke-width:3;fill:color-mix(in srgb,var(--coral) 10%,var(--surface))}
+.dfdErr .dfdWrap{margin-top:4px}
+.dfdErr .qcard{max-width:860px}
+.dfdErr .why{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
 .dfdNote{margin:4px 0 0;text-align:center;font-size:13px;color:var(--muted)}
 .exq{border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:var(--surface);margin:0 0 12px;font-size:15.5px;line-height:1.7}
 .exq .ext{font-weight:700;color:var(--grape);font-size:17px;margin-bottom:4px}
@@ -915,20 +920,26 @@ async function renderChapter(hit, mode){
 /* ---------- DFD text -> picture ---------- */
 let dfdN = 0;
 function dfdSvg(src){
-  const re = /^(.+?)\s*--(.*?)-->\s*(.+)$/, N = {}, order = [], E = [], notes = [];
+  const re = /^(.+?)\s*--(.*?)-->\s*(.+?)(\s+!)?$/, N = {}, order = [], E = [], notes = [], POS = {}, MARK = new Set();
   const node = tok => { tok = tok.trim(); let m, id, n;
     if ((m = tok.match(/^\((\S+)\s*(.*)\)$/))){ id = "p" + m[1]; n = {t:"p", num:m[1], label:m[2]}; }
     else if ((m = tok.match(/^\[(\S+)\s*(.*)\]$/))){ id = "d" + m[1]; n = {t:"d", num:m[1], label:m[2]}; }
     else { id = "e" + tok; n = {t:"e", num:"", label:tok}; }
     if (!N[id]){ n.id = id; N[id] = n; order.push(id); } else if (n.label && !N[id].label) N[id].label = n.label;
     return id; };
-  for (const L of src.split("\n")){ const m = L.match(re); if (m) E.push({a:node(m[1]), b:node(m[3]), label:m[2].trim()}); else if (L.trim()) notes.push(L.trim().replace(/^\((.*)\)$/, "$1")); }
+  for (const L of src.split("\n")){ let m;
+    if ((m = L.match(/^@(.+?)\s+(\d+)\s+(\d+)$/))){ POS[m[1].trim()] = [+m[2], +m[3]]; continue; }
+    if ((m = L.match(/^!(.+)$/))){ MARK.add(m[1].trim()); continue; }
+    if ((m = L.match(re))) E.push({a:node(m[1]), b:node(m[3]), label:m[2].trim(), bad:!!m[4]}); else if (L.trim()) notes.push(L.trim().replace(/^\((.*)\)$/, "$1")); }
+  const keyOf = id => id.slice(1);
   if (!E.length) return null;
   const hasP = order.some(id => N[id].t === "p"), col = {};
   order.forEach(id => { const n = N[id]; col[id] = n.t === "p" ? 1 : n.t === "d" ? 2 : (!hasP && !E.some(e => e.a === id) ? 2 : 0); });
   const W = 660, X = [105, 330, 545], cols = [[], [], []]; order.forEach(id => cols[col[id]].push(id));
-  const rows = Math.max(...cols.map(c => c.length)), H = Math.max(140, rows * 96 + 24);
-  cols.forEach((c, ci) => c.forEach((id, k) => { const n = N[id]; n.x = X[ci]; n.y = H / 2 + (k - (c.length - 1) / 2) * 96;
+  const rows = Math.max(...cols.map(c => c.length));
+  let H = Math.max(140, rows * 96 + 24);
+  if (Object.keys(POS).length) H = Math.max(...order.map(id => (POS[keyOf(id)] || [0, 0])[1])) + 60;
+  cols.forEach((c, ci) => c.forEach((id, k) => { const n = N[id]; const ps = POS[keyOf(id)]; n.x = ps ? ps[0] : X[ci]; n.y = ps ? ps[1] : H / 2 + (k - (c.length - 1) / 2) * 96; n.bad = MARK.has(keyOf(id));
     n.w = n.t === "e" ? Math.max(110, n.label.length * 8.2 + 24) : Math.max(140, n.label.length * 7.6 + 56); n.h = n.t === "e" ? 46 : 38; }));
   const R = 47, mk = "dah" + (++dfdN);
   const edge = (n, tx, ty) => { const dx = tx - n.x, dy = ty - n.y, L = Math.hypot(dx, dy) || 1;
@@ -940,7 +951,7 @@ function dfdSvg(src){
     const dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy) || 1, px = -dy / L, py = dx / L, off = both ? 11 : 0;
     let [ax, ay] = edge(A, B.x + px * off, B.y + py * off), [bx, by] = edge(B, A.x + px * off, A.y + py * off);
     ax += px * off; ay += py * off; bx += px * off; by += py * off;
-    o.push(`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="currentColor" stroke-width="1.6" marker-end="url(#${mk})"/>`);
+    o.push(`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="currentColor" stroke-width="${e.bad ? 2.6 : 1.6}" marker-end="url(#${mk})"${e.bad ? ' class="badE"' : ""}/>`);
     if (e.label){ const tw = e.label.length * 6.7 + 12, sh = !both && Math.hypot(bx - ax, by - ay) < tw + 36, sg = py > 0 ? -1 : 1, lo2 = both ? 14 : sh ? 13 * sg : 0;
       const mx = (ax + bx) / 2 + px * lo2, my = (ay + by) / 2 + py * lo2;
       lab.push(`<rect x="${(mx - tw / 2).toFixed(1)}" y="${(my - 10).toFixed(1)}" width="${tw.toFixed(1)}" height="19" rx="4" class="lbg"/><text x="${mx.toFixed(1)}" y="${(my + 4).toFixed(1)}" text-anchor="middle" class="fl">${esc(e.label)}</text>`); } });
@@ -948,9 +959,9 @@ function dfdSvg(src){
   order.forEach(id => { const n = N[id], x = n.x, y = n.y;
     if (n.t === "p"){
       const w = n.label.split(/\s+/).filter(Boolean), h = Math.ceil(w.length / 2), ls = w.length > 1 ? [w.slice(0, h).join(" "), w.slice(h).join(" ")] : w;
-      o.push(`<circle cx="${x}" cy="${y}" r="${R}" class="pr"/><text x="${x}" y="${y - (ls.length ? 13 : -4)}" text-anchor="middle" class="pn">${esc(n.num)}</text>` + ls.map((t, i) => `<text x="${x}" y="${y + 5 + i * 15}" text-anchor="middle" class="nl">${esc(t)}</text>`).join(""));
+      o.push(`<circle cx="${x}" cy="${y}" r="${R}" class="pr${n.bad ? " badN" : ""}"/><text x="${x}" y="${y - (ls.length ? 13 : -4)}" text-anchor="middle" class="pn">${esc(n.num)}</text>` + ls.map((t, i) => `<text x="${x}" y="${y + 5 + i * 15}" text-anchor="middle" class="nl">${esc(t)}</text>`).join(""));
     } else if (n.t === "e"){
-      o.push(`<rect x="${x - n.w / 2}" y="${y - n.h / 2}" width="${n.w}" height="${n.h}" class="en"/><text x="${x}" y="${y + 5}" text-anchor="middle" class="nl b">${esc(n.label)}</text>`);
+      o.push(`<rect x="${x - n.w / 2}" y="${y - n.h / 2}" width="${n.w}" height="${n.h}" class="en${n.bad ? " badN" : ""}"/><text x="${x}" y="${y + 5}" text-anchor="middle" class="nl b">${esc(n.label)}</text>`);
     } else { const l = x - n.w / 2, t = y - n.h / 2, r = x + n.w / 2, b = y + n.h / 2;
       o.push(`<rect x="${l}" y="${t}" width="${n.w}" height="${n.h}" class="dsbg"/><path d="M${r},${t} H${l} V${b} H${r}" class="ds"/><line x1="${l + 34}" y1="${t}" x2="${l + 34}" y2="${b}" class="ds"/><text x="${l + 17}" y="${y + 5}" text-anchor="middle" class="pn">${esc(n.num)}</text><text x="${l + 34 + (n.w - 34) / 2}" y="${y + 5}" text-anchor="middle" class="nl">${esc(n.label)}</text>`); } });
   o.push("</svg>");
@@ -1814,6 +1825,82 @@ function renderUtest(arg){
 
 
 
+
+/* ---------- DFD error-detection drill (picture questions) ---------- */
+const DFD_T = [
+  {E1:"Member", E2:"Librarian", P:"2.0", PL:"Borrow Book", noun:"Loan", D1:"Members", D2:"Loans", fin:"borrow request", fd1:"member status", fd2:"loan record", fout:"loan report",
+    ee:"book reservation", es:"update loan", ss:"member data", gin:"member ID", gout:"overdue fine amount", gwhy:"จะคิดค่าปรับต้องรู้วันที่ยืม-คืนและอัตราค่าปรับ แต่มีแค่รหัสสมาชิกเข้ามา"},
+  {E1:"Customer", E2:"Kitchen", P:"1.0", PL:"Take Order", noun:"Order", D1:"Menu", D2:"Orders", fin:"order details", fd1:"menu prices", fd2:"new order", fout:"cooking ticket",
+    ee:"special request", es:"order status", ss:"prices", gin:"table number", gout:"bill total", gwhy:"จะคิดยอดรวมต้องรู้รายการอาหารและราคา แต่มีแค่เลขโต๊ะเข้ามา"},
+  {E1:"Employee", E2:"Bank", P:"5.0", PL:"Calculate Pay", noun:"Payroll", D1:"Pay Rates", D2:"Pay Records", fin:"timesheet", fd1:"pay rate", fd2:"pay record", fout:"salary transfer",
+    ee:"account details", es:"transfer status", ss:"rate data", gin:"employee ID", gout:"paycheck", gwhy:"จะคำนวณเงินเดือนต้องมีชั่วโมงทำงานและอัตราค่าจ้าง แต่มีแค่รหัสพนักงานเข้ามา"},
+  {E1:"Student", E2:"Finance Office", P:"2.0", PL:"Enroll Course", noun:"Enrollment", D1:"Courses", D2:"Enrollments", fin:"registration form", fd1:"course seats", fd2:"enrollment record", fout:"fee summary",
+    ee:"tuition payment", es:"payment status", ss:"course list", gin:"student ID", gout:"GPA report", gwhy:"จะออก GPA ต้องมีเกรดทุกวิชา แต่มีแค่รหัสนักศึกษาเข้ามา"},
+  {E1:"Patient", E2:"Doctor", P:"1.0", PL:"Book Appointment", noun:"Appointment", D1:"Schedules", D2:"Appointments", fin:"appointment request", fd1:"available slots", fd2:"booking", fout:"appointment list",
+    ee:"symptoms", es:"cancel booking", ss:"slot data", gin:"patient ID", gout:"invoice with fees", gwhy:"จะออกใบแจ้งหนี้ต้องรู้ค่ารักษา แต่มีแค่รหัสผู้ป่วยเข้ามา"},
+  {E1:"Customer", E2:"Courier", P:"3.0", PL:"Ship Order", noun:"Shipment", D1:"Orders", D2:"Shipments", fin:"delivery address", fd1:"paid order", fd2:"shipment record", fout:"pickup request",
+    ee:"delivery note", es:"tracking update", ss:"order data", gin:"order ID", gout:"delivery fee", gwhy:"จะคิดค่าส่งต้องรู้น้ำหนักและระยะทาง แต่มีแค่เลขคำสั่งซื้อเข้ามา"}
+];
+const DFD_ERR = {
+  black:{t:"Black hole", fix:"เพิ่ม output ออกจาก process"},
+  miracle:{t:"Miracle (spontaneous generation)", fix:"เพิ่ม input ที่ process ต้องใช้"},
+  gray:{t:"Gray hole", fix:"เพิ่ม input ที่จำเป็น เช่นอ่านจาก data store"},
+  ee:{t:"Entity → Entity", fix:"ลบ flow นี้ออก (อยู่นอกระบบ) หรือให้ผ่าน process"},
+  es:{t:"Entity ↔ Data store ตรงๆ", fix:"ให้ flow ผ่าน process ก่อนถึง data store"},
+  ss:{t:"Data store → Data store", fix:"เพิ่ม process คั่นกลางเพื่อย้ายข้อมูล"},
+  noname:{t:"Flow ไม่มีชื่อ", fix:"ตั้งชื่อ data flow ให้บอกว่าข้อมูลอะไร"},
+  noun:{t:"ชื่อ process เป็นคำนาม", fix:"เปลี่ยนเป็นกริยา + กรรม"},
+  none:{t:"ไม่ผิด", fix:""}
+};
+function genDfdErr(){
+  const T = pick(DFD_T), type = Math.random() < .08 ? "none" : pick(["black", "miracle", "gray", "ee", "es", "ss", "noname", "noun"]);
+  const P = T.P, d1 = "D1", d2 = "D2";
+  const pos = [`@${T.E1} 110 80`, `@${T.E2} 110 260`, `@${P} 330 170`, `@D1 545 80`, `@D2 545 260`];
+  let fl = [[`${T.E1}`, T.fin, `(${P} ${T.PL})`], [`[D1 ${T.D1}]`, T.fd1, `(${P})`], [`(${P})`, T.fd2, `[D2 ${T.D2}]`], [`(${P})`, T.fout, T.E2]];
+  let mark = "", why = "", badIdx = -1, pl = T.PL;
+  if (type === "black"){ fl = fl.slice(0, 2); mark = P; why = `${P} ${T.PL} มีแต่ลูกศร<b>เข้า</b> (${T.fin}, ${T.fd1}) ไม่มีลูกศรออกเลย ข้อมูลเข้าไปแล้วหายไป`; }
+  else if (type === "miracle"){ fl = [[`(${P} ${T.PL})`, T.fd2, `[D2 ${T.D2}]`], [`(${P})`, T.fout, T.E2]]; mark = P; why = `${P} ${T.PL} มีแต่ลูกศร<b>ออก</b> (${T.fd2}, ${T.fout}) ไม่มี input เลย สร้างข้อมูลจากความว่างเปล่า`; }
+  else if (type === "gray"){ fl = [[T.E1, T.gin, `(${P} ${T.PL})`], [`(${P})`, T.gout, T.E2]]; mark = P; why = `${P} รับแค่ "${T.gin}" แต่ส่ง "${T.gout}" ออก · ${T.gwhy}`; }
+  else if (type === "ee"){ fl.push([T.E1, T.ee, T.E2]); badIdx = fl.length - 1; why = `"${T.ee}" วิ่งจาก ${T.E1} ไป ${T.E2} ตรงๆ ทั้งคู่เป็น external entity อยู่นอกระบบ`; }
+  else if (type === "es"){ fl.push([T.E2, T.es, `[D2 ${T.D2}]`]); badIdx = fl.length - 1; why = `${T.E2} เขียนลง D2 ${T.D2} ตรงๆ ("${T.es}") โดยไม่ผ่าน process`; }
+  else if (type === "ss"){ fl.push([`[D1 ${T.D1}]`, T.ss, `[D2 ${T.D2}]`]); badIdx = fl.length - 1; why = `ข้อมูล "${T.ss}" ย้ายจาก D1 ${T.D1} ไป D2 ${T.D2} ตรงๆ ไม่มี process ทำการย้าย`; }
+  else if (type === "noname"){ badIdx = rnd(0, 3); why = `ลูกศรจาก ${["" + T.E1, "D1 " + T.D1, P, P][badIdx]} ไป ${[P, P, "D2 " + T.D2, T.E2][badIdx]} ไม่มีชื่อ ไม่รู้ว่าเป็นข้อมูลอะไร (ควรเป็น "${fl[badIdx][1]}")`; fl[badIdx] = [fl[badIdx][0], "", fl[badIdx][2]]; }
+  else if (type === "noun"){ pl = T.noun; fl[0] = [T.E1, T.fin, `(${P} ${pl})`]; mark = P; why = `ชื่อ process "${T.noun}" เป็น<b>คำนาม</b> ไม่บอกว่าทำอะไร · ควรเป็นกริยา + กรรม เช่น "${T.PL}"`; }
+  else why = `ทุก flow มี process อยู่ปลายหนึ่ง · ${P} มีทั้งเข้าและออก · input พอสร้าง output · ทุก flow มีชื่อ และชื่อ process เป็นกริยา`;
+  const mk = withMark => [...pos, ...fl.map((f, i) => `${f[0]} --${f[1]}--> ${f[2]}${withMark && i === badIdx ? " !" : ""}`), ...(withMark && mark ? ["!" + mark] : [])].join("\n");
+  const others = shuffle(Object.keys(DFD_ERR).filter(k => k !== type)).slice(0, 3);
+  const opts = shuffle([type, ...others]);
+  return {T, type, src:mk(false), srcMarked:mk(true), why, opts};
+}
+function renderDfdErr(){
+  setCrumbs([{t:"Software Engineering Lab", href:"#sel"}, {t:"ฝึกจับผิด DFD"}]);
+  const st = store.get("dst-dfderr", {ok:0, n:0, streak:0});
+  const K = ["ก", "ข", "ค", "ง"];
+  const draw = () => {
+    const Q = genDfdErr();
+    app.innerHTML = `<div class="phead"><div><h1>ฝึกจับผิด DFD</h1><p>ดูรูปแล้วกดตอบว่าผิดแบบไหน · เฉลยทันทีพร้อมไฮไลต์จุดผิดสีแดง · สุ่มใหม่ไม่ซ้ำ</p></div><a class="btn" href="#sel-q2b" style="text-decoration:none;color:inherit">ทวนกฎ</a></div>
+      <div class="calcTop"><span class="calcStat">ถูก ${st.ok}/${st.n} ข้อ${st.streak > 1 ? ` · ติดกัน ${st.streak} ข้อ 🔥` : ""}</span></div>
+      <div class="dfdErr quiz" style="--c1:var(--grape);--c2:var(--grape);max-width:none"><div class="qcard"><p class="qt">DFD นี้ผิดแบบใด</p>
+        <div id="dpic">${dfdSvg(Q.src)}</div>
+        <div class="opts">${Q.opts.map((k, j) => `<button class="opt" data-k="${k}"><span class="k">${K[j]}</span><span>${esc(DFD_ERR[k].t)}</span></button>`).join("")}</div>
+        <div id="dfb"></div></div>
+        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn pri" id="dnext">ข้อต่อไป →</button></div></div>`;
+    app.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+      const ok = b.dataset.k === Q.type;
+      app.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (x.dataset.k === Q.type) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); else x.classList.add("dim"); });
+      document.getElementById("dpic").innerHTML = dfdSvg(Q.srcMarked);
+      const E = DFD_ERR[Q.type];
+      document.getElementById("dfb").innerHTML = `<div class="fb ${ok ? "ok" : "no"}"><p class="h">${ok ? "✓ ถูก" : `✗ ยังไม่ใช่ · คำตอบคือ ${esc(E.t)}`}</p><p>${Q.why}</p>${E.fix ? `<p class="why"><b>วิธีแก้:</b> ${esc(E.fix)}</p>` : ""}</div>`;
+      st.n++; if (ok){ st.ok++; st.streak = (st.streak || 0) + 1; } else st.streak = 0; store.set("dst-dfderr", st); markDay();
+      app.querySelector(".calcStat").textContent = `ถูก ${st.ok}/${st.n} ข้อ${st.streak > 1 ? ` · ติดกัน ${st.streak} ข้อ 🔥` : ""}`;
+      document.getElementById("dnext").focus({preventScroll:true});
+    });
+    document.getElementById("dnext").onclick = () => { draw(); scrollTo(0, 0); };
+  };
+  draw();
+  scrollTo(0, 0);
+}
+
 /* ---------- notes (สมุดโน้ต) ---------- */
 const NOTES = {mode:null, uid:null, db:null, map:{}, ready:null, unsub:null, loaded:false, err:null, view:null, timers:{}};
 function notesInit(){
@@ -2102,6 +2189,7 @@ function route(){
   if (!h) return renderHome();
   if (h === "wrong") return renderWrong();
   if (h === "notes") return renderNotes();
+  if (h === "dfderr") return renderDfdErr();
   if (h === "search") return renderSearch();
   if (h === "cards") return renderCards();
   if (h === "exam" || h.startsWith("exam:")) return renderExam(h.startsWith("exam:") ? h.slice(5) : null);
