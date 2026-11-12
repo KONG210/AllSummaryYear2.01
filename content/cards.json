@@ -333,6 +333,138 @@
   [
    "wtmp / syslog / auth.log",
    "ประวัติ login (last) / log ระบบทั่วไป / การยืนยันตัวตน sudo, ssh"
+  ],
+  [
+   "Roles of OS (3)",
+   "Virtualization of physical resources · APIs (system calls/standard library) · Resource manager"
+  ],
+  [
+   "OS Design goals",
+   "Abstraction (ใช้ง่าย) · Performance (ลด overhead) · Protection (isolation) · + energy, security, mobility"
+  ],
+  [
+   "SPOOLing",
+   "Simultaneous Peripheral Operation On Line: overlap I/O ของ job หนึ่งกับการคำนวณของอีก job ผ่านดิสก์ (job queue)"
+  ],
+  [
+   "Multiprogramming vs Multitasking vs Multiprocessing",
+   "หลาย job ใน memory สลับรัน (CPU utilization) · รันหลายโปรแกรมพร้อมกัน (PC) · ใช้หลายโปรเซสเซอร์"
+  ],
+  [
+   "Process",
+   "โปรแกรมที่กำลังรัน (running program) · address space: stack, heap, data, code"
+  ],
+  [
+   "Process states",
+   "Running (CPU รันอยู่) · Ready (พร้อม รอถูกเลือก) · Blocked (รอ event/I/O) · I/O เสร็จ → Ready"
+  ],
+  [
+   "PCB",
+   "Process Control Block: struct (C) เก็บข้อมูลของ process หนึ่งตัว (state, PID, registers, memory, open files)"
+  ],
+  [
+   "fork() return",
+   "parent ได้ PID ของ child · child ได้ 0 · child มี address space + PCB ของตัวเอง"
+  ],
+  [
+   "exec()",
+   "เปลี่ยน process ให้เป็นโปรแกรมอื่น ไม่สร้าง process ใหม่ · สำเร็จแล้วไม่ return · 6 แบบ l/v/p/e"
+  ],
+  [
+   "Trap",
+   "สัญญาณซอฟต์แวร์ที่ตั้งใจ สลับ user mode → kernel mode เพื่อทำ system call · กลับด้วย return-from-trap"
+  ],
+  [
+   "Timer interrupt / Context switch",
+   "timer ยิง interrupt ทุกกี่ ms ให้ OS ได้ CPU คืน · context switch = save registers ตัวเก่า restore ตัวใหม่"
+  ],
+  [
+   "Turnaround / Waiting / Response",
+   "Completion − Arrival · Turnaround − Burst · First run − Arrival"
+  ],
+  [
+   "Convoy effect",
+   "FIFO: งานสั้นต้องรอหลังงานยาว (A100,B10,C10 → avg turnaround 110)"
+  ],
+  [
+   "SJF vs STCF",
+   "SJF non-preemptive · STCF = SJF แบบ preemptive (เวลาที่เหลือน้อยสุดได้ก่อน)"
+  ],
+  [
+   "Round Robin quantum",
+   "q ใหญ่ → FIFO · q เล็ก → context switch overhead สูง · response ดี turnaround แย่ fairness ดี"
+  ],
+  [
+   "MLFQ rules",
+   "1 priority สูงรันก่อน · 2 เท่ากันใช้ RR · 3 งานใหม่อยู่บนสุด · 4 ใช้ allotment หมดลด 1 ระดับ (กันโกง) · 5 boost ทุก S (กัน starvation)"
+  ],
+  [
+   "Linux CFS / nice",
+   "เลือก task vruntime ต่ำสุด (RBTree) · nice −20 (สูงสุด) … +19 (ต่ำสุด)"
+  ],
+  [
+   "Base & limit",
+   "PA = base + VA · fault ถ้า VA ≥ limit · ต้องบวก+เทียบทุก reference (บวกช้า)"
+  ],
+  [
+   "Fit algorithms",
+   "First (แรกที่พอ) · Next (ต่อจากเดิม) · Best (เล็กสุดที่พอ) · Worst (ใหญ่สุด) · Quick (list ตามขนาด)"
+  ],
+  [
+   "Paging formula",
+   "page = VA ÷ size · offset = VA mod size · PA = frame × size + offset"
+  ],
+  [
+   "Page table entry (6)",
+   "Page frame number · Present/absent · Protection · Modified (dirty) · Referenced · Caching disabled"
+  ],
+  [
+   "TLB",
+   "associative memory ใน MMU: แปล VA→PA โดยไม่ผ่าน page table · miss → ค้น page table แล้วแทน entry"
+  ],
+  [
+   "Multilevel / Inverted page table",
+   "32 bit = PT1 10 · PT2 10 · offset 12 · Inverted = 1 entry ต่อ frame จริง แต่ค้นช้า"
+  ],
+  [
+   "NRU classes",
+   "0: R0M0 · 1: R0M1 · 2: R1M0 · 3: R1M1 → ไล่ class ต่ำสุด"
+  ],
+  [
+   "Clock / Second chance",
+   "R=0 ไล่ · R=1 ล้าง R แล้วให้โอกาส (ย้ายท้าย list / เลื่อนเข็ม)"
+  ],
+  [
+   "NFU vs Aging",
+   "NFU: counter += R (ไม่เคยลืม) · Aging: shift ขวาแล้วใส่ R ที่บิตซ้ายสุด"
+  ],
+  [
+   "Thrashing / Working set",
+   "page fault ทุกไม่กี่คำสั่ง · ws(k,t) = page ที่ถูกอ้างใน k references ล่าสุด"
+  ],
+  [
+   "File structures",
+   "Byte sequence (UNIX/Windows) · Record sequence · Tree (mainframe/DB)"
+  ],
+  [
+   "Mandatory vs Advisory locking",
+   "Mandatory = ระบบปฏิเสธ (Windows) · Advisory = process ตัดสินใจเอง (Unix)"
+  ],
+  [
+   "UNIX FS layout",
+   "Boot block · Superblock · Free space mgmt · I-nodes · Root dir · Files & dirs"
+  ],
+  [
+   "File allocation (4)",
+   "Contiguous (CD/DVD) · Linked list · FAT (ตารางใน RAM) · I-node (UNIX, NTFS)"
+  ],
+  [
+   "FAT size",
+   "(disk ÷ block) × entry · 1 TB, 1 KB, 4 B → 2³⁰ × 2² = 4 GB"
+  ],
+  [
+   "Hard vs Symbolic link",
+   "Hard: ชี้ i-node + link count, ห้าม link dir · Symbolic: ไฟล์เก็บ path, link dir ได้, dangling ได้"
   ]
  ]
 }

@@ -695,7 +695,7 @@ a.chap:hover .num{background:var(--c1)}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script>
-const CHAP_GROUPS = {q2:{t:"Quiz 2 · DFD + Git + Unit Test", s:"สอบ อ. 10 พ.ย. 10.45 (Sec 2) · พ. 11 พ.ย. 11.15 (Sec 1) · closed-book"}};
+const CHAP_GROUPS = {ca:{t:"Computer Architecture", s:""}, os:{t:"OS System · Lecture 1–5", s:"ส่วน Operating Systems ของ ITDS211 · Final 30% (รวมคะแนนกับส่วน Computer Architecture)"}, q2:{t:"Quiz 2 · DFD + Git + Unit Test", s:"สอบ อ. 10 พ.ย. 10.45 (Sec 2) · พ. 11 พ.ย. 11.15 (Sec 1) · closed-book"}};
 const SUBJECTS = [
   {id:"web", code:"ITDS241", short:"WEB", name:"Web Technologies and Applications", c:["--sky","--grape"], kind:"สอบเขียนโค้ด", chapters:[
     {id:"web-09", num:"L9", title:"Node.js Part I", sub:"Modules, Path/URL/FS, HTTP server, routing", st:"ready"},
@@ -735,7 +735,12 @@ const SUBJECTS = [
     {id:"sel-q2c", grp:"q2", num:"Q2 · 3", title:"Git Functions", sub:"Lab 9 + Cheat Sheet · โจทย์สถานการณ์, อ่านผล git status", st:"ready"},
     {id:"sel-q2d", grp:"q2", num:"Q2 · 4", title:"Unit Test", sub:"Lab 12 BVA + Lab 10 white-box · แบบฝึก BVA, ECP, path analysis", st:"ready"}]},
   {id:"arch", code:"ITDS211", short:"ARC", name:"Computer Architecture & OS", c:["--grape","--pink"], kind:"ทฤษฎี", chapters:[
-    {id:"arch-8", num:"Ch 8", title:"Parallel Processors from Client to Cloud", sub:"Flynn, vector/SIMD, multithreading, SMP, GPU, cluster", st:"ready"}]},
+    {id:"arch-8", num:"Ch 8", title:"Parallel Processors from Client to Cloud", sub:"Flynn, vector/SIMD, multithreading, SMP, GPU, cluster", st:"ready", grp:"ca"},
+    {id:"os-1", num:"OS 1", title:"Introduction to Operating Systems", sub:"roles of OS, virtualization, design goals, ประวัติ OS 5 ยุค", st:"ready", grp:"os"},
+    {id:"os-2", num:"OS 2", title:"Process", sub:"process states, PCB, fork/wait/exec, system call, trap, context switch", st:"ready", grp:"os"},
+    {id:"os-3", num:"OS 3", title:"CPU Scheduling", sub:"FIFO, SJF, STCF, Priority, RR, MLFQ, Linux CFS, Windows", st:"ready", grp:"os"},
+    {id:"os-4", num:"OS 4", title:"Memory Management", sub:"base/limit, swapping, fits, paging, TLB, page replacement", st:"ready", grp:"os"},
+    {id:"os-5", num:"OS 5", title:"File Systems", sub:"files, directories, ACL, FAT, i-node, links", st:"ready", grp:"os"}]},
   {id:"sys", code:"ITDS212", short:"SYS", name:"Computer System Lab", c:["--pink","--grape"], kind:"Lab", chapters:[
     {id:"sys-10", num:"Lab 10", title:"Shell scripts", sub:"bash basics (สไลด์ test1–27 ยังไม่มี)", st:"ready"},
     {id:"sys-11", num:"Lab 11", title:"Process and Threads", sub:"fork(), pthread", st:"ready"},
@@ -1206,6 +1211,7 @@ async function examPool(ids){
   return pool;
 }
 const EXAM_TOPICS = [
+  {k:"os", t:"OS System (Lecture 1–5)", sub:"arch", ch:["os-1","os-2","os-3","os-4","os-5"]},
   {k:"q2", t:"Quiz 2 SE Lab (4 เรื่อง)", sub:"sel", ch:["sel-q2a","sel-q2b","sel-q2c","sel-q2d"]},
   {k:"sel-q2a", t:"DFD Understanding", sub:"sel", ch:["sel-q2a"]},
   {k:"sel-q2b", t:"DFD Error Detection", sub:"sel", ch:["sel-q2b"]},
