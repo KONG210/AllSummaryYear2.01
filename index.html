@@ -718,7 +718,8 @@ const SUBJECTS = [
     {id:"nlab-10", num:"Lab 10", title:"Basic Router Configuration", sub:"PT 10.4.3: hostname, passwords, banner, IPv4/IPv6, switch gateway, verify", st:"ready"},
     {id:"nlab-11", num:"Lab 11", title:"Troubleshoot Default Gateway Issues", sub:"PT 10.3.5: 4 faults, IP ผิดวง, gateway ผิด/ไม่มี, switch SVI", st:"ready"},
     {id:"nlab-12", num:"Lab 12", title:"Ping and Traceroute", sub:"PT 13.2.7: tracert หา hop ที่ขาด, R2 IP ผิดวง, PC4 IPv6 gateway", st:"ready"},
-    {id:"nlab-13", num:"Lab 13", title:"TCP and UDP Communications", sub:"PT 14.8.1: simulation, ports 80/21/53/25/110, handshake, multiplexing", st:"ready"}]},
+    {id:"nlab-13", num:"Lab 13", title:"TCP and UDP Communications", sub:"PT 14.8.1: simulation, ports 80/21/53/25/110, handshake, multiplexing", st:"ready"},
+    {id:"nlab-14", num:"Lab 14", title:"Configure Secure Passwords and SSH", sub:"PT 16.4.6: enable secret, min-length, RSA 1024, login block-for, SSH only", st:"ready"}]},
   {id:"se", code:"ITDS261", short:"SE", name:"Introduction to Software Engineering", c:["--coral","--sun"], kind:"ทฤษฎี", chapters:[
     {id:"se-09", num:"L9", title:"Design, Architecture and Methodology", sub:"architectural styles, transform mapping, cohesion/coupling", st:"ready"},
     {id:"se-10", num:"L10", title:"Implementation & Code Review", sub:"paradigms, comments, refactoring, Fagan inspection", st:"ready"},
@@ -1218,7 +1219,7 @@ const EXAM_TOPICS = [
   {k:"sel-q2c", t:"Git Functions", sub:"sel", ch:["sel-q2c"]},
   {k:"sel-q2d", t:"Unit Test", sub:"sel", ch:["sel-q2d","sel-10"]},
   {k:"net-q3", t:"Network Quiz 3 (คำนวณ)", sub:"net", ch:["net-q3","net-4"]},
-  {k:"nlab", t:"Network Lab 10–13", sub:"nlab", ch:["nlab-10","nlab-11","nlab-12","nlab-13"]}
+  {k:"nlab", t:"Network Lab 10–14", sub:"nlab", ch:["nlab-10","nlab-11","nlab-12","nlab-13","nlab-14"]}
 ];
 const examActive = () => location.hash === "#exam" || location.hash.startsWith("#exam:");
 async function renderExam(topicArg){

@@ -201,6 +201,14 @@
   [
    "4 หลัก quantum",
    "Superposition · Entanglement · Interference · Decoherence"
+  ],
+  [
+   "ลำดับเปิด SSH (Lab 14)",
+   "hostname → ip domain-name → crypto key generate rsa (1024) → username secret → line vty: transport input ssh + login local"
+  ],
+  [
+   "login block-for 180 attempts 4 within 120",
+   "ผิด 4 ครั้งภายใน 120 วิ → บล็อก login 180 วิ"
   ]
  ],
  "se": [

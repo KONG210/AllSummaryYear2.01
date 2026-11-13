@@ -470,5 +470,199 @@
     "client ใช้ port ชั่วคราว"
    ]
   }
+ ],
+ "nlab-14": [
+  {
+   "q": "ก่อนจะสร้าง RSA key สำหรับ SSH ได้ ต้องตั้งค่าอะไรก่อน",
+   "c": [
+    "exec-timeout และ login block-for",
+    "hostname และ ip domain-name",
+    "service password-encryption",
+    "no ip domain-lookup"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่เกี่ยวกับการสร้าง key",
+    "ถูกต้อง: ชื่อ key = hostname.domain เช่น RTA.CCNA.com",
+    "เป็นการเข้ารหัส password ไม่เกี่ยวกับ key",
+    "แค่กันการแปลชื่อตอนพิมพ์ผิด"
+   ]
+  },
+  {
+   "q": "คำสั่ง login block-for 180 attempts 4 within 120 หมายความว่าอะไร",
+   "c": [
+    "บล็อก 120 วินาที ถ้าผิด 4 ครั้งใน 180 วินาที",
+    "บล็อก 180 วินาที ถ้าผิด 4 ครั้งใน 120 วินาที",
+    "ให้ลองได้ 180 ครั้ง",
+    "ตัด session หลัง 180 วินาที"
+   ],
+   "a": 1,
+   "why": [
+    "สลับตัวเลข",
+    "ถูกต้อง (3 นาที เมื่อผิด 4 ครั้งใน 2 นาที)",
+    "ไม่ใช่",
+    "นั่นคือ exec-timeout"
+   ]
+  },
+  {
+   "q": "คำสั่งใดทำให้ VTY รับการเชื่อมต่อแบบ SSH เท่านั้น",
+   "c": [
+    "login local",
+    "transport input ssh",
+    "ip ssh enable",
+    "crypto key generate rsa"
+   ],
+   "a": 1,
+   "why": [
+    "ใช้ user ในเครื่องตรวจ login",
+    "ถูกต้อง: ไม่รับ Telnet",
+    "ไม่มีคำสั่งนี้ในแล็บ",
+    "สร้าง key แต่ไม่ได้จำกัด protocol"
+   ]
+  },
+  {
+   "q": "ทำไมแล็บให้ใช้ SSH แทน Telnet",
+   "c": [
+    "SSH เร็วกว่า",
+    "SSH เข้ารหัสข้อมูล ส่วน Telnet ส่งเป็น plaintext",
+    "Telnet ใช้กับ switch ไม่ได้",
+    "SSH ไม่ต้องใช้ password"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่ใช่เหตุผลหลัก",
+    "ถูกต้อง",
+    "ใช้ได้",
+    "ต้องใช้ (login local)"
+   ]
+  },
+  {
+   "q": "security passwords min-length 10 ทำอะไร",
+   "c": [
+    "เข้ารหัส password ยาว 10 ตัว",
+    "บังคับให้ password ยาวอย่างน้อย 10 ตัวอักษร",
+    "ล็อกหลังผิด 10 ครั้ง",
+    "ตั้ง timeout 10 นาที"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่ใช่",
+    "ถูกต้อง",
+    "นั่นคือ login block-for",
+    "นั่นคือ exec-timeout"
+   ]
+  },
+  {
+   "q": "exec-timeout 6 บน line vty หมายถึงอะไร",
+   "c": [
+    "ตัด session ที่ไม่มีการใช้งานหลัง 6 นาที",
+    "ตัดหลัง 6 วินาที",
+    "ให้ login ได้ 6 คน",
+    "รอ 6 นาทีก่อน login ได้"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง (หน่วยเป็นนาที)",
+    "หน่วยคือนาที",
+    "ไม่ใช่",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "บน SW1 ต้องตั้ง IP ที่ไหน และต้องมีคำสั่งอะไรเพิ่มเพื่อให้จัดการจากวงอื่นได้",
+   "c": [
+    "ที่ F0/1 · ip route",
+    "ที่ interface vlan 1 · ip default-gateway 172.16.1.1",
+    "ที่ G0/1 · ip domain-name",
+    "ที่ line vty · login local"
+   ],
+   "a": 1,
+   "why": [
+    "switch L2 ไม่ตั้ง IP ที่พอร์ต",
+    "ถูกต้อง",
+    "ไม่ใช่",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "คำสั่งใดใช้ปิดพอร์ตที่ไม่ได้ใช้บน SW1 ตามแล็บ",
+   "c": [
+    "interface range fastethernet 0/2 - 24, gigabitethernet 0/2 แล้ว shutdown",
+    "no interface f0/2-24",
+    "disable ports 2-24",
+    "switchport mode off"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง (เหลือ F0/1 และ G0/1)",
+    "ไม่ใช่คำสั่ง IOS",
+    "ไม่ใช่คำสั่ง IOS",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "router ใช้ line vty 0 4 ส่วน switch ในแล็บใช้ช่วงใด",
+   "c": [
+    "line vty 0 4",
+    "line vty 0 15",
+    "line vty 1 16",
+    "line console 0"
+   ],
+   "a": 1,
+   "why": [
+    "นั่นคือของ router",
+    "ถูกต้อง: 16 lines",
+    "ไม่ใช่",
+    "console ไม่ใช่ VTY"
+   ]
+  },
+  {
+   "q": "ทดสอบ SSH จาก PCA ไป RTA ใช้คำสั่งใด",
+   "c": [
+    "telnet 172.16.1.1",
+    "ssh -l <username> 172.16.1.1",
+    "ping -ssh 172.16.1.1",
+    "connect ssh 172.16.1.1"
+   ],
+   "a": 1,
+   "why": [
+    "Telnet ถูกปิดแล้ว",
+    "ถูกต้อง: -l คือชื่อผู้ใช้ เข้าได้จะเห็น RTA>",
+    "ไม่มี",
+    "ไม่มี"
+   ]
+  },
+  {
+   "q": "ข้อใดปลอดภัยที่สุดสำหรับรหัสเข้า privileged EXEC",
+   "c": [
+    "enable password",
+    "enable secret",
+    "line password",
+    "banner motd"
+   ],
+   "a": 1,
+   "why": [
+    "เก็บ plaintext",
+    "ถูกต้อง: เก็บเป็น hash",
+    "เป็นรหัสของ line",
+    "เป็นข้อความเตือน ไม่ใช่รหัส"
+   ]
+  },
+  {
+   "q": "no ip domain-lookup มีไว้ทำอะไร",
+   "c": [
+    "ปิด SSH",
+    "กันไม่ให้ router พยายามแปลคำสั่งที่พิมพ์ผิดเป็นชื่อโฮสต์ผ่าน DNS (ค้างรอ)",
+    "ลบ domain name",
+    "ปิด DHCP"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่เกี่ยว",
+    "ถูกต้อง",
+    "ไม่ลบ ip domain-name",
+    "ไม่เกี่ยว"
+   ]
+  }
  ]
 }
