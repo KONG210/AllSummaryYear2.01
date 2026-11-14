@@ -631,5 +631,174 @@
    ]
   ],
   "solution": "const token = localStorage.getItem(\"token\");\n\nfunction addStudent(student) {\n  fetch(\"http://localhost:3000/student\", {\n    method: \"POST\",\n    headers: {\n      \"Content-Type\": \"application/json\",\n      \"Authorization\": \"Bearer \" + token\n    },\n    body: JSON.stringify({ student: student })\n  })\n    .then(res => res.json())\n    .then(data => console.log(data.message))\n    .catch(err => console.log(err));\n}\n\n// axios\nfunction addStudentAxios(student) {\n  axios.post(\"http://localhost:3000/student\", { student }, {\n    headers: { Authorization: \"Bearer \" + token }\n  })\n    .then(res => console.log(res.data.message))   // axios แปลง JSON ให้แล้ว\n    .catch(err => console.log(err));\n}"
+ },
+ {
+  "id": "axios-get",
+  "ch": "web-13",
+  "title": "Axios: GET พร้อม params (แนว spoonacular)",
+  "level": "สำคัญ",
+  "prompt": "เขียนโปรแกรม Node.js ด้วย **Axios**\n\n- เรียก `GET https://api.spoonacular.com/recipes/complexSearch` โดยส่ง query parameters `number = 10`, `query = \"pasta\"`, `apiKey = API_key` ผ่าน **`params`** (ห้ามต่อ string เอง)\n- ให้ตอบเป็น JSON (`responseType`)\n- พิมพ์จำนวนผลลัพธ์ `res.data.results.length` และแสดงผลด้วย `console.table`\n- ถ้า error ให้ `console.log(err)`",
+  "starter": "const axios = require(\"axios\").default;\nconst API_key = \"Your API Key\";\n\n",
+  "hints": [
+   "รวมค่าทั้งหมดไว้ใน object `let params = { number: 10, query: \"pasta\", apiKey: API_key }`",
+   "`axios.get(url, { params, responseType: \"json\" })`",
+   "ข้อมูลอยู่ใน `res.data` ไม่ต้องเรียก `.json()`"
+  ],
+  "checks": [
+   [
+    "require axios",
+    "require\\s*\\(\\s*['\"`]axios['\"`]\\s*\\)"
+   ],
+   [
+    "axios.get(",
+    "axios\\.get\\s*\\("
+   ],
+   [
+    "ส่ง params",
+    "params"
+   ],
+   [
+    "responseType json",
+    "responseType\\s*:\\s*['\"`]json"
+   ],
+   [
+    "อ่าน res.data",
+    "\\.data"
+   ],
+   [
+    "console.table",
+    "console\\.table"
+   ],
+   [
+    "จัดการ error",
+    "\\.catch\\s*\\(|catch\\s*\\("
+   ]
+  ],
+  "solution": "const axios = require(\"axios\").default;\nconst API_key = \"Your API Key\";\n\nlet params = { number: 10, query: \"pasta\", apiKey: API_key };\nlet searchURL = \"https://api.spoonacular.com/recipes/complexSearch\";\n\naxios.get(searchURL, { params, responseType: \"json\" })\n  .then((res) => {\n    console.log(`The number of results: ${res.data.results.length}`);\n    console.table(res.data.results);\n  })\n  .catch((err) => console.log(err));"
+ },
+ {
+  "id": "axios-crud",
+  "ch": "web-13",
+  "title": "Axios: เรียก Student WS ครบ GET / POST / PUT / DELETE",
+  "level": "สำคัญมาก",
+  "prompt": "Student Web Service รันที่ `http://localhost:3000` เขียน client ด้วย **Axios + async/await** ใน function `main()`\n\n1. `GET /students` แล้ว `console.log(res.data)`\n2. `POST /student` ส่ง body `{ student: { STU_ID: 99998, STU_FNAME: \"Ann\", STU_LNAME: \"Lee\", STU_AGE: 20 } }`\n3. `PUT /student` แก้อายุเป็น 21 (body `{ student: { student_id: 99998, STU_AGE: 21 } }`)\n4. `DELETE /student` ส่ง `{ student_id: 99998 }` (⚠️ delete ไม่มี parameter `data` ต้องใส่ใน config)\n5. ครอบด้วย `try / catch`",
+  "starter": "const axios = require(\"axios\").default;\nconst base = \"http://localhost:3000\";\n\nasync function main() {\n\n}\nmain();",
+  "hints": [
+   "`const res = await axios.get(base + \"/students\")`",
+   "`await axios.post(url, data)` และ `await axios.put(url, data)` — data เป็นตัวที่ 2",
+   "`await axios.delete(url, { data: { student_id: 99998 } })` เพราะ delete รับแค่ (url, config)"
+  ],
+  "checks": [
+   [
+    "async function",
+    "async\\s+function|async\\s*\\("
+   ],
+   [
+    "await axios.get",
+    "await\\s+axios\\.get\\s*\\("
+   ],
+   [
+    "axios.post(",
+    "axios\\.post\\s*\\("
+   ],
+   [
+    "axios.put(",
+    "axios\\.put\\s*\\("
+   ],
+   [
+    "axios.delete(",
+    "axios\\.delete\\s*\\("
+   ],
+   [
+    "delete ส่ง { data: ... } ใน config",
+    "delete\\s*\\([^)]*\\{\\s*data\\s*:"
+   ],
+   [
+    "อ่าน res.data",
+    "\\.data"
+   ],
+   [
+    "try / catch",
+    "try\\s*\\{[\\s\\S]*catch"
+   ]
+  ],
+  "solution": "const axios = require(\"axios\").default;\nconst base = \"http://localhost:3000\";\n\nasync function main() {\n  try {\n    // 1) GET\n    let res = await axios.get(base + \"/students\");\n    console.log(res.data);\n\n    // 2) POST (Create)\n    res = await axios.post(base + \"/student\", {\n      student: { STU_ID: 99998, STU_FNAME: \"Ann\", STU_LNAME: \"Lee\", STU_AGE: 20 }\n    });\n    console.log(res.data.message);\n\n    // 3) PUT (Update)\n    res = await axios.put(base + \"/student\", { student: { student_id: 99998, STU_AGE: 21 } });\n    console.log(res.data.message);\n\n    // 4) DELETE: axios.delete(url[, config]) -> body อยู่ใน config.data\n    res = await axios.delete(base + \"/student\", { data: { student_id: 99998 } });\n    console.log(res.data.message);\n  } catch (err) {\n    console.log(err);\n  }\n}\nmain();"
+ },
+ {
+  "id": "ws-mock",
+  "ch": "web-13",
+  "title": "ข้อสอบเสมือน: Product Web Service ครบชุด (CORS + CRUD + JWT)",
+  "level": "สำคัญมาก",
+  "prompt": "เขียนไฟล์ `productservices.js` ให้ครบ (table `product` มีคอลัมน์ `PRO_ID, PRO_NAME, PRO_PRICE`)\n\n1. require **dotenv, express, mysql2, cors, jsonwebtoken** · `dotenv.config()` · ใช้ `express.json()` และ `cors()` · ใช้ `express.Router()` ชื่อ `router`\n2. สร้าง `dbConn` จาก `.env` (`host, DB_user, DB_pass, DB_name`)\n3. middleware `authorize` ตรวจ `Authorization: Bearer <token>` ด้วย `jwt.verify` ไม่ผ่านตอบ **401**\n4. `GET /products` → SELECT ทั้งหมด (ไม่ต้อง login)\n5. `GET /product/:id` → SELECT ตาม id ถ้าไม่มี id ตอบ 400\n6. `POST /product` (ต้องผ่าน authorize) → `INSERT INTO product SET ?` จาก `req.body.product`\n7. `DELETE /product` (ต้องผ่าน authorize) → ลบตาม `req.body.product_id`\n8. listen port จาก `process.env.PORT`",
+  "starter": "// productservices.js\n\n",
+  "hints": [
+   "โครง: `const app = express(); const router = express.Router(); app.use(cors()); app.use(express.json()); app.use(\"/\", router);`",
+   "ทุก route ตอบรูป `{ error: false, data: ..., message: \"...\" }`",
+   "route ที่ต้อง login: `router.post(\"/product\", authorize, (req, res) => {...})`",
+   "SELECT ตาม id: `dbConn.query(\"SELECT * FROM product WHERE PRO_ID = ?\", id, ...)` แล้วส่ง `results[0]`"
+  ],
+  "checks": [
+   [
+    "dotenv.config()",
+    "dotenv\\.config\\s*\\("
+   ],
+   [
+    "express.Router()",
+    "express\\.Router\\s*\\("
+   ],
+   [
+    "app.use(cors())",
+    "app\\.use\\s*\\(\\s*cors\\s*\\("
+   ],
+   [
+    "express.json()",
+    "express\\.json\\s*\\("
+   ],
+   [
+    "mysql.createConnection",
+    "createConnection\\s*\\("
+   ],
+   [
+    "process.env.DB_user",
+    "process\\.env\\.DB_user"
+   ],
+   [
+    "jwt.verify + 401",
+    "jwt\\.verify[\\s\\S]*status\\s*\\(\\s*401"
+   ],
+   [
+    "GET /products",
+    "\\.get\\s*\\(\\s*['\"`]/products['\"`]"
+   ],
+   [
+    "GET /product/:id",
+    "['\"`]/product/:id['\"`]"
+   ],
+   [
+    "req.params.id",
+    "req\\.params\\.id"
+   ],
+   [
+    "POST ผ่าน authorize",
+    "\\.post\\s*\\(\\s*['\"`]/product['\"`]\\s*,\\s*authorize"
+   ],
+   [
+    "INSERT INTO product SET ?",
+    "INSERT\\s+INTO\\s+product\\s+SET\\s+\\?"
+   ],
+   [
+    "DELETE ผ่าน authorize",
+    "\\.delete\\s*\\(\\s*['\"`]/product['\"`]\\s*,\\s*authorize"
+   ],
+   [
+    "DELETE FROM product WHERE",
+    "DELETE\\s+FROM\\s+product\\s+WHERE"
+   ],
+   [
+    "listen process.env.PORT",
+    "listen\\s*\\(\\s*process\\.env\\.PORT"
+   ]
+  ],
+  "solution": "// productservices.js\nconst dotenv = require(\"dotenv\");\ndotenv.config();\nconst express = require(\"express\");\nconst mysql = require(\"mysql2\");\nconst cors = require(\"cors\");\nconst jwt = require(\"jsonwebtoken\");\n\nconst app = express();\nconst router = express.Router();\napp.use(cors());\napp.use(express.json());\napp.use(express.urlencoded({ extended: true }));\napp.use(\"/\", router);\n\nconst dbConn = mysql.createConnection({\n  host: process.env.host,\n  user: process.env.DB_user,\n  password: process.env.DB_pass,\n  database: process.env.DB_name,\n});\ndbConn.connect((err) => { if (err) throw err; console.log(\"Connected DB: \" + process.env.DB_name); });\n\n// 3) middleware ตรวจ JWT\nfunction authorize(req, res, next) {\n  try {\n    const token = req.headers.authorization.split(\" \")[1];\n    jwt.verify(token, process.env.SECRET);\n    next();\n  } catch (e) {\n    res.status(401).json({ error: true, message: \"Authentication failed!\" });\n  }\n}\n\n// 4) GET ทั้งหมด\nrouter.get(\"/products\", (req, res) => {\n  dbConn.query(\"SELECT * FROM product\", (error, results) => {\n    if (error) throw error;\n    return res.send({ error: false, data: results, message: \"Product list.\" });\n  });\n});\n\n// 5) GET ตาม id\nrouter.get(\"/product/:id\", (req, res) => {\n  let id = req.params.id;\n  if (!id) return res.status(400).send({ error: true, message: \"Please provide product id.\" });\n  dbConn.query(\"SELECT * FROM product WHERE PRO_ID = ?\", id, (error, results) => {\n    if (error) throw error;\n    return res.send({ error: false, data: results[0], message: \"Product retrieved\" });\n  });\n});\n\n// 6) POST (ต้อง login)\nrouter.post(\"/product\", authorize, (req, res) => {\n  let product = req.body.product;\n  if (!product) return res.status(400).send({ error: true, message: \"Please provide product information\" });\n  dbConn.query(\"INSERT INTO product SET ?\", product, (error, results) => {\n    if (error) throw error;\n    return res.send({ error: false, data: results.affectedRows, message: \"New product has been created successfully.\" });\n  });\n});\n\n// 7) DELETE (ต้อง login)\nrouter.delete(\"/product\", authorize, (req, res) => {\n  let product_id = req.body.product_id;\n  if (!product_id) return res.status(400).send({ error: true, message: \"Please provide product_id\" });\n  dbConn.query(\"DELETE FROM product WHERE PRO_ID = ?\", [product_id], (error, results) => {\n    if (error) throw error;\n    return res.send({ error: false, data: results.affectedRows, message: \"Product has been deleted successfully.\" });\n  });\n});\n\n// 8) listen\napp.listen(process.env.PORT, () => console.log(\"Server listening at Port \" + process.env.PORT));"
  }
 ]
