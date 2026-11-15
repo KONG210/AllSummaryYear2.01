@@ -2165,6 +2165,39 @@ function renderWbLab(arg){
   scrollTo(0, 0);
 }
 
+
+/* ---------- theory practice by topic ---------- */
+const TOPIC_SETS = {"web-13": {sub:"web", chap:"web-13", title:"L13 · Web Services with Node.js", list:[
+    {k:"web13t-rest", t:"1. หลักการ REST", s:"5 หลัก, stateless, representation, technologies"},
+    {k:"web13t-ws", t:"2. สร้าง WS ด้วย Node + MySQL", s:"packages, .env, CRUD ↔ method, ?, 400, params/body"},
+    {k:"web13t-test", t:"3. Postman + Student Form", s:"ทดสอบ API, fetch จาก HTML, data.data"},
+    {k:"web13t-cors", t:"4. CORS", s:"same-origin, 4 กรณี, cors(), corsOptions, header"},
+    {k:"web13t-auth", t:"5. Token-Based Authentication", s:"flow, เก็บ token, Bearer, 401, stateless"},
+    {k:"web13t-jwt", t:"6. JWT", s:"3 ส่วน, claims, sign/verify, RFC 7519"},
+    {k:"web13t-axios", t:"7. Axios + Debugger", s:"res.data, params, get/delete, launch.json"}]}};
+async function renderTopics(arg){
+  const [setId, tk] = (arg || "web-13").split(":");
+  const T = TOPIC_SETS[setId]; if (!T) return renderHome();
+  const s = SUBJECTS.find(x => x.id === T.sub);
+  setCrumbs([{t:s.code, href:"#" + s.id}, {t:T.title, href:"#" + T.chap}, {t:"ฝึกทฤษฎีรายหัวข้อ", href:"#tq:" + setId}].concat(tk ? [{t:(T.list.find(x => x.k === tk) || {}).t || ""}] : []));
+  app.innerHTML = `<div class="loading"><i></i><i></i><i></i></div>`;
+  const all = await loadQuiz(T.sub), best = store.get("dst-best", {});
+  if (tk && all[tk]){
+    const it = T.list.find(x => x.k === tk), i = T.list.indexOf(it), nx = T.list[i + 1];
+    app.innerHTML = `<div class="phead"><div><h1>${esc(it.t)}</h1><p>${esc(it.s)} · ${all[tk].length} ข้อ · กดตอบแล้วเฉลยทันที</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#tq:${setId}" style="text-decoration:none;color:inherit">← เลือกหัวข้ออื่น</a>${nx ? `<a class="btn pri" href="#tq:${setId}:${nx.k}" style="text-decoration:none">หัวข้อถัดไป →</a>` : ""}</div></div>
+      <div class="quiz" id="quiz" style="${cv(s)}"></div>`;
+    renderQuiz(all[tk].map((q, j) => ({...q, key: tk + ":" + j})), {id:tk}, s);
+    scrollTo(0, 0); return;
+  }
+  const total = T.list.reduce((n, x) => n + (all[x.k] || []).length, 0);
+  app.innerHTML = `<div class="phead"><div><h1>ฝึกทฤษฎีรายหัวข้อ</h1><p>${esc(T.title)} · เลือกทำทีละหัวข้อเพื่อเข้าใจทีละเรื่อง · รวม ${total} ข้อ</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#${T.chap}" style="text-decoration:none;color:inherit">อ่านบท</a><a class="btn" href="#${T.chap}-quick" style="text-decoration:none;color:inherit">สรุปย่อ</a></div></div>
+    <div class="chapters" style="${cv(s)}">${T.list.map((x, i) => { const n = (all[x.k] || []).length, b = best[x.k];
+      return `<a class="chap pop" style="--i:${i}" href="#tq:${setId}:${x.k}"><span class="num">${i + 1}</span><span class="t"><span class="tt">${esc(x.t.replace(/^\d+\.\s*/, ""))}</span><small>${esc(x.s)}</small><span class="chip c">${n} ข้อ${b != null ? ` · ดีสุด ${b}/${n}` : ""}</span></span>${b === n ? `<span class="done" aria-label="ทำได้เต็ม">✓</span>` : ""}</a>`; }).join("")}</div>`;
+  scrollTo(0, 0);
+}
+
 /* ---------- notes (สมุดโน้ต) ---------- */
 const NOTES = {mode:null, uid:null, db:null, map:{}, ready:null, unsub:null, loaded:false, err:null, view:null, timers:{}};
 function notesInit(){
@@ -2454,6 +2487,7 @@ function route(){
   if (h === "wrong") return renderWrong();
   if (h === "notes") return renderNotes();
   if (h === "dfderr") return renderDfdErr();
+  if (h.startsWith("tq:")) return renderTopics(h.slice(3));
   if (h === "wblab" || h.startsWith("wblab:")) return renderWbLab(h.startsWith("wblab:") ? h.slice(6) : null);
   if (h === "search") return renderSearch();
   if (h === "cards") return renderCards();

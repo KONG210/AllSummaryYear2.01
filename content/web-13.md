@@ -1,5 +1,7 @@
 # L13 · Web Services with Node.js
 
+> 🧠 **ฝึกทฤษฎีรายหัวข้อ:** [เลือกทำทีละหัวข้อ (7 หัวข้อ)](#tq:web-13) REST · สร้าง WS · Postman · CORS · Token auth · JWT · Axios
+
 > 🎯 **ก่อนสอบวันจันทร์:** [ข้อสอบจำลอง L13](#exam:web-13) · [แบบฝึกหัด](#web-13-quiz) · ฝึกเขียนโค้ด: [POST](#code-ws-post) · [PUT/DELETE](#code-ws-put-del) · [GET](#code-ws-get) · [CORS](#code-cors) · [JWT](#code-jwt) · [fetch + token](#code-fetch-post-token) · [Axios GET](#code-axios-get) · [Axios CRUD](#code-axios-crud) · [ข้อสอบเสมือนครบชุด](#code-ws-mock)
 
 ## ภาพรวมของบท

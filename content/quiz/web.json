@@ -1142,5 +1142,915 @@
    ],
    "code": "const path = require(\"path\");\nconsole.log(path.extname(\"/a/b/file.txt\"));"
   }
+ ],
+ "web13t-rest": [
+  {
+   "q": "ข้อใดไม่ใช่ Key REST principles 5 ข้อในสไลด์",
+   "c": [
+    "ให้ทุกสิ่งมี ID",
+    "ใช้ standard methods",
+    "สื่อสารแบบ stateful (server จำ client)",
+    "resource มีได้หลาย representation"
+   ],
+   "a": 2,
+   "why": [
+    "เป็นข้อ 1",
+    "เป็นข้อ 3",
+    "ถูกต้อง: REST สื่อสารแบบ stateless",
+    "เป็นข้อ 4"
+   ]
+  },
+  {
+   "q": "'ให้ทุกสิ่งมี ID' ใน REST หมายถึงอะไร",
+   "c": [
+    "ทุกตารางต้องมี primary key",
+    "ทุก resource ระบุได้ด้วย URI ของตัวเอง เช่น /student/4",
+    "ผู้ใช้ทุกคนต้องมีรหัสผ่าน",
+    "ทุก request ต้องมี token"
+   ],
+   "a": 1,
+   "why": [
+    "เป็นเรื่องฐานข้อมูล ไม่ใช่หลัก REST โดยตรง",
+    "ถูกต้อง",
+    "ไม่เกี่ยว",
+    "ไม่เกี่ยว (เป็นเรื่อง auth)"
+   ]
+  },
+  {
+   "q": "'resource มีได้หลาย representation' หมายถึงอะไร",
+   "c": [
+    "resource หนึ่งมีได้หลาย URI",
+    "ข้อมูลเดียวกันส่งออกได้หลายรูปแบบ เช่น JSON, XML, HTML",
+    "server หลายเครื่องเก็บข้อมูลเดียวกัน",
+    "ผู้ใช้หลายคนแก้ข้อมูลพร้อมกัน"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่ใช่ความหมายนี้",
+    "ถูกต้อง (มักเลือกด้วย header Accept)",
+    "ไม่ใช่",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "'สื่อสารแบบ stateless' หมายถึงอะไร",
+   "c": [
+    "server จำว่าใคร login อยู่",
+    "ทุก request ต้องมีข้อมูลครบในตัวเอง server ไม่จำสถานะของ client ระหว่าง request",
+    "ห้ามใช้ฐานข้อมูล",
+    "client ห้ามเก็บข้อมูล"
+   ],
+   "a": 1,
+   "why": [
+    "นั่นคือ stateful (เช่น session)",
+    "ถูกต้อง",
+    "ไม่เกี่ยว",
+    "client เก็บ token ได้"
+   ]
+  },
+  {
+   "q": "ข้อดีหลักของการเป็น stateless คืออะไร",
+   "c": [
+    "ส่งข้อมูลน้อยลง",
+    "Scalability: request ไปที่ server เครื่องไหนก็ทำงานได้ ไม่ต้องเก็บ state",
+    "ไม่ต้องใช้ HTTP",
+    "ไม่ต้อง login"
+   ],
+   "a": 1,
+   "why": [
+    "ตรงข้าม ต้องส่งข้อมูลครบทุกครั้ง",
+    "ถูกต้อง",
+    "ยังใช้ HTTP",
+    "ยังต้องยืนยันตัวตน (เช่น JWT)"
+   ]
+  },
+  {
+   "q": "ตัวอย่างใดเป็นแบบ stateless",
+   "c": [
+    "เก็บ req.session.user ไว้ที่ server",
+    "client แนบ Authorization: Bearer <token> มาทุก request",
+    "server จำ IP ของ client",
+    "เก็บตะกร้าสินค้าไว้ใน memory ของ server"
+   ],
+   "a": 1,
+   "why": [
+    "นั่นคือ stateful",
+    "ถูกต้อง (JWT)",
+    "เป็นการจำ client",
+    "เป็น state ฝั่ง server"
+   ]
+  },
+  {
+   "q": "ข้อใดเป็น REST Technologies ตามสไลด์",
+   "c": [
+    "HTTP, Node.js, XML/JSON, JavaScript ฝั่ง client",
+    "FTP, PHP, CSV",
+    "SMTP, Java, YAML",
+    "TCP, C, Binary"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง",
+    "ไม่ใช่",
+    "ไม่ใช่",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "'ใช้ standard methods' ใน Student WS หมายถึงอะไร",
+   "c": [
+    "ใช้ GET อย่างเดียว",
+    "ใช้ HTTP method มาตรฐานตามงาน: POST สร้าง, GET อ่าน, PUT แก้, DELETE ลบ",
+    "ใช้ function มาตรฐานของ JavaScript",
+    "ใช้ SQL มาตรฐาน"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่ครบ",
+    "ถูกต้อง",
+    "ไม่ใช่",
+    "ไม่ใช่ความหมายในหลัก REST"
+   ]
+  }
+ ],
+ "web13t-ws": [
+  {
+   "q": "package ที่ต้องติดตั้งเพื่อสร้าง Student WS ตามสไลด์คือชุดใด",
+   "c": [
+    "dotenv, express, mysql2, nodemon",
+    "react, vue, angular",
+    "axios, jest, mocha",
+    "php, apache, mysql"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง",
+    "เป็น frontend framework",
+    "ไม่ใช่ชุดในสไลด์",
+    "ไม่ใช่ Node"
+   ]
+  },
+  {
+   "q": "ไฟล์ .env ใน Student WS ใช้เก็บอะไร",
+   "c": [
+    "โค้ด route",
+    "ค่าตั้งค่าที่เป็นความลับ เช่น user/password/ชื่อฐานข้อมูล",
+    "หน้า HTML",
+    "ข้อมูลนักศึกษา"
+   ],
+   "a": 1,
+   "why": [
+    "route อยู่ใน studentservices.js",
+    "ถูกต้อง: DB_user, DB_pass, DB_name, host (และ SECRET ของ JWT)",
+    "ไม่ใช่",
+    "ข้อมูลอยู่ใน MySQL"
+   ]
+  },
+  {
+   "q": "ตาราง CRUD ↔ RESTful WS ข้อใดถูก",
+   "c": [
+    "Create = GET",
+    "Read = POST",
+    "Update = PUT",
+    "Delete = PATCH"
+   ],
+   "a": 2,
+   "why": [
+    "Create = POST",
+    "Read = GET",
+    "ถูกต้อง",
+    "Delete = DELETE"
+   ]
+  },
+  {
+   "q": "Read ตรงกับคำสั่ง SQL ใด",
+   "c": [
+    "INSERT",
+    "SELECT",
+    "UPDATE",
+    "DELETE"
+   ],
+   "a": 1,
+   "why": [
+    "Create",
+    "ถูกต้อง",
+    "Update",
+    "Delete"
+   ]
+  },
+  {
+   "q": "ทำไมใช้ ? ใน 'SELECT * FROM student WHERE STU_ID = ?'",
+   "c": [
+    "เป็น wildcard ค้นทุกค่า",
+    "เป็น placeholder ให้ mysql2 ใส่ค่าอย่างปลอดภัย (กัน SQL injection)",
+    "ทำให้ query เร็วขึ้น",
+    "หมายถึงไม่บังคับ"
+   ],
+   "a": 1,
+   "why": [
+    "wildcard คือ % ใน LIKE",
+    "ถูกต้อง",
+    "ไม่ใช่เหตุผลหลัก",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "ทุก response ของ studentservices.js อยู่ในรูปแบบใด",
+   "c": [
+    "HTML",
+    "JSON { error, data, message }",
+    "XML",
+    "ข้อความธรรมดา"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่ใช่",
+    "ถูกต้อง",
+    "ไม่ใช่ในวิชานี้",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "ถ้าไม่ส่งข้อมูล student มา service ตอบ status อะไร และหมายถึงอะไร",
+   "c": [
+    "200 สำเร็จ",
+    "400 Bad Request ข้อมูลไม่ครบ",
+    "401 ยืนยันตัวตนไม่ผ่าน",
+    "500 server ล่ม"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่สำเร็จ",
+    "ถูกต้อง",
+    "401 ใช้กับ token",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "GET /student/4 อ่านค่า 4 จากที่ไหน",
+   "c": [
+    "req.body.id",
+    "req.query.id",
+    "req.params.id",
+    "req.headers.id"
+   ],
+   "a": 2,
+   "why": [
+    "body ใช้กับ POST/PUT/DELETE",
+    "query ใช้กับ ?id=4",
+    "ถูกต้อง: :id ใน path",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "หลัง SELECT นักศึกษาคนเดียว ทำไมส่ง results[0]",
+   "c": [
+    "เพราะ results เป็น array ของแถว คนเดียวจึงเอาแถวแรก",
+    "เพราะ results เป็น string",
+    "เพราะ [0] คือจำนวนแถว",
+    "เพื่อเรียงข้อมูล"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง",
+    "เป็น array",
+    "ไม่ใช่",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "affectedRows ใช้บอกอะไร",
+   "c": [
+    "จำนวนแถวที่ SELECT ได้",
+    "จำนวนแถวที่ถูก INSERT/UPDATE/DELETE",
+    "id ล่าสุด",
+    "จำนวนคอลัมน์"
+   ],
+   "a": 1,
+   "why": [
+    "SELECT ใช้ results.length",
+    "ถูกต้อง",
+    "นั่นคือ insertId",
+    "ไม่ใช่"
+   ]
+  }
+ ],
+ "web13t-test": [
+  {
+   "q": "Postman คืออะไร",
+   "c": [
+    "ฐานข้อมูล",
+    "แพลตฟอร์มสำหรับพัฒนาและทดสอบ API ส่ง request แบบต่างๆ ได้",
+    "web server",
+    "package ของ Node"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่ใช่",
+    "ถูกต้อง",
+    "ไม่ใช่",
+    "เป็นโปรแกรมแยก"
+   ]
+  },
+  {
+   "q": "ทำไมต้องใช้ Postman ทดสอบ PUT/DELETE แทน address bar ของ browser",
+   "c": [
+    "browser ช้ากว่า",
+    "พิมพ์ URL ใน address bar ส่งได้แค่ GET",
+    "browser ไม่รองรับ JSON",
+    "Postman ฟรี"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่ใช่เหตุผล",
+    "ถูกต้อง",
+    "browser แสดง JSON ได้",
+    "ไม่ใช่เหตุผลหลัก"
+   ]
+  },
+  {
+   "q": "ทดสอบ POST /student ใน Postman ต้องใส่ข้อมูลที่ไหน",
+   "c": [
+    "ใน URL",
+    "Body แบบ raw JSON",
+    "Headers อย่างเดียว",
+    "Params"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่ใช่ข้อมูลของ POST",
+    "ถูกต้อง",
+    "ไม่พอ",
+    "params คือ query string"
+   ]
+  },
+  {
+   "q": "หน้า studentform.html โต้ตอบกับ studentservices.js ผ่านอะไร",
+   "c": [
+    "เชื่อม MySQL ตรง",
+    "JavaScript (callStudentService.js) ใช้ fetch เรียก WS",
+    "PHP",
+    "ส่งฟอร์มแบบ GET ธรรมดา"
+   ],
+   "a": 1,
+   "why": [
+    "หน้าเว็บต่อ DB ตรงไม่ได้",
+    "ถูกต้อง",
+    "ไม่ใช่",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "ใน callStudentWS ทำไมต้อง await response.json()",
+   "c": [
+    "เพราะ fetch คืน Response ต้องแปลง body เป็น object ก่อน และ json() คืน Promise",
+    "เพื่อให้เร็วขึ้น",
+    "เพื่อส่ง token",
+    "ไม่จำเป็น"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง",
+    "ไม่ใช่",
+    "ไม่เกี่ยว",
+    "จำเป็น"
+   ]
+  },
+  {
+   "q": "data.data.STU_ID หมายถึงอะไร",
+   "c": [
+    "พิมพ์ซ้ำโดยไม่ตั้งใจ",
+    "data ตัวแรกคือ JSON ทั้งก้อน · .data ตัวที่สองคือ field data ข้างในที่เก็บนักศึกษา",
+    "เป็น syntax error",
+    "อ่านจาก header"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่ใช่",
+    "ถูกต้อง",
+    "ไม่ error",
+    "ไม่ใช่"
+   ]
+  }
+ ],
+ "web13t-cors": [
+  {
+   "q": "Same-origin policy คืออะไร",
+   "c": [
+    "script เข้าถึงข้อมูลอีกหน้าได้เฉพาะเมื่อทั้งสองมี origin เดียวกัน",
+    "ทุกหน้าเรียกกันได้หมด",
+    "server ต้องอยู่เครื่องเดียวกับ DB",
+    "ต้องใช้ HTTPS"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง",
+    "ตรงข้าม",
+    "ไม่เกี่ยว",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "CORS คืออะไร",
+   "c": [
+    "กลไกบล็อกทุก request",
+    "กลไกที่อนุญาตให้ resource ถูกขอจาก domain อื่นนอก domain ต้นทางได้",
+    "การเข้ารหัสข้อมูล",
+    "ระบบ login"
+   ],
+   "a": 1,
+   "why": [
+    "ตรงข้าม",
+    "ถูกต้อง (Cross-Origin Resource Sharing)",
+    "ไม่ใช่",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "ข้อใดไม่ทำให้เป็น cross-origin",
+   "c": [
+    "domain ต่าง",
+    "subdomain ต่าง",
+    "port ต่าง",
+    "path ต่าง"
+   ],
+   "a": 3,
+   "why": [
+    "cross-origin",
+    "cross-origin",
+    "cross-origin",
+    "ถูกต้อง: path ไม่นับ"
+   ]
+  },
+  {
+   "q": "http://localhost:3100 เรียก http://localhost:3000 เป็นคนละ origin เพราะอะไร",
+   "c": [
+    "domain ต่าง",
+    "port ต่าง",
+    "protocol ต่าง",
+    "ไม่ใช่คนละ origin"
+   ],
+   "a": 1,
+   "why": [
+    "localhost เหมือนกัน",
+    "ถูกต้อง",
+    "http เหมือนกัน",
+    "เป็นคนละ origin"
+   ]
+  },
+  {
+   "q": "ต้องเปิด CORS ที่ฝั่งไหน",
+   "c": [
+    "หน้าเว็บที่เรียก",
+    "server ที่ให้บริการ (Web Service)",
+    "ฐานข้อมูล",
+    "browser ของผู้ใช้"
+   ],
+   "a": 1,
+   "why": [
+    "หน้าเว็บตั้งเองไม่ได้",
+    "ถูกต้อง",
+    "ไม่เกี่ยว",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "app.use(cors()) มีผลอย่างไร",
+   "c": [
+    "เปิด CORS ให้ทุก route และทุก origin",
+    "เปิดเฉพาะ GET",
+    "ปิด CORS",
+    "เปิดเฉพาะ route เดียว"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง",
+    "ไม่จำกัด method",
+    "ตรงข้าม",
+    "route เดียวใช้ app.get(path, cors(), ...)"
+   ]
+  },
+  {
+   "q": "corsOptions = { origin: ['http://localhost:3100','http://localhost:3200'] } เรียกแบบนี้ว่าอะไร",
+   "c": [
+    "blacklist",
+    "whitelist (อนุญาตหลาย origin)",
+    "proxy",
+    "token"
+   ],
+   "a": 1,
+   "why": [
+    "ตรงข้าม",
+    "ถูกต้อง",
+    "ไม่ใช่",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "ถ้าไม่ใช้ package cors จะอนุญาต origin เองได้อย่างไร",
+   "c": [
+    "res.cookie('origin', ...)",
+    "res.header('Access-Control-Allow-Origin', 'http://localhost:3200')",
+    "req.origin = '*'",
+    "ทำไม่ได้"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่ใช่",
+    "ถูกต้อง",
+    "ไม่ใช่",
+    "ทำได้"
+   ]
+  }
+ ],
+ "web13t-auth": [
+  {
+   "q": "Token-based authentication ช่วยแก้ปัญหาอะไร",
+   "c": [
+    "ทำให้หน้าเว็บสวย",
+    "จัดการสิทธิ์ผู้ใช้ให้ app และ service ปลอดภัยและมีประสิทธิภาพ",
+    "ลดขนาดฐานข้อมูล",
+    "แทน CORS"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่เกี่ยว",
+    "ถูกต้อง",
+    "ไม่เกี่ยว",
+    "คนละเรื่องกัน"
+   ]
+  },
+  {
+   "q": "ลำดับ flow ใดถูก",
+   "c": [
+    "ส่ง request พร้อม token → login → ได้ token",
+    "login → Authentication Service สร้าง token → client เก็บ token → แนบ token ทุก request → service ตรวจ → Success/Deny",
+    "service ตรวจ → login → เก็บ token",
+    "เก็บ token → login → ตรวจ"
+   ],
+   "a": 1,
+   "why": [
+    "ต้อง login ก่อน",
+    "ถูกต้อง",
+    "ลำดับผิด",
+    "ลำดับผิด"
+   ]
+  },
+  {
+   "q": "client เก็บ token ได้ที่ไหนตามสไลด์",
+   "c": [
+    "Local Storage / Session Storage / Cookies",
+    "ในฐานข้อมูลของ server",
+    "ใน .env",
+    "ใน URL ทุกครั้ง"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง",
+    "client ไม่ได้เก็บที่ server",
+    ".env อยู่ที่ server",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "ส่ง token ไปกับ request ผ่าน header ใด",
+   "c": [
+    "Content-Type: Bearer <token>",
+    "Authorization: Bearer <token>",
+    "Accept: <token>",
+    "Cookie: Bearer"
+   ],
+   "a": 1,
+   "why": [
+    "Content-Type บอกชนิดข้อมูล",
+    "ถูกต้อง",
+    "ไม่ใช่",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "ถ้า token ไม่ผ่าน service ควรตอบอะไร",
+   "c": [
+    "200 + ข้อมูล",
+    "401 Authentication failed",
+    "400 ข้อมูลไม่ครบ",
+    "301 redirect"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่ให้ข้อมูล",
+    "ถูกต้อง (Deny)",
+    "400 ใช้กับข้อมูลไม่ครบ",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "ทำไม token-based auth เข้ากับ REST",
+   "c": [
+    "เพราะ server ต้องจำ session",
+    "เพราะเป็น stateless: token แนบมาทุก request server แค่ตรวจ ไม่ต้องจำ",
+    "เพราะไม่ต้องใช้ HTTPS",
+    "เพราะเร็วกว่า SQL"
+   ],
+   "a": 1,
+   "why": [
+    "ตรงข้าม",
+    "ถูกต้อง",
+    "ไม่ใช่",
+    "ไม่เกี่ยว"
+   ]
+  }
+ ],
+ "web13t-jwt": [
+  {
+   "q": "JWT ย่อมาจากอะไร และเป็นมาตรฐานใด",
+   "c": [
+    "Java Web Token · RFC 2616",
+    "JSON Web Token · RFC 7519",
+    "JavaScript Web Tool · ISO",
+    "JSON Wire Transfer · RFC 791"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่ใช่",
+    "ถูกต้อง",
+    "ไม่ใช่",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "JWT ใช้ทำอะไรตามสไลด์",
+   "c": [
+    "Authorization และ Information Exchange",
+    "เก็บรูปภาพ",
+    "เชื่อมฐานข้อมูล",
+    "แทน HTTP"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง",
+    "ไม่ใช่",
+    "ไม่ใช่",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "โครงสร้าง JWT คือข้อใด",
+   "c": [
+    "Header.Payload.Signature",
+    "Payload.Header.Signature",
+    "Key.Value",
+    "Header.Signature.Payload"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง (xxxxx.yyyyy.zzzzz)",
+    "ลำดับผิด",
+    "ไม่ใช่",
+    "ลำดับผิด"
+   ]
+  },
+  {
+   "q": "Header ของ JWT เก็บอะไร",
+   "c": [
+    "ข้อมูลผู้ใช้",
+    "ชนิด token (JWT) และอัลกอริทึม sign เช่น HS256",
+    "secret key",
+    "วันหมดอายุ"
+   ],
+   "a": 1,
+   "why": [
+    "อยู่ใน payload",
+    "ถูกต้อง",
+    "secret ไม่อยู่ใน token",
+    "exp อยู่ใน payload"
+   ]
+  },
+  {
+   "q": "claim 'iat' หมายถึงอะไร",
+   "c": [
+    "ผู้ออก token",
+    "เวลาที่ออก token (issued at)",
+    "เวลาหมดอายุ",
+    "ผู้รับ token"
+   ],
+   "a": 1,
+   "why": [
+    "นั่นคือ iss",
+    "ถูกต้อง",
+    "นั่นคือ exp",
+    "นั่นคือ aud"
+   ]
+  },
+  {
+   "q": "claim 3 ประเภทใน payload คือข้อใด",
+   "c": [
+    "Registered · Public · Private",
+    "Header · Body · Footer",
+    "Read · Write · Execute",
+    "User · Group · Others"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง",
+    "ไม่ใช่",
+    "ไม่ใช่",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "Public claim ควรลงทะเบียนที่ไหนเพื่อไม่ให้ชื่อชนกัน",
+   "c": [
+    "IANA JSON Web Token Registry",
+    "GitHub",
+    "npm",
+    "W3C"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง",
+    "ไม่ใช่",
+    "ไม่ใช่",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "Signature ของ JWT สร้างจากอะไร",
+   "c": [
+    "encoded header + encoded payload + secret ตามอัลกอริทึมใน header",
+    "รหัสผ่านผู้ใช้",
+    "IP ของ client",
+    "เวลาปัจจุบันอย่างเดียว"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง",
+    "ไม่ใช่",
+    "ไม่ใช่",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "jwt.sign กับ jwt.verify ต่างกันอย่างไร",
+   "c": [
+    "sign ตรวจ · verify สร้าง",
+    "sign สร้าง token (ตอน login) · verify ตรวจ token (ใน middleware)",
+    "เหมือนกัน",
+    "verify ใช้ฝั่ง client เท่านั้น"
+   ],
+   "a": 1,
+   "why": [
+    "สลับกัน",
+    "ถูกต้อง",
+    "ต่างกัน",
+    "ใช้ฝั่ง server"
+   ]
+  },
+  {
+   "q": "option expiresIn: '1h' และ algorithm ค่าเริ่มต้นของ jwt.sign คืออะไร",
+   "c": [
+    "หมดอายุใน 1 ชั่วโมง · HS256",
+    "หมดอายุใน 1 วัน · RS256",
+    "ไม่มีวันหมดอายุ · HS384",
+    "หมดอายุใน 1 นาที · none"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง",
+    "ไม่ใช่",
+    "ไม่ใช่",
+    "ไม่ใช่"
+   ]
+  }
+ ],
+ "web13t-axios": [
+  {
+   "q": "Axios คืออะไร",
+   "c": [
+    "ฐานข้อมูล",
+    "library ส่ง HTTP request ใช้ได้ทั้ง browser และ Node.js",
+    "web server",
+    "template engine"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่ใช่",
+    "ถูกต้อง",
+    "ไม่ใช่",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "ข้อใดไม่ใช่ข้อดีของ Axios ตามสไลด์",
+   "c": [
+    "แปลง JSON อัตโนมัติ",
+    "ยกเลิก request ได้",
+    "ตั้ง response timeout ได้",
+    "สร้างฐานข้อมูลอัตโนมัติ"
+   ],
+   "a": 3,
+   "why": [
+    "เป็นข้อดี",
+    "เป็นข้อดี",
+    "เป็นข้อดี",
+    "ถูกต้อง: ไม่มีความสามารถนี้"
+   ]
+  },
+  {
+   "q": "ผลลัพธ์จาก Axios อยู่ใน property ใด",
+   "c": [
+    "res.body",
+    "res.data",
+    "res.json()",
+    "res.result"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่ใช่",
+    "ถูกต้อง",
+    "นั่นคือของ fetch",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "ส่ง query parameters ด้วย Axios ทำอย่างไร",
+   "c": [
+    "ต่อ string เองเท่านั้น",
+    "ใส่ใน config { params: {...} }",
+    "ใส่ใน headers",
+    "ทำไม่ได้"
+   ],
+   "a": 1,
+   "why": [
+    "ทำได้แต่ไม่จำเป็น",
+    "ถูกต้อง",
+    "ไม่ใช่",
+    "ทำได้"
+   ]
+  },
+  {
+   "q": "method ใดของ Axios ไม่มี parameter data",
+   "c": [
+    "post",
+    "put",
+    "get และ delete",
+    "patch"
+   ],
+   "a": 2,
+   "why": [
+    "มี data",
+    "มี data",
+    "ถูกต้อง: (url[, config])",
+    "มี data"
+   ]
+  },
+  {
+   "q": "ข้อใดไม่ใช่ package ที่ใช้เรียก REST WS จาก Node ได้ตามสไลด์",
+   "c": [
+    "Axios",
+    "Node-fetch",
+    "SuperAgent",
+    "Bootstrap"
+   ],
+   "a": 3,
+   "why": [
+    "ใช้ได้",
+    "ใช้ได้",
+    "ใช้ได้",
+    "ถูกต้อง: เป็น CSS framework"
+   ]
+  },
+  {
+   "q": "debug Node.js ใน VSCode ต้องสร้างไฟล์ใด และแก้ค่าใด",
+   "c": [
+    "launch.json · program",
+    "package.json · main",
+    ".env · DEBUG",
+    "settings.json · node"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง",
+    "ไม่ใช่",
+    "ไม่ใช่",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "หลังตั้ง launch.json แล้ว จะหยุดดูค่าตัวแปรบรรทัดที่สนใจได้อย่างไร",
+   "c": [
+    "ใส่ breakpoint แล้วเริ่ม debug",
+    "ใส่ console.log เท่านั้น",
+    "รีสตาร์ตเครื่อง",
+    "ใช้ Postman"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง",
+    "ทำได้แต่ไม่ใช่ debugger",
+    "ไม่ใช่",
+    "ไม่ใช่"
+   ]
+  }
  ]
 }
