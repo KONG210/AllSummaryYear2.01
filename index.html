@@ -703,6 +703,7 @@ const SUBJECTS = [
     {id:"web-11", num:"L11", title:"Node.js Part III", sub:".env, Cookies, Session, MySQL", st:"ready"},
     {id:"web-12", num:"L12", title:"Web Services", sub:"HTTP, XML/JSON, Storage, REST, fetch", st:"ready"},
     {id:"web-13", num:"L13", title:"Web Services with Node.js", sub:"CRUD service, CORS, JWT, Axios", st:"ready"},
+    {id:"web-ex", num:"แนวสอบ", title:"แนวข้อสอบอาจารย์ (L9–L13)", sub:"ต่างกันไง · Output · Error ตรงไหน · นี่คืออะไร · เติมโค้ด", st:"ready"},
     {id:"web-14", num:"L14", title:"Trends in Web Application Framework", sub:"ยังไม่มีสไลด์", st:"missing"}]},
   {id:"wlab", code:"ITDS242", short:"WL", name:"Web Technologies Lab", c:["--grape","--sky"], kind:"Lab เขียนโค้ด", chapters:[
     {id:"wlab-11", num:"Lab 11", title:"Express + MySQL ค้นหาอาจารย์", sub:"form POST, mysql2, found/notfound", st:"ready"},
@@ -1212,6 +1213,7 @@ async function examPool(ids){
   return pool;
 }
 const EXAM_TOPICS = [
+  {k:"web-ex", t:"Web แนวข้อสอบอาจารย์ (L9–L13)", sub:"web", ch:["web-ex"]},
   {k:"web-13", t:"Web L13 · Web Services with Node.js", sub:"web", ch:["web-13","web-12"]},
   {k:"os", t:"OS System (Lecture 1–5)", sub:"arch", ch:["os-1","os-2","os-3","os-4","os-5"]},
   {k:"q2", t:"Quiz 2 SE Lab (4 เรื่อง)", sub:"sel", ch:["sel-q2a","sel-q2b","sel-q2c","sel-q2d"]},
