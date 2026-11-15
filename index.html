@@ -257,6 +257,13 @@ a.step.next:hover .arr{transform:translateX(5px)}
 .fb p{margin:4px 0}
 .fb .h{font-weight:700}
 .fb.ok .h{color:var(--good)} .fb.no .h{color:var(--coral)}
+.whyAll{margin-top:8px}.whyAll .wh{font-size:13px;color:var(--muted);margin:0 0 6px;font-weight:600}
+.whyAll ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.whyAll li{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--surface) 70%,transparent);border:1px solid var(--line);font-size:14.5px;line-height:1.55}
+.whyAll li .mk{flex:none;width:20px;font-weight:700;color:var(--muted)}
+.whyAll li.r{border-color:color-mix(in srgb,var(--good) 45%,transparent)}.whyAll li.r .mk{color:var(--good)}
+.whyAll li.w{border-color:color-mix(in srgb,var(--coral) 45%,transparent)}.whyAll li.w .mk{color:var(--coral)}
+.whyAll li span{color:var(--muted)}.whyAll li em{color:var(--coral);font-style:normal;font-size:13px}
 .fb .ans{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
 .result{text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow);animation:popIn .5s var(--pop) both}
 .result .big{font-family:var(--display);font-size:44px;line-height:1.1;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -1009,6 +1016,10 @@ function dfdSvg(src){
 }
 const codeBlock = c => dfdSvg(c) || `<pre>${esc(c)}</pre>`;
 
+function whyAll(q, chosen){
+  const K = ["ก","ข","ค","ง","จ"];
+  return `<div class="whyAll"><p class="wh">เหตุผลทุกตัวเลือก</p><ul>${q.c.map((o, j) => `<li class="${j === q.a ? "r" : j === chosen ? "w" : ""}"><span class="mk">${j === q.a ? "✓" : "✗"}</span><div><b>${K[j]}. ${esc(o)}</b>${j === chosen && j !== q.a ? ` <em>(ที่คุณเลือก)</em>` : ""}<br><span>${esc(q.why[j] || "")}</span></div></li>`).join("")}</ul></div>`;
+}
 function renderQuiz(qs, c, s, opts = {}){
   const box = document.getElementById("quiz");
   if (!qs.length){ box.innerHTML = opts.empty || `<div class="empty"><div class="ico">📝</div><p>บทนี้ยังไม่มีแบบฝึกหัด</p></div>`; return; }
@@ -1026,10 +1037,9 @@ function renderQuiz(qs, c, s, opts = {}){
       card.querySelectorAll(".opt").forEach((b, n) => { b.disabled = true; if (n === q.a) b.classList.add("right"); else if (n === j) b.classList.add("wrong"); else b.classList.add("dim"); });
       const fb = document.createElement("div");
       fb.className = "fb " + (ok ? "ok" : "no");
-      fb.innerHTML = ok
-        ? `<p class="h">✓ ถูกต้อง!${opts.nobest ? " เอาออกจากสมุดข้อที่ผิดแล้ว" : ""}</p><p>${esc(q.why[q.a])}</p>`
-        : `<p class="h">✗ ยังไม่ถูก คุณเลือกข้อ ${K[j]}</p><p><b>ทำไมข้อ ${K[j]} ผิด:</b> ${esc(q.why[j])}</p>
-           <div class="ans"><p><b>เฉลย: ข้อ ${K[q.a]}. ${esc(q.c[q.a])}</b></p><p>${esc(q.why[q.a])}</p></div>`;
+      fb.innerHTML = (ok
+        ? `<p class="h">✓ ถูกต้อง!${opts.nobest ? " เอาออกจากสมุดข้อที่ผิดแล้ว" : ""}</p>`
+        : `<p class="h">✗ ยังไม่ถูก คุณเลือกข้อ ${K[j]} · เฉลยคือข้อ ${K[q.a]}</p>`) + whyAll(q, j);
       card.appendChild(fb);
       setWrong(q.key, !ok); markDay();
       done++; if (ok) score++;
@@ -1279,9 +1289,8 @@ function startExam(qs, mins, subIds, topicName){
     const q = qs[i], a = ans[i], ok = a === q.a, card = app.querySelector(`.qcard[data-i="${i}"]`);
     card.querySelectorAll(".opt").forEach((x, j) => { x.disabled = true; x.classList.remove("sel"); if (j === q.a) x.classList.add("right"); else if (j === a) x.classList.add("wrong"); else x.classList.add("dim"); });
     const fb = document.createElement("div"); fb.className = "fb " + (ok ? "ok" : "no");
-    fb.innerHTML = ok ? `<p class="h">✓ ถูก</p><p>${esc(q.why[q.a])}</p>`
-      : (a === null ? `<p class="h">— ไม่ได้ตอบ</p>` : `<p class="h">✗ คุณเลือกข้อ ${K[a]}</p><p><b>ทำไมข้อ ${K[a]} ผิด:</b> ${esc(q.why[a])}</p>`) +
-        `<div class="ans"><p><b>เฉลย: ข้อ ${K[q.a]}. ${esc(q.c[q.a])}</b></p><p>${esc(q.why[q.a])}</p></div>`;
+    fb.innerHTML = (ok ? `<p class="h">✓ ถูก</p>`
+      : a === null ? `<p class="h">— ไม่ได้ตอบ · เฉลยคือข้อ ${K[q.a]}</p>` : `<p class="h">✗ คุณเลือกข้อ ${K[a]} · เฉลยคือข้อ ${K[q.a]}</p>`) + whyAll(q, a);
     card.appendChild(fb);
   }
   const ed = document.getElementById("ed"), em = document.getElementById("em"), clk = document.getElementById("eclk"), warn = document.getElementById("ewarn"), sub = document.getElementById("esub");
