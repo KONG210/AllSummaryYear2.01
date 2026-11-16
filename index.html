@@ -876,7 +876,7 @@ async function renderChapter(hit, mode){
   app.innerHTML = `<div class="loading"><i></i><i></i><i></i></div>`;
   let md, quiz = null;
   try{
-    if (mode === "quiz"){ const all = JSON.parse(await load(`content/quiz/${s.id}.json`)); quiz = (all[c.id] || []).map((q, i) => ({...q, key: c.id + ":" + i})); md = ""; }
+    if (mode === "quiz"){ const all = await loadQuiz(s.id); quiz = (all[c.id] || []).map((q, i) => ({...q, key: c.id + ":" + i})); md = ""; }
     else md = await load(`content/${c.id}${mode === "quick" ? "-quick" : ""}.md`);
   }
   catch(e){ app.innerHTML = `<div class="empty"><div class="ico">😵</div><p>โหลดเนื้อหาไม่สำเร็จ ลองรีเฟรชหน้านี้อีกครั้ง</p></div>`; return; }
@@ -1071,7 +1071,12 @@ function streak(){
   return n;
 }
 const quizCache = {};
-async function loadQuiz(sid){ if (!quizCache[sid]) quizCache[sid] = JSON.parse(await load(`content/quiz/${sid}.json`)); return quizCache[sid]; }
+// สลับตำแหน่งตัวเลือกทุกครั้งที่โหลด เพื่อไม่ให้คำตอบไปกองอยู่ข้อ ข. (ตัวเลือกแบบ "ไม่มีข้อใด/ทุกข้อ" อยู่ท้ายเสมอ)
+function mixQ(q){ if (!Array.isArray(q.c) || q.c.length < 2) return q;
+  const idx = q.c.map((_, j) => j), tail = idx.filter(j => /ไม่มีข้อใด|ทุกข้อ|ทั้งหมดที่กล่าว|ถูกทั้ง/.test(q.c[j]));
+  const order = [...shuffle(idx.filter(j => !tail.includes(j))), ...tail];
+  return {...q, c: order.map(j => q.c[j]), why: Array.isArray(q.why) ? order.map(j => q.why[j]) : q.why, a: order.indexOf(q.a)}; }
+async function loadQuiz(sid){ if (!quizCache[sid]){ const raw = JSON.parse(await load(`content/quiz/${sid}.json`)); quizCache[sid] = Object.fromEntries(Object.entries(raw).map(([k, qs]) => [k, Array.isArray(qs) ? qs.map(mixQ) : qs])); } return quizCache[sid]; }
 
 /* ---------- today plan ---------- */
 const PLAN = {

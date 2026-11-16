@@ -133,17 +133,17 @@
   {
    "q": "router 2d ไปหา X ได้ทาง gateway 2a (intra cost 201) หรือ 2c (263) แต่ทาง 2a มี AS hop มากกว่า ถ้าใช้ hot potato routing จะเลือกอะไร",
    "c": [
-    "2c เพราะ AS hop น้อยกว่า",
+    "2c เพราะผ่านจำนวน AS hop น้อยกว่า",
     "2a เพราะ intra-domain cost ต่ำกว่า",
-    "สุ่มเลือก",
-    "ส่งทั้งสองทาง"
+    "สุ่มเลือกระหว่าง 2a กับ 2c แบบเท่าๆ กัน",
+    "ส่งออกทั้งสองทางเพื่อกระจายโหลด"
    ],
    "a": 1,
    "why": [
-    "hot potato ไม่สน inter-domain cost/AS hop",
+    "AS hop เป็นเกณฑ์ของ AS-PATH ใน BGP ปกติ แต่ hot potato ไม่สน inter-domain cost เลย ดูแค่ intra-domain cost ไปหา gateway",
     "ถูกต้อง: hot potato เลือก gateway ที่ intra-domain cost ต่ำสุด รีบส่งออกจาก AS ตัวเอง",
-    "ไม่ได้สุ่ม",
-    "BGP เลือกเส้นทางเดียว"
+    "routing ไม่ได้สุ่ม hot potato มีเกณฑ์ชัดเจนคือเลือก gateway ที่ intra-domain cost ต่ำสุด",
+    "BGP เลือกเส้นทางที่ดีที่สุดเพียงเส้นเดียวต่อ prefix ไม่ได้ส่งซ้ำสองทาง"
    ]
   },
   {
@@ -247,10 +247,10 @@
   {
    "q": "ข้อใดอธิบายความต่างของ flow control กับ congestion control ถูกต้อง",
    "c": [
-    "flow control ป้องกันเครือข่ายแออัด",
+    "flow control ป้องกันไม่ให้เครือข่ายทั้งเส้นทางเกิดความแออัด",
     "flow control ป้องกันผู้ส่งส่งเร็วเกินกว่าที่ผู้รับคนเดียวรับไหว (rwnd)",
-    "congestion control ใช้ field rwnd",
-    "ทั้งสองอย่างเหมือนกัน"
+    "congestion control ใช้ field rwnd ที่ผู้รับส่งกลับมาใน header",
+    "ทั้งสองอย่างคือกลไกเดียวกัน แค่เรียกต่างชื่อกัน"
    ],
    "a": 1,
    "why": [
@@ -263,17 +263,17 @@
   {
    "q": "ทำไม 2-way handshake จึงไม่พอสำหรับ TCP",
    "c": [
-    "เพราะช้าเกินไป",
-    "เพราะอาจเกิด half-open connection และรับข้อมูลซ้ำจาก message เก่าที่ถูก retransmit",
-    "เพราะไม่มี checksum",
-    "เพราะ UDP ใช้ 2-way อยู่แล้ว"
+    "เพราะการส่งแค่ 2 ข้อความทำให้เปิด connection ช้าเกินไป",
+    "เพราะ message เก่าที่ delay อาจทำให้เกิด half-open connection",
+    "เพราะ 2-way handshake ไม่มี checksum ตรวจ error ของ segment",
+    "เพราะ 2-way ถูกจองไว้ให้ UDP ใช้ ซึ่ง TCP ใช้ซ้ำไม่ได้"
    ],
    "a": 1,
    "why": [
-    "ปัญหาไม่ใช่ความเร็ว",
+    "3-way ใช้ข้อความมากกว่า 2-way ด้วยซ้ำ เหตุผลที่เพิ่มขั้นตอนจึงไม่ใช่เรื่องความเร็ว แต่เป็นความถูกต้องของ connection",
     "ถูกต้อง: เครือข่ายมี delay/retransmit/สลับลำดับ req_conn เก่ามาถึงทีหลังทำให้ server เปิด connection โดยไม่มี client หรือรับ data ซ้ำ",
-    "checksum ไม่เกี่ยวกับ handshake",
-    "UDP ไม่มี handshake"
+    "ทุก TCP segment มี checksum อยู่แล้วไม่ว่า handshake แบบไหน ปัญหาของ 2-way คือ message เก่าที่ delay มาถึงทีหลัง",
+    "UDP เป็น connectionless ไม่มี handshake เลยสักแบบ"
    ]
   }
  ],
@@ -313,10 +313,10 @@
   {
    "q": "packet ของ flow ใหม่เข้ามาที่ switch แล้วไม่ match กฎใดเลย นอกจากกฎ * → send to controller ลำดับต่อไปคืออะไร",
    "c": [
-    "switch ส่ง port status ให้ controller",
-    "switch ส่ง packet-in ให้ controller แล้ว controller ติดตั้ง flow entry ด้วย modify-state",
-    "switch flood packet ออกทุก port ทันทีเสมอ",
-    "switch ทิ้ง packet แล้วจบ"
+    "switch ส่ง port status ให้ controller แล้วรอคำสั่งต่อไป",
+    "ส่ง packet-in ให้ controller แล้วรอติดตั้ง flow entry",
+    "switch flood packet ออกทุก port ทันทีโดยไม่ถาม controller",
+    "switch ทิ้ง packet นั้นไปเลย แล้วจบการทำงานของ flow นี้"
    ],
    "a": 1,
    "why": [
@@ -329,10 +329,10 @@
   {
    "q": "เหตุผลที่ IPv6 ตัด header checksum ออกคือข้อใด",
    "c": [
-    "เพราะ IPv6 ไม่มี error เกิดขึ้นเลย",
-    "เพื่อให้ router ไม่ต้องคำนวณ checksum ใหม่ทุก hop และ layer อื่นตรวจ error อยู่แล้ว",
-    "เพราะ checksum ย้ายไปอยู่ใน flow label",
-    "เพื่อให้ header ยาวขึ้น"
+    "เพราะ IPv6 รับประกันว่าไม่มี bit error เกิดขึ้นระหว่างทางเลย",
+    "ให้ router ไม่ต้องคำนวณใหม่ทุก hop เพราะ layer อื่นตรวจแล้ว",
+    "เพราะ checksum ถูกย้ายไปเก็บไว้ใน field flow label แทนแล้ว",
+    "เพื่อให้มีที่ว่างใน header ไปใส่ field อื่นที่ยาวขึ้นแทน"
    ],
    "a": 1,
    "why": [
@@ -345,10 +345,10 @@
   {
    "q": "ใน IPv6 ถ้า packet ใหญ่เกิน MTU ของ link ถัดไป router จะทำอย่างไร",
    "c": [
-    "แบ่ง fragment เหมือน IPv4",
+    "แบ่ง fragment เองที่ router แบบเดียวกับที่ IPv4 ทำ",
     "ทิ้ง packet แล้วส่ง ICMPv6 Packet Too Big กลับไปให้ต้นทาง",
-    "บีบอัด packet ให้เล็กลง",
-    "ส่งไปทาง tunnel IPv4 แทน"
+    "บีบอัดข้อมูลใน packet ให้เล็กลงพอดีกับ MTU แล้วส่งต่อ",
+    "ห่อ packet ส่งผ่าน tunnel IPv4 ที่รองรับ MTU ได้ใหญ่กว่า"
    ],
    "a": 1,
    "why": [
@@ -393,10 +393,10 @@
   {
    "q": "บริษัทต่อ Internet ผ่าน ISP 2 เจ้า และไม่ต้องการให้ traffic ระหว่าง ISP ทั้งสองวิ่งผ่านบริษัท ควรออกแบบอย่างไร",
    "c": [
-    "ใช้ OSPF area 0 ครอบทั้ง 2 ISP",
+    "ใช้ OSPF area 0 ครอบทั้งบริษัทและ ISP ทั้งสองเจ้า",
     "ใช้นโยบาย BGP ไม่ประกาศเส้นทางที่ได้จาก ISP หนึ่งต่อให้อีก ISP",
-    "เพิ่ม link cost ใน OSPF",
-    "ใช้ RIP แทน BGP"
+    "เพิ่ม link cost ใน OSPF ของเส้นที่ต่อไปหา ISP ให้สูงขึ้น",
+    "เปลี่ยนจาก BGP มาใช้ RIP กับ ISP ทั้งสองเจ้าแทน"
    ],
    "a": 1,
    "why": [
@@ -419,16 +419,16 @@
     "5 คือค่าเดิมผ่าน link ตรง u–w ซึ่งแพงกว่า",
     "ถูก: min(5, 1+3) = 4 ผ่าน x",
     "3 ได้ในขั้นถัดไปตอนเพิ่ม y (2+1)",
-    "8 ไม่ได้มาจากการคำนวณที่ถูกต้อง"
+    "8 เกิดจากบวกผิด (5+3) คือเอาค่าเดิมของ w ไปบวก c(x,w) ที่ถูกต้องต้องใช้ D(x)+c(x,w) = 1+3 แล้วเทียบกับ 5"
    ]
   },
   {
    "q": "ข้อใดเป็นเหตุผลที่ควรใช้ link-state (OSPF) ภายใน AS มากกว่า distance vector (RIP)",
    "c": [
-    "link-state ใช้ทรัพยากรน้อยกว่าเสมอ",
+    "link-state ใช้ CPU และหน่วยความจำน้อยกว่า distance vector เสมอ",
     "link-state รู้ topology ทั้งหมดและ converge เร็ว ไม่เกิด count-to-infinity",
-    "link-state ส่งข้อมูลเฉพาะเพื่อนบ้าน",
-    "link-state ใช้ Bellman-Ford"
+    "link-state ส่งข้อมูลเส้นทางให้เฉพาะ router เพื่อนบ้านติดกัน",
+    "link-state คำนวณเส้นทางด้วย Bellman-Ford แบบกระจายทีละ hop"
    ],
    "a": 1,
    "why": [
@@ -589,17 +589,17 @@
   {
    "q": "ข้อใดถูกต้องเกี่ยวกับ 5G NSA (Non-Standalone)",
    "c": [
-    "ใช้ 5G core ใหม่ แยกจาก 4G ทั้งหมด",
+    "ใช้ 5G core ใหม่ทั้งหมด แยกขาดจากโครงข่าย 4G",
     "5G RAN ทำงานร่วมกับ 4G และใช้ EPC core ร่วม",
-    "ไม่ต้องใช้สถานีฐาน LTE เลย",
-    "ใช้เฉพาะดาวเทียม"
+    "ไม่ต้องพึ่งสถานีฐาน LTE เลย ทำงานได้ด้วย 5G ล้วน",
+    "ใช้ได้เฉพาะการเชื่อมต่อผ่านดาวเทียมวงโคจรต่ำ"
    ],
    "a": 1,
    "why": [
     "นั่นคือ 5G SA (Standalone)",
     "ถูก: NSA = new 5G RAN interworking with 4G + common EPC core",
     "NSA ยังพึ่ง LTE ทั้ง control plane",
-    "ไม่เกี่ยวกับดาวเทียม"
+    "NSA เป็นเรื่องการ deploy 5G บนพื้นดินร่วมกับ 4G ส่วนดาวเทียมเป็นหัวข้อ NTN คนละเรื่องกัน"
    ]
   },
   {
@@ -669,10 +669,10 @@
   {
    "q": "NTN แบบ Regenerative payload ต่างจาก Non-regenerative อย่างไร",
    "c": [
-    "ดาวเทียมแค่สะท้อนสัญญาณ (bent-pipe)",
+    "ดาวเทียมทำหน้าที่แค่สะท้อนสัญญาณกลับลงมา (bent-pipe)",
     "มี 5G RAN (on-board processor) อยู่บนดาวเทียม",
-    "ไม่ต้องมี 5G core",
-    "ใช้ได้แค่กับ HAPS"
+    "ไม่ต้องมี 5G core ภาคพื้นดินอีกต่อไปเพราะอยู่บนดาวเทียมหมด",
+    "ใช้ได้เฉพาะกับ HAPS ส่วนดาวเทียมใช้แบบนี้ไม่ได้"
    ],
    "a": 1,
    "why": [
@@ -733,17 +733,17 @@
   {
    "q": "ทำไม VPN แบบ IPsec/IKE จึงเสี่ยงจาก quantum computer",
    "c": [
-    "เพราะใช้ AES-256",
-    "เพราะใช้ DH/RSA/EC ที่อาศัยความยากของ discrete log/แยกตัวประกอบ ซึ่ง Shor's algorithm แก้ได้",
-    "เพราะไม่มีการเข้ารหัส",
-    "เพราะใช้ QKD"
+    "เพราะใช้ AES-256 ซึ่งถูกเจาะได้ทันทีด้วย quantum computer",
+    "เพราะใช้ DH/RSA/EC ซึ่ง Shor's algorithm แก้ได้",
+    "เพราะ IPsec ส่งข้อมูลแบบไม่เข้ารหัสอยู่แล้วตั้งแต่แรก",
+    "เพราะ IKE ใช้ QKD แลกกุญแจ ซึ่ง quantum computer ดักได้"
    ],
    "a": 1,
    "why": [
-    "สไลด์ไม่ได้ระบุ AES เป็นจุดเสี่ยงของตัวอย่างนี้",
+    "AES เป็น symmetric cipher ที่ quantum (Grover) แค่ลดความแข็งแรงลงครึ่ง AES-256 จึงยังถือว่าปลอดภัย จุดเสี่ยงคือการแลกกุญแจแบบ public-key",
     "ถูก: Shor's algorithm ทำให้การแยกตัวประกอบ/discrete log เป็นไปได้",
-    "IPsec มีการเข้ารหัส",
-    "QKD ไม่ได้เป็นส่วนของ IKE"
+    "IPsec เข้ารหัสข้อมูลจริง ปัญหาคือขั้นแลกกุญแจ (IKE) ใช้ DH/RSA/EC ที่ Shor's algorithm แก้ได้",
+    "QKD เป็นทางแก้ที่ใช้หลักฟิสิกส์ ไม่ได้เป็นส่วนหนึ่งของ IKE และการดักจะถูกตรวจพบ"
    ]
   },
   {

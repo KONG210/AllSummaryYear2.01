@@ -19,14 +19,14 @@
   {
    "q": "SPMD หมายถึงอะไร",
    "c": [
-    "หลายโปรแกรมบนข้อมูลเดียว",
-    "โปรแกรมขนานเดียวรันบนเครื่อง MIMD พร้อม conditional code ต่อโปรเซสเซอร์",
-    "คำสั่ง vector ใน RISC-V",
-    "การสลับ thread ทุก cycle"
+    "หลายโปรแกรมต่างกันทำงานบนข้อมูลชุดเดียวกัน",
+    "โปรแกรมเดียวรันบน MIMD แยกงานด้วย conditional",
+    "ชุดคำสั่ง vector ที่เพิ่มเข้ามาใน RISC-V",
+    "การสลับ thread ให้ทำงานทุกๆ clock cycle"
    ],
    "a": 1,
    "why": [
-    "ไม่ใช่ความหมายของ SPMD",
+    "หลายคำสั่งบนข้อมูลเดียวคือ MISD ส่วน SPMD = Single Program Multiple Data โปรแกรมเดียวแต่ข้อมูลหลายชุด",
     "ถูกต้อง: Single Program Multiple Data = โปรแกรมเดียวบน MIMD ใช้ conditional ให้แต่ละโปรเซสเซอร์ทำต่างกัน",
     "นั่นคือ vector extension",
     "นั่นคือ fine-grain multithreading"
@@ -67,10 +67,10 @@
   {
    "q": "ข้อใดถูกต้องเกี่ยวกับ GPU เมื่อเทียบกับ multicore CPU ตามตารางในสไลด์",
    "c": [
-    "GPU มี cache ใหญ่กว่า",
-    "GPU รองรับ demand paging",
-    "GPU ไม่ cache coherent และใช้ thread switching ซ่อน memory latency",
-    "GPU มีหน่วยความจำหลักมากกว่า"
+    "GPU มี cache ใหญ่กว่า multicore CPU หลายเท่า",
+    "GPU รองรับ demand paging เหมือน CPU ทั่วไป",
+    "GPU ไม่ cache coherent และซ่อน latency ด้วย thread",
+    "GPU มีหน่วยความจำหลักมากกว่า multicore CPU"
    ],
    "a": 2,
    "why": [
@@ -83,10 +83,10 @@
   {
    "q": "ข้อใดเป็นความยากของการเขียนโปรแกรมขนานตามสไลด์",
    "c": [
-    "Partitioning, Coordination, Communications overhead",
-    "Compiling, Linking, Loading",
-    "Caching, Paging, Swapping",
-    "Fetching, Decoding, Executing"
+    "Partitioning, Coordination, Communication",
+    "Compiling, Linking, Loading ของโปรแกรม",
+    "Caching, Paging, Swapping ของหน่วยความจำ",
+    "Fetching, Decoding, Executing ของคำสั่ง"
    ],
    "a": 0,
    "why": [
@@ -111,7 +111,7 @@
     "เป็นบทบาทที่ 1",
     "เป็นบทบาทที่ 2 (system calls)",
     "เป็นบทบาทที่ 3",
-    "ถูกต้อง: compiler ไม่ใช่บทบาทของ OS ในสไลด์"
+    "ถูกต้อง: compiler เป็นโปรแกรมระบบที่แปลภาษา แต่ไม่ใช่บทบาทของ OS บทบาท 3 อย่างในสไลด์คือ virtualization, APIs/system calls และ resource manager"
    ]
   },
   {
@@ -165,17 +165,17 @@
   {
    "q": "Design goal 'Performance' ในสไลด์หมายถึงอะไร",
    "c": [
-    "ทำให้ระบบใช้ง่าย",
+    "ทำให้ระบบใช้งานง่ายด้วย abstraction ที่ดี",
     "ลด overhead ของการ virtualize และจัดการทรัพยากร",
-    "แยก process ออกจากกัน",
-    "ประหยัดพลังงาน"
+    "แยกแต่ละ process ไม่ให้ยุ่งกับของกันและกัน",
+    "ลดการใช้พลังงานของเครื่องให้ต่ำที่สุด"
    ],
    "a": 1,
    "why": [
-    "นั่นคือ abstraction",
-    "ถูกต้อง",
-    "นั่นคือ protection",
-    "energy-efficient อยู่ในกลุ่ม others"
+    "ความง่ายในการใช้เป็นเป้าหมายของ abstraction ไม่ใช่ performance",
+    "ถูกต้อง: performance = การ virtualize และจัดการทรัพยากรต้องมี overhead (เวลา/หน่วยความจำ) น้อยที่สุด",
+    "การแยก process ไม่ให้กระทบกันคือเป้าหมาย protection (isolation)",
+    "การประหยัดพลังงาน (energy-efficient) สไลด์จัดไว้ในกลุ่มเป้าหมายอื่นๆ ไม่ใช่ performance"
    ]
   },
   {
@@ -190,55 +190,55 @@
    "why": [
     "GUI มายุค PC",
     "ถูกต้อง: ส่งการควบคุมจาก job หนึ่งไปอีก job และรวม job คล้ายกันลด setup time",
-    "multitasking ยุค PC",
-    "virtual memory มาทีหลังมาก"
+    "multitasking (รันหลายโปรแกรมสลับกัน) มาในยุค PC ยุค batch รันทีละ job",
+    "virtual memory มาทีหลังยุค batch มาก ยุค batch แค่ส่งต่อ job อัตโนมัติ"
    ]
   },
   {
    "q": "SPOOLing ย่อมาจากอะไร และมีแนวคิดหลักอย่างไร",
    "c": [
-    "Simultaneous Peripheral Operation On Line · overlap I/O ของ job หนึ่งกับการคำนวณของอีก job",
-    "Single Process Operation On Line · รันทีละ process",
-    "Shared Program Operation On Line · แชร์โปรแกรมกัน",
-    "Simultaneous Processor Operation On Line · ใช้หลาย CPU"
+    "Simultaneous Peripheral Operation On Line · ทำ I/O ซ้อนกับการคำนวณ",
+    "Single Process Operation On Line · รันได้ทีละ process เดียว",
+    "Shared Program Operation On Line · ให้หลาย job แชร์โปรแกรมเดียวกัน",
+    "Simultaneous Processor Operation On Line · ใช้หลาย CPU พร้อมกัน"
    ],
    "a": 0,
    "why": [
     "ถูกต้อง: อ่าน job ถัดไปลงดิสก์ (job queue) และพิมพ์ job ก่อนหน้า ขณะคำนวณ job ปัจจุบัน",
-    "ไม่ใช่ชื่อจริง",
-    "ไม่ใช่ชื่อจริง",
+    "ชื่อไม่ถูก ตัว P ย่อมาจาก Peripheral และแนวคิดคือ overlap I/O กับการคำนวณ ไม่ใช่รันทีละ process",
+    "ชื่อไม่ถูก SPOOLing ไม่ได้เกี่ยวกับการแชร์โปรแกรม แต่ใช้ดิสก์เป็น buffer ให้ I/O ทำขนานกับการคำนวณ",
     "ไม่ใช่ชื่อจริง และหลาย CPU คือ multiprocessing"
    ]
   },
   {
    "q": "Multiprogramming (ยุคที่ 3) ช่วยเรื่องใดเป็นหลัก",
    "c": [
-    "ทำให้มี GUI",
-    "เพิ่ม CPU utilization โดยโหลดหลาย job ใน memory แล้วสลับเร็วๆ",
-    "ใช้หลายโปรเซสเซอร์",
-    "ประหยัดพลังงาน"
+    "ทำให้ผู้ใช้มี GUI ใช้งานแทนคำสั่งตัวอักษร",
+    "เพิ่ม CPU utilization ด้วยการสลับหลาย job ใน memory",
+    "ทำให้เครื่องใช้หลายโปรเซสเซอร์ได้พร้อมกัน",
+    "ทำให้เครื่องประหยัดพลังงานมากขึ้นกว่าเดิม"
    ],
    "a": 1,
    "why": [
-    "GUI ยุค PC",
+    "GUI มาในยุค PC ส่วน multiprogramming มาก่อนเพื่อแก้ปัญหา CPU ว่าง",
     "ถูกต้อง: ฮาร์ดแวร์ถูก คนแพง ต้องให้ CPU ไม่ว่าง (IBM System/360)",
-    "นั่นคือ multiprocessing",
-    "เป็นข้อกำหนดยุค mobile"
+    "การใช้หลายโปรเซสเซอร์คือ multiprocessing multiprogramming ใช้ CPU ตัวเดียวแต่โหลดหลาย job",
+    "การประหยัดพลังงานเป็นข้อกำหนดของยุค mobile ไม่ใช่เป้าหมายของ multiprogramming"
    ]
   },
   {
    "q": "Multiprocessing ต่างจาก Multitasking อย่างไร",
    "c": [
-    "เหมือนกันทุกประการ",
+    "เหมือนกันทุกประการ เป็นชื่อเรียกต่างกันของสิ่งเดียว",
     "Multiprocessing = ใช้หลายโปรเซสเซอร์ · Multitasking = รันหลายโปรแกรมพร้อมกัน",
     "Multiprocessing = รันหลายโปรแกรม · Multitasking = ใช้หลายโปรเซสเซอร์",
-    "Multiprocessing มีแค่ใน mainframe"
+    "Multiprocessing มีเฉพาะใน mainframe ส่วน PC ทำไม่ได้"
    ],
    "a": 1,
    "why": [
-    "ต่างกัน",
-    "ถูกต้อง",
-    "สลับกัน",
+    "ต่างกัน: multiprocessing พูดถึงจำนวนโปรเซสเซอร์ multitasking พูดถึงจำนวนโปรแกรมที่รัน",
+    "ถูกต้อง: multiprocessing = มีหลายโปรเซสเซอร์ทำงานจริงพร้อมกัน ส่วน multitasking = OS สลับให้หลายโปรแกรมรันได้แม้ CPU ตัวเดียว",
+    "สลับความหมายกัน multi-processing = หลาย processor ส่วน multi-tasking = หลาย task",
     "ยุค PC ก็มี multiprocessing"
    ]
   },
@@ -252,10 +252,10 @@
    ],
    "a": 2,
    "why": [
-    "ไม่ใช่",
-    "ไม่ใช่",
+    "server OS สำคัญแต่จำนวนเครื่องน้อยกว่ามือถือมาก สไลด์ระบุว่า mobile ใช้มากที่สุด",
+    "mainframe ใช้ในองค์กรใหญ่ จำนวนน้อยมากเมื่อเทียบกับมือถือ",
     "ถูกต้อง: Mobile operating systems are the most used OS (since 2017)",
-    "ไม่ใช่"
+    "real-time OS อยู่ในอุปกรณ์เฉพาะทาง เช่น ระบบควบคุม สไลด์ไม่ได้บอกว่าใช้มากที่สุด"
    ]
   },
   {
@@ -270,21 +270,21 @@
    "why": [
     "mainframe คือ OS/360",
     "server เช่น UNIX, Windows 2012 R2",
-    "ถูกต้อง",
+    "ถูกต้อง: VxWorks และ QNX เป็น real-time OS ที่ต้องตอบสนองภายในเวลาที่กำหนด ใช้ในระบบควบคุม/อุตสาหกรรม",
     "mobile คือ Android, iOS"
    ]
   },
   {
    "q": "ข้อใดคือ 3 คำถามหลักของวิชา OS",
    "c": [
-    "Virtualize resources · Correct concurrent programs · Store data persistently",
-    "Compile · Link · Load",
-    "Fetch · Decode · Execute",
-    "Hardware · OS · Users"
+    "Virtualization · Concurrency · Persistence",
+    "Compile · Link · Load ของโปรแกรม",
+    "Fetch · Decode · Execute ของ CPU",
+    "Hardware · OS · Users ในระบบ"
    ],
    "a": 0,
    "why": [
-    "ถูกต้อง (Virtualization, Concurrency, Persistence)",
+    "ถูกต้อง: 3 คำถามหลัก = Virtualization (แบ่งทรัพยากร), Concurrency (เขียนโปรแกรมพร้อมกันให้ถูก), Persistence (เก็บข้อมูลถาวร)",
     "เป็นขั้นตอนสร้างโปรแกรม",
     "เป็นวงจรของ CPU",
     "เป็นส่วนประกอบระบบ"
@@ -303,7 +303,7 @@
     "1401 เป็นตัวอ่านการ์ดลงเทป",
     "ถูกต้อง: เอาเทปใส่ 7094 ซึ่งทำการคำนวณ",
     "1401 เป็นตัวพิมพ์ output",
-    "ไม่ใช่"
+    "การเก็บการ์ดไม่ใช่หน้าที่ของเครื่องใด ในระบบนี้ 1401 อ่านการ์ด/พิมพ์ และ 7094 คำนวณ"
    ]
   }
  ],
@@ -311,17 +311,17 @@
   {
    "q": "Process คืออะไร",
    "c": [
-    "ไฟล์โปรแกรมบนดิสก์",
-    "โปรแกรมที่กำลังทำงานอยู่ (a running program)",
-    "ชุดคำสั่ง system call",
-    "หน่วยความจำของ OS"
+    "ไฟล์โปรแกรมที่เก็บไว้บนดิสก์",
+    "โปรแกรมที่กำลังทำงานอยู่ (running program)",
+    "ชุดคำสั่ง system call ของ OS",
+    "พื้นที่หน่วยความจำที่ OS ใช้เอง"
    ],
    "a": 1,
    "why": [
     "นั่นคือ program (passive)",
-    "ถูกต้อง: abstraction พื้นฐานที่สุดของ OS",
-    "ไม่ใช่",
-    "ไม่ใช่"
+    "ถูกต้อง: process = โปรแกรมที่กำลังรัน มี address space, registers, PC ของตัวเอง เป็น abstraction พื้นฐานที่สุดของ OS",
+    "system call เป็นช่องทางให้ process ขอบริการจาก OS ไม่ใช่ตัว process",
+    "หน่วยความจำของ OS (kernel space) ไม่ใช่ process process คือโปรแกรมของผู้ใช้ที่กำลังทำงาน"
    ]
   },
   {
@@ -353,7 +353,7 @@
     "code เก็บคำสั่ง",
     "data เก็บ global variables",
     "heap เก็บหน่วยความจำที่จองแบบ dynamic",
-    "ถูกต้อง"
+    "ถูกต้อง: stack เก็บ frame ของการเรียกฟังก์ชัน คือ return address, parameter และ local variable"
    ]
   },
   {
@@ -367,9 +367,9 @@
    "a": 1,
    "why": [
     "running คือ CPU กำลังรันอยู่",
-    "ถูกต้อง",
+    "ถูกต้อง: Ready = พร้อมรันแล้ว รอแค่ scheduler เลือกให้ได้ CPU",
     "blocked คือรอเหตุการณ์ เช่น I/O",
-    "ไม่ใช่"
+    "terminated คือ process ที่ทำงานจบแล้ว ไม่ได้รอรันอีก"
    ]
   },
   {
@@ -383,8 +383,8 @@
    "a": 1,
    "why": [
     "ต้องรอถูก schedule ก่อน ไม่ได้รันทันที",
-    "ถูกต้อง",
-    "ไม่ใช่",
+    "ถูกต้อง: I/O เสร็จ = event ที่รอเกิดแล้ว → กลับไป Ready แล้วรอ scheduler เลือก",
+    "I/O เสร็จไม่ได้แปลว่า process จบ ยังมีงานต้องทำต่อ",
     "ไม่ใช่ เพราะ event ที่รอเกิดแล้ว"
    ]
   },
@@ -414,41 +414,41 @@
    ],
    "a": 2,
    "why": [
-    "ไม่ใช่",
+    "child รู้ PID ของ parent ได้ด้วย getppid() fork ไม่ได้คืนค่านั้นให้",
     "นั่นคือค่าที่ parent ได้",
-    "ถูกต้อง",
+    "ถูกต้อง: fork คืน 0 ใน child และคืน PID ของ child ใน parent จึงใช้แยกได้ว่าโค้ดรันอยู่ฝั่งไหน",
     "-1 (ค่าติดลบ) คือ fork ล้มเหลว"
    ]
   },
   {
    "q": "ผลลัพธ์ข้อใดเป็นไปได้ (ไม่มี wait)",
    "c": [
-    "child พิมพ์ก่อนเสมอ",
-    "parent พิมพ์ก่อนเสมอ",
+    "child พิมพ์ก่อน parent เสมอทุกครั้งที่รัน",
+    "parent พิมพ์ก่อน child เสมอทุกครั้งที่รัน",
     "ลำดับไม่แน่นอน อาจเป็น parent หรือ child ก่อนก็ได้",
-    "พิมพ์แค่ hello"
+    "พิมพ์แค่ hello บรรทัดเดียวจาก parent"
    ],
    "a": 2,
    "why": [
     "ต้องใช้ wait() ถึงจะบังคับได้",
-    "ไม่แน่นอน",
+    "ไม่มีอะไรบังคับลำดับ เพราะไม่มี wait() scheduler อาจให้ใครรันก่อนก็ได้",
     "ถูกต้อง: ขึ้นกับ scheduler",
-    "ทั้งสอง process พิมพ์"
+    "หลัง fork มี 2 process ทั้งคู่รันโค้ดต่อจากจุด fork จึงพิมพ์ทั้งสอง"
    ],
    "code": "int rc = fork();\nif (rc == 0) printf(\"child\\n\");\nelse printf(\"parent\\n\");"
   },
   {
    "q": "ข้อใดถูกเกี่ยวกับ exec()",
    "c": [
-    "สร้าง process ใหม่เสมอ",
-    "เปลี่ยน process ปัจจุบันเป็นโปรแกรมอื่น ไม่สร้าง process ใหม่ และถ้าสำเร็จจะไม่ return",
-    "คืน 0 ให้ child",
-    "ทำให้ parent รอ child"
+    "สร้าง process ลูกขึ้นมาใหม่ทุกครั้งที่เรียก",
+    "แทนที่โปรแกรมใน process เดิม และไม่ return ถ้าสำเร็จ",
+    "คืนค่า 0 ให้ child และคืน PID ให้ parent",
+    "ทำให้ parent หยุดรอจนกว่า child ทำงานเสร็จ"
    ],
    "a": 1,
    "why": [
     "นั่นคือ fork()",
-    "ถูกต้อง",
+    "ถูกต้อง: exec โหลดโปรแกรมใหม่ทับ address space ของ process เดิม PID เดิม ถ้าสำเร็จโค้ดหลัง exec จะไม่ถูกรันเลย",
     "นั่นคือ fork()",
     "นั่นคือ wait()"
    ]
@@ -463,10 +463,10 @@
    ],
    "a": 1,
    "why": [
-    "l = list",
+    "ตัว l (list) คือส่ง argument เป็นรายการทีละตัว ไม่ใช่ p",
     "ถูกต้อง: ใส่แค่ชื่อไฟล์ ระบบหาตาม PATH ให้",
-    "e = envp",
-    "ไม่ใช่"
+    "ตัว e (envp) คือส่ง environment เอง ไม่ใช่ p",
+    "p ไม่ได้แปลว่า process ใน exec ตัวอักษรต่อท้ายบอกวิธีส่ง argument (l/v) environment (e) และการหาไฟล์ใน PATH (p)"
    ]
   },
   {
@@ -479,7 +479,7 @@
    ],
    "a": 1,
    "why": [
-    "ไม่ใช่",
+    "x ไม่ได้ถูกตั้งเป็น 0 ที่ไหน parent ยังเห็นค่าเดิมของตัวเองคือ 1",
     "ถูกต้อง: child มี address space ของตัวเอง การแก้ x ใน child ไม่กระทบ parent",
     "นั่นคือค่าใน child",
     "parent รอ child แล้วจึงพิมพ์ ผลแน่นอน"
@@ -489,17 +489,17 @@
   {
    "q": "Trap คืออะไร",
    "c": [
-    "interrupt จาก timer",
-    "สัญญาณซอฟต์แวร์ที่โปรแกรมผู้ใช้ตั้งใจสร้าง เพื่อสลับ CPU จาก user mode เป็น kernel mode ทำ system call",
-    "คำสั่งกลับ user mode",
-    "ข้อผิดพลาดของฮาร์ดแวร์"
+    "interrupt ที่ timer ฮาร์ดแวร์ส่งมาเป็นระยะ",
+    "software interrupt ที่โปรแกรมตั้งใจเรียกเพื่อเข้า kernel mode",
+    "คำสั่งที่ใช้กลับจาก kernel mode ไป user mode",
+    "ข้อผิดพลาดของฮาร์ดแวร์ เช่น RAM เสีย"
    ],
    "a": 1,
    "why": [
     "timer interrupt มาจากฮาร์ดแวร์",
-    "ถูกต้อง (นิยามตามสไลด์)",
+    "ถูกต้อง: trap คือ software interrupt ที่โปรแกรมผู้ใช้ตั้งใจเรียก เพื่อสลับเป็น kernel mode แล้วทำ system call",
     "นั่นคือ return-from-trap",
-    "ไม่ใช่"
+    "ความผิดพลาดของฮาร์ดแวร์เป็นเหตุการณ์ที่ไม่ได้ตั้งใจ ส่วน trap ตามสไลด์คือที่โปรแกรมตั้งใจสร้าง"
    ]
   },
   {
@@ -512,10 +512,10 @@
    ],
    "a": 1,
    "why": [
-    "ไม่ใช่",
-    "ถูกต้อง",
-    "PCB เก็บข้อมูล process",
-    "เป็นรายการ PCB"
+    "page table ใช้แปล virtual address เป็น physical address ไม่ได้บอกที่อยู่ของ trap handler",
+    "ถูกต้อง: ตอน boot OS (ใน kernel mode) ตั้ง trap table บอกฮาร์ดแวร์ว่าเกิด trap/interrupt แต่ละแบบให้กระโดดไป handler ที่ไหน",
+    "PCB เก็บสถานะของแต่ละ process (registers, state) ไม่ได้บอกที่อยู่ handler",
+    "process list คือรายการ PCB ของทุก process ไม่เกี่ยวกับ trap handler"
    ]
   },
   {
@@ -530,40 +530,40 @@
    "why": [
     "process ไม่ yield ใน infinite loop",
     "ถูกต้อง: timer ยิง interrupt ทุกกี่ ms ให้ interrupt handler ของ OS รัน",
-    "ไม่เกี่ยว",
-    "ใช้กลับ user mode"
+    "fork สร้าง process ใหม่ และ process ที่วนลูปอยู่ก็ไม่ได้เรียก fork ไม่ได้ช่วย OS เอา CPU คืน",
+    "return-from-trap ใช้กลับจาก kernel ไป user mode เกิดหลังจาก OS ได้ CPU แล้ว"
    ]
   },
   {
    "q": "Context switch ทำอะไร",
    "c": [
-    "คัดลอก address space ของ process",
-    "Save registers ของ process ที่รันอยู่ แล้ว restore registers ของอีก process",
-    "สร้าง process ใหม่",
+    "คัดลอก address space ของ process ไปไว้ที่ใหม่",
+    "เก็บ registers ของ process เดิม แล้วโหลดของอีกตัว",
+    "สร้าง process ใหม่ขึ้นมาแทน process เดิม",
     "เปลี่ยนจาก kernel mode เป็น user mode อย่างเดียว"
    ],
    "a": 1,
    "why": [
     "นั่นคล้าย fork",
-    "ถูกต้อง",
-    "ไม่ใช่",
-    "ไม่ครบ"
+    "ถูกต้อง: เก็บ registers/PC ของ process เดิมลง PCB แล้วโหลดของอีก process ขึ้นมา CPU จึงรันต่อจากจุดที่อีกตัวค้างไว้",
+    "context switch สลับระหว่าง process ที่มีอยู่แล้ว ไม่ได้สร้างใหม่",
+    "การเปลี่ยน mode เป็นแค่ส่วนหนึ่ง หัวใจคือการ save/restore registers ระหว่างสอง process"
    ]
   },
   {
    "q": "Limited Direct Execution หมายถึงอะไร",
    "c": [
-    "OS จำลองทุกคำสั่งด้วยซอฟต์แวร์",
-    "ให้ process รันตรงบน CPU แต่จำกัดไม่ให้เข้าถึงทรัพยากรระบบโดยตรง",
-    "รัน process ได้ครั้งละหนึ่งคำสั่ง",
-    "ห้าม process ทำ I/O"
+    "OS จำลองทุกคำสั่งของ process ด้วยซอฟต์แวร์",
+    "ให้ process รันตรงบน CPU แต่จำกัดสิทธิ์การเข้าถึง",
+    "ให้ process รันได้ทีละคำสั่งแล้วหยุดรอ OS",
+    "ห้าม process ทำ I/O ทุกชนิดตลอดการทำงาน"
    ],
    "a": 1,
    "why": [
-    "ไม่ใช่ (ช้ามาก)",
-    "ถูกต้อง",
-    "ไม่ใช่",
-    "ทำได้ผ่าน system call"
+    "การจำลองทุกคำสั่งด้วยซอฟต์แวร์ช้ามาก ตรงข้ามกับคำว่า Direct execution",
+    "ถูกต้อง: Direct = รันบน CPU จริงให้เร็ว · Limited = ใช้ user/kernel mode และ timer interrupt กันไม่ให้ทำอะไรเกินสิทธิ์",
+    "การหยุดทุกคำสั่งช้ามาก LDE ให้รันตรงๆ และ OS ได้ CPU คืนด้วย timer interrupt",
+    "process ทำ I/O ได้ แต่ต้องขอผ่าน system call (trap) ไม่ได้ถูกห้าม"
    ]
   }
  ],
@@ -579,9 +579,9 @@
    "a": 1,
    "why": [
     "CPU-bound มี burst ยาวไม่กี่ครั้ง",
-    "ถูกต้อง",
-    "ไม่ใช่",
-    "ไม่ใช่"
+    "ถูกต้อง: I/O-bound ใช้ CPU แป๊บเดียวแล้วไปรอ I/O บ่อย burst จึงสั้นและหลายครั้ง",
+    "real-time หมายถึงงานที่มีเส้นตายด้านเวลา ไม่ได้บอกรูปแบบ CPU burst",
+    "batch คือรูปแบบรันงานเป็นชุดไม่โต้ตอบ ไม่ได้อธิบายลักษณะ burst สั้น/ยาว"
    ]
   },
   {
@@ -610,7 +610,7 @@
    ],
    "a": 2,
    "why": [
-    "ไม่ใช่",
+    "3 คือ burst ของ P2 แต่ P3 ต้องรอทั้ง P1 (24) และ P2 (3) ก่อน",
     "นั่นคือ waiting ของ P2",
     "ถูกต้อง: P3 เริ่มที่ 27 (turnaround = 30)",
     "นั่นคือ turnaround ของ P3"
@@ -642,7 +642,7 @@
    ],
    "a": 0,
    "why": [
-    "ถูกต้อง",
+    "ถูกต้อง: FIFO และ SJF เมื่อให้งานรันแล้วจะรันจนจบ burst ไม่แย่ง CPU กลางคัน",
     "ทั้งคู่ preemptive",
     "RR preemptive",
     "MLFQ ใช้ RR ในแต่ละ queue (preemptive)"
@@ -661,7 +661,7 @@
     "นั่นคือ SJF แบบ non-preemptive",
     "ถูกต้อง: ((120−0)+(20−10)+(30−10))/3 = 50",
     "นั่นคือ FIFO",
-    "ไม่ใช่"
+    "40 ไม่ตรงกับการคำนวณใด turnaround = เวลาจบ − เวลามาถึง: A 120, B 10, C 20 → 150/3 = 50"
    ]
   },
   {
@@ -676,22 +676,22 @@
    "why": [
     "8.2 คือ average waiting",
     "ถูกต้อง: ลำดับ P2,P5,P1,P3,P4 จบที่ 1,6,16,18,19 → 60/5 = 12",
-    "ไม่ใช่",
+    "9.6 ไม่ได้มาจากลำดับที่ถูก ลำดับตาม priority คือ P2, P5, P1, P3, P4 จบที่ 1, 6, 16, 18, 19 รวม 60 → 12",
     "19 คือเวลาที่ P4 จบ"
    ]
   },
   {
    "q": "ปัญหาหลักของ Priority scheduling คืออะไร",
    "c": [
-    "Convoy effect",
+    "Convoy effect ที่งานสั้นต้องรองานยาว",
     "Starvation ของ process priority ต่ำ",
-    "Context switch มากเกินไป",
-    "ต้องรู้ burst time"
+    "Context switch บ่อยเกินไปจนเสียเวลา",
+    "ต้องรู้ burst time ของทุกงานล่วงหน้า"
    ],
    "a": 1,
    "why": [
     "convoy เป็นปัญหาของ FIFO",
-    "ถูกต้อง",
+    "ถูกต้อง: งาน priority ต่ำอาจไม่ได้รันเลยถ้ามีงาน priority สูงเข้ามาเรื่อยๆ แก้ด้วย aging",
     "เป็นปัญหาของ RR เมื่อ q เล็ก",
     "เป็นปัญหาของ SJF"
    ]
@@ -706,10 +706,10 @@
    ],
    "a": 1,
    "why": [
-    "ไม่ใช่",
+    "SJF ต้องเรียงตามความยาวงาน RR ที่ quantum ใหญ่ยังเรียงตามลำดับที่มาถึง",
     "ถูกต้อง: แต่ละงานรันจบใน quantum เดียว",
-    "ไม่ใช่",
-    "ไม่ใช่"
+    "RR ไม่ได้ดู priority quantum ใหญ่แค่ทำให้ไม่ถูกตัดกลางคัน",
+    "STCF แย่ง CPU ตามเวลาที่เหลือ ส่วน RR quantum ใหญ่ไม่มีการแย่งเลย"
    ]
   },
   {
@@ -722,10 +722,10 @@
    ],
    "a": 1,
    "why": [
-    "ไม่ใช่",
+    "1% จะเกิดเมื่อ time slice ยาว 100 ms ต่อ switch 1 ms",
     "ถูกต้องตามสไลด์",
-    "ไม่ใช่",
-    "ไม่ใช่"
+    "50% จะเกิดเมื่อ time slice เท่ากับเวลา switch (1 ms ต่อ 1 ms)",
+    "90% สูงเกินจริง ถ้าเป็นแบบนั้นแทบไม่ได้ทำงานเลย"
    ]
   },
   {
@@ -738,10 +738,10 @@
    ],
    "a": 1,
    "why": [
-    "ไม่ใช่",
+    "RR ได้ response ดีแต่ต้องแลก turnaround ไม่ได้ดีทั้งสองอย่าง",
     "ถูกต้อง: สไลด์ RR response 1 turnaround 14 · SJF response 5 turnaround 10",
-    "สลับกัน",
-    "ไม่ใช่"
+    "สลับกัน: RR ตอบสนองเร็ว (response ดี) แต่งานจบช้าลง (turnaround แย่) เพราะถูกตัดสลับไปเรื่อยๆ",
+    "ตัวเลขในสไลด์ต่างกันชัดเจน (response 1 vs 5, turnaround 14 vs 10)"
    ]
   },
   {
@@ -770,42 +770,42 @@
    ],
    "a": 1,
    "why": [
-    "ตรงข้าม",
-    "ถูกต้อง",
-    "นั่นคือ Rule 5",
-    "นั่นคือ Rule 2"
+    "ตรงข้าม: งานใหม่เริ่มที่ queue บนสุด ถ้าเป็นงานสั้นจะจบเร็ว ถ้ายาวค่อยตกลงไปเอง",
+    "ถูกต้อง: Rule 3 = งานใหม่เข้าที่ priority สูงสุด เพราะยังไม่รู้ว่าสั้นหรือยาว ให้โอกาสจบเร็วก่อน",
+    "การดันทุกงานขึ้นบนสุดเป็นระยะคือ Rule 5 (priority boost)",
+    "priority เท่ากันให้สลับด้วย RR คือ Rule 2"
    ]
   },
   {
    "q": "MLFQ Rule 4 (นับ time allotment สะสมไม่ว่าจะคืน CPU กี่ครั้ง) มีไว้ป้องกันอะไร",
    "c": [
-    "Starvation",
-    "Gaming the scheduler (โกงด้วยการทำ I/O ก่อนหมด slice)",
-    "Convoy effect",
-    "Thrashing"
+    "Starvation ของงานที่อยู่ queue ล่าง",
+    "การโกง scheduler ด้วยการทำ I/O ก่อนหมด slice",
+    "Convoy effect ของงานสั้นที่รองานยาว",
+    "Thrashing ที่เกิด page fault ถี่ๆ"
    ],
    "a": 1,
    "why": [
     "Rule 5 (priority boost) ป้องกัน starvation",
-    "ถูกต้อง",
-    "ไม่เกี่ยว",
+    "ถูกต้อง: ถ้าไม่สะสมเวลา process อาจทำ I/O ก่อนหมด slice นิดเดียวเพื่ออยู่ queue บนตลอด Rule 4 นับรวมจึงโกงไม่ได้",
+    "convoy เป็นปัญหาของ FIFO ไม่ได้เกี่ยวกับการนับ time allotment ใน MLFQ",
     "thrashing เป็นเรื่อง memory"
    ]
   },
   {
    "q": "Priority boost (Rule 5) ของ MLFQ ช่วยเรื่องใด",
    "c": [
-    "ป้องกัน starvation และรับมือ process ที่เปลี่ยนพฤติกรรม",
-    "ลด context switch",
-    "ป้องกันการโกง",
-    "ทำให้เหมือน FIFO"
+    "ป้องกัน starvation และรองรับงานที่เปลี่ยนพฤติกรรม",
+    "ลดจำนวน context switch ที่เกิดขึ้นในระบบ",
+    "ป้องกัน process โกง scheduler ด้วย I/O",
+    "ทำให้ MLFQ ทำงานเหมือน FIFO ทุกประการ"
    ],
    "a": 0,
    "why": [
-    "ถูกต้อง",
-    "ไม่ใช่",
+    "ถูกต้อง: ทุกช่วง S ดันทุกงานขึ้น queue บนสุด งานล่างจึงได้รัน และงานที่เปลี่ยนเป็น interactive ก็ได้ priority คืน",
+    "boost ไม่ได้ลด context switch กลับทำให้งานยาวขึ้นมาแย่ง CPU ใน queue บนด้วย",
     "นั่นคือ Rule 4",
-    "ไม่ใช่"
+    "MLFQ ยังใช้ RR และหลายระดับ priority การ boost ไม่ได้เปลี่ยนเป็น FIFO"
    ]
   },
   {
@@ -821,7 +821,7 @@
     "Q0 ได้แค่ 8 ms",
     "Q0+Q1 ได้ 24 ms ยังไม่พอ",
     "ถูกต้อง: 8 + 16 = 24 เหลือ 6 ms ไปจบที่ Q2",
-    "จบได้"
+    "งานจบได้แน่นอน เพราะ Q2 เป็น FCFS รันงานจนเสร็จโดยไม่ตัด"
    ]
   },
   {
@@ -850,10 +850,10 @@
    ],
    "a": 1,
    "why": [
-    "ไม่ใช่",
-    "ถูกต้อง",
-    "+19 ต่ำสุด",
-    "ใกล้เคียง Windows"
+    "0–99 เป็นช่วง priority แบบ real-time ของ Linux ไม่ใช่ nice value",
+    "ถูกต้อง: nice อยู่ระหว่าง −20 ถึง +19 ยิ่งค่าน้อยยิ่ง priority สูง (nice น้อย = ใจดีกับคนอื่นน้อย)",
+    "ช่วงถูกแต่ทิศกลับ +19 คือ nice ที่สุด จึง priority ต่ำสุด",
+    "1–31 ใกล้กับช่วง priority ของ Windows ไม่ใช่ nice ของ Linux"
    ]
   },
   {
@@ -867,9 +867,9 @@
    "a": 2,
    "why": [
     "0 = memory-management thread",
-    "variable class",
-    "ถูกต้อง",
-    "นั่นคือ nice ของ Linux"
+    "1–15 เป็น variable class ที่ priority ปรับขึ้นลงได้ ไม่ใช่ real-time",
+    "ถูกต้อง: Windows ให้ 16–31 เป็น real-time class ซึ่ง priority สูงกว่า variable class (1–15)",
+    "−20 ถึง +19 คือ nice value ของ Linux ไม่ใช่ระบบของ Windows"
    ]
   }
  ],
@@ -877,33 +877,33 @@
   {
    "q": "ข้อใดเป็นหน่วยความจำ non-volatile",
    "c": [
-    "Cache",
-    "RAM",
+    "Cache ระดับ L1/L2 ใน CPU",
+    "RAM (หน่วยความจำหลัก)",
     "Magnetic disk / SSD",
-    "Register"
+    "Register ภายใน CPU"
    ],
    "a": 2,
    "why": [
-    "volatile",
-    "volatile",
-    "ถูกต้อง: ไฟดับข้อมูลไม่หาย",
-    "volatile"
+    "cache เป็น SRAM ไฟดับข้อมูลหาย (volatile)",
+    "RAM เป็น DRAM ต้องมีไฟเลี้ยง ไฟดับข้อมูลหาย (volatile)",
+    "ถูกต้อง: disk/SSD เก็บข้อมูลได้แม้ไฟดับ (non-volatile)",
+    "register อยู่ใน CPU เร็วที่สุดแต่ไฟดับก็หาย (volatile)"
    ]
   },
   {
    "q": "ข้อเสียของ base and limit registers ตามสไลด์คืออะไร",
    "c": [
-    "ต้องบวกและเปรียบเทียบทุกครั้งที่อ้าง memory โดยการบวกช้าเพราะ carry propagation",
-    "ไม่มีการป้องกัน",
-    "ทุก address เป็น absolute",
-    "ใช้ได้แค่ process เดียว"
+    "ต้องบวก base และเทียบ limit ทุกครั้งที่อ้าง memory",
+    "ไม่มีการป้องกัน process อ่าน memory ของกันและกัน",
+    "ทุก address ในโปรแกรมต้องเป็น absolute address",
+    "ใช้ได้กับระบบที่มี process เดียวเท่านั้น"
    ],
    "a": 0,
    "why": [
-    "ถูกต้อง",
-    "limit ช่วยป้องกัน",
-    "นั่นคือกรณีไม่มี abstraction",
-    "หลาย process ได้"
+    "ถูกต้อง: ทุกการอ้าง memory ต้องบวก base และเทียบ limit โดยการบวกช้าเพราะ carry propagation",
+    "limit register คือตัวป้องกัน ถ้า address เกิน limit จะเกิด fault",
+    "absolute address เป็นปัญหาของกรณีไม่มี memory abstraction base register แก้ตรงนี้",
+    "base/limit ใช้กับหลาย process ได้ แต่ละ process มีค่า base/limit ของตัวเอง"
    ]
   },
   {
@@ -917,7 +917,7 @@
    "a": 2,
    "why": [
     "ต้องบวก base",
-    "ไม่ใช่",
+    "16384 คือแค่ค่า base ต้องบวก address ที่อ้างด้วย (16384 + 28)",
     "ถูกต้อง: 16384 + 28",
     "28 < limit จึงไม่ fault"
    ]
@@ -925,33 +925,33 @@
   {
    "q": "การรวมหลุมว่างทั้งหมดเป็นก้อนเดียวโดยย้าย process ลงไปติดกัน เรียกว่าอะไร และทำไมไม่ค่อยทำ",
    "c": [
-    "Swapping · ช้า",
+    "Swapping · ย้ายทั้ง process ไปดิสก์จึงช้า",
     "Memory compaction · ใช้เวลา CPU มาก",
-    "Paging · ซับซ้อน",
-    "Defragmentation ของดิสก์"
+    "Paging · แบ่ง memory เป็นหน้าจึงซับซ้อน",
+    "Defragmentation · ทำได้กับดิสก์เท่านั้น"
    ],
    "a": 1,
    "why": [
     "swapping คือย้ายทั้ง process เข้า/ออกดิสก์",
-    "ถูกต้อง",
-    "ไม่ใช่",
-    "ไม่ใช่เรื่องนี้"
+    "ถูกต้อง: memory compaction ย้าย process ลงไปติดกันให้หลุมรวมเป็นก้อนเดียว แต่ต้องคัดลอก memory จำนวนมาก ใช้ CPU นาน",
+    "paging แบ่ง memory เป็นหน้าขนาดเท่ากัน ไม่ได้ย้าย process มาชิดกัน",
+    "defrag ดิสก์เป็นเรื่องไฟล์บนดิสก์ คำถามนี้เป็นเรื่องหลุมใน main memory"
    ]
   },
   {
    "q": "ข้อเสียของ bitmap ในการจัดการ memory คืออะไร",
    "c": [
-    "ใช้ pointer เยอะ",
-    "ต้องค้นหา 0 ติดกัน k ตัวเพื่อหาที่ให้ process ขนาด k units ซึ่งช้า",
-    "ต้องรวมกับเพื่อนบ้าน 4 กรณี",
-    "ไม่รู้ว่าส่วนไหนว่าง"
+    "ต้องใช้ pointer จำนวนมากเชื่อมแต่ละช่วง",
+    "ต้องค้นหา 0 ติดกัน k ตัว ซึ่งทำได้ช้า",
+    "ต้องรวมช่องว่างกับเพื่อนบ้านถึง 4 กรณี",
+    "บอกไม่ได้ว่าส่วนไหนของ memory ว่างอยู่"
    ],
    "a": 1,
    "why": [
-    "ไม่ใช่",
-    "ถูกต้อง",
+    "pointer เป็นของ linked list bitmap ใช้แค่ 1 bit ต่อ unit",
+    "ถูกต้อง: จะวาง process ขนาด k units ต้องสแกน bitmap หา 0 ติดกัน k ตัว ซึ่งเป็นการค้นที่ช้า",
     "นั่นคือปัญหาของ linked list",
-    "bitmap บอกได้"
+    "bitmap บอกได้ชัดเจน 0 = ว่าง 1 = ใช้อยู่"
    ]
   },
   {
@@ -973,15 +973,15 @@
   {
    "q": "Quick fit มีข้อเสียอะไร",
    "c": [
-    "หา hole ช้ามาก",
-    "เมื่อ process จบหรือถูก swap ออก การหาเพื่อนบ้านเพื่อ merge แพง (ช้า)",
-    "ต้องค้นทั้ง list ทุกครั้ง",
-    "เลือก hole ใหญ่สุดเสมอ"
+    "หา hole ที่ต้องการได้ช้ามาก",
+    "การหาเพื่อนบ้านมา merge ตอนคืน memory ทำได้ช้า",
+    "ต้องค้นทั้ง list ทุกครั้งที่ขอ memory",
+    "เลือก hole ที่ใหญ่ที่สุดเสมอ"
    ],
    "a": 1,
    "why": [
-    "หาเร็วมาก",
-    "ถูกต้อง",
+    "ตรงข้าม: quick fit แยก list ตามขนาดที่ขอบ่อย จึงหาเร็วมาก",
+    "ถูกต้อง: เพราะ hole ถูกแยกเก็บตามขนาดคนละ list การหาเพื่อนบ้านมา merge ตอนคืน memory จึงแพง",
     "นั่นคือ best fit",
     "นั่นคือ worst fit"
    ]
@@ -989,17 +989,17 @@
   {
    "q": "ใน virtual memory ใครเป็นผู้แปลง virtual address เป็น physical address",
    "c": [
-    "Compiler",
+    "Compiler ตอนแปลโปรแกรม",
     "MMU (Memory Management Unit)",
-    "Disk controller",
-    "Linker"
+    "Disk controller ของดิสก์",
+    "Linker ตอนรวมไฟล์ object"
    ],
    "a": 1,
    "why": [
-    "ไม่ใช่",
-    "ถูกต้อง",
-    "ไม่ใช่",
-    "ไม่ใช่"
+    "compiler สร้าง virtual address ในโปรแกรม แต่ไม่ได้แปลตอนรัน",
+    "ถูกต้อง: MMU เป็นฮาร์ดแวร์ที่แปล virtual → physical ทุกครั้งที่ CPU อ้าง memory",
+    "disk controller จัดการการอ่านเขียนดิสก์ ไม่ได้แปล address ของ memory",
+    "linker รวม object file เป็นโปรแกรม ทำก่อนรัน ไม่ได้แปล address ระหว่างรัน"
    ]
   },
   {
@@ -1012,7 +1012,7 @@
    ],
    "a": 1,
    "why": [
-    "ไม่ใช่",
+    "8192 คือ virtual address เดิม ต้องเปลี่ยน page 2 เป็น frame 6 ก่อน",
     "ถูกต้อง: 8192 = page 2 offset 0 → 6 × 4096 = 24576",
     "นั่นคือคำตอบของ 20500",
     "page 2 ถูก map ไว้"
@@ -1028,26 +1028,26 @@
    ],
    "a": 2,
    "why": [
-    "ต้องแปล",
-    "ลืมบวก offset 20",
+    "20500 คือ virtual address ยังไม่ได้แปลง page 5 เป็น frame 3",
+    "12288 = 3 × 4096 คือจุดเริ่มของ frame 3 ลืมบวก offset 20",
     "ถูกต้อง: 20500 = 5×4096 + 20 → 3×4096 + 20",
-    "ไม่ใช่"
+    "20480 คือ 5 × 4096 = จุดเริ่มของ page 5 ฝั่ง virtual ยังไม่ได้แปลและไม่ได้บวก offset"
    ]
   },
   {
    "q": "เมื่อโปรแกรมอ้าง page ที่ไม่ได้อยู่ใน physical memory เกิดอะไรขึ้น",
    "c": [
-    "TLB hit",
+    "TLB hit แล้วอ่านข้อมูลได้ทันที",
     "Page fault: MMU ทำให้ CPU trap เข้า OS",
-    "Protection fault",
-    "Thrashing ทันที"
+    "Protection fault เพราะไม่มีสิทธิ์อ่าน",
+    "เกิด thrashing ทันทีทั้งระบบ"
    ],
    "a": 1,
    "why": [
-    "ไม่ใช่",
+    "TLB hit หมายถึงหาการแปลเจอใน TLB และ page อยู่ใน memory ตรงข้ามกับกรณีนี้",
     "ถูกต้อง: OS โหลด page แล้วรันคำสั่งใหม่",
     "เกิดเมื่อผิด protection bits",
-    "thrashing คือ fault ถี่ๆ"
+    "thrashing คือ page fault ถี่ๆ ต่อเนื่อง การ fault ครั้งเดียวยังไม่ใช่ thrashing"
    ]
   },
   {
@@ -1060,10 +1060,10 @@
    ],
    "a": 2,
    "why": [
-    "บอกว่าอยู่ใน memory ไหม",
-    "บอกว่าถูกอ้างถึง",
-    "ถูกต้อง",
-    "ปิด cache"
+    "present/absent บอกว่า page อยู่ใน memory หรือไม่ ไม่ได้บอกว่าถูกแก้",
+    "referenced บอกว่าถูกอ่านหรือเขียนเมื่อไม่นาน ใช้เลือก page ที่จะไล่ ไม่ได้บอกว่าต้องเขียนกลับ",
+    "ถูกต้อง: modified (dirty) bit = 1 เมื่อ page ถูกเขียน ถ้าจะไล่ออกต้องเขียนกลับดิสก์ก่อน",
+    "caching disabled ใช้ปิด cache ของ page ที่ map กับอุปกรณ์ I/O ไม่ได้บอกว่าถูกแก้"
    ]
   },
   {
@@ -1076,26 +1076,26 @@
    ],
    "a": 1,
    "why": [
-    "ไม่ใช่",
+    "2 bit แบ่งได้แค่ 4 page ไม่ตรงกับการคำนวณ 16 − 12",
     "ถูกต้อง: 16 − 12 (offset ของ 4 KB = 2¹²) = 4",
     "นั่นคือ offset",
-    "ทั้งหมด"
+    "16 คือจำนวน bit ทั้งหมดของ address ต้องหัก offset 12 bit ออกก่อน"
    ]
   },
   {
    "q": "TLB มีอีกชื่อว่าอะไร และอยู่ที่ไหน",
    "c": [
-    "Page table · ใน RAM",
+    "Page table · เก็บอยู่ใน RAM",
     "Associative memory · มักอยู่ใน MMU",
-    "Cache L3 · ใน CPU",
-    "Swap area · บนดิสก์"
+    "Cache L3 · อยู่ใน CPU",
+    "Swap area · อยู่บนดิสก์"
    ],
    "a": 1,
    "why": [
-    "ไม่ใช่",
-    "ถูกต้อง",
-    "ไม่ใช่",
-    "ไม่ใช่"
+    "TLB เป็น cache ของ page table ไม่ใช่ตัว page table และอยู่ในฮาร์ดแวร์ ไม่ใช่ RAM",
+    "ถูกต้อง: TLB = associative memory ค้นทุกช่องพร้อมกัน มักอยู่ใน MMU เพื่อแปล address ได้เร็ว",
+    "cache L3 เก็บข้อมูล/คำสั่งทั่วไป TLB เก็บเฉพาะการแปล page → frame",
+    "swap area เป็นพื้นที่ดิสก์สำหรับ page ที่ถูกไล่ออก ช้าเกินจะช่วยการแปล"
    ]
   },
   {
@@ -1108,10 +1108,10 @@
    ],
    "a": 1,
    "why": [
-    "นั่นคือการเก็บใน hardware registers",
-    "ถูกต้อง",
-    "ไม่ใช่",
-    "ไม่ใช่"
+    "ความแพงเป็นข้อเสียของการเก็บ page table ใน hardware registers ไม่ใช่ใน memory",
+    "ถูกต้อง: ทุกการอ้าง memory ต้องอ่าน page table 1 ครั้ง แล้วอ่านข้อมูลจริงอีก 1 ครั้ง จึงช้าลงเท่าตัว (แก้ด้วย TLB)",
+    "page table ใน memory คือแบบที่ใช้กับ virtual memory จริง ปัญหาคือความช้า",
+    "page table ใน memory ยังมี present bit ปกติ ไม่ใช่ข้อเสีย"
    ]
   },
   {
@@ -1124,26 +1124,26 @@
    ],
    "a": 1,
    "why": [
-    "ไม่ใช่",
+    "สลับลำดับ: offset ต้องเป็น 12 bit เพราะ page 4 KB = 2¹²",
     "ถูกต้อง (page 4 KB, แต่ละตาราง 1024 entries)",
-    "ไม่ใช่",
+    "แบ่งเป็น 16/16 ทำให้ page ใหญ่ 64 KB ไม่ตรงกับสไลด์ที่ใช้ 4 KB",
     "นั่นคือ single-level"
    ]
   },
   {
    "q": "Inverted page table มีข้อเสียร้ายแรงอะไร",
    "c": [
-    "ใช้ memory มาก",
-    "การแปล virtual → physical ยากขึ้นมากเพราะต้องค้นทั้งตาราง",
-    "ไม่รองรับ page fault",
-    "จำกัดขนาด virtual address"
+    "ใช้ memory มากกว่า page table ทั่วไป",
+    "แปล address ยากขึ้นเพราะต้องค้นทั้งตาราง",
+    "ไม่รองรับการเกิด page fault เลย",
+    "จำกัดขนาด virtual address ให้เล็กลง"
    ],
    "a": 1,
    "why": [
     "ตรงข้าม: ประหยัด memory",
-    "ถูกต้อง",
-    "ไม่ใช่",
-    "ไม่ใช่"
+    "ถูกต้อง: ตารางเรียงตาม frame การหา page ต้องค้นทั้งตาราง (แก้ด้วย TLB และ hash table)",
+    "page fault ยังเกิดและจัดการได้ตามปกติ",
+    "inverted page table ไม่ได้จำกัด virtual address space กลับเหมาะกับ address 64 bit"
    ]
   },
   {
@@ -1165,32 +1165,32 @@
   {
    "q": "Second-chance algorithm ทำอย่างไรเมื่อ page เก่าสุดมี R = 1",
    "c": [
-    "ไล่ออกทันที",
-    "ล้าง R แล้วย้ายไปท้าย list ถือเป็น page ที่เพิ่งโหลด",
-    "เขียนลงดิสก์",
-    "ย้ายไปหัว list"
+    "ไล่ page นั้นออกทันทีเพราะเก่าที่สุด",
+    "ล้าง R แล้วย้ายไปท้าย list เหมือนเพิ่งโหลด",
+    "เขียน page ลงดิสก์ก่อนแล้วค่อยไล่ออก",
+    "ย้ายไปไว้หัว list ให้ไล่ออกรอบหน้า"
    ],
    "a": 1,
    "why": [
-    "R = 0 ถึงจะไล่",
-    "ถูกต้อง",
-    "ไม่ใช่",
-    "ไม่ใช่"
+    "page นี้มี R = 1 แปลว่าเพิ่งถูกใช้ จึงยังไม่ไล่ ให้โอกาสอีกครั้ง (ไล่เฉพาะตอน R = 0)",
+    "ถูกต้อง: R = 1 แปลว่าเพิ่งถูกใช้ จึงล้าง R เป็น 0 แล้วย้ายไปท้าย list ให้โอกาสที่สอง",
+    "การเขียนลงดิสก์ขึ้นกับ M bit ไม่ใช่ R bit และ page นี้ยังไม่ถูกไล่",
+    "ย้ายไปหัว list จะทำให้ถูกไล่เร็วขึ้น ตรงข้ามกับการให้โอกาสที่สอง"
    ]
   },
   {
    "q": "Aging ต่างจาก NFU อย่างไร",
    "c": [
-    "Aging บวก R เข้าบิตขวาสุด",
-    "Aging shift counter ไปขวา 1 bit ก่อน แล้วใส่ R ที่บิตซ้ายสุด",
-    "Aging ไม่ใช้ R bit",
-    "Aging ไล่ page ที่ counter สูงสุด"
+    "Aging บวกค่า R เข้าไปที่บิตขวาสุดของ counter",
+    "Aging shift ขวาก่อน แล้วใส่ R ที่บิตซ้ายสุด",
+    "Aging ไม่ใช้ R bit เลย ดูแค่เวลาโหลด",
+    "Aging ไล่ page ที่ counter สูงสุดออกก่อน"
    ],
    "a": 1,
    "why": [
     "นั่นคือ NFU",
-    "ถูกต้อง: ทำให้การใช้ล่าสุดมีน้ำหนักมากกว่า (แก้ปัญหา NFU ที่ไม่เคยลืม)",
-    "ไม่ใช่",
+    "ถูกต้อง: shift ขวาแล้วใส่ R ที่บิตซ้ายสุด การใช้ล่าสุดจึงมีน้ำหนักมากกว่า แก้ปัญหา NFU ที่ไม่เคยลืม",
+    "aging ยังใช้ R bit เป็นข้อมูลหลัก ทุก clock tick เอา R มาใส่ใน counter",
     "ไล่ counter ต่ำสุด"
    ]
   },
@@ -1205,7 +1205,7 @@
    "a": 1,
    "why": [
     "prepaging คือโหลดก่อนรัน",
-    "ถูกต้อง",
+    "ถูกต้อง: thrashing คือ working set ใหญ่กว่า memory ที่มี จึง fault ตลอดและใช้เวลาไปกับการ swap",
     "demand paging คือเริ่มด้วย 0 page โหลดเมื่อต้องใช้",
     "locality คือใช้ page ส่วนน้อยในแต่ละช่วง"
    ]
@@ -1213,17 +1213,17 @@
   {
    "q": "Working set algorithm: page ที่ R = 0 จะถูกไล่ออกเมื่อใด",
    "c": [
-    "ทันที",
-    "เมื่อ age = CVT − Time of last use > threshold T",
-    "เมื่อ M = 1",
-    "เมื่อ counter = 0"
+    "ไล่ออกทันทีที่ตรวจพบว่า R = 0",
+    "เมื่อ age (CVT − เวลาใช้ล่าสุด) เกิน T",
+    "เมื่อ M = 1 คือ page ถูกแก้ไขแล้ว",
+    "เมื่อ counter ของ page ลดเหลือ 0"
    ],
    "a": 1,
    "why": [
-    "ต้องดู age ก่อน",
-    "ถูกต้อง",
-    "ไม่ใช่",
-    "นั่นคือ NFU"
+    "R = 0 แค่บอกว่ารอบนี้ไม่ถูกอ้าง ต้องดูอายุ (age) เทียบกับ T ก่อน ถ้ายังไม่เกินก็ยังอยู่ใน working set",
+    "ถูกต้อง: age = เวลาปัจจุบัน (CVT) − เวลาใช้ล่าสุด ถ้าเกิน T แปลว่าหลุดจาก working set จึงไล่ได้",
+    "M bit บอกแค่ว่าต้องเขียนกลับดิสก์ก่อนไล่ ไม่ได้เป็นเกณฑ์ว่าควรไล่หรือไม่",
+    "counter เป็นของ NFU/aging ไม่ใช่ working set ที่ดูจากเวลาใช้ล่าสุด"
    ]
   },
   {
@@ -1236,10 +1236,10 @@
    ],
    "a": 2,
    "why": [
-    "ทำได้ง่าย",
-    "ทำได้แต่ยาก",
+    "FIFO ทำได้ง่ายมากในทางปฏิบัติ แต่ไม่ได้ดีที่สุด (อาจไล่ page ที่ใช้บ่อย)",
+    "LRU ทำได้จริง (แม้แพงเพราะต้องจำลำดับการใช้) และไม่ได้ดีที่สุดในทางทฤษฎี",
     "ถูกต้อง: OS ไม่รู้ว่า page ไหนจะถูกอ้างต่อไป",
-    "ใช้จริง"
+    "clock ใช้จริงในระบบเพราะทำง่ายและใกล้ LRU แต่ไม่ใช่ตัวที่ดีที่สุดในทฤษฎี"
    ]
   }
  ],
@@ -1257,7 +1257,7 @@
     "เป็นปัญหาข้อ 1",
     "เป็นปัญหาข้อ 2",
     "เป็นปัญหาข้อ 3",
-    "ถูกต้อง: memory เร็วกว่าดิสก์"
+    "ถูกต้อง: memory เร็วกว่าดิสก์มาก ความเร็วจึงไม่ใช่ปัญหา ปัญหาคือความจุ ข้อมูลหายเมื่อ process จบ และแชร์ระหว่าง process ยาก"
    ]
   },
   {
@@ -1270,10 +1270,10 @@
    ],
    "a": 2,
    "why": [
-    "นั่นคือ process",
-    "นั่นคือ address space",
-    "ถูกต้อง",
-    "ไม่ใช่"
+    "การซ่อน processor เป็นหน้าที่ของ abstraction ชื่อ process",
+    "การซ่อน physical memory เป็นหน้าที่ของ abstraction ชื่อ address space",
+    "ถูกต้อง: file ซ่อนรายละเอียดของดิสก์ (track, sector, block) ให้ผู้ใช้เห็นเป็นไฟล์ที่มีชื่อ",
+    "network ไม่ได้อยู่ในชุด abstraction หลักนี้ file ซ่อนรายละเอียดของดิสก์ (secondary storage)"
    ]
   },
   {
@@ -1305,23 +1305,23 @@
     "ข้อมูลผู้ใช้",
     "โครงสร้าง file system",
     "อุปกรณ์ serial I/O",
-    "ถูกต้อง"
+    "ถูกต้อง: block special file แทนอุปกรณ์ที่อ่าน/เขียนเป็น block เช่นดิสก์ ส่วน character special แทนอุปกรณ์ที่ส่งทีละตัวอักษร"
    ]
   },
   {
    "q": "NTFS เก็บ metadata ของไฟล์ไว้ที่ใด",
    "c": [
-    "ในตัวไฟล์",
-    "ใน directory",
+    "ฝังไว้ในตัวไฟล์เอง",
+    "เก็บใน directory entry",
     "Master File Table (MFT)",
-    "Superblock"
+    "Superblock ของ partition"
    ],
    "a": 2,
    "why": [
-    "metadata มักไม่เก็บในตัวไฟล์",
-    "นั่นคือ FAT",
-    "ถูกต้อง",
-    "superblock เก็บลักษณะของ FS"
+    "ส่วนใหญ่ OS ไม่เก็บ metadata ปนกับเนื้อไฟล์ ต้องมีโครงสร้างแยก",
+    "การเก็บ attribute ไว้ใน directory entry เป็นแนวของ FAT",
+    "ถูกต้อง: NTFS เก็บ metadata ของทุกไฟล์ไว้ในตาราง MFT",
+    "superblock เป็นของ UNIX เก็บลักษณะของทั้ง file system ไม่ใช่ของแต่ละไฟล์"
    ]
   },
   {
@@ -1334,26 +1334,26 @@
    ],
    "a": 1,
    "why": [
-    "append = เขียนต่อท้าย",
-    "ถูกต้อง",
+    "append เขียนต่อท้ายไฟล์ ไม่ได้ย้าย pointer ไปตำแหน่งที่เลือก",
+    "ถูกต้อง: seek ย้าย file pointer ไปตำแหน่งที่ต้องการ แล้วค่อย read/write ต่อจากตรงนั้น",
     "open = ดึง metadata เข้า memory",
-    "lock = ล็อกไฟล์"
+    "lock ใช้กันไม่ให้ process อื่นเข้าถึงไฟล์พร้อมกัน ไม่ได้ย้ายตำแหน่งอ่านเขียน"
    ]
   },
   {
    "q": "Advisory locking ใช้ใน OS ใด และหมายความว่าอย่างไร",
    "c": [
-    "Windows · ระบบปฏิเสธการเข้าถึง",
+    "Windows · ระบบปฏิเสธการเข้าถึงให้เอง",
     "Unix · process ดูสถานะ lock แล้วตัดสินใจเอง",
-    "Windows · process ตัดสินใจเอง",
-    "Unix · ระบบปฏิเสธการเข้าถึง"
+    "Windows · process ดูสถานะ lock แล้วตัดสินใจเอง",
+    "Unix · ระบบปฏิเสธการเข้าถึงให้เอง"
    ],
    "a": 1,
    "why": [
-    "นั่นคือ mandatory",
-    "ถูกต้อง",
-    "สลับ",
-    "สลับ"
+    "Windows ใช้ mandatory locking ซึ่งระบบบังคับปฏิเสธเอง ไม่ใช่ advisory",
+    "ถูกต้อง: Unix ใช้ advisory คือ lock เป็นแค่คำแนะนำ process ต้องเช็กเองและเลือกจะเคารพหรือไม่",
+    "OS สลับกัน Windows ใช้ mandatory ส่วนการตัดสินใจเองเป็นแบบ advisory ของ Unix",
+    "ความหมายสลับกัน ระบบปฏิเสธเองคือ mandatory ซึ่งเป็นของ Windows"
    ]
   },
   {
@@ -1367,9 +1367,9 @@
    "a": 1,
    "why": [
     "exclusive = คนเดียว (writer)",
-    "ถูกต้อง",
+    "ถูกต้อง: shared lock (reader lock) ให้หลาย process อ่านพร้อมกันได้ แต่กันไม่ให้ใครเขียน",
     "เป็นพฤติกรรม ไม่ใช่โหมด",
-    "ไม่มี"
+    "ไม่มีโหมด hard lock โหมดมีแค่ shared กับ exclusive"
    ]
   },
   {
@@ -1384,8 +1384,8 @@
    "why": [
     "absolute เริ่มจาก /",
     "ถูกต้อง: นับจาก working directory",
-    "ไม่ใช่",
-    "ไม่ใช่"
+    "symbolic link เป็นไฟล์ชนิดหนึ่งที่ชี้ไป path อื่น ไม่ใช่รูปแบบการเขียน path",
+    "mount point คือ directory ที่ต่อ file system อื่นเข้ามา ไม่ใช่ชนิดของ path"
    ]
   },
   {
@@ -1414,10 +1414,10 @@
    ],
    "a": 1,
    "why": [
-    "boot block = ข้อมูลสตาร์ตระบบ",
-    "ถูกต้อง",
+    "boot block เก็บโค้ดสำหรับเริ่มระบบ ไม่ใช่คุณลักษณะของ FS",
+    "ถูกต้อง: superblock เก็บข้อมูลของทั้ง file system เช่น ขนาด จำนวน block และ i-node",
     "i-nodes = ข้อมูลของไฟล์",
-    "ยอดบนสุดของต้นไม้"
+    "root directory คือ directory บนสุดของต้นไม้ไฟล์ ไม่ได้เก็บคุณลักษณะของ FS"
    ]
   },
   {
@@ -1430,10 +1430,10 @@
    ],
    "a": 1,
    "why": [
-    "cooked = format แล้ว",
-    "ถูกต้อง",
-    "ไม่ใช่",
-    "ไม่ใช่"
+    "cooked คือ partition ที่ format มี file system แล้ว ตรงข้ามกับคำถาม",
+    "ถูกต้อง: raw partition ยังไม่มี file system บาง database ใช้แบบนี้เพื่อจัดการ block เอง",
+    "mounted คือ file system ถูกต่อเข้ากับต้นไม้ directory แล้ว ต้อง format ก่อนถึง mount ได้",
+    "boot partition คือส่วนที่เก็บโปรแกรมเริ่มระบบ ไม่ได้บอกว่ายังไม่ format"
    ]
   },
   {
@@ -1446,10 +1446,10 @@
    ],
    "a": 2,
    "why": [
-    "device drivers",
-    "อ่าน/เขียน block กับ driver",
-    "ถูกต้อง",
-    "จัดการ metadata (FCB)"
+    "I/O control คือ device driver ที่คุยกับฮาร์ดแวร์โดยตรง",
+    "basic file system สั่งอ่าน/เขียน physical block ผ่าน driver แต่ไม่ได้แปลจาก logical",
+    "ถูกต้อง: file organization module รู้ว่าไฟล์ใช้ block ไหน จึงแปล logical block เป็น physical block ได้",
+    "logical file system จัดการ metadata และ FCB ไม่ได้แปลหมายเลข block"
    ]
   },
   {
@@ -1464,24 +1464,24 @@
    "why": [
     "จะ fragment และต้องรู้ขนาด",
     "ถูกต้อง: เขียนครั้งเดียว ขนาดแน่นอน",
-    "ไม่ใช่",
-    "ไม่เหมาะ"
+    "RAM ไม่ได้ใช้ file allocation แบบนี้ contiguous allocation เป็นเรื่องการวางไฟล์บนสื่อเก็บข้อมูล",
+    "USB ที่เขียนบ่อยทำให้ไฟล์เปลี่ยนขนาด เกิด fragmentation จึงไม่เหมาะกับ contiguous"
    ]
   },
   {
    "q": "ข้อเสียของ Linked-list allocation คืออะไร",
    "c": [
-    "Fragmentation",
-    "ต้องรู้ขนาดไฟล์ล่วงหน้า",
-    "Random access ช้า และ pointer ทำให้ขนาดข้อมูลต่อ block ไม่เป็น 2ⁿ",
-    "กิน memory มาก"
+    "เกิด external fragmentation บนดิสก์มาก",
+    "ต้องรู้ขนาดไฟล์ทั้งหมดล่วงหน้าก่อนจอง",
+    "random access ช้า และ pointer กินที่ใน block",
+    "ต้องเก็บตารางทั้งหมดไว้ใน memory ตลอด"
    ],
    "a": 2,
    "why": [
-    "linked list แก้ปัญหานี้",
-    "ไม่ต้องรู้",
-    "ถูกต้อง",
-    "นั่นคือ FAT"
+    "linked list แก้ external fragmentation ได้ เพราะใช้ block ไหนก็ได้ไม่ต้องติดกัน",
+    "ไม่ต้องรู้ขนาดล่วงหน้า ไฟล์โตได้ด้วยการต่อ block ใหม่",
+    "ถูกต้อง: จะไป block ที่ n ต้องไล่ pointer ทีละ block และ pointer ทำให้ข้อมูลต่อ block ไม่เป็น 2ⁿ",
+    "การเก็บตารางใน memory ตลอดเป็นข้อเสียของ FAT ไม่ใช่ linked list ปกติ"
    ]
   },
   {
@@ -1496,24 +1496,24 @@
    "why": [
     "ลืมคูณ 4 bytes",
     "ถูกต้อง: 2³⁰ blocks × 2² bytes = 2³² = 4 GB",
-    "ไม่ใช่",
-    "ไม่ใช่"
+    "4 MB เล็กไป 1024 เท่า ดิสก์ 1 TB มี 2³⁰ blocks ไม่ใช่ 2²⁰",
+    "1 TB คือขนาดดิสก์ทั้งหมด FAT เก็บแค่ 4 bytes ต่อ block"
    ]
   },
   {
    "q": "ข้อดีของ i-node เทียบกับ FAT คืออะไร",
    "c": [
-    "ไม่มีขีดจำกัดจำนวน block",
-    "ใช้ memory น้อยกว่า เพราะเก็บเฉพาะ i-node ของไฟล์ที่เปิดอยู่",
-    "อ่านต่อเนื่องเร็วกว่า",
-    "ไม่ต้องมี index block"
+    "ไม่มีขีดจำกัดจำนวน block ต่อไฟล์เลย",
+    "ใช้ memory น้อยกว่า เพราะโหลดเฉพาะ i-node ไฟล์ที่เปิด",
+    "อ่านข้อมูลแบบต่อเนื่องได้เร็วกว่าเสมอ",
+    "ไม่ต้องจอง index block ให้ไฟล์ใดๆ"
    ],
    "a": 1,
    "why": [
-    "i-node จำกัดจำนวน block",
-    "ถูกต้อง",
-    "ไม่ใช่ข้อดีหลัก",
-    "ต้องจอง index block ขนาดคงที่"
+    "i-node มี index block ขนาดคงที่ จึงจำกัดจำนวน block (ต้องใช้ indirect block ช่วย)",
+    "ถูกต้อง: FAT ต้องโหลดทั้งตารางขนาดเท่าดิสก์ ส่วน i-node โหลดเฉพาะของไฟล์ที่เปิดอยู่ ใช้ memory น้อยกว่ามาก",
+    "สไลด์ไม่ได้ยกความเร็วการอ่านต่อเนื่องเป็นข้อดีหลักของ i-node",
+    "i-node คือ index block ที่ต้องจองขนาดคงที่ให้ทุกไฟล์"
    ]
   },
   {
@@ -1526,10 +1526,10 @@
    ],
    "a": 2,
    "why": [
-    "ไม่ใช่",
-    "ไม่ใช่",
+    "linked scheme ต่อ index block เป็นสาย แต่ UNIX ไม่ได้ใช้แบบนั้นอย่างเดียว",
+    "multi-level index อย่างเดียวทำให้ไฟล์เล็กต้องผ่านหลายชั้น UNIX จึงผสม direct เข้าไปด้วย",
     "ถูกต้อง: direct + single/double/triple indirect",
-    "ไม่ใช่"
+    "contiguous เป็นวิธีจัดสรร block ไม่ใช่วิธีขยาย index ของ i-node"
    ]
   },
   {
@@ -1545,54 +1545,54 @@
     "linked list / FAT",
     "contiguous",
     "ถูกต้อง: attributes อยู่ใน i-node",
-    "ไม่ใช่"
+    "directory ไม่เก็บเนื้อไฟล์ เนื้อไฟล์อยู่ใน data block ที่ i-node ชี้ไป"
    ]
   },
   {
    "q": "ข้อใดถูกเกี่ยวกับ Hard link",
    "c": [
-    "link ไป directory ได้",
-    "เป็นไฟล์ที่เก็บ path",
-    "ชี้ไปที่ i-node และนับ link count ไฟล์ถูกลบเมื่อ count = 0",
-    "กลายเป็น dangling เมื่อลบไฟล์ต้นทาง"
+    "สร้าง hard link ไปที่ directory ได้",
+    "เป็นไฟล์พิเศษที่เก็บ path ปลายทางไว้",
+    "ชี้ไปที่ i-node เดียวกันและนับ link count",
+    "กลายเป็น dangling link เมื่อลบไฟล์ต้นทาง"
    ],
    "a": 2,
    "why": [
-    "hard link ห้าม link directory",
+    "hard link ไป directory ไม่ได้ เพราะอาจเกิดวงวนในต้นไม้ directory",
     "นั่นคือ symbolic link",
-    "ถูกต้อง",
+    "ถูกต้อง: hard link ชี้ i-node เดียวกัน link count เพิ่มขึ้น ไฟล์ถูกลบจริงเมื่อ count เหลือ 0",
     "นั่นคือ symbolic link"
    ]
   },
   {
    "q": "ข้อเสียของ Symbolic link คืออะไร",
    "c": [
-    "link directory ไม่ได้",
-    "ต้องใช้ i-node เพิ่มต่อ link และมี overhead ตอน resolve path",
-    "owner ต้องเหมือนกัน",
-    "ใช้ได้แค่ใน FAT"
+    "สร้าง link ไปที่ directory ไม่ได้",
+    "ต้องใช้ i-node เพิ่ม และเสียเวลา resolve path",
+    "owner ของ link ต้องเป็นคนเดียวกับไฟล์",
+    "ใช้ได้เฉพาะกับ file system แบบ FAT"
    ],
    "a": 1,
    "why": [
     "symbolic link ไป directory ได้",
-    "ถูกต้อง",
-    "ไม่ใช่",
-    "ไม่ใช่"
+    "ถูกต้อง: symbolic link เป็นไฟล์ใหม่ต้องมี i-node ของตัวเอง และทุกครั้งที่เปิดต้องอ่าน path แล้ว resolve อีกรอบ",
+    "สไลด์ไม่ได้มีข้อจำกัดเรื่อง owner นี้ symbolic link ชี้ข้ามเจ้าของได้",
+    "symbolic link เป็นแนวคิดของ UNIX file system ไม่ได้จำกัดอยู่ที่ FAT"
    ]
   },
   {
    "q": "Resolve ชื่อไฟล์ด้วย linear list มีลักษณะอย่างไร",
    "c": [
-    "เร็วที่สุดแต่ซับซ้อน",
+    "เร็วที่สุดแต่ต้องเขียนโค้ดซับซ้อน",
     "ง่าย และพอสำหรับ directory ส่วนใหญ่",
-    "ใช้ได้แค่ใน NTFS",
-    "ต้องใช้ hash function"
+    "ใช้ได้เฉพาะใน file system แบบ NTFS",
+    "ต้องมี hash function แปลงชื่อไฟล์"
    ],
    "a": 1,
    "why": [
     "นั่นคือ hash table + linked list",
-    "ถูกต้อง",
-    "ไม่ใช่",
+    "ถูกต้อง: เก็บชื่อเรียงต่อกันแล้วค้นทีละตัว ง่ายและเร็วพอสำหรับ directory ที่มีไฟล์ไม่มาก",
+    "linear list เป็นแนวคิดทั่วไป ใช้ได้กับหลาย file system ไม่ผูกกับ NTFS",
     "นั่นคือ hash table"
    ]
   }
