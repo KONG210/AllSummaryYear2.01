@@ -762,5 +762,599 @@
     "decoherence เป็น 1 ใน 4"
    ]
   }
+ ],
+ "net-rp": [
+  {
+   "q": "OSPF, RIP, EIGRP และ BGP จัดเป็นประเภทใดตามลำดับ",
+   "c": [
+    "Link-State, Distance-Vector, Advanced DV, Path-Vector",
+    "Distance-Vector, Link-State, Path-Vector, Advanced DV",
+    "Link-State, Path-Vector, Distance-Vector, Advanced DV",
+    "Path-Vector, Distance-Vector, Link-State, Advanced DV"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: OSPF = Link-State, RIP = Distance-Vector, EIGRP = Advanced DV (Hybrid), BGP = Path-Vector",
+    "สลับ OSPF กับ RIP: OSPF รู้ทั้งแผนที่ (Link-State) ส่วน RIP เชื่อตามที่เพื่อนบอก (DV)",
+    "RIP ไม่ได้ประกาศรายการ AS ทั้งเส้น path-vector คือ BGP",
+    "OSPF ไม่ใช่ path-vector และ EIGRP ไม่ใช่ link-state ล้วน"
+   ]
+  },
+  {
+   "q": "protocol ใดเป็น EGP ที่ใช้แลกเส้นทางระหว่าง Autonomous System บน Internet",
+   "c": [
+    "OSPF แบบแบ่งหลาย Area",
+    "RIPv2 แบบ classless",
+    "BGP-4 แบบ path-vector",
+    "EIGRP แบบ DUAL"
+   ],
+   "a": 2,
+   "why": [
+    "OSPF เป็น IGP ใช้ภายใน AS แม้จะแบ่ง area ก็ยังอยู่ใน AS เดียว",
+    "RIP เป็น IGP สำหรับเครือข่ายเล็ก ใช้ข้าม AS ไม่ได้",
+    "ถูก: BGP เป็น EGP ตัวเดียวที่ใช้จริง 'glue that holds the Internet together'",
+    "EIGRP เป็น IGP ของ Cisco ใช้ภายใน AS"
+   ]
+  },
+  {
+   "q": "ข้อใดจับคู่ protocol กับอัลกอริทึมได้ถูกต้อง",
+   "c": [
+    "OSPF ใช้ Bellman-Ford, RIP ใช้ Dijkstra",
+    "OSPF ใช้ Dijkstra, EIGRP ใช้ DUAL",
+    "EIGRP ใช้ Dijkstra, BGP ใช้ DUAL",
+    "RIP ใช้ DUAL, OSPF ใช้ Bellman-Ford"
+   ],
+   "a": 1,
+   "why": [
+    "สลับกัน: Dijkstra เป็นของ OSPF (link-state) Bellman-Ford เป็นของ RIP (DV)",
+    "ถูก: OSPF รัน Dijkstra (SPF) บนแผนที่ LSDB ส่วน EIGRP ใช้ DUAL (Diffusing Update Algorithm)",
+    "EIGRP ไม่ได้ใช้ Dijkstra และ BGP เลือกเส้นตาม policy/attribute ไม่ใช่ DUAL",
+    "RIP ไม่ได้ใช้ DUAL และ OSPF ไม่ได้ใช้ Bellman-Ford"
+   ]
+  },
+  {
+   "q": "ขั้นตอนการทำงานของ OSPF ข้อใดเรียงถูกต้อง",
+   "c": [
+    "Hello → LSA flooding → Dijkstra (SPF) → ได้ตาราง",
+    "LSA flooding → Hello → Dijkstra (SPF) → ได้ตาราง",
+    "Dijkstra (SPF) → Hello → LSA flooding → ได้ตาราง",
+    "Hello → Dijkstra (SPF) → LSA flooding → ได้ตาราง"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: ต้องรู้จักเพื่อนบ้านด้วย Hello ก่อน แล้วแลก LSA จนได้ LSDB ครบ จึงรัน Dijkstra",
+    "ต้องมี neighbor/adjacency ก่อน จึงจะแลก LSA กันได้",
+    "รัน Dijkstra ก่อนไม่ได้ เพราะยังไม่มีแผนที่ (LSDB) ให้คำนวณ",
+    "ยังไม่ได้ flood LSA แผนที่ยังไม่ครบ จะคำนวณเส้นทางทั้งหมดไม่ได้"
+   ]
+  },
+  {
+   "q": "OSPF คำนวณ cost ของ link จากอะไร ทำให้ link แบบใดถูกเลือก",
+   "c": [
+    "จำนวน hop ที่ผ่าน ยิ่งน้อยยิ่งถูกเลือก",
+    "Reference BW / Interface BW ยิ่ง BW สูง cost ยิ่งต่ำ",
+    "จำนวน AS ใน path ยิ่งสั้นยิ่งถูกเลือก",
+    "Interface BW / Reference BW ยิ่ง BW ต่ำ cost ยิ่งต่ำ"
+   ],
+   "a": 1,
+   "why": [
+    "นับ hop เป็น metric ของ RIP OSPF ไม่ได้ดูแค่จำนวน router",
+    "ถูก: cost = reference bandwidth / interface bandwidth link เร็ว cost ต่ำ จึงเป็นเส้นที่ดี",
+    "จำนวน AS (AS-PATH) เป็นเกณฑ์ของ BGP ไม่ใช่ OSPF",
+    "สูตรกลับด้าน ถ้าเป็นแบบนี้ link ช้าจะถูกเลือก ซึ่งไม่สมเหตุสมผล"
+   ]
+  },
+  {
+   "q": "ใน OSPF แบบลำดับชั้น area ใดเป็น backbone ที่ทุก area ต้องเชื่อมเข้าหา",
+   "c": [
+    "Area 1 ซึ่งเป็น area แรกที่สร้าง",
+    "Area 0 ซึ่งเป็น backbone area",
+    "Area ที่มี router มากที่สุด",
+    "Area ที่ต่อกับ ISP โดยตรง"
+   ],
+   "a": 1,
+   "why": [
+    "หมายเลข area แรกที่สร้างไม่ได้ทำให้เป็น backbone backbone ต้องเป็นเลข 0",
+    "ถูก: Area 0 = backbone ทุก area ต้องต่อเข้า Area 0 และ area border router สรุปเส้นทางเข้า backbone",
+    "จำนวน router ไม่ได้กำหนด backbone",
+    "router ที่ต่อ AS อื่นคือ boundary router ไม่ได้ทำให้ area นั้นเป็น backbone"
+   ]
+  },
+  {
+   "q": "ตามสไลด์ OSPF ส่ง link-state advertisement ผ่านอะไร",
+   "c": [
+    "TCP port 179 แบบ semi-permanent",
+    "UDP port 520 ทุก 30 วินาที",
+    "ส่งบน IP โดยตรง ไม่ผ่าน TCP/UDP",
+    "UDP port 161 แบบ request/response"
+   ],
+   "a": 2,
+   "why": [
+    "TCP 179 เป็นของ BGP",
+    "UDP 520 ทุก 30 วินาทีเป็นของ RIP",
+    "ถูก: สไลด์ระบุว่า OSPF ส่ง LSA บน IP โดยตรง (IP protocol 89) ไม่ใช้ TCP/UDP",
+    "UDP 161 เป็นของ SNMP polling"
+   ]
+  },
+  {
+   "q": "ข้อใดเป็นข้อเสียของ OSPF",
+   "c": [
+    "converge ช้ามากเมื่อ link ล่ม",
+    "จำกัดขนาดเครือข่ายไว้ 15 hops",
+    "ใช้ CPU/RAM สูงและตั้งค่าซับซ้อน",
+    "ผูกขาดกับอุปกรณ์ Cisco เท่านั้น"
+   ],
+   "a": 2,
+   "why": [
+    "OSPF converge เร็ว (ข้อดี) ที่ช้าคือ RIP และ BGP",
+    "15 hops เป็นข้อจำกัดของ RIP",
+    "ถูก: ต้องเก็บ LSDB และรัน SPF จึงกินทรัพยากร และต้องตั้ง Area, Router ID, cost, DR/BDR",
+    "OSPF เป็น open standard ใช้ได้ทุกยี่ห้อ ที่ผูกกับ Cisco คือ EIGRP"
+   ]
+  },
+  {
+   "q": "DR/BDR ใน OSPF ย่อมาจากอะไร",
+   "c": [
+    "Designated Router / Backup Designated Router",
+    "Default Route / Backup Default Route",
+    "Dynamic Routing / Backup Dynamic Routing",
+    "Distance Router / Border Distance Router"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: Designated Router และ Backup Designated Router ทำหน้าที่ตัวกลางแลก LSA บน LAN ที่มีหลาย router",
+    "default route คือเส้นทาง 0.0.0.0/0 ไม่ใช่บทบาทของ router ใน OSPF",
+    "dynamic routing เป็นคำทั่วไป ไม่ใช่ชื่อบทบาทใน OSPF",
+    "ไม่มีบทบาทชื่อนี้ใน OSPF"
+   ]
+  },
+  {
+   "q": "RIP ส่ง routing update อย่างไร",
+   "c": [
+    "ส่งเฉพาะส่วนที่เปลี่ยนให้ router ที่เกี่ยวข้อง",
+    "flood LSA ให้ทุก router ใน area",
+    "ส่งทั้งตารางให้เพื่อนบ้านทุก 30 วินาที",
+    "ส่ง UPDATE ผ่าน TCP เมื่อ policy เปลี่ยน"
+   ],
+   "a": 2,
+   "why": [
+    "ส่งเฉพาะส่วนที่เปลี่ยน (partial & bounded) คือ EIGRP",
+    "flood LSA ทั้ง area คือ OSPF",
+    "ถูก: RIP ทำ periodic update ส่งทั้ง routing table ให้เพื่อนบ้านทุก 30 วินาที แม้ไม่มีอะไรเปลี่ยน",
+    "UPDATE ผ่าน TCP คือ BGP"
+   ]
+  },
+  {
+   "q": "RIP ถือว่าเส้นทางที่มี hop count เท่าใดเป็น unreachable",
+   "c": [
+    "15 hops",
+    "16 hops",
+    "30 hops",
+    "255 hops"
+   ],
+   "a": 1,
+   "why": [
+    "15 เป็นค่าสูงสุดที่ยังใช้ได้ ยังไม่ถือว่าไปไม่ถึง",
+    "ถูก: RIP ใช้ได้สูงสุด 15 hops ค่า 16 = infinity (unreachable) เพื่อตัด loop",
+    "30 คือรอบเวลา update (วินาที) ไม่ใช่ hop",
+    "255 ใกล้กับค่า TTL สูงสุด ไม่ใช่ขีดจำกัดของ RIP"
+   ]
+  },
+  {
+   "q": "เทคนิคใดที่ RIP ใช้ป้องกัน routing loop",
+   "c": [
+    "Split horizon และ hold-down timers",
+    "AS-PATH และ local preference",
+    "Feasible successor และ DUAL",
+    "Area 0 และ area border router"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: split horizon ไม่ส่งเส้นทางกลับทางที่ได้มา และ hold-down freeze เส้นทางที่เพิ่งล่มชั่วคราว",
+    "AS-PATH และ local preference เป็นกลไกของ BGP",
+    "feasible successor และ DUAL เป็นของ EIGRP",
+    "area และ ABR เป็นการแบ่งลำดับชั้นของ OSPF"
+   ]
+  },
+  {
+   "q": "RIPv2 ต่างจาก RIPv1 อย่างไร",
+   "c": [
+    "v2 เป็น classful และส่งแบบ broadcast",
+    "v2 เป็น classless, multicast, มี auth",
+    "v2 รองรับ IPv6 และเปลี่ยนชื่อเป็น RIPng",
+    "v2 เปลี่ยน metric จาก hop เป็น bandwidth"
+   ],
+   "a": 1,
+   "why": [
+    "classful + broadcast คือคุณสมบัติของ RIPv1",
+    "ถูก: RIPv2 ส่ง subnet mask ไปด้วย (VLSM/CIDR), ใช้ multicast และเพิ่ม authentication",
+    "เวอร์ชันที่รองรับ IPv6 คือ RIPng ซึ่งแยกจาก RIPv2",
+    "RIP ทุกเวอร์ชันยังใช้ hop count เป็น metric"
+   ]
+  },
+  {
+   "q": "ทำไม RIP อาจเลือกเส้นทางที่ช้ากว่า",
+   "c": [
+    "เพราะดูแค่จำนวน hop ไม่ได้ดู bandwidth",
+    "เพราะเลือกตาม policy ของผู้ดูแล",
+    "เพราะเลือกเส้นที่มี delay สูงเสมอ",
+    "เพราะสุ่มเส้นทางเมื่อ cost เท่ากัน"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: เส้น 1 hop บน link 10 Mbps ชนะเส้น 2 hop บน 1 Gbps เพราะ RIP นับแค่จำนวน router",
+    "การเลือกตาม policy เป็นแนวของ BGP",
+    "RIP ไม่ได้ดู delay เลย metric มีแค่ hop count",
+    "RIP ไม่ได้สุ่ม และปัญหาคือ metric ไม่ได้สะท้อนความเร็ว"
+   ]
+  },
+  {
+   "q": "Feasible Successor ใน EIGRP คืออะไร",
+   "c": [
+    "เส้นทางหลักที่ดีที่สุดในตาราง",
+    "เส้นทางสำรองที่การันตีไม่เกิด loop",
+    "router ที่เป็นตัวกลางบน LAN",
+    "รายการ AS ที่เส้นทางผ่านมา"
+   ],
+   "a": 1,
+   "why": [
+    "เส้นทางหลักเรียกว่า successor",
+    "ถูก: feasible successor เก็บใน topology table พร้อมใช้ เส้นหลักล่มจึงสลับได้ทันที converge เร็วสุด",
+    "ตัวกลางบน LAN คือ DR ของ OSPF",
+    "รายการ AS คือ AS-PATH ของ BGP"
+   ]
+  },
+  {
+   "q": "ข้อใดเป็นจุดเด่นของ EIGRP ที่ OSPF ทำไม่ได้",
+   "c": [
+    "แบ่งโหลดบนเส้นทางที่ cost ไม่เท่ากันได้",
+    "รองรับเครือข่ายใหญ่ด้วยการแบ่ง area",
+    "ใช้ได้กับอุปกรณ์ทุกยี่ห้ออย่างเต็มที่",
+    "คุมนโยบายการเลือกเส้นทางระหว่าง AS"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: EIGRP ทำ unequal-cost load balancing ได้ ส่วน OSPF แบ่งได้เฉพาะเส้นที่ cost เท่ากัน",
+    "การแบ่ง area เป็นจุดเด่นของ OSPF",
+    "EIGRP เปิด RFC แล้วแต่ feature ส่วนใหญ่ยังอยู่บน Cisco จึงเป็นข้อเสีย (vendor lock-in)",
+    "การคุม policy ระหว่าง AS เป็นของ BGP"
+   ]
+  },
+  {
+   "q": "EIGRP ส่ง update อย่างไรจึงประหยัด bandwidth",
+   "c": [
+    "ส่งทั้งตารางแต่บีบอัดข้อมูลก่อนส่ง",
+    "ส่งเฉพาะส่วนที่เปลี่ยน ให้ตัวที่เกี่ยวข้อง",
+    "ส่งเป็นระยะทุก 90 วินาทีแทน 30 วินาที",
+    "ให้ controller กลางส่งแทนทุก router"
+   ],
+   "a": 1,
+   "why": [
+    "EIGRP ไม่ได้ส่งทั้งตาราง และไม่ได้อาศัยการบีบอัด",
+    "ถูก: partial & bounded updates ส่งเฉพาะที่เปลี่ยนและเฉพาะผู้ที่ได้รับผลกระทบ",
+    "EIGRP ไม่ได้ส่งเป็นรอบเวลาแบบ RIP แต่ส่งเมื่อมีการเปลี่ยน",
+    "controller กลางเป็นแนวคิดของ SDN ไม่ใช่ EIGRP"
+   ]
+  },
+  {
+   "q": "EIGRP เดิมเป็นของบริษัทใด และเปิดเป็นมาตรฐานเมื่อใด",
+   "c": [
+    "Cisco · เปิดปี 2013 (RFC 7868)",
+    "IETF · เป็นมาตรฐานตั้งแต่ปี 1992",
+    "Juniper · เปิดปี 2008 (RFC 5340)",
+    "IBM · เปิดปี 1989 (RFC 1771)"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: Cisco สร้างปี 1992 เปิดปี 2013 และออก RFC 7868 (สไลด์ก็ระบุ)",
+    "IETF ไม่ได้สร้าง EIGRP เดิมเป็น Cisco proprietary",
+    "RFC 5340 คือ OSPFv3 ไม่ใช่ EIGRP",
+    "RFC 1771 คือ BGP-4 และ IBM มีส่วนกับ BGP"
+   ]
+  },
+  {
+   "q": "BGP สร้าง session กับ peer ผ่านอะไร",
+   "c": [
+    "UDP port 161",
+    "TCP port 179",
+    "ส่งบน IP โดยตรง",
+    "UDP port 520"
+   ],
+   "a": 1,
+   "why": [
+    "UDP 161 เป็น SNMP polling",
+    "ถูก: BGP ต้องกำหนด peer เอง แล้วคุยผ่าน TCP 179 (semi-permanent)",
+    "ส่งบน IP โดยตรงคือ OSPF/EIGRP",
+    "UDP 520 คือ RIP"
+   ]
+  },
+  {
+   "q": "BGP ใช้อะไรป้องกัน routing loop",
+   "c": [
+    "ทิ้งเส้นทางที่มี AS ตัวเองอยู่ใน AS-PATH",
+    "จำกัด path ไว้ไม่เกิน 15 AS",
+    "ใช้ split horizon กับทุก peer",
+    "ให้ทุก router เห็นแผนที่ทั้ง Internet"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: ถ้า router เห็น ASN ของตัวเองอยู่ใน AS-PATH แปลว่าวนกลับมา จึงไม่รับเส้นทางนั้น",
+    "ขีดจำกัด 15 เป็นของ RIP (hop) BGP ไม่มีขีดแบบนี้",
+    "split horizon เป็นเทคนิคของ RIP",
+    "BGP ไม่ได้เห็นแผนที่ทั้งหมดแบบ link-state เห็นแค่ path ที่ถูกประกาศ"
+   ]
+  },
+  {
+   "q": "eBGP กับ iBGP ต่างกันอย่างไร",
+   "c": [
+    "eBGP ต่าง AS, iBGP ภายใน AS เดียวกัน",
+    "eBGP ใช้ UDP ส่วน iBGP ใช้ TCP เสมอ",
+    "eBGP ใช้ภายใน LAN ส่วน iBGP ใช้บน Internet",
+    "eBGP เข้ารหัสได้ ส่วน iBGP เข้ารหัสไม่ได้"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: e = external (ต่าง AS) รับ/ประกาศกับเพื่อนบ้าน · i = internal กระจายเส้นทางภายนอกให้ router ใน AS",
+    "ทั้งสองแบบใช้ TCP 179 เหมือนกัน",
+    "กลับด้าน: eBGP อยู่ขอบ AS ต่อกับภายนอก iBGP อยู่ภายใน",
+    "ความต่างไม่ได้อยู่ที่การเข้ารหัส แต่อยู่ที่คุยข้าม AS หรือภายใน AS"
+   ]
+  },
+  {
+   "q": "BGP message ใดใช้ประกาศเส้นทางใหม่หรือถอนเส้นทางเดิม",
+   "c": [
+    "OPEN",
+    "UPDATE",
+    "KEEPALIVE",
+    "NOTIFICATION"
+   ],
+   "a": 1,
+   "why": [
+    "OPEN ใช้เปิด connection และ authenticate",
+    "ถูก: UPDATE ประกาศ path ใหม่หรือถอน (withdraw) path เก่า",
+    "KEEPALIVE คง connection ไว้และ ACK คำขอ OPEN",
+    "NOTIFICATION แจ้ง error และใช้ปิด connection"
+   ]
+  },
+  {
+   "q": "ทำไม BGP จึงไม่จำเป็นต้องเลือกเส้นทางที่สั้นที่สุดเสมอ",
+   "c": [
+    "เพราะเลือกตาม policy/attribute เช่น local preference",
+    "เพราะ BGP ไม่รู้ความยาวของ path เลย",
+    "เพราะเลือกเส้นที่ bandwidth ต่ำเพื่อประหยัด",
+    "เพราะสุ่มเลือก peer ทุกครั้งที่ update"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: BGP เป็น policy-based routing ผู้ดูแลกำหนดได้ว่าจะรับ/ประกาศ/เลือกเส้นไหน เช่น ตั้ง local preference ให้ ISP หลัก",
+    "BGP รู้ความยาวจาก AS-PATH แต่ policy มาก่อน",
+    "BGP ไม่ได้เลือกจาก bandwidth",
+    "BGP ไม่สุ่ม เลือกตามลำดับ attribute"
+   ]
+  },
+  {
+   "q": "บริษัทต่อ ISP 2 เจ้า และไม่อยากเป็นทางผ่าน traffic ระหว่าง ISP ทั้งสอง ควรทำอย่างไร",
+   "c": [
+    "ไม่ประกาศเส้นทางจาก ISP หนึ่งต่อให้อีกเจ้า",
+    "ใช้ OSPF Area 0 ครอบทั้งสอง ISP ไว้",
+    "ลด hop count ของ RIP ฝั่ง ISP ให้ต่ำลง",
+    "เพิ่ม feasible successor ใน EIGRP ให้มากขึ้น"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: นโยบาย BGP แบบ dual-homed ในสไลด์ ไม่ประกาศ route ต่อจึงไม่มีใครส่ง traffic ผ่าน",
+    "OSPF เป็น IGP ใช้ข้าม AS กับ ISP ไม่ได้",
+    "RIP เป็น IGP ไม่มีเรื่อง policy ระหว่าง AS",
+    "EIGRP ใช้ภายใน AS ไม่ได้ควบคุมการประกาศเส้นทางไป ISP"
+   ]
+  },
+  {
+   "q": "SNMP ใช้ port ใด",
+   "c": [
+    "TCP 179 สำหรับ polling และ trap",
+    "UDP 161 สำหรับ polling, UDP 162 สำหรับ trap",
+    "UDP 162 สำหรับ polling, UDP 161 สำหรับ trap",
+    "TCP 22 สำหรับ polling และ trap"
+   ],
+   "a": 1,
+   "why": [
+    "TCP 179 เป็นของ BGP",
+    "ถูก: manager ถาม agent ทาง UDP 161 ส่วน agent ส่ง trap/inform ไป manager ทาง UDP 162",
+    "สลับกัน: 161 = poll, 162 = trap (จำ 2 = alarm)",
+    "TCP 22 คือ SSH"
+   ]
+  },
+  {
+   "q": "SNMP message ใดที่ agent ส่งเองทันทีเมื่อเกิดเหตุ เช่น link ล่ม",
+   "c": [
+    "GetRequest",
+    "SetRequest",
+    "Trap",
+    "GetBulkRequest"
+   ],
+   "a": 2,
+   "why": [
+    "GetRequest เป็นคำถามจาก manager ไป agent",
+    "SetRequest manager ใช้ตั้งค่าใน MIB ของอุปกรณ์",
+    "ถูก: trap เป็นข้อความที่ agent ส่งเองเพื่อแจ้งเหตุผิดปกติ ไม่ต้องรอถาม",
+    "GetBulkRequest manager ใช้ขอข้อมูลก้อนใหญ่"
+   ]
+  },
+  {
+   "q": "MIB และ OID ใน SNMP คืออะไร",
+   "c": [
+    "MIB = ฐานข้อมูลค่าของอุปกรณ์, OID = รหัสของแต่ละค่า",
+    "MIB = ตัวจัดการกลาง, OID = ซอฟต์แวร์บนอุปกรณ์",
+    "MIB = รหัสผ่าน, OID = ชื่อผู้ใช้ของ SNMPv3",
+    "MIB = ตาราง routing, OID = หมายเลข AS"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: MIB เก็บโครงสร้างค่าที่อุปกรณ์มี ส่วน OID เช่น 1.3.6.1.2.1.7.1 ระบุแต่ละค่า",
+    "ตัวจัดการกลางคือ NMS/manager ส่วนซอฟต์แวร์บนอุปกรณ์คือ agent",
+    "รหัสผ่านใน v1/v2c คือ community string ไม่ใช่ MIB",
+    "ตาราง routing และ ASN ไม่ได้อยู่ในนิยามนี้"
+   ]
+  },
+  {
+   "q": "SNMP เวอร์ชันใดที่เพิ่ม authentication และ encryption",
+   "c": [
+    "SNMPv1",
+    "SNMPv2c",
+    "SNMPv3",
+    "SNMPv2 ที่ใช้ GetBulk"
+   ],
+   "a": 2,
+   "why": [
+    "v1 ส่ง community string เป็น plain text ไม่ปลอดภัย",
+    "v2c เพิ่ม GetBulk และ 64-bit counter แต่ยังใช้ community string ไม่เข้ารหัส",
+    "ถูก: SNMPv3 (RFC 3411–3418) เพิ่มทั้งยืนยันตัวตนและเข้ารหัส",
+    "GetBulk เป็นของ v2c ไม่ได้เพิ่มความปลอดภัย"
+   ]
+  },
+  {
+   "q": "OpenFlow flow table entry ประกอบด้วยส่วนใด",
+   "c": [
+    "Match, Action, Priority, Counters",
+    "Prefix, AS-PATH, NEXT-HOP",
+    "Hello, LSA, LSDB, SPF",
+    "Successor, Feasible Successor, Metric"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: match = pattern ของ header, action = ทำอะไร, priority = แก้กฎซ้อน, counters = นับ packet/byte",
+    "prefix + AS-PATH + NEXT-HOP คือ BGP route",
+    "Hello/LSA/LSDB/SPF เป็นขั้นตอนของ OSPF",
+    "successor/feasible successor เป็นของ EIGRP"
+   ]
+  },
+  {
+   "q": "ต้องการบล็อกการเชื่อมต่อ SSH ทั้งหมดด้วย OpenFlow ควรตั้งกฎใด",
+   "c": [
+    "Match TCP dst port = 22 → Action drop",
+    "Match IP Dst = 22.0.0.0 → Action forward",
+    "Match Dst MAC = 22:… → Action flood",
+    "Match TCP src port = 80 → Action drop"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: SSH ใช้ TCP port 22 กฎ match dst port 22 แล้ว drop = firewall บล็อก SSH (ตัวอย่างในสไลด์)",
+    "22.0.0.0 เป็น IP address ไม่ใช่ port และ forward ไม่ได้บล็อก",
+    "MAC ไม่เกี่ยวกับ SSH และ flood คือส่งทุก port",
+    "port 80 คือ HTTP ไม่ใช่ SSH"
+   ]
+  },
+  {
+   "q": "OpenFlow จำลองการทำงานของ router ได้ด้วย match และ action แบบใด",
+   "c": [
+    "packet-in ไป controller แล้วรับ modify-state",
+    "port status ไป controller แล้วรับ features",
+    "switch flood ทุก port แล้วเรียน MAC เอง",
+    "switch ทิ้ง packet แล้วส่ง flow-removed"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: router ดู prefix ปลายทางที่ยาวที่สุดแล้วส่งออก link",
+    "dest MAC → forward/flood คือ switch",
+    "rewrite address และ port คือ NAT",
+    "permit/deny คือ firewall"
+   ]
+  },
+  {
+   "q": "packet ของ flow ใหม่ไม่ match กฎใดเลย (มีกฎ * → send to controller) ลำดับต่อไปคือ",
+   "c": [
+    "packet-in ไป controller แล้ว controller ส่ง modify-state ติดตั้งกฎ",
+    "port status ไป controller แล้ว controller ส่ง features",
+    "switch flood packet ทุก port แล้วจำ MAC เอง",
+    "switch ทิ้ง packet แล้วส่ง flow-removed แจ้ง"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: switch ส่ง packet-in → controller คำนวณ → modify-state เพิ่ม flow entry (+ packet-out ปล่อย packet แรก)",
+    "port status ใช้แจ้ง port/link เปลี่ยน ไม่ใช่กรณี packet ใหม่",
+    "flood และเรียน MAC เป็นพฤติกรรม switch แบบเดิม ไม่ใช่ตามกฎ send to controller",
+    "กฎสั่งให้ส่งให้ controller ไม่ได้สั่ง drop และ flow-removed ใช้แจ้งว่ากฎถูกลบ"
+   ]
+  },
+  {
+   "q": "เมื่อ link ของ switch S1 ล่ม switch แจ้ง controller ด้วย OpenFlow message ใด",
+   "c": [
+    "packet-in",
+    "port status",
+    "modify-state",
+    "packet-out"
+   ],
+   "a": 1,
+   "why": [
+    "packet-in ใช้ส่ง packet ให้ controller ตัดสิน ไม่ใช่แจ้งสถานะ link",
+    "ถูก: port status แจ้งว่า port/link เปลี่ยน จากนั้น controller อัปเดต link และเรียก Dijkstra app คำนวณใหม่",
+    "modify-state ส่งจาก controller ไป switch เพื่อแก้ flow entry",
+    "packet-out ส่งจาก controller สั่ง switch ส่ง packet ออก"
+   ]
+  },
+  {
+   "q": "OpenFlow protocol ทำงานระหว่างอะไร และใช้ transport ใด",
+   "c": [
+    "controller กับ switch · ใช้ TCP",
+    "controller กับ application · ใช้ REST",
+    "switch กับ switch · ใช้ UDP",
+    "router กับ ISP · ใช้ TCP 179"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: OpenFlow เป็น southbound protocol ระหว่าง controller กับ switch แลก message ผ่าน TCP (เข้ารหัสได้)",
+    "controller ↔ app คือ northbound API เช่น REST/intent",
+    "OpenFlow ไม่ได้ใช้ให้ switch คุยกันเอง",
+    "router ↔ ISP ผ่าน TCP 179 คือ BGP"
+   ]
+  },
+  {
+   "q": "message ใดส่งจาก controller ไปยัง switch",
+   "c": [
+    "packet-in และ port status",
+    "modify-state และ packet-out",
+    "flow-removed และ port status",
+    "packet-in และ flow-removed"
+   ],
+   "a": 1,
+   "why": [
+    "ทั้งสองส่งจาก switch ไป controller (asynchronous)",
+    "ถูก: controller-to-switch มี features, configure, modify-state, packet-out",
+    "ทั้งสองเป็น switch-to-controller",
+    "ทั้งสองเป็น switch-to-controller"
+   ]
+  },
+  {
+   "q": "ข้อใดอธิบาย generalized forwarding ได้ถูกต้อง",
+   "c": [
+    "ดูได้หลาย header field และทำได้หลาย action",
+    "ส่งต่อโดยดูเฉพาะ destination IP เท่านั้น",
+    "ส่งต่อโดยดูเฉพาะ destination MAC เท่านั้น",
+    "ให้ router ทุกตัวคำนวณเส้นทางเองแยกกัน"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: match ได้ทั้ง link/network/transport header แล้ว forward, drop, modify หรือส่ง controller",
+    "ดูแค่ dest IP คือ destination-based forwarding แบบเดิม",
+    "ดูแค่ dest MAC คือ switch layer 2 แบบเดิม",
+    "การให้ทุก router คำนวณเองคือ per-router control แบบเดิม ไม่ใช่ SDN"
+   ]
+  },
+  {
+   "q": "API ที่ controller ใช้คุยกับ network-control application ด้านบนเรียกว่าอะไร",
+   "c": [
+    "Northbound API เช่น REST/intent",
+    "Southbound API เช่น OpenFlow",
+    "Eastbound API เช่น BGP",
+    "Inbound API เช่น SNMP"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: northbound = controller ↔ application ด้านบน",
+    "southbound = controller ↔ switch ด้านล่าง เช่น OpenFlow",
+    "สไลด์ไม่ได้กำหนด eastbound และ BGP ไม่ใช่ API ของ controller",
+    "ไม่มีคำนี้ในสไลด์ SNMP เป็น communication layer กับอุปกรณ์"
+   ]
+  }
  ]
 }

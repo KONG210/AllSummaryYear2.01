@@ -124,11 +124,11 @@
   ],
   [
    "OSPF",
-   "intra-AS, link-state, flood LSA บน IP, ใช้ Dijkstra, hierarchical area/backbone"
+   "Link-State · IGP · Dijkstra (SPF) · cost = ref BW / BW · Hello → LSA → SPF → Area 0 · ส่งบน IP"
   ],
   [
    "BGP",
-   "inter-AS, path vector, eBGP/iBGP, TCP, attribute AS-PATH และ NEXT-HOP"
+   "Path-Vector · EGP · TCP 179 · AS-PATH กัน loop · policy-based · glue of the Internet"
   ],
   [
    "Hot potato routing",
@@ -209,6 +209,62 @@
   [
    "login block-for 180 attempts 4 within 120",
    "ผิด 4 ครั้งภายใน 120 วิ → บล็อก login 180 วิ"
+  ],
+  [
+   "RIP",
+   "Distance-Vector · IGP · hop count ≤ 15 (16 = unreachable) · ทั้งตารางทุก 30 วิ · split horizon + hold-down"
+  ],
+  [
+   "RIPv1 / RIPv2 / RIPng",
+   "classful+broadcast / classless+multicast+auth / IPv6"
+  ],
+  [
+   "EIGRP",
+   "Advanced DV (Hybrid) · DUAL · BW + delay · partial & bounded updates · Cisco → RFC 7868 (2013)"
+  ],
+  [
+   "Successor vs Feasible Successor",
+   "เส้นหลัก / เส้นสำรองที่การันตีไม่ loop เก็บใน topology table สลับได้ทันที"
+  ],
+  [
+   "BGP messages",
+   "OPEN (เปิด+auth) · UPDATE (ประกาศ/ถอน) · KEEPALIVE · NOTIFICATION (error/ปิด)"
+  ],
+  [
+   "SNMP ports",
+   "UDP 161 = polling (Get/Set) · UDP 162 = Trap/Inform"
+  ],
+  [
+   "MIB / OID",
+   "ฐานข้อมูลค่าของอุปกรณ์ / รหัสตัวเลขของแต่ละค่า เช่น 1.3.6.1.2.1.7.1"
+  ],
+  [
+   "SNMPv1 / v2c / v3",
+   "community plain text / +GetBulk, 64-bit / +authentication + encryption"
+  ],
+  [
+   "OpenFlow flow entry",
+   "Match + Action + Priority + Counters"
+  ],
+  [
+   "OpenFlow actions",
+   "forward(port) · drop · modify header · send to controller"
+  ],
+  [
+   "Router / Switch / Firewall / NAT ใน OpenFlow",
+   "dest IP prefix→forward / dest MAC→forward,flood / IP+port→permit,deny / IP+port→rewrite"
+  ],
+  [
+   "controller → switch",
+   "features · configure · modify-state (เพิ่ม/ลบ/แก้ flow) · packet-out"
+  ],
+  [
+   "switch → controller",
+   "packet-in · flow-removed · port status"
+  ],
+  [
+   "northbound vs southbound",
+   "controller ↔ app (REST/intent) / controller ↔ switch (OpenFlow)"
   ]
  ],
  "se": [

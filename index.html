@@ -721,6 +721,7 @@ const SUBJECTS = [
     {id:"net-6", num:"Ch 6", title:"Transport Layer", sub:"UDP, checksum, TCP, RTT, handshake, congestion control, QUIC", st:"ready"},
     {id:"net-q3", num:"Quiz 3", title:"Quiz 3 · เน้นคำนวณ (ศุกร์ 6 พ.ย.)", sub:"Fragmentation, prefix/mask, block, แบ่ง subnet, VLSM + หน้าฝึกคำนวณ", st:"ready"},
     {id:"net-ais", num:"AIS", title:"5G Introduction (บรรยายพิเศษ AIS)", sub:"1G→6G, NTN/ดาวเทียม, NSA/SA, NEA/NIA, stegano/crypto, quantum, QKD, PQC", st:"ready"},
+    {id:"net-rp", num:"RP", title:"Routing Protocols + OpenFlow (สอบ 20 พ.ย.)", sub:"OSPF, RIP, EIGRP, BGP, SNMP เทียบกัน + OpenFlow match/action/messages", st:"ready"},
     {id:"net-final", num:"Final", title:"แนวข้อสอบ + ข้อเขียน", sub:"รูปแบบข้อสอบ, ออกแบบ white-box / IPv6 / Routing Protocol", st:"ready"}]},
   {id:"nlab", code:"ITDS232", short:"NL", name:"Computer Network Lab", c:["--sky","--mint"], kind:"Lab", chapters:[
     {id:"nlab-10", num:"Lab 10", title:"Basic Router Configuration", sub:"PT 10.4.3: hostname, passwords, banner, IPv4/IPv6, switch gateway, verify", st:"ready"},
@@ -1085,7 +1086,7 @@ const PLAN = {
  "2026-11-09":["sel-q2c","sel-q2d","sel-q2a-quiz","sel-q2b-quiz","sel-q2c-quiz","sel-q2d-quiz"], "2026-11-10":["sel-q2-quick","sel-q2-quiz","Quiz 2 SE Lab 10.45 น."], "2026-11-11":["web-12","web-13","wlab-12"], "2026-11-12":["se-10","web-13-quiz"],
  "2026-11-13":["se-11","sel-9"], "2026-11-14":["Project: ทำ feature หลัก","net-5"], "2026-11-15":["net-5-quiz","net-5-quick"],
  "2026-11-16":["Project: ทำ feature ที่เหลือ"], "2026-11-17":["Project: ทดสอบ + แก้ bug"], "2026-11-18":["Project: ส่งงาน (เป้าหมาย)"],
- "2026-11-19":["se-12"], "2026-11-20":["se-13","Project: กำหนดส่ง 23:55"], "2026-11-21":["sel-10","arch-8"],
+ "2026-11-19":["net-rp","net-rp-quiz","Network: สอบ Routing Protocols + OpenFlow พรุ่งนี้","se-12"], "2026-11-20":["net-rp-quick","สอบ Network: Routing Protocols + OpenFlow","se-13","Project: กำหนดส่ง 23:55"], "2026-11-21":["sel-10","arch-8"],
  "2026-11-22":["sys-10","sys-11","sys-12","sys-13"], "2026-11-23":["net-6"], "2026-11-24":["net-6-quick","net-final"], "2026-11-25":["net-6-quiz"],
  "2026-11-26":["web-10-quiz","web-11-quiz","web-13-quiz"], "2026-11-27":["#wrong"], "2026-11-28":["net-final-quiz","net-4-quiz","net-6-quiz","se-12-quiz"],
  "2026-11-29":["net-final-quick","web-10-quick","sys-12-quick","#wrong"]
@@ -1237,6 +1238,8 @@ const EXAM_TOPICS = [
   {k:"sel-q2b", t:"DFD Error Detection", sub:"sel", ch:["sel-q2b"]},
   {k:"sel-q2c", t:"Git Functions", sub:"sel", ch:["sel-q2c"]},
   {k:"sel-q2d", t:"Unit Test", sub:"sel", ch:["sel-q2d","sel-10"]},
+  {k:"net-rp", t:"Routing Protocols + OpenFlow", sub:"net", ch:["net-rp"]},
+  {k:"net-rp5", t:"Routing Protocols + OpenFlow + Ch 5 (กว้าง)", sub:"net", ch:["net-rp","net-5"]},
   {k:"net-q3", t:"Network Quiz 3 (คำนวณ)", sub:"net", ch:["net-q3","net-4"]},
   {k:"nlab", t:"Network Lab 10–14", sub:"nlab", ch:["nlab-10","nlab-11","nlab-12","nlab-13","nlab-14"]}
 ];
