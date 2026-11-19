@@ -1,5 +1,7 @@
 # Routing Protocols + OpenFlow
 
+> 🧲 **ฝึกแบบข้อสอบจริง (ลากข้อความไปวาง):** [protocol ไหน?](#match:net-rp) · [คำศัพท์ ↔ ความหมาย](#match:net-rp-terms) · [OpenFlow อุปกรณ์/message](#match:net-rp-of) · [เรียงลำดับ SDN link ล่ม](#match:net-rp-seq) · [เรียงลำดับ OSPF](#match:net-rp-ospf)
+
 > 🎯 **ฝึกบทนี้:** [แบบฝึกหัด](#net-rp-quiz) · [ข้อสอบจำลองเรื่องนี้](#exam:net-rp) · [สรุปย่อก่อนสอบ](#net-rp-quick)
 
 > 📌 **ที่มา:** หน้านี้รวม (1) **โน้ตสรุป Routing Protocol** (OSPF, RIP, EIGRP, BGP, SNMP) ที่ส่งมา (2) เนื้อหาจาก **สไลด์ Ch 4–5** เรื่อง OSPF, BGP, SNMP และ **OpenFlow** ส่วนที่ **มาจากโน้ตแต่ไม่มีในสไลด์** (เช่น RIP/EIGRP แบบละเอียด, ปี, RFC, port) จะติดป้าย 📝 ไว้ ถ้าข้อสอบถามตามสไลด์ ให้ยึดสไลด์ก่อน

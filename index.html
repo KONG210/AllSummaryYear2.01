@@ -675,6 +675,24 @@ a.chap:hover .num{background:var(--c1)}
 @media (max-width:600px){.chapters.n5{grid-template-columns:minmax(0,1fr)}}
 .grpSub{margin:0 0 12px 22px;color:var(--muted);font-size:14px}
 .chapGrp .chapters{margin-top:10px}
+
+/* drag & drop matching */
+.mt-sets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.mt-pool{position:sticky;top:calc(var(--hdr,64px) + 6px);z-index:5;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(6px);border:1.5px dashed var(--line);border-radius:16px;padding:10px;min-height:56px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;margin-bottom:14px;max-height:42vh;overflow:auto}
+.mt-pool.empty::before{content:"วางครบแล้ว กด ตรวจคำตอบ ได้เลย";color:var(--muted);font-size:14px;padding:6px}
+.mt-chip{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:8px 11px;font-size:14.5px;line-height:1.45;box-shadow:0 1px 0 var(--line);max-width:100%;color:var(--ink)}
+.mt-chip.sel{border-color:var(--grape);box-shadow:0 0 0 3px color-mix(in srgb,var(--grape) 25%,transparent)}
+.mt-chip.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--surface))}
+.mt-chip.no{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 10%,var(--surface))}
+.mt-chip.ghost{position:fixed;z-index:999;pointer-events:none;opacity:.92;transform:rotate(-2deg);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.mt-chip.lift{opacity:.35}
+.mt-zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px}
+.mt-zone{border:1.5px solid var(--line);border-radius:16px;background:var(--sunk);padding:10px;min-height:92px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,background .15s}
+.mt-zone.hot{border-color:var(--grape);background:color-mix(in srgb,var(--grape) 10%,var(--sunk))}
+.mt-zone h3{margin:0;font-size:15px;color:var(--grape)}
+.mt-zone .mt-drop{display:flex;flex-direction:column;gap:6px;flex:1;min-height:40px}
+.mt-zone .mt-hint{font-size:12.5px;color:var(--muted)}
+.mt-res li{margin:4px 0;line-height:1.6}
 </style>
 
 <header class="top"><div class="wrap">
@@ -721,7 +739,7 @@ const SUBJECTS = [
     {id:"net-6", num:"Ch 6", title:"Transport Layer", sub:"UDP, checksum, TCP, RTT, handshake, congestion control, QUIC", st:"ready"},
     {id:"net-q3", num:"Quiz 3", title:"Quiz 3 · เน้นคำนวณ (ศุกร์ 6 พ.ย.)", sub:"Fragmentation, prefix/mask, block, แบ่ง subnet, VLSM + หน้าฝึกคำนวณ", st:"ready"},
     {id:"net-ais", num:"AIS", title:"5G Introduction (บรรยายพิเศษ AIS)", sub:"1G→6G, NTN/ดาวเทียม, NSA/SA, NEA/NIA, stegano/crypto, quantum, QKD, PQC", st:"ready"},
-    {id:"net-rp", num:"RP", title:"Routing Protocols + OpenFlow (สอบ 20 พ.ย.)", sub:"OSPF, RIP, EIGRP, BGP, SNMP เทียบกัน + OpenFlow match/action/messages", st:"ready"},
+    {id:"net-rp", num:"RP", title:"Routing Protocols + OpenFlow (สอบ 20 พ.ย.)", sub:"OSPF, RIP, EIGRP, BGP, SNMP + OpenFlow · มีแบบฝึกลากจับคู่", st:"ready"},
     {id:"net-final", num:"Final", title:"แนวข้อสอบ + ข้อเขียน", sub:"รูปแบบข้อสอบ, ออกแบบ white-box / IPv6 / Routing Protocol", st:"ready"}]},
   {id:"nlab", code:"ITDS232", short:"NL", name:"Computer Network Lab", c:["--sky","--mint"], kind:"Lab", chapters:[
     {id:"nlab-10", num:"Lab 10", title:"Basic Router Configuration", sub:"PT 10.4.3: hostname, passwords, banner, IPv4/IPv6, switch gateway, verify", st:"ready"},
@@ -2045,6 +2063,107 @@ function renderDfdErr(){
 }
 
 
+/* ---------- Drag & drop matching (theory, exam-style) ---------- */
+let MATCH = null;
+async function loadMatch(){ if (!MATCH) MATCH = JSON.parse(await load("content/match.json")); return MATCH; }
+async function renderMatch(arg){
+  const M = await loadMatch(), ids = Object.keys(M);
+  const S = M[arg] || M[ids[0]];
+  const subj = SUBJECTS.find(x => x.id === S.sub);
+  setCrumbs([{t:subj ? subj.name : "", href:"#" + S.sub}, {t:"ลากจับคู่"}]);
+  const st = store.get("dst-match", {});
+  const sets = ids.filter(k => M[k].sub === S.sub);
+  let round = [], targets = [];
+  const build = () => {
+    if (S.mode === "pair"){
+      const picked = shuffle(S.targets).slice(0, S.per);
+      targets = picked; round = shuffle(S.items.filter(it => picked.some(t => t.id === it.a)));
+    } else if (S.mode === "order"){
+      targets = S.targets.slice(); round = shuffle(S.items);
+    } else {
+      targets = S.targets.slice();
+      const by = {}; shuffle(S.items).forEach(it => (by[it.a] = by[it.a] || []).push(it));
+      const out = []; let k = 0;
+      while (out.length < Math.min(S.per, S.items.length)){ const g = targets[k++ % targets.length]; const arr = by[g.id]; if (arr && arr.length) out.push(arr.pop()); if (k > 500) break; }
+      round = shuffle(out);
+    }
+  };
+  const statTxt = () => { const r = st[S.id]; return r ? `ทำแล้ว ${r.n} รอบ · ถูกรวม ${r.ok}/${r.tot}` : "ยังไม่เคยทำชุดนี้"; };
+  const draw = () => {
+    build();
+    app.innerHTML = `<div class="phead"><div><h1>ลากจับคู่ · ${esc(S.t)}</h1><p>เหมือนข้อสอบแบบลากข้อความไปวาง · <b>ลาก</b>ข้อความไปวางในช่อง หรือ<b>แตะ</b>ข้อความแล้วแตะช่อง · แตะข้อความในช่องแล้วแตะกล่องบนเพื่อเอาออก</p></div><a class="btn" href="${esc(S.back)}" style="text-decoration:none;color:inherit">ทวนเนื้อหา</a></div>
+      <div class="mt-sets">${sets.map(k => `<a class="fchip" href="#match:${k}" style="--c1:var(--grape);--c2:var(--grape);text-decoration:none" aria-pressed="${k === S.id}">${esc(M[k].t)}</a>`).join("")}</div>
+      <div class="calcTop"><span class="calcStat">${statTxt()}</span></div>
+      ${S.note ? `<p class="mt-hint">${esc(S.note)}</p>` : ""}
+      <div class="mt-pool" id="mpool">${round.map((it, i) => `<div class="mt-chip" data-i="${i}" tabindex="0">${esc(it.x)}</div>`).join("")}</div>
+      <div class="mt-zones">${targets.map(t => `<div class="mt-zone" data-z="${esc(t.id)}"><h3>${esc(t.l)}</h3><div class="mt-drop"></div></div>`).join("")}</div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn pri" id="mchk">ตรวจคำตอบ</button><button class="btn" id="mnew">สุ่มชุดใหม่</button><button class="btn" id="mreset">เอาออกทั้งหมด</button></div>
+      <div id="mres"></div>`;
+    wire();
+  };
+  let sel = null, done = false;
+  const pool = () => document.getElementById("mpool");
+  const refreshPool = () => pool().classList.toggle("empty", !pool().querySelector(".mt-chip"));
+  const place = (chip, zone) => { if (done) return; (zone ? zone.querySelector(".mt-drop") : pool()).appendChild(chip); chip.classList.remove("sel"); sel = null; refreshPool(); };
+  const wire = () => {
+    done = false; sel = null;
+    app.querySelectorAll(".mt-chip").forEach(chip => {
+      chip.addEventListener("pointerdown", e => {
+        if (done || e.button > 0) return;
+        const sx = e.clientX, sy = e.clientY; let ghost = null, hot = null;
+        const r = chip.getBoundingClientRect(), ox = sx - r.left, oy = sy - r.top;
+        chip.setPointerCapture(e.pointerId);
+        const move = ev => {
+          if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 7) return;
+          if (!ghost){ ghost = chip.cloneNode(true); ghost.classList.add("ghost"); ghost.style.width = r.width + "px"; document.body.appendChild(ghost); chip.classList.add("lift"); }
+          ghost.style.left = (ev.clientX - ox) + "px"; ghost.style.top = (ev.clientY - oy) + "px";
+          const el = document.elementFromPoint(ev.clientX, ev.clientY), z = el && el.closest(".mt-zone, .mt-pool");
+          if (hot !== z){ if (hot) hot.classList.remove("hot"); hot = z; if (hot) hot.classList.add("hot"); }
+          const hh = (document.querySelector("header.top") || {offsetHeight:64}).offsetHeight; if (ev.clientY < hh + 60) scrollBy(0, -14); else if (ev.clientY > innerHeight - 70) scrollBy(0, 12);
+        };
+        const up = ev => {
+          chip.removeEventListener("pointermove", move); chip.removeEventListener("pointerup", up); chip.removeEventListener("pointercancel", up);
+          if (ghost){ ghost.remove(); chip.classList.remove("lift"); if (hot){ hot.classList.remove("hot"); place(chip, hot.classList.contains("mt-zone") ? hot : null); } return; }
+          // tap = select / deselect
+          if (sel === chip){ chip.classList.remove("sel"); sel = null; return; }
+          if (sel) sel.classList.remove("sel");
+          sel = chip; chip.classList.add("sel");
+        };
+        chip.addEventListener("pointermove", move); chip.addEventListener("pointerup", up); chip.addEventListener("pointercancel", up);
+      });
+      chip.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); if (sel) sel.classList.remove("sel"); sel = chip; chip.classList.add("sel"); } });
+    });
+    app.querySelectorAll(".mt-zone").forEach(z => z.addEventListener("click", e => { if (sel && !e.target.closest(".mt-chip")) place(sel, z); }));
+    pool().addEventListener("click", e => { if (sel && !e.target.closest(".mt-chip")) place(sel, null); });
+    document.getElementById("mnew").onclick = () => { draw(); scrollTo(0, 0); };
+    document.getElementById("mreset").onclick = () => { if (done) return; app.querySelectorAll(".mt-zone .mt-chip").forEach(c => pool().appendChild(c)); refreshPool(); };
+    document.getElementById("mchk").onclick = () => {
+      if (done){ draw(); scrollTo(0, 0); return; }
+      const left = pool().querySelectorAll(".mt-chip").length;
+      if (left && !confirmLeft(left)) return;
+      done = true; let ok = 0; const wrong = [];
+      app.querySelectorAll(".mt-chip").forEach(c => {
+        const it = round[+c.dataset.i], z = c.closest(".mt-zone"), good = z && z.dataset.z === it.a;
+        c.classList.remove("sel"); c.classList.add(good ? "ok" : "no"); c.style.cursor = "default";
+        if (good) ok++; else wrong.push(it);
+      });
+      const tl = id => (S.targets.find(t => t.id === id) || {}).l || id;
+      const r = st[S.id] = st[S.id] || {n:0, ok:0, tot:0}; r.n++; r.ok += ok; r.tot += round.length; store.set("dst-match", st); markDay();
+      document.getElementById("mres").innerHTML = `<div class="fb ${wrong.length ? "no" : "ok"}"><p class="h">${wrong.length ? `ถูก ${ok}/${round.length}` : `✓ ถูกหมด ${ok}/${round.length}`}</p>
+        ${wrong.length ? `<ul class="mt-res">${wrong.map(it => `<li>“${esc(it.x)}” → <b>${esc(tl(it.a))}</b><br><span class="why">${esc(it.why)}</span></li>`).join("")}</ul>` : `<p>เก่งมาก ลองสุ่มชุดใหม่หรือเปลี่ยนชุดด้านบน</p>`}
+        <details style="margin-top:8px"><summary>เหตุผลทุกข้อในรอบนี้</summary><ul class="mt-res">${round.map(it => `<li>“${esc(it.x)}” → <b>${esc(tl(it.a))}</b> · <span class="why">${esc(it.why)}</span></li>`).join("")}</ul></details></div>`;
+      document.getElementById("mchk").textContent = "รอบต่อไป →";
+      app.querySelector(".calcStat").textContent = statTxt();
+      document.getElementById("mres").scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"nearest"});
+    };
+    refreshPool();
+  };
+  const confirmLeft = n => { const b = document.getElementById("mchk"); if (b.dataset.warn) return true; b.dataset.warn = "1"; b.textContent = `ยังเหลือ ${n} ข้อ · กดอีกครั้งเพื่อตรวจเลย`; return false; };
+  const hd = document.querySelector("header.top"); document.documentElement.style.setProperty("--hdr", (hd ? hd.offsetHeight : 64) + "px");
+  draw();
+  scrollTo(0, 0);
+}
+
 /* ---------- White-box drill in the Lab 10 format ---------- */
 // graph templates: nodes {id, x, y, t}; edges [n, from, to, points, label]; paths = edge lists
 function wbTemplate(kind, fixed){
@@ -2505,6 +2624,7 @@ function route(){
   if (h === "wrong") return renderWrong();
   if (h === "notes") return renderNotes();
   if (h === "dfderr") return renderDfdErr();
+  if (h === "match" || h.startsWith("match:")) return renderMatch(h.startsWith("match:") ? h.slice(6) : null);
   if (h.startsWith("tq:")) return renderTopics(h.slice(3));
   if (h === "wblab" || h.startsWith("wblab:")) return renderWbLab(h.startsWith("wblab:") ? h.slice(6) : null);
   if (h === "search") return renderSearch();

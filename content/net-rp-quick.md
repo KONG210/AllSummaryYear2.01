@@ -1,5 +1,7 @@
 # Routing Protocols + OpenFlow · ก่อนเข้าห้อง
 
+> 🧲 **ฝึกแบบข้อสอบจริง (ลากข้อความไปวาง):** [protocol ไหน?](#match:net-rp) · [คำศัพท์ ↔ ความหมาย](#match:net-rp-terms) · [OpenFlow อุปกรณ์/message](#match:net-rp-of) · [เรียงลำดับ SDN link ล่ม](#match:net-rp-seq) · [เรียงลำดับ OSPF](#match:net-rp-ospf)
+
 > 🎯 [แบบฝึกหัด](#net-rp-quiz) · [ข้อสอบจำลอง](#exam:net-rp) · [อ่านฉบับเต็ม](#net-rp)
 
 | | ประเภท | IGP/EGP | อัลกอริทึม | Metric | ส่งผ่าน | จุดเด่น |

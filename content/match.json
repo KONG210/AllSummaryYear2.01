@@ -1,0 +1,798 @@
+{
+ "net-rp": {
+  "id": "net-rp",
+  "t": "ลากข้อความไปหา protocol ที่ถูกต้อง",
+  "sub": "net",
+  "back": "#net-rp",
+  "mode": "sort",
+  "per": 8,
+  "note": "",
+  "targets": [
+   {
+    "id": "ospf",
+    "l": "OSPF"
+   },
+   {
+    "id": "rip",
+    "l": "RIP"
+   },
+   {
+    "id": "eigrp",
+    "l": "EIGRP"
+   },
+   {
+    "id": "bgp",
+    "l": "BGP"
+   },
+   {
+    "id": "snmp",
+    "l": "SNMP"
+   },
+   {
+    "id": "of",
+    "l": "OpenFlow / SDN"
+   }
+  ],
+  "items": [
+   {
+    "x": "Link-State routing protocol ที่นิยมที่สุดเป็น IGP",
+    "a": "ospf",
+    "why": "OSPF = link-state ทุก router รู้แผนที่ทั้งหมด"
+   },
+   {
+    "x": "ใช้ Dijkstra (Shortest Path First) คำนวณเส้นทาง",
+    "a": "ospf",
+    "why": "OSPF รัน SPF/Dijkstra บน LSDB"
+   },
+   {
+    "x": "ส่ง Hello หาเพื่อนบ้าน แล้ว flood LSA ให้ทุก router ใน area",
+    "a": "ospf",
+    "why": "ขั้น 1–2 ของ OSPF"
+   },
+   {
+    "x": "cost = Reference Bandwidth / Interface Bandwidth",
+    "a": "ospf",
+    "why": "metric ของ OSPF: bandwidth สูง cost ต่ำ"
+   },
+   {
+    "x": "ทุก area ต้องต่อเข้า Area 0 (backbone)",
+    "a": "ospf",
+    "why": "hierarchical OSPF"
+   },
+   {
+    "x": "มี DR / BDR เป็นตัวกลางบน LAN",
+    "a": "ospf",
+    "why": "Designated Router / Backup DR ของ OSPF"
+   },
+   {
+    "x": "ส่ง LSA บน IP โดยตรง และทุก message ต้อง authenticate",
+    "a": "ospf",
+    "why": "ตามสไลด์ Ch 5"
+   },
+   {
+    "x": "มาตรฐาน RFC 2328 (v2) และ RFC 5340 (v3 รองรับ IPv6)",
+    "a": "ospf",
+    "why": "OSPFv2 / OSPFv3"
+   },
+   {
+    "x": "Distance-Vector ที่เก่าและง่ายที่สุด เหมาะเครือข่ายเล็ก",
+    "a": "rip",
+    "why": "RIP = 'routing by rumor'"
+   },
+   {
+    "x": "ส่ง routing table ทั้งหมดให้เพื่อนบ้านทุก 30 วินาที",
+    "a": "rip",
+    "why": "periodic updates ของ RIP"
+   },
+   {
+    "x": "ใช้ hop count เป็น metric สูงสุด 15 hops",
+    "a": "rip",
+    "why": "16 hops = unreachable"
+   },
+   {
+    "x": "ใช้ split horizon และ hold-down timers กัน loop",
+    "a": "rip",
+    "why": "loop prevention ของ RIP"
+   },
+   {
+    "x": "v1 classful + broadcast, v2 classless + multicast + authentication",
+    "a": "rip",
+    "why": "RIPv1 / RIPv2"
+   },
+   {
+    "x": "มีเวอร์ชัน 'ng' สำหรับ IPv6",
+    "a": "rip",
+    "why": "RIPng (RFC 2080)"
+   },
+   {
+    "x": "เลือกเส้นทางไม่ฉลาดเพราะไม่ดู bandwidth",
+    "a": "rip",
+    "why": "ข้อเสีย: ดูแค่จำนวน hop"
+   },
+   {
+    "x": "Advanced Distance-Vector หรือที่เรียกว่า Hybrid",
+    "a": "eigrp",
+    "why": "EIGRP ผสมข้อดี DV + link-state"
+   },
+   {
+    "x": "ใช้ DUAL (Diffusing Update Algorithm)",
+    "a": "eigrp",
+    "why": "อัลกอริทึมของ EIGRP"
+   },
+   {
+    "x": "มี Successor และ Feasible Successor (เส้นสำรองพร้อมใช้)",
+    "a": "eigrp",
+    "why": "ทำให้สลับเส้นทางได้ทันที"
+   },
+   {
+    "x": "ส่งแบบ partial & bounded update เฉพาะส่วนที่เปลี่ยน",
+    "a": "eigrp",
+    "why": "ประหยัด bandwidth"
+   },
+   {
+    "x": "ทำ unequal-cost load balancing ได้",
+    "a": "eigrp",
+    "why": "OSPF ทำได้แค่ cost เท่ากัน"
+   },
+   {
+    "x": "เดิมเป็นของ Cisco เปิดปี 2013 (RFC 7868)",
+    "a": "eigrp",
+    "why": "vendor lock-in เป็นข้อเสีย"
+   },
+   {
+    "x": "metric คิดจาก bandwidth + delay (K-values)",
+    "a": "eigrp",
+    "why": "metric ของ EIGRP"
+   },
+   {
+    "x": "Path-Vector protocol เป็น EGP ระหว่าง AS",
+    "a": "bgp",
+    "why": "BGP = glue that holds the Internet together"
+   },
+   {
+    "x": "คุยกับ peer ผ่าน TCP port 179",
+    "a": "bgp",
+    "why": "BGP ต้องกำหนด peer เอง"
+   },
+   {
+    "x": "ทิ้งเส้นทางที่มี AS ตัวเองอยู่ใน AS-PATH",
+    "a": "bgp",
+    "why": "กลไกกัน loop ของ BGP"
+   },
+   {
+    "x": "เลือกเส้นทางตาม policy เช่น local preference",
+    "a": "bgp",
+    "why": "policy-based routing"
+   },
+   {
+    "x": "มี eBGP (ต่าง AS) และ iBGP (ใน AS เดียวกัน)",
+    "a": "bgp",
+    "why": "ตามสไลด์ Ch 5"
+   },
+   {
+    "x": "message: OPEN, UPDATE, KEEPALIVE, NOTIFICATION",
+    "a": "bgp",
+    "why": "BGP messages"
+   },
+   {
+    "x": "route = prefix + attributes (AS-PATH, NEXT-HOP)",
+    "a": "bgp",
+    "why": "BGP advertised route"
+   },
+   {
+    "x": "ใช้ hot potato เลือก gateway ที่ intra cost ต่ำสุด",
+    "a": "bgp",
+    "why": "เกณฑ์เลือกเส้นทางของ BGP"
+   },
+   {
+    "x": "ไม่ใช่ routing protocol แต่ใช้ monitor อุปกรณ์เครือข่าย",
+    "a": "snmp",
+    "why": "SNMP = network management"
+   },
+   {
+    "x": "ใช้ UDP 161 (polling) และ UDP 162 (trap)",
+    "a": "snmp",
+    "why": "port ของ SNMP"
+   },
+   {
+    "x": "มี Manager (NMS) และ Agent บนอุปกรณ์",
+    "a": "snmp",
+    "why": "โครงสร้างของ SNMP"
+   },
+   {
+    "x": "เก็บค่าใน MIB และอ้างแต่ละค่าด้วย OID",
+    "a": "snmp",
+    "why": "MIB / OID"
+   },
+   {
+    "x": "GetRequest, GetNextRequest, GetBulkRequest, SetRequest",
+    "a": "snmp",
+    "why": "manager → agent"
+   },
+   {
+    "x": "agent แจ้งเหตุเองทันทีด้วย Trap",
+    "a": "snmp",
+    "why": "trap mode"
+   },
+   {
+    "x": "v3 เพิ่ม authentication และ encryption",
+    "a": "snmp",
+    "why": "v1/v2c ใช้ community string plain text"
+   },
+   {
+    "x": "flow entry = Match + Action + Priority + Counters",
+    "a": "of",
+    "why": "OpenFlow flow table"
+   },
+   {
+    "x": "action: forward, drop, modify, ส่งให้ controller",
+    "a": "of",
+    "why": "OpenFlow actions"
+   },
+   {
+    "x": "message: packet-in, modify-state, port status",
+    "a": "of",
+    "why": "OpenFlow protocol messages"
+   },
+   {
+    "x": "controller คุยกับ switch ผ่าน southbound API",
+    "a": "of",
+    "why": "OpenFlow = southbound"
+   },
+   {
+    "x": "match ได้ทั้ง MAC, IP, TCP/UDP port",
+    "a": "of",
+    "why": "generalized forwarding 3 layers"
+   },
+   {
+    "x": "แยก control plane ไปไว้ที่ remote controller",
+    "a": "of",
+    "why": "แนวคิด SDN"
+   },
+   {
+    "x": "ใช้ white-box switch ราคาถูกทำ match+action",
+    "a": "of",
+    "why": "SDN data plane"
+   }
+  ]
+ },
+ "net-rp-terms": {
+  "id": "net-rp-terms",
+  "t": "ลากความหมายไปวางที่คำศัพท์",
+  "sub": "net",
+  "back": "#net-rp",
+  "mode": "pair",
+  "per": 6,
+  "note": "",
+  "targets": [
+   {
+    "id": "t0",
+    "l": "LSA"
+   },
+   {
+    "id": "t1",
+    "l": "LSDB"
+   },
+   {
+    "id": "t2",
+    "l": "Area 0"
+   },
+   {
+    "id": "t3",
+    "l": "DR / BDR"
+   },
+   {
+    "id": "t4",
+    "l": "Hop count"
+   },
+   {
+    "id": "t5",
+    "l": "Split horizon"
+   },
+   {
+    "id": "t6",
+    "l": "Hold-down timer"
+   },
+   {
+    "id": "t7",
+    "l": "DUAL"
+   },
+   {
+    "id": "t8",
+    "l": "Successor"
+   },
+   {
+    "id": "t9",
+    "l": "Feasible Successor"
+   },
+   {
+    "id": "t10",
+    "l": "AS"
+   },
+   {
+    "id": "t11",
+    "l": "AS-PATH"
+   },
+   {
+    "id": "t12",
+    "l": "NEXT-HOP"
+   },
+   {
+    "id": "t13",
+    "l": "eBGP"
+   },
+   {
+    "id": "t14",
+    "l": "iBGP"
+   },
+   {
+    "id": "t15",
+    "l": "Hot potato routing"
+   },
+   {
+    "id": "t16",
+    "l": "MIB"
+   },
+   {
+    "id": "t17",
+    "l": "OID"
+   },
+   {
+    "id": "t18",
+    "l": "Trap"
+   },
+   {
+    "id": "t19",
+    "l": "Community string"
+   },
+   {
+    "id": "t20",
+    "l": "Match"
+   },
+   {
+    "id": "t21",
+    "l": "Action"
+   },
+   {
+    "id": "t22",
+    "l": "Counters"
+   },
+   {
+    "id": "t23",
+    "l": "Priority"
+   },
+   {
+    "id": "t24",
+    "l": "packet-in"
+   },
+   {
+    "id": "t25",
+    "l": "packet-out"
+   },
+   {
+    "id": "t26",
+    "l": "modify-state"
+   },
+   {
+    "id": "t27",
+    "l": "port status"
+   },
+   {
+    "id": "t28",
+    "l": "flow-removed"
+   },
+   {
+    "id": "t29",
+    "l": "features"
+   },
+   {
+    "id": "t30",
+    "l": "Northbound API"
+   },
+   {
+    "id": "t31",
+    "l": "Southbound API"
+   }
+  ],
+  "items": [
+   {
+    "x": "ข้อมูลสถานะ link ที่ OSPF flood ให้ทุก router ใน area",
+    "a": "t0",
+    "why": "LSA = ข้อมูลสถานะ link ที่ OSPF flood ให้ทุก router ใน area"
+   },
+   {
+    "x": "ฐานข้อมูลแผนที่เครือข่ายที่ทุก router ใน OSPF มีเหมือนกัน",
+    "a": "t1",
+    "why": "LSDB = ฐานข้อมูลแผนที่เครือข่ายที่ทุก router ใน OSPF มีเหมือนกัน"
+   },
+   {
+    "x": "backbone area ที่ทุก area ใน OSPF ต้องต่อเข้า",
+    "a": "t2",
+    "why": "Area 0 = backbone area ที่ทุก area ใน OSPF ต้องต่อเข้า"
+   },
+   {
+    "x": "router ตัวกลาง (และตัวสำรอง) แลก LSA บน LAN",
+    "a": "t3",
+    "why": "DR / BDR = router ตัวกลาง (และตัวสำรอง) แลก LSA บน LAN"
+   },
+   {
+    "x": "metric ของ RIP นับจำนวน router ที่ผ่าน",
+    "a": "t4",
+    "why": "Hop count = metric ของ RIP นับจำนวน router ที่ผ่าน"
+   },
+   {
+    "x": "ไม่ส่งเส้นทางกลับไปทางที่ได้รับมา",
+    "a": "t5",
+    "why": "Split horizon = ไม่ส่งเส้นทางกลับไปทางที่ได้รับมา"
+   },
+   {
+    "x": "freeze เส้นทางที่เพิ่งล่มไว้ชั่วคราว ไม่รับข่าวใหม่ทันที",
+    "a": "t6",
+    "why": "Hold-down timer = freeze เส้นทางที่เพิ่งล่มไว้ชั่วคราว ไม่รับข่าวใหม่ทันที"
+   },
+   {
+    "x": "อัลกอริทึมของ EIGRP ที่หาเส้นทางดีสุดโดยไม่เกิด loop",
+    "a": "t7",
+    "why": "DUAL = อัลกอริทึมของ EIGRP ที่หาเส้นทางดีสุดโดยไม่เกิด loop"
+   },
+   {
+    "x": "เส้นทางหลักที่ดีที่สุดใน EIGRP",
+    "a": "t8",
+    "why": "Successor = เส้นทางหลักที่ดีที่สุดใน EIGRP"
+   },
+   {
+    "x": "เส้นทางสำรองใน EIGRP ที่การันตีไม่ loop",
+    "a": "t9",
+    "why": "Feasible Successor = เส้นทางสำรองใน EIGRP ที่การันตีไม่ loop"
+   },
+   {
+    "x": "กลุ่มเครือข่ายภายใต้การดูแลเดียว มีหมายเลข ASN",
+    "a": "t10",
+    "why": "AS = กลุ่มเครือข่ายภายใต้การดูแลเดียว มีหมายเลข ASN"
+   },
+   {
+    "x": "รายการ AS ที่เส้นทางผ่านมา ใช้กัน loop ใน BGP",
+    "a": "t11",
+    "why": "AS-PATH = รายการ AS ที่เส้นทางผ่านมา ใช้กัน loop ใน BGP"
+   },
+   {
+    "x": "attribute บอก router ภายในว่าจะไป AS ถัดไปทางไหน",
+    "a": "t12",
+    "why": "NEXT-HOP = attribute บอก router ภายในว่าจะไป AS ถัดไปทางไหน"
+   },
+   {
+    "x": "BGP session ระหว่าง router ต่าง AS",
+    "a": "t13",
+    "why": "eBGP = BGP session ระหว่าง router ต่าง AS"
+   },
+   {
+    "x": "BGP session กระจายเส้นทางภายใน AS เดียวกัน",
+    "a": "t14",
+    "why": "iBGP = BGP session กระจายเส้นทางภายใน AS เดียวกัน"
+   },
+   {
+    "x": "เลือก gateway ที่ intra-domain cost ต่ำสุด รีบส่งออกจาก AS",
+    "a": "t15",
+    "why": "Hot potato routing = เลือก gateway ที่ intra-domain cost ต่ำสุด รีบส่งออกจาก AS"
+   },
+   {
+    "x": "ฐานข้อมูลโครงสร้างค่าที่อุปกรณ์มีใน SNMP",
+    "a": "t16",
+    "why": "MIB = ฐานข้อมูลโครงสร้างค่าที่อุปกรณ์มีใน SNMP"
+   },
+   {
+    "x": "รหัสตัวเลขระบุแต่ละค่า เช่น 1.3.6.1.2.1.7.1",
+    "a": "t17",
+    "why": "OID = รหัสตัวเลขระบุแต่ละค่า เช่น 1.3.6.1.2.1.7.1"
+   },
+   {
+    "x": "ข้อความที่ agent ส่งแจ้งเหตุเองโดยไม่รอถาม",
+    "a": "t18",
+    "why": "Trap = ข้อความที่ agent ส่งแจ้งเหตุเองโดยไม่รอถาม"
+   },
+   {
+    "x": "รหัสแบบ plain text ของ SNMPv1/v2c",
+    "a": "t19",
+    "why": "Community string = รหัสแบบ plain text ของ SNMPv1/v2c"
+   },
+   {
+    "x": "pattern ของค่า header ใน flow entry",
+    "a": "t20",
+    "why": "Match = pattern ของค่า header ใน flow entry"
+   },
+   {
+    "x": "สิ่งที่ทำเมื่อ match: forward, drop, modify, ส่ง controller",
+    "a": "t21",
+    "why": "Action = สิ่งที่ทำเมื่อ match: forward, drop, modify, ส่ง controller"
+   },
+   {
+    "x": "นับจำนวน packet และ byte ของแต่ละ flow entry",
+    "a": "t22",
+    "why": "Counters = นับจำนวน packet และ byte ของแต่ละ flow entry"
+   },
+   {
+    "x": "ใช้ตัดสินเมื่อหลายกฎ match พร้อมกัน",
+    "a": "t23",
+    "why": "Priority = ใช้ตัดสินเมื่อหลายกฎ match พร้อมกัน"
+   },
+   {
+    "x": "switch ส่ง packet ไปให้ controller ตัดสิน",
+    "a": "t24",
+    "why": "packet-in = switch ส่ง packet ไปให้ controller ตัดสิน"
+   },
+   {
+    "x": "controller สั่ง switch ส่ง packet ออก port ที่ระบุ",
+    "a": "t25",
+    "why": "packet-out = controller สั่ง switch ส่ง packet ออก port ที่ระบุ"
+   },
+   {
+    "x": "controller เพิ่ม/ลบ/แก้ flow entry ใน switch",
+    "a": "t26",
+    "why": "modify-state = controller เพิ่ม/ลบ/แก้ flow entry ใน switch"
+   },
+   {
+    "x": "switch แจ้ง controller ว่า port หรือ link เปลี่ยนสถานะ",
+    "a": "t27",
+    "why": "port status = switch แจ้ง controller ว่า port หรือ link เปลี่ยนสถานะ"
+   },
+   {
+    "x": "switch แจ้งว่า flow entry ถูกลบ",
+    "a": "t28",
+    "why": "flow-removed = switch แจ้งว่า flow entry ถูกลบ"
+   },
+   {
+    "x": "controller ถามความสามารถของ switch",
+    "a": "t29",
+    "why": "features = controller ถามความสามารถของ switch"
+   },
+   {
+    "x": "ช่องทางระหว่าง controller กับ network-control apps",
+    "a": "t30",
+    "why": "Northbound API = ช่องทางระหว่าง controller กับ network-control apps"
+   },
+   {
+    "x": "ช่องทางระหว่าง controller กับ switch เช่น OpenFlow",
+    "a": "t31",
+    "why": "Southbound API = ช่องทางระหว่าง controller กับ switch เช่น OpenFlow"
+   }
+  ]
+ },
+ "net-rp-of": {
+  "id": "net-rp-of",
+  "t": "OpenFlow: อุปกรณ์และทิศทางของ message",
+  "sub": "net",
+  "back": "#net-rp",
+  "mode": "sort",
+  "per": 8,
+  "note": "",
+  "targets": [
+   {
+    "id": "router",
+    "l": "Router"
+   },
+   {
+    "id": "switch",
+    "l": "Switch"
+   },
+   {
+    "id": "fw",
+    "l": "Firewall"
+   },
+   {
+    "id": "nat",
+    "l": "NAT"
+   },
+   {
+    "id": "c2s",
+    "l": "controller → switch"
+   },
+   {
+    "id": "s2c",
+    "l": "switch → controller"
+   }
+  ],
+  "items": [
+   {
+    "x": "match: longest destination IP prefix",
+    "a": "router",
+    "why": "router ส่งต่อตาม prefix ปลายทางที่ยาวที่สุด"
+   },
+   {
+    "x": "action: forward out a link",
+    "a": "router",
+    "why": "router ส่งออก link ที่ตรงกับ prefix"
+   },
+   {
+    "x": "match: destination MAC address",
+    "a": "switch",
+    "why": "switch ส่งต่อตาม MAC ปลายทาง"
+   },
+   {
+    "x": "action: forward หรือ flood",
+    "a": "switch",
+    "why": "ไม่รู้ MAC ปลายทางก็ flood"
+   },
+   {
+    "x": "match: IP address และ TCP/UDP port",
+    "a": "fw",
+    "why": "firewall กรองตาม IP + port"
+   },
+   {
+    "x": "action: permit หรือ deny",
+    "a": "fw",
+    "why": "firewall อนุญาตหรือปฏิเสธ"
+   },
+   {
+    "x": "TCP dst port = 22 → drop (บล็อก SSH)",
+    "a": "fw",
+    "why": "ตัวอย่าง firewall ในสไลด์"
+   },
+   {
+    "x": "IP Src = 128.119.1.1 → drop",
+    "a": "fw",
+    "why": "บล็อก host ตาม source IP"
+   },
+   {
+    "x": "action: rewrite address และ port",
+    "a": "nat",
+    "why": "NAT แปลง IP และ port"
+   },
+   {
+    "x": "แปลง (private IP, port) ↔ (public IP, new port)",
+    "a": "nat",
+    "why": "translation ของ NAT"
+   },
+   {
+    "x": "modify-state: เพิ่ม/ลบ/แก้ flow entry",
+    "a": "c2s",
+    "why": "controller → switch"
+   },
+   {
+    "x": "packet-out: สั่งส่ง packet ออก port",
+    "a": "c2s",
+    "why": "controller → switch"
+   },
+   {
+    "x": "features: ถามความสามารถของ switch",
+    "a": "c2s",
+    "why": "controller → switch"
+   },
+   {
+    "x": "configure: ถาม/ตั้งค่า config",
+    "a": "c2s",
+    "why": "controller → switch"
+   },
+   {
+    "x": "packet-in: ส่ง packet ให้ controller",
+    "a": "s2c",
+    "why": "switch → controller (asynchronous)"
+   },
+   {
+    "x": "port status: แจ้งว่า link ล่ม",
+    "a": "s2c",
+    "why": "switch → controller"
+   },
+   {
+    "x": "flow-removed: แจ้งว่ากฎถูกลบ",
+    "a": "s2c",
+    "why": "switch → controller"
+   }
+  ]
+ },
+ "net-rp-seq": {
+  "id": "net-rp-seq",
+  "t": "เรียงลำดับเหตุการณ์ (link ล่มใน SDN)",
+  "sub": "net",
+  "back": "#net-rp",
+  "mode": "order",
+  "per": 6,
+  "note": "ลากแต่ละข้อความไปวางในขั้นที่ถูกต้อง",
+  "targets": [
+   {
+    "id": "s1",
+    "l": "ขั้นที่ 1"
+   },
+   {
+    "id": "s2",
+    "l": "ขั้นที่ 2"
+   },
+   {
+    "id": "s3",
+    "l": "ขั้นที่ 3"
+   },
+   {
+    "id": "s4",
+    "l": "ขั้นที่ 4"
+   },
+   {
+    "id": "s5",
+    "l": "ขั้นที่ 5"
+   },
+   {
+    "id": "s6",
+    "l": "ขั้นที่ 6"
+   }
+  ],
+  "items": [
+   {
+    "x": "S1 เจอ link ล่ม ส่ง OpenFlow port status ให้ controller",
+    "a": "s1",
+    "why": "switch แจ้งก่อน"
+   },
+   {
+    "x": "controller ได้ message แล้วอัปเดต link status",
+    "a": "s2",
+    "why": "อัปเดตสถานะในฐานข้อมูล network state"
+   },
+   {
+    "x": "Dijkstra routing app ที่ลงทะเบียนไว้ถูกเรียก",
+    "a": "s3",
+    "why": "app ลงทะเบียนให้ถูกเรียกเมื่อ link เปลี่ยน"
+   },
+   {
+    "x": "Dijkstra ใช้ network graph คำนวณเส้นทางใหม่",
+    "a": "s4",
+    "why": "คำนวณ route ใหม่"
+   },
+   {
+    "x": "flow-table-computation คำนวณ flow table ใหม่",
+    "a": "s5",
+    "why": "แปลงเส้นทางเป็นกฎ"
+   },
+   {
+    "x": "controller ใช้ OpenFlow ติดตั้งตารางใหม่ใน switch",
+    "a": "s6",
+    "why": "modify-state ลง switch ที่ต้องอัปเดต"
+   }
+  ]
+ },
+ "net-rp-ospf": {
+  "id": "net-rp-ospf",
+  "t": "เรียงลำดับการทำงานของ OSPF",
+  "sub": "net",
+  "back": "#net-rp",
+  "mode": "order",
+  "per": 4,
+  "note": "",
+  "targets": [
+   {
+    "id": "o1",
+    "l": "ขั้นที่ 1"
+   },
+   {
+    "id": "o2",
+    "l": "ขั้นที่ 2"
+   },
+   {
+    "id": "o3",
+    "l": "ขั้นที่ 3"
+   },
+   {
+    "id": "o4",
+    "l": "ขั้นที่ 4"
+   }
+  ],
+  "items": [
+   {
+    "x": "ส่ง Hello หาเพื่อนบ้าน สร้าง adjacency",
+    "a": "o1",
+    "why": "Neighbor discovery"
+   },
+   {
+    "x": "flood LSA จนทุกตัวมี LSDB เหมือนกัน",
+    "a": "o2",
+    "why": "LSA flooding"
+   },
+   {
+    "x": "รัน Dijkstra (SPF) หาเส้นทางที่ cost ต่ำสุด",
+    "a": "o3",
+    "why": "SPF algorithm"
+   },
+   {
+    "x": "แบ่ง area โดยทุก area ต่อเข้า Area 0",
+    "a": "o4",
+    "why": "hierarchical OSPF"
+   }
+  ]
+ }
+}
