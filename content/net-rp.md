@@ -1,6 +1,6 @@
 # Routing Protocols + OpenFlow
 
-> 🧲 **ฝึกแบบข้อสอบจริง (ลากข้อความไปวาง):** [protocol ไหน?](#match:net-rp) · [คำศัพท์ ↔ ความหมาย](#match:net-rp-terms) · [OpenFlow อุปกรณ์/message](#match:net-rp-of) · [เรียงลำดับ SDN link ล่ม](#match:net-rp-seq) · [เรียงลำดับ OSPF](#match:net-rp-ospf)
+> 🧲 **ฝึกแบบข้อสอบจริง (ลากข้อความไปวาง):** [protocol ไหน?](#match:net-rp) · [คำศัพท์ ↔ ความหมาย](#match:net-rp-terms) · [OpenFlow อุปกรณ์/message](#match:net-rp-of) · [เรียงลำดับ SDN link ล่ม](#match:net-rp-seq) · [เรียงลำดับ OSPF](#match:net-rp-ospf) · [เมื่อเกิด error ใครแจ้งอะไร](#match:net-rp-err) · [ICMP type/code](#match:net-rp-icmp)
 
 > 🎯 **ฝึกบทนี้:** [แบบฝึกหัด](#net-rp-quiz) · [ข้อสอบจำลองเรื่องนี้](#exam:net-rp) · [สรุปย่อก่อนสอบ](#net-rp-quick)
 
@@ -273,7 +273,67 @@
 
 ---
 
-## 8. ตารางเทียบรวม (ท่องก่อนเข้าห้อง)
+## 8. ⭐ เมื่อเกิด error: ข้อมูลถูกส่ง/แจ้งอย่างไร
+
+> 🧠 **หลักคิดรวม:** เครือข่าย IP เป็น **best effort** — ตัวที่เจอปัญหา **ไม่ซ่อม packet เอง** แต่จะ (1) **ทิ้ง** แล้ว (2) **แจ้งกลับ** ให้คนที่เกี่ยวข้องรู้ ผ่าน "ช่องทางแจ้ง error" ของแต่ละ protocol แล้ว (3) ฝั่งต้นทาง/control plane **ตัดสินใจแก้เอง** (ส่งใหม่ ลดขนาด หรือคำนวณเส้นทางใหม่)
+
+```text
+เจอ error ──► ทิ้ง (drop) ──► แจ้งกลับด้วย message ของ protocol ──► ผู้รับแจ้งแก้เอง
+             (ไม่ซ่อมเอง)     ICMP / NOTIFICATION / Trap /        ส่งใหม่ / หาเส้นใหม่ /
+                              port status / LSA ใหม่               ลดขนาด packet
+```
+
+### 🔹 8.1 ICMP — ช่องทางแจ้ง error ของ IP (ตามสไลด์ Ch 5)
+
+**คืออะไร?** protocol ระดับ network ที่ host/router ใช้ **รายงาน error** (unreachable host, network, port, protocol) และทำ **echo request/reply (ping)**
+
+**หลักการส่ง ICMP error (ทีละขั้น)**
+1. router หรือ host ปลายทางพบปัญหากับ datagram (เช่น TTL หมด, หาเส้นทางไม่เจอ, ไม่มีโปรแกรมที่ port นั้น)
+2. **ทิ้ง datagram** นั้น
+3. สร้าง ICMP message = **type + code + IP header และ 8 bytes แรกของ datagram ที่ทำให้เกิด error** (เพื่อให้ต้นทางรู้ว่า packet ไหน/การเชื่อมต่อไหนมีปัญหา — 8 bytes พอจะครอบคลุม port ของ TCP/UDP)
+4. **ห่อ ICMP ใน IP datagram** (protocol number = **1**) แล้วส่ง **กลับไปที่ IP ต้นทาง** (source ของ datagram ที่เสีย)
+5. ต้นทางอ่าน type/code แล้วตัดสินใจเอง
+
+| สถานการณ์ | ICMP ที่ส่งกลับ | ใครส่ง |
+|---|---|---|
+| TTL ลดเหลือ 0 ระหว่างทาง | **type 11 code 0 (TTL expired)** | router ที่ทิ้ง |
+| ไม่มีเส้นทางไปเครือข่ายปลายทาง | **type 3 code 0** (network unreachable) | router |
+| ถึงเครือข่ายแต่ไม่เจอ host | type 3 code 1 (host unreachable) | router ตัวสุดท้าย |
+| ถึง host แต่ไม่มีโปรแกรมฟังที่ port | **type 3 code 3** (port unreachable) | host ปลายทาง |
+| header IP เสีย | type 12 code 0 (bad IP header) | router |
+| (เดิม) ปลายทางแออัด | type 4 (source quench) — **ไม่ใช้แล้ว** | — |
+| 📝 IPv6: packet ใหญ่เกิน MTU | **ICMPv6 Packet Too Big** (router **ทิ้ง ไม่ fragment**) | router |
+
+📝 กฎเพิ่ม: **ไม่ส่ง ICMP error เพื่อตอบ ICMP error** (กันวนไม่จบ)
+
+**ตัวอย่างที่ต้องเล่าได้: traceroute ใช้ error ให้เป็นประโยชน์**
+1. ส่ง UDP ชุดแรก TTL = 1, ชุดที่ 2 TTL = 2 … (ชุดละ 3 probes)
+2. router ตัวที่ n เห็น TTL หมด → **ทิ้ง + ส่ง ICMP type 11 code 0** กลับ (มีชื่อ/IP router) → ต้นทางจด RTT
+3. เมื่อถึงปลายทาง UDP ไปที่ port ที่ไม่มีใครใช้ → ปลายทางตอบ **type 3 code 3 (port unreachable)** → ต้นทาง **หยุด**
+
+### 🔹 8.2 ตรวจ error ในตัวข้อมูล (bit เสีย)
+- **UDP/TCP checksum** (Ch 6): ผู้ส่งใส่ **one's complement ของผลรวม** · ผู้รับคำนวณใหม่ ถ้า **ไม่เท่า = error → ทิ้ง segment** (ไม่แจ้งกลับ)
+  - UDP: ทิ้งเฉยๆ (ไม่ reliable) · TCP: ไม่ส่ง ACK → ผู้ส่ง **timeout / 3 duplicate ACK แล้วส่งใหม่ (retransmit)**
+  - checksum เป็น **weak protection** — bit พลิกหักล้างกันจะตรวจไม่เจอ
+- **IPv6 ตัด header checksum** เพราะ link layer และ transport layer ตรวจให้แล้ว และไม่ต้องคำนวณใหม่ทุก hop
+
+### 🔹 8.3 Routing protocol แต่ละตัวทำอะไรเมื่อ link/router ล่ม
+
+| Protocol | รู้ได้อย่างไรว่าเสีย | ส่งข้อมูลแจ้งอย่างไร | ผลลัพธ์ |
+|---|---|---|---|
+| **OSPF** | ไม่ได้รับ **Hello** จากเพื่อนบ้านภายในเวลาที่กำหนด (📝 dead interval) หรือ interface ล่ม | router ที่ติดกับ link **สร้าง LSA ใหม่แล้ว flood ทั้ง area** | ทุก router อัปเดต LSDB แล้ว **รัน Dijkstra ใหม่** → converge เร็ว |
+| **RIP** | ไม่ได้ update จากเพื่อนบ้านนานเกิน (📝 timeout ~180 วิ) | ตั้ง metric ของเส้นนั้นเป็น **16 = unreachable** แล้วบอกเพื่อนบ้านในรอบ update | ใช้ **hold-down timer** ไม่รับข่าวเส้นเดิมชั่วคราว + **split horizon** กัน loop → converge **ช้า** (นาที) และเสี่ยง **count-to-infinity** |
+| **EIGRP** | Hello หายจาก neighbor table | ส่ง update **เฉพาะส่วนที่เปลี่ยน** ให้ router ที่เกี่ยวข้อง (📝 ถ้าไม่มีเส้นสำรองจะส่ง query ถามเพื่อนบ้าน) | มี **feasible successor** → **สลับทันที** ไม่ต้องคำนวณใหม่ |
+| **BGP** | ไม่ได้ **KEEPALIVE/UPDATE** จนหมดเวลา (📝 hold timer) หรือ TCP หลุด | **UPDATE (withdraw)** ถอนเส้นทางที่ใช้ไม่ได้ · ถ้า message ผิด ส่ง **NOTIFICATION** แจ้ง error แล้ว **ปิด connection** | peer ลบเส้นทางนั้น เลือกเส้นอื่นตาม policy (เช่น สลับไป ISP สำรอง) |
+| **SNMP** | agent ตรวจพบเหตุผิดปกติ (link down, CPU สูง) | ส่ง **Trap** ไป manager ทาง **UDP 162** ทันที (📝 Inform = มีตอบรับ) · ถ้า manager ขอผิด agent ตอบ **Response** พร้อม **Error Status (0–5) + Error Index** | ผู้ดูแลเห็นและแก้ไข |
+| **OpenFlow / SDN** | switch เห็น port/link เปลี่ยน | **port status** (switch → controller) | controller อัปเดต link → Dijkstra app → คำนวณ flow table ใหม่ → **modify-state** ติดตั้งลง switch |
+
+### 🔹 8.4 สรุปให้ตอบเป็นข้อเขียน (template)
+> "เมื่อเกิด error **(1) อุปกรณ์ที่พบจะทิ้งข้อมูล**ที่มีปัญหา **(2) แจ้งกลับ**ด้วย message ของ protocol นั้น — IP ใช้ **ICMP** (ห่อใน IP, ส่งกลับต้นทาง, มี type/code และ header + 8 bytes แรกของ datagram ที่เสีย) · routing protocol แจ้งการเปลี่ยนแปลงเส้นทาง (OSPF flood **LSA ใหม่**, BGP **UPDATE withdraw / NOTIFICATION**, SDN **port status**) · SNMP ส่ง **Trap** · **(3) ผู้รับแจ้งแก้เอง** เช่น TCP ส่งใหม่, router คำนวณเส้นทางใหม่, controller ติดตั้ง flow ใหม่ ทั้งนี้เพราะ IP เป็น best effort จึงไม่ซ่อมข้อมูลกลางทาง"
+
+---
+
+## 9. ตารางเทียบรวม (ท่องก่อนเข้าห้อง)
 
 | | **OSPF** | **RIP** | **EIGRP** | **BGP** | **SNMP** |
 |---|---|---|---|---|---|
@@ -290,7 +350,7 @@
 
 ---
 
-## 9. จุดที่มักสับสน
+## 10. จุดที่มักสับสน
 
 | เรื่อง | A | B | จำง่าย |
 |---|---|---|---|
@@ -307,15 +367,17 @@
 
 ---
 
-## 10. 🔥 จุดเน้นสอบ
+## 11. 🔥 จุดเน้นสอบ
 - 🔥 แยก **ประเภท** ของแต่ละ protocol (LS / DV / Hybrid / Path-Vector) และ **IGP vs EGP**
 - 🔥 OSPF: 4 ขั้น (Hello → LSA → Dijkstra → Area 0), cost = bandwidth, ส่งบน IP, authenticate
 - 🔥 RIP: 30 วินาที, hop count, **15 max / 16 unreachable**, split horizon, hold-down
 - 🔥 BGP: AS, **TCP 179**, AS-PATH กัน loop, **policy**, eBGP/iBGP, 4 messages
 - 🔥 SNMP: **UDP 161/162**, Manager–Agent, MIB/OID, Get/Set/Trap, v3 = เข้ารหัส
+- ⭐ **เมื่อเกิด error:** ทิ้ง → แจ้งกลับ → ต้นทางแก้เอง · ICMP (type 11 TTL expired, type 3 unreachable, 3/3 port unreachable, ห่อใน IP protocol 1, มี header + 8 bytes แรก) · OSPF LSA ใหม่ · RIP 16 + hold-down · BGP withdraw/NOTIFICATION · SNMP Trap · OpenFlow port status
 - ⭐ **OpenFlow:** match / action / priority / counters, 3 layer ของ header, ตัวอย่าง firewall (port 22 → drop), router/switch/firewall/NAT, **packet-in → modify-state**, port status → ติดตั้งตารางใหม่
 
 ## ✅ Coverage Check
 - [x] OSPF / RIP / EIGRP / BGP / SNMP ครบทั้ง 5 หน้าในโน้ต (นิยาม, ประวัติ, มาตรฐาน, หลักการ, ข้อดี, ข้อเสีย)
 - [x] OpenFlow: SDN vs traditional, match+action, header fields, ตัวอย่าง, device abstraction, messages, 2 สถานการณ์
+- [x] เมื่อเกิด error: หลักการ, ICMP, checksum, แต่ละ protocol, template ข้อเขียน
 - [x] ตารางเทียบ + จุดสับสน

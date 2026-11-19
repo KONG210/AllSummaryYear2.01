@@ -794,5 +794,227 @@
     "why": "hierarchical OSPF"
    }
   ]
+ },
+ "net-rp-err": {
+  "id": "net-rp-err",
+  "t": "เมื่อเกิด error: ใครแจ้งอะไร",
+  "sub": "net",
+  "back": "#net-rp",
+  "mode": "sort",
+  "per": 8,
+  "note": "",
+  "targets": [
+   {
+    "id": "icmp",
+    "l": "ICMP"
+   },
+   {
+    "id": "cks",
+    "l": "Checksum (UDP/TCP)"
+   },
+   {
+    "id": "ospf",
+    "l": "OSPF"
+   },
+   {
+    "id": "rip",
+    "l": "RIP"
+   },
+   {
+    "id": "bgp",
+    "l": "BGP"
+   },
+   {
+    "id": "snmp",
+    "l": "SNMP"
+   },
+   {
+    "id": "of",
+    "l": "OpenFlow"
+   }
+  ],
+  "items": [
+   {
+    "x": "router ทิ้ง datagram ที่ TTL = 0 แล้วแจ้ง type 11 code 0",
+    "a": "icmp",
+    "why": "ICMP TTL expired"
+   },
+   {
+    "x": "แจ้ง type 3 code 3 เมื่อไม่มีโปรแกรมฟังที่ port",
+    "a": "icmp",
+    "why": "port unreachable จากปลายทาง"
+   },
+   {
+    "x": "ห่อใน IP (protocol 1) ส่งกลับ IP ต้นทาง",
+    "a": "icmp",
+    "why": "ICMP ถูกห่อใน IP datagram"
+   },
+   {
+    "x": "แนบ header + 8 bytes แรกของ datagram ที่เสีย",
+    "a": "icmp",
+    "why": "ให้ต้นทางรู้ว่า packet ไหนมีปัญหา"
+   },
+   {
+    "x": "IPv6 แจ้ง Packet Too Big แทนการ fragment",
+    "a": "icmp",
+    "why": "ICMPv6"
+   },
+   {
+    "x": "ผู้รับคำนวณใหม่ ไม่ตรง = เจอ bit error",
+    "a": "cks",
+    "why": "one's complement sum"
+   },
+   {
+    "x": "UDP ทิ้ง segment ที่เสียโดยไม่แจ้งผู้ส่ง",
+    "a": "cks",
+    "why": "UDP ไม่ reliable"
+   },
+   {
+    "x": "TCP ไม่ ACK แล้วผู้ส่ง retransmit",
+    "a": "cks",
+    "why": "TCP แก้ error ด้วยการส่งใหม่"
+   },
+   {
+    "x": "Hello หาย แล้ว flood LSA ใหม่ทั้ง area",
+    "a": "ospf",
+    "why": "link-state แจ้งการเปลี่ยนทันที"
+   },
+   {
+    "x": "ทุก router รัน Dijkstra ใหม่หลัง LSDB เปลี่ยน",
+    "a": "ospf",
+    "why": "converge เร็ว"
+   },
+   {
+    "x": "ตั้ง metric เป็น 16 = unreachable",
+    "a": "rip",
+    "why": "16 hops = ไปไม่ถึง"
+   },
+   {
+    "x": "ใช้ hold-down timer ไม่รับข่าวเส้นเดิมชั่วคราว",
+    "a": "rip",
+    "why": "กัน loop ระหว่าง converge"
+   },
+   {
+    "x": "converge ช้าและเสี่ยง count-to-infinity",
+    "a": "rip",
+    "why": "ข้อเสียของ DV"
+   },
+   {
+    "x": "ส่ง UPDATE withdraw ถอนเส้นทางที่ใช้ไม่ได้",
+    "a": "bgp",
+    "why": "ถอนเส้นทาง"
+   },
+   {
+    "x": "ส่ง NOTIFICATION แจ้ง error แล้วปิด TCP",
+    "a": "bgp",
+    "why": "BGP error handling"
+   },
+   {
+    "x": "KEEPALIVE หายจนหมดเวลา ถือว่า peer ล่ม",
+    "a": "bgp",
+    "why": "hold timer"
+   },
+   {
+    "x": "agent ส่ง Trap ไป manager ทาง UDP 162",
+    "a": "snmp",
+    "why": "แจ้งเหตุทันที"
+   },
+   {
+    "x": "Response มี Error Status และ Error Index",
+    "a": "snmp",
+    "why": "แจ้งว่าคำขอผิดอย่างไร"
+   },
+   {
+    "x": "Inform คือ trap ที่มีการตอบรับ",
+    "a": "snmp",
+    "why": "กัน trap หายเพราะ UDP"
+   },
+   {
+    "x": "switch ส่ง port status แจ้ง controller",
+    "a": "of",
+    "why": "switch → controller"
+   },
+   {
+    "x": "controller คำนวณใหม่แล้วส่ง modify-state",
+    "a": "of",
+    "why": "ติดตั้ง flow table ใหม่"
+   }
+  ]
+ },
+ "net-rp-icmp": {
+  "id": "net-rp-icmp",
+  "t": "ICMP type/code ↔ ความหมาย",
+  "sub": "net",
+  "back": "#net-rp",
+  "mode": "pair",
+  "per": 7,
+  "note": "",
+  "targets": [
+   {
+    "id": "t11",
+    "l": "type 11 / code 0"
+   },
+   {
+    "id": "t30",
+    "l": "type 3 / code 0"
+   },
+   {
+    "id": "t31",
+    "l": "type 3 / code 1"
+   },
+   {
+    "id": "t33",
+    "l": "type 3 / code 3"
+   },
+   {
+    "id": "t8",
+    "l": "type 8 / code 0"
+   },
+   {
+    "id": "t0",
+    "l": "type 0 / code 0"
+   },
+   {
+    "id": "t12",
+    "l": "type 12 / code 0"
+   }
+  ],
+  "items": [
+   {
+    "x": "TTL expired (traceroute ระหว่างทาง)",
+    "a": "t11",
+    "why": "router ทิ้งเพราะ TTL หมด"
+   },
+   {
+    "x": "destination network unreachable",
+    "a": "t30",
+    "why": "หาเส้นทางไปเครือข่ายไม่เจอ"
+   },
+   {
+    "x": "destination host unreachable",
+    "a": "t31",
+    "why": "ถึงเครือข่ายแต่ไม่เจอ host"
+   },
+   {
+    "x": "destination port unreachable (traceroute ถึงปลายทาง)",
+    "a": "t33",
+    "why": "ไม่มีโปรแกรมที่ port"
+   },
+   {
+    "x": "echo request (ping ส่งไป)",
+    "a": "t8",
+    "why": "ping request"
+   },
+   {
+    "x": "echo reply (ping ตอบกลับ)",
+    "a": "t0",
+    "why": "ping reply"
+   },
+   {
+    "x": "bad IP header",
+    "a": "t12",
+    "why": "header เสีย"
+   }
+  ]
  }
 }

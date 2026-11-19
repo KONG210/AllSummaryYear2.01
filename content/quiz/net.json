@@ -1355,6 +1355,166 @@
     "สไลด์ไม่ได้กำหนด eastbound และ BGP ไม่ใช่ API ของ controller",
     "ไม่มีคำนี้ในสไลด์ SNMP เป็น communication layer กับอุปกรณ์"
    ]
+  },
+  {
+   "q": "เมื่อ router พบว่า datagram มีปัญหา (เช่น TTL หมด) ตามหลักของ IP จะทำอย่างไร",
+   "c": [
+    "ซ่อม datagram แล้วส่งต่อไปปลายทาง",
+    "ทิ้ง datagram แล้วส่ง ICMP แจ้งกลับต้นทาง",
+    "ส่ง datagram กลับไปให้ต้นทางทั้งก้อน",
+    "เก็บไว้ใน buffer รอส่งใหม่ภายหลังเอง"
+   ],
+   "a": 1,
+   "why": [
+    "IP เป็น best effort router ไม่ซ่อมข้อมูลกลางทาง",
+    "ถูก: ทิ้งแล้วแจ้งด้วย ICMP ให้ต้นทางตัดสินใจแก้เอง",
+    "router ไม่ส่ง datagram เดิมคืน ส่งแค่ ICMP ที่มีส่วนหัวของ datagram ที่เสีย",
+    "router ไม่ retransmit แทนต้นทาง การส่งใหม่เป็นหน้าที่ของ TCP ที่ต้นทาง"
+   ]
+  },
+  {
+   "q": "ICMP error message ส่งไปที่ใคร และบรรจุข้อมูลอะไร",
+   "c": [
+    "ส่งไปปลายทาง พร้อมข้อมูลทั้ง datagram เดิม",
+    "ส่งกลับต้นทาง พร้อม type, code, header + 8 bytes",
+    "ส่งให้ทุก router ในเส้นทาง พร้อม TTL ใหม่",
+    "ส่งให้ SNMP manager พร้อม OID ของ router"
+   ],
+   "a": 1,
+   "why": [
+    "ปลายทางไม่ได้รับ datagram ที่เสีย ICMP ต้องกลับไปหาต้นทาง",
+    "ถูก: ICMP ห่อใน IP (protocol 1) กลับไปที่ source มี type/code + IP header และ 8 bytes แรกของ datagram ที่ก่อ error",
+    "ICMP ไม่ได้ broadcast ให้ทุก router",
+    "การแจ้ง manager เป็นงานของ SNMP trap ไม่ใช่ ICMP"
+   ]
+  },
+  {
+   "q": "traceroute จะหยุดส่ง probe เมื่อได้รับ ICMP ใด",
+   "c": [
+    "type 11 code 0 (TTL expired)",
+    "type 3 code 3 (port unreachable)",
+    "type 0 code 0 (echo reply)",
+    "type 12 code 0 (bad IP header)"
+   ],
+   "a": 1,
+   "why": [
+    "type 11 มาจาก router ระหว่างทาง traceroute ใช้จด hop แล้วส่งต่อ ยังไม่หยุด",
+    "ถูก: probe UDP ไปถึงปลายทางที่ port ไม่มีใครฟัง ปลายทางตอบ 3/3 แปลว่าถึงแล้ว จึงหยุด",
+    "echo reply เป็นคำตอบของ ping ไม่ใช่สัญญาณหยุดของ traceroute แบบในสไลด์",
+    "bad IP header แปลว่า header เสีย ไม่ใช่สัญญาณว่าถึงปลายทาง"
+   ]
+  },
+  {
+   "q": "ผู้รับ UDP คำนวณ checksum แล้วไม่ตรงกับค่าใน segment จะเกิดอะไรขึ้น",
+   "c": [
+    "ทิ้ง segment โดยไม่แจ้งผู้ส่ง",
+    "ส่ง NAK ขอให้ผู้ส่งส่งใหม่ทันที",
+    "ส่ง ICMP type 11 กลับไปที่ผู้ส่ง",
+    "แก้ bit ที่ผิดให้ถูกแล้วส่งขึ้น app"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: UDP ไม่ reliable เมื่อตรวจเจอ error ก็ทิ้งเฉยๆ (TCP จะอาศัย timeout/ACK ซ้ำแล้วส่งใหม่)",
+    "UDP ไม่มีกลไก NAK หรือขอส่งใหม่",
+    "type 11 คือ TTL expired ไม่เกี่ยวกับ checksum",
+    "checksum ตรวจได้แค่ว่ามี error แก้ bit ไม่ได้"
+   ]
+  },
+  {
+   "q": "เมื่อ link หนึ่งในเครือข่าย OSPF ล่ม ข้อมูลการเปลี่ยนแปลงถูกส่งอย่างไร",
+   "c": [
+    "ตัวที่ติด link flood LSA ใหม่ แล้วรัน Dijkstra ใหม่",
+    "รอรอบ update 30 วินาที แล้วส่งทั้งตารางไป",
+    "ส่ง NOTIFICATION แล้วปิด TCP กับ peer ทุกตัว",
+    "ส่ง Trap ไปที่ NMS ทาง UDP 162 แล้วรอคำสั่ง"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: link-state แจ้งการเปลี่ยนด้วย LSA ใหม่ทั่ว area ทุกตัวอัปเดต LSDB แล้วคำนวณเส้นทางใหม่ (converge เร็ว)",
+    "รอรอบ 30 วินาทีและส่งทั้งตารางคือพฤติกรรมของ RIP",
+    "NOTIFICATION + ปิด TCP เป็นของ BGP",
+    "Trap ทาง UDP 162 เป็นของ SNMP"
+   ]
+  },
+  {
+   "q": "RIP จัดการเส้นทางที่ล่มอย่างไร",
+   "c": [
+    "ตั้ง metric = 16 แล้วใช้ hold-down timer",
+    "สลับไป feasible successor ทันทีโดยไม่คำนวณ",
+    "ส่ง UPDATE withdraw ไปยัง peer ผ่าน TCP",
+    "ให้ controller คำนวณ flow table ใหม่ให้"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: 16 = ไปไม่ถึง และ hold-down กันรับข่าวเก่าที่ผิดชั่วคราว ร่วมกับ split horizon จึง converge ช้า",
+    "feasible successor เป็นของ EIGRP",
+    "UPDATE withdraw ผ่าน TCP เป็นของ BGP",
+    "controller คำนวณใหม่เป็นแนวทางของ SDN/OpenFlow"
+   ]
+  },
+  {
+   "q": "BGP แจ้ง error ของ message ที่ได้รับและยุติ session ด้วย message ใด",
+   "c": [
+    "OPEN",
+    "UPDATE",
+    "KEEPALIVE",
+    "NOTIFICATION"
+   ],
+   "a": 3,
+   "why": [
+    "OPEN ใช้เปิด session และ authenticate",
+    "UPDATE ใช้ประกาศหรือถอน (withdraw) เส้นทาง ไม่ได้รายงาน error ของ message",
+    "KEEPALIVE คง session และ ACK OPEN",
+    "ถูก: NOTIFICATION รายงาน error ของ message ก่อนหน้าและใช้ปิด connection"
+   ]
+  },
+  {
+   "q": "ใน SDN เมื่อ switch พบว่า link ล่ม ลำดับใดถูกต้อง",
+   "c": [
+    "port status → controller คำนวณ → modify-state",
+    "packet-in → switch คำนวณเอง → flow-removed",
+    "Trap → NMS อัปเดต → SetRequest ทุก switch",
+    "LSA ใหม่ → ทุก switch รัน Dijkstra เองทันที"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: switch แจ้ง port status, controller อัปเดต link, Dijkstra app + flow-table-computation คำนวณ แล้วติดตั้งด้วย OpenFlow",
+    "ใน SDN switch ไม่ได้คำนวณเส้นทางเอง และ packet-in ใช้ส่ง packet ไม่ใช่แจ้ง link",
+    "นั่นคือแนวทางของ SNMP ไม่ใช่ OpenFlow",
+    "ทุกตัวรัน Dijkstra เองคือ OSPF แบบ per-router ไม่ใช่ SDN"
+   ]
+  },
+  {
+   "q": "ใน IPv6 router ได้ packet ใหญ่เกิน MTU ของ link ถัดไป ข้อมูลถูกจัดการอย่างไร",
+   "c": [
+    "router แบ่ง fragment เองแล้วส่งต่อไป",
+    "ทิ้งแล้วส่ง ICMPv6 Packet Too Big กลับ",
+    "บีบอัด packet ให้พอดี MTU แล้วส่งต่อ",
+    "ส่งต่อไปเลยแม้จะใหญ่เกิน MTU ของ link"
+   ],
+   "a": 1,
+   "why": [
+    "IPv6 ไม่ให้ router ทำ fragmentation (ต่างจาก IPv4)",
+    "ถูก: ทิ้งแล้วแจ้งต้นทางด้วย ICMPv6 ต้นทางต้องลดขนาดแล้วส่งใหม่เอง",
+    "IP ไม่มีกลไกบีบอัดแบบนี้",
+    "link ส่ง frame ที่ใหญ่เกิน MTU ไม่ได้"
+   ]
+  },
+  {
+   "q": "ทำไม ICMP error message ต้องแนบ header และ 8 bytes แรกของ datagram ที่ก่อปัญหา",
+   "c": [
+    "เพื่อให้ต้นทางรู้ว่า packet และการเชื่อมต่อใดมีปัญหา",
+    "เพื่อให้ปลายทางประกอบ datagram ขึ้นใหม่ได้",
+    "เพื่อให้ router ถัดไปส่งต่อ datagram แทน",
+    "เพื่อเพิ่มความปลอดภัยด้วยการเข้ารหัส"
+   ],
+   "a": 0,
+   "why": [
+    "ถูก: header + 8 bytes แรกครอบคลุม IP และ port ของ TCP/UDP ต้นทางจึงจับคู่ error กับ socket/การเชื่อมต่อได้",
+    "ICMP ส่งกลับต้นทาง ไม่ได้ช่วยปลายทางประกอบข้อมูล",
+    "datagram ที่เสียถูกทิ้งแล้ว ไม่มีใครส่งต่อ",
+    "ICMP ไม่ได้เข้ารหัสข้อมูล"
+   ]
   }
  ]
 }

@@ -1,6 +1,6 @@
 # Routing Protocols + OpenFlow · ก่อนเข้าห้อง
 
-> 🧲 **ฝึกแบบข้อสอบจริง (ลากข้อความไปวาง):** [protocol ไหน?](#match:net-rp) · [คำศัพท์ ↔ ความหมาย](#match:net-rp-terms) · [OpenFlow อุปกรณ์/message](#match:net-rp-of) · [เรียงลำดับ SDN link ล่ม](#match:net-rp-seq) · [เรียงลำดับ OSPF](#match:net-rp-ospf)
+> 🧲 **ฝึกแบบข้อสอบจริง (ลากข้อความไปวาง):** [protocol ไหน?](#match:net-rp) · [คำศัพท์ ↔ ความหมาย](#match:net-rp-terms) · [OpenFlow อุปกรณ์/message](#match:net-rp-of) · [เรียงลำดับ SDN link ล่ม](#match:net-rp-seq) · [เรียงลำดับ OSPF](#match:net-rp-ospf) · [เมื่อเกิด error ใครแจ้งอะไร](#match:net-rp-err) · [ICMP type/code](#match:net-rp-icmp)
 
 > 🎯 [แบบฝึกหัด](#net-rp-quiz) · [ข้อสอบจำลอง](#exam:net-rp) · [อ่านฉบับเต็ม](#net-rp)
 
@@ -32,6 +32,15 @@
 packet ไม่ match → packet-in → controller คำนวณ → modify-state ติดตั้งกฎ (+ packet-out) → packet ถัดไป match ใน switch เลย
 link ล่ม → port status → อัปเดต link → Dijkstra app → flow-table-computation → OpenFlow ติดตั้งตารางใหม่
 ```
+
+## ⭐ เมื่อเกิด error
+**หลัก:** ทิ้ง → แจ้งกลับ → ผู้รับแจ้งแก้เอง (IP = best effort ไม่ซ่อมกลางทาง)
+- **ICMP:** ห่อใน IP (protocol 1) ส่งกลับ **ต้นทาง** · มี type, code + header + **8 bytes แรก** ของ datagram ที่เสีย · ไม่ตอบ ICMP error ด้วย ICMP error
+- **11/0** TTL expired · **3/0** net unreachable · **3/1** host unreachable · **3/3** port unreachable · 12/0 bad header · IPv6: **Packet Too Big**
+- **traceroute:** TTL 1, 2, 3… → router ส่ง 11/0 กลับ → ปลายทางตอบ 3/3 → หยุด
+- **checksum ไม่ตรง** → ทิ้ง (UDP จบ · TCP ไม่ ACK → retransmit)
+- **OSPF:** Hello หาย → **LSA ใหม่ flood** → Dijkstra ใหม่ · **RIP:** metric = **16** + hold-down (ช้า) · **EIGRP:** สลับไป **feasible successor** ทันที
+- **BGP:** **UPDATE withdraw** / **NOTIFICATION** แล้วปิด TCP · **SNMP:** **Trap** UDP 162, Response มี **Error Status** · **OpenFlow:** **port status** → controller คำนวณใหม่ → modify-state
 
 | สับสนบ่อย | |
 |---|---|
