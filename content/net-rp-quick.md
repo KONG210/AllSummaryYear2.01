@@ -1,5 +1,7 @@
 # Routing Protocols + OpenFlow · ก่อนเข้าห้อง
 
+> 📝 **แบบข้อสอบจริง (ตารางจับคู่ ก–ฏ มีตัวหลอก):** [ชุดเหมือนข้อสอบเพื่อน](#match:net-rp-paper) · [สุ่มชุดใหม่ (คลัง 24 ข้อ + ตัวหลอก 10)](#match:net-rp-paperR)
+
 > 🧲 **ฝึกแบบข้อสอบจริง (ลากข้อความไปวาง):** [protocol ไหน?](#match:net-rp) · [คำศัพท์ ↔ ความหมาย](#match:net-rp-terms) · [OpenFlow อุปกรณ์/message](#match:net-rp-of) · [เรียงลำดับ SDN link ล่ม](#match:net-rp-seq) · [เรียงลำดับ OSPF](#match:net-rp-ospf) · [เมื่อเกิด error ใครแจ้งอะไร](#match:net-rp-err) · [ICMP type/code](#match:net-rp-icmp)
 
 > 🎯 [แบบฝึกหัด](#net-rp-quiz) · [ข้อสอบจำลอง](#exam:net-rp) · [อ่านฉบับเต็ม](#net-rp)

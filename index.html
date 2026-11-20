@@ -693,6 +693,38 @@ a.chap:hover .num{background:var(--c1)}
 .mt-zone .mt-drop{display:flex;flex-direction:column;gap:6px;flex:1;min-height:40px}
 .mt-zone .mt-hint{font-size:12.5px;color:var(--muted)}
 .mt-res li{margin:4px 0;line-height:1.6}
+
+/* exam-paper matching */
+.pp{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
+.pp h2{text-align:center;margin:0 0 6px;font-size:19px;text-decoration:underline}
+.pp .ins{font-weight:700;margin:6px 0 10px}
+.pp-opts{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pp-opt{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;display:flex;gap:8px;padding:7px 10px;border-radius:10px;border:1.5px solid transparent;line-height:1.55;font-size:14.5px}
+.pp-opt:hover{background:var(--sunk)}
+.pp-opt b{flex:none;min-width:22px;color:var(--grape)}
+.pp-opt.sel{border-color:var(--grape);background:color-mix(in srgb,var(--grape) 10%,var(--surface))}
+.pp-opt.used{opacity:.45}
+.pp-opt.dis{background:color-mix(in srgb,var(--coral) 8%,var(--surface))}
+.pp-ghost{position:fixed;z-index:999;pointer-events:none;background:var(--grape);color:#fff;font-weight:800;font-size:20px;border-radius:12px;padding:6px 14px;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.pp-tbl{display:grid;grid-template-columns:1fr;gap:0;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-top:14px}
+@media (min-width:820px){.pp-tbl{grid-template-columns:1fr 1fr}.pp-row,.pp-pick{order:var(--o)}.pp-hd{border-right:1.5px solid var(--line)}}
+.pp-hd,.pp-row{display:grid;grid-template-columns:40px 1fr 74px;border-bottom:1px solid var(--line)}
+.pp-hd{background:var(--sunk);font-weight:700;font-size:14px}
+.pp-hd>div,.pp-row>div{padding:9px 8px}
+.pp-row>div:first-child,.pp-hd>div:first-child{text-align:center;border-right:1px solid var(--line)}
+.pp-row>div:nth-child(2),.pp-hd>div:nth-child(2){border-right:1px solid var(--line)}
+.pp-row{font-size:14.5px;line-height:1.5}
+.pp-cell{display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:24px;font-weight:800;color:var(--sky);min-height:48px;transition:background .15s}
+.pp-cell.hot{background:color-mix(in srgb,var(--grape) 14%,transparent)}
+.pp-cell.empty::after{content:"วาง";font-size:12px;font-weight:600;color:var(--muted);border:1.5px dashed var(--line);border-radius:8px;padding:6px 8px}
+.pp-cell.ok{background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good)}
+.pp-cell.no{background:color-mix(in srgb,var(--coral) 13%,transparent);color:var(--coral)}
+.pp-cell small{font-size:12px;font-weight:700;margin-left:4px;color:var(--good)}
+.pp-pick{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:var(--sunk);border-bottom:1px solid var(--line)}
+.pp-pick{flex-direction:column;flex-wrap:nowrap}.pp-pt{margin:0 0 2px;font-weight:700;font-size:14px}
+.pp-pb{all:unset;cursor:pointer;display:block;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:13.5px;line-height:1.5;color:var(--ink)}
+.pp-pb b{color:var(--grape)}.pp-pb.u{opacity:.5}.pp-pb.cur{border-color:var(--grape);box-shadow:0 0 0 2px color-mix(in srgb,var(--grape) 25%,transparent)}
+.pp-pact{display:flex;gap:8px;margin-top:4px}
 </style>
 
 <header class="top"><div class="wrap">
@@ -2063,6 +2095,108 @@ function renderDfdErr(){
 }
 
 
+/* ---------- Exam-paper matching (letters into a table) ---------- */
+const TH_L = ["ก","ข","ค","ง","จ","ฉ","ช","ซ","ฌ","ญ","ฎ","ฏ","ฐ","ฑ","ฒ","ณ"];
+function renderPaperMatch(S, M, sets){
+  const st = store.get("dst-match", {});
+  const byId = Object.fromEntries([...S.bank.qs, ...S.bank.dis].map(o => [o.id, o]));
+  let opts = [], qs = [];
+  const build = () => {
+    if (S.fixed){ opts = S.fixed.order.map(id => byId[id]); qs = S.fixed.qs.map(id => byId[id]); return; }
+    qs = shuffle(S.bank.qs).slice(0, S.per || 10);
+    opts = shuffle([...qs, ...shuffle(S.bank.dis).slice(0, S.nd || 2)]);
+  };
+  const statTxt = () => { const r = st[S.id]; return r ? `ทำแล้ว ${r.n} รอบ · ถูกรวม ${r.ok}/${r.tot}` : "ยังไม่เคยทำชุดนี้"; };
+  let ans = {}, sel = null, done = false, picking = null;
+  const L = id => TH_L[opts.findIndex(o => o.id === id)];
+  const draw = () => {
+    build(); ans = {}; sel = null; done = false; picking = null;
+    const half = Math.ceil(qs.length / 2);
+    const rowsHtml = qs.map((q, i) => `<div class="pp-row" data-i="${i}" style="--o:${i < half ? i * 2 : (i - half) * 2 + 1}"><div>${i + 1}</div><div>${esc(q.q)}</div><div class="pp-cell empty" data-q="${esc(q.id)}"></div></div>`).join("");
+    app.innerHTML = `<div class="phead"><div><h1>ฝึกแบบข้อสอบจริง · จับคู่คำตอบ</h1><p>รูปแบบเดียวกับข้อสอบ: ตัวเลือก ก–${TH_L[opts.length - 1]} (มีตัวหลอก ${opts.length - qs.length} ข้อ) · <b>ลาก</b>ตัวเลือกไปวางในช่องคำตอบ หรือ<b>แตะช่องคำตอบ</b>แล้วเลือกตัวอักษร · แตะช่องที่ตอบแล้วเพื่อเปลี่ยน</p></div><a class="btn" href="${esc(S.back)}" style="text-decoration:none;color:inherit">ทวนเนื้อหา</a></div>
+      <div class="mt-sets">${sets.map(k => `<a class="fchip" href="#match:${k}" style="--c1:var(--grape);--c2:var(--grape);text-decoration:none" aria-pressed="${k === S.id}">${esc(M[k].t)}</a>`).join("")}</div>
+      <div class="calcTop"><span class="calcStat">${statTxt()}</span></div>
+      <div class="pp"><h2>${esc(S.title || "แบบทดสอบ")}</h2><p class="ins">ให้จับคู่คำตอบ โดยมีตัวเลือกดังต่อไปนี้</p>
+        <ol class="pp-opts">${opts.map((o, j) => `<li class="pp-opt" data-o="${esc(o.id)}" tabindex="0"><b>${TH_L[j]}.</b><span>${esc(o.x)}</span></li>`).join("")}</ol>
+        <div class="pp-tbl"><div class="pp-hd" style="order:-2"><div>ข้อ</div><div>การทำงานของโปรโตคอล</div><div>คำตอบ</div></div><div class="pp-hd pp-hd2" style="order:-1"><div>ข้อ</div><div>การทำงานของโปรโตคอล</div><div>คำตอบ</div></div>${rowsHtml}</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn pri" id="pchk">ตรวจคำตอบ</button>${S.fixed ? "" : `<button class="btn" id="pnew">สุ่มชุดใหม่</button>`}<button class="btn" id="pclr">ล้างคำตอบ</button></div>
+      <div id="pres"></div>`;
+    const hd2 = app.querySelector(".pp-hd2"); if (!matchMedia("(min-width:820px)").matches) hd2.remove();
+    wire();
+  };
+  const paint = () => {
+    app.querySelectorAll(".pp-cell").forEach(c => { const a = ans[c.dataset.q]; c.classList.toggle("empty", !a); if (!done) c.innerHTML = a ? L(a) : ""; });
+    const used = new Set(Object.values(ans));
+    app.querySelectorAll(".pp-opt").forEach(o => o.classList.toggle("used", used.has(o.dataset.o)));
+  };
+  const setAns = (qid, oid) => { for (const k in ans) if (ans[k] === oid) delete ans[k]; if (oid) ans[qid] = oid; else delete ans[qid]; if (sel){ sel.classList.remove("sel"); sel = null; } closePick(); paint(); };
+  const closePick = () => { const p = app.querySelector(".pp-pick"); if (p) p.remove(); picking = null; };
+  const openPick = cell => {
+    closePick(); picking = cell.dataset.q;
+    const row = cell.closest(".pp-row"), box = document.createElement("div");
+    box.className = "pp-pick"; box.style.setProperty("--o", row.style.getPropertyValue("--o"));
+    const used = new Set(Object.values(ans));
+    box.innerHTML = `<p class="pp-pt">เลือกคำตอบข้อ ${+row.dataset.i + 1}</p>` + opts.map((o, j) => `<button class="pp-pb${used.has(o.id) ? " u" : ""}${ans[picking] === o.id ? " cur" : ""}" data-o="${esc(o.id)}"><b>${TH_L[j]}.</b> ${esc(o.x)}</button>`).join("") + `<div class="pp-pact">${ans[picking] ? `<button class="btn" data-o="">ลบคำตอบ</button>` : ""}<button class="btn" data-x="1">ปิด</button></div>`;
+    row.after(box);
+    box.querySelectorAll("button").forEach(b => b.onclick = () => { if (b.dataset.x) return closePick(); setAns(picking, b.dataset.o || null); });
+  };
+  const wire = () => {
+    app.querySelectorAll(".pp-opt").forEach(op => {
+      op.addEventListener("pointerdown", e => {
+        if (done || e.button > 0) return;
+        const sx = e.clientX, sy = e.clientY; let ghost = null, hot = null;
+        op.setPointerCapture(e.pointerId);
+        const move = ev => {
+          if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 7) return;
+          if (!ghost){ ghost = document.createElement("div"); ghost.className = "pp-ghost"; ghost.textContent = L(op.dataset.o); document.body.appendChild(ghost); }
+          ghost.style.left = (ev.clientX - 20) + "px"; ghost.style.top = (ev.clientY - 24) + "px";
+          const el = document.elementFromPoint(ev.clientX, ev.clientY), z = el && el.closest(".pp-cell");
+          if (hot !== z){ if (hot) hot.classList.remove("hot"); hot = z; if (hot) hot.classList.add("hot"); }
+          const hh = (document.querySelector("header.top") || {offsetHeight:64}).offsetHeight;
+          if (ev.clientY < hh + 60) scrollBy(0, -14); else if (ev.clientY > innerHeight - 70) scrollBy(0, 14);
+        };
+        const up = () => {
+          op.removeEventListener("pointermove", move); op.removeEventListener("pointerup", up); op.removeEventListener("pointercancel", up);
+          if (ghost){ ghost.remove(); if (hot){ hot.classList.remove("hot"); setAns(hot.dataset.q, op.dataset.o); } return; }
+          if (sel === op){ op.classList.remove("sel"); sel = null; return; }
+          if (sel) sel.classList.remove("sel"); sel = op; op.classList.add("sel");
+          if (picking){ setAns(picking, op.dataset.o); }
+        };
+        op.addEventListener("pointermove", move); op.addEventListener("pointerup", up); op.addEventListener("pointercancel", up);
+      });
+    });
+    app.querySelectorAll(".pp-cell").forEach(c => c.addEventListener("click", () => {
+      if (done) return;
+      if (sel) return setAns(c.dataset.q, sel.dataset.o);
+      if (picking === c.dataset.q) return closePick();
+      openPick(c);
+    }));
+    document.getElementById("pclr").onclick = () => { if (done) return; ans = {}; closePick(); paint(); };
+    const pn = document.getElementById("pnew"); if (pn) pn.onclick = () => { draw(); scrollTo(0, 0); };
+    document.getElementById("pchk").onclick = () => {
+      const b = document.getElementById("pchk");
+      if (done){ draw(); scrollTo(0, 0); return; }
+      const left = qs.filter(q => !ans[q.id]).length;
+      if (left && !b.dataset.warn){ b.dataset.warn = "1"; b.textContent = `ยังไม่ได้ตอบ ${left} ข้อ · กดอีกครั้งเพื่อตรวจ`; return; }
+      done = true; closePick(); let ok = 0;
+      app.querySelectorAll(".pp-cell").forEach(c => { const q = c.dataset.q, a = ans[q], good = a === q; if (good) ok++; c.classList.remove("empty"); c.classList.add(good ? "ok" : "no"); c.innerHTML = good ? L(q) : `${a ? L(a) : "–"}<small>→ ${L(q)}</small>`; });
+      const r = st[S.id] = st[S.id] || {n:0, ok:0, tot:0}; r.n++; r.ok += ok; r.tot += qs.length; store.set("dst-match", st); markDay();
+      const dis = opts.filter(o => o.id.startsWith("D"));
+      document.getElementById("pres").innerHTML = `<div class="fb ${ok === qs.length ? "ok" : "no"}"><p class="h">${ok === qs.length ? "✓ ถูกหมด" : "ได้"} ${ok}/${qs.length} คะแนน</p>
+        <p><b>เฉลย:</b> ${qs.map((q, i) => `${i + 1}. ${L(q.id)}`).join(" · ")}</p>
+        <ul class="mt-res">${qs.map((q, i) => `<li>${ans[q.id] === q.id ? "✓" : "✗"} <b>ข้อ ${i + 1} ${esc(q.q)}</b> → <b>${L(q.id)}</b>${ans[q.id] && ans[q.id] !== q.id ? ` (คุณตอบ ${L(ans[q.id])})` : ""}<br><span class="why">${esc(q.why)}</span></li>`).join("")}</ul>
+        ${dis.length ? `<p style="margin-top:10px"><b>ตัวหลอก (ไม่ใช่คำตอบของข้อใด):</b></p><ul class="mt-res">${dis.map(o => `<li><b>${L(o.id)}.</b> ${esc(o.x)}<br><span class="why">${esc(o.why)}</span></li>`).join("")}</ul>` : ""}</div>`;
+      app.querySelectorAll(".pp-opt").forEach(o => { o.classList.remove("sel", "used"); if (o.dataset.o.startsWith("D")) o.classList.add("dis"); o.style.cursor = "default"; });
+      b.textContent = S.fixed ? "ทำใหม่อีกรอบ" : "สุ่มชุดใหม่ →";
+      app.querySelector(".calcStat").textContent = statTxt();
+      document.getElementById("pres").scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"});
+    };
+  };
+  draw();
+  scrollTo(0, 0);
+}
+
 /* ---------- Drag & drop matching (theory, exam-style) ---------- */
 let MATCH = null;
 async function loadMatch(){ if (!MATCH) MATCH = JSON.parse(await load("content/match.json")); return MATCH; }
@@ -2071,6 +2205,7 @@ async function renderMatch(arg){
   const S = M[arg] || M[ids[0]];
   const subj = SUBJECTS.find(x => x.id === S.sub);
   setCrumbs([{t:subj ? subj.name : "", href:"#" + S.sub}, {t:"ลากจับคู่"}]);
+  if (S.mode === "paper"){ const hd = document.querySelector("header.top"); document.documentElement.style.setProperty("--hdr", (hd ? hd.offsetHeight : 64) + "px"); return renderPaperMatch(S, M, ids.filter(k => M[k].sub === S.sub)); }
   const st = store.get("dst-match", {});
   const sets = ids.filter(k => M[k].sub === S.sub);
   let round = [], targets = [];

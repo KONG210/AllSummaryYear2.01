@@ -1,4 +1,450 @@
 {
+ "net-rp-paper": {
+  "id": "net-rp-paper",
+  "t": "แบบข้อสอบจริง (ชุดเพื่อน)",
+  "sub": "net",
+  "back": "#net-rp",
+  "mode": "paper",
+  "title": "แบบทดสอบ เรื่อง Network Layer",
+  "fixed": {
+   "order": [
+    "bgp-learn",
+    "of-fwd",
+    "ospf-calc",
+    "D0",
+    "snmp-get",
+    "eigrp-fail",
+    "icmp-tr",
+    "ospf-when",
+    "D1",
+    "bgp-select",
+    "rip-how",
+    "snmp-trap"
+   ],
+   "qs": [
+    "ospf-calc",
+    "ospf-when",
+    "rip-how",
+    "eigrp-fail",
+    "bgp-learn",
+    "bgp-select",
+    "snmp-get",
+    "snmp-trap",
+    "of-fwd",
+    "icmp-tr"
+   ]
+  },
+  "bank": {
+   "qs": [
+    {
+     "id": "ospf-calc",
+     "q": "OSPF คำนวณเส้นทางอย่างไร",
+     "x": "ทุก router มีแผนที่ topology ทั้ง area แล้วรัน Dijkstra หา least-cost path ไปทุกปลายทางเอง",
+     "why": "OSPF เป็น link-state: ทุกตัวมี LSDB เหมือนกัน แล้วคำนวณเองด้วย Dijkstra (SPF)"
+    },
+    {
+     "id": "ospf-when",
+     "q": "OSPF ส่งข้อมูลสถานะลิงก์เมื่อใด",
+     "x": "flood LSA เมื่อ cost หรือสถานะ up/down ของลิงก์เปลี่ยน และส่งซ้ำเป็นระยะอย่างน้อยทุก 30 นาที",
+     "why": "LSA ส่งเมื่อมีการเปลี่ยน (ไม่ใช่ทุก 30 วินาที) และ refresh เป็นระยะทุก 30 นาที"
+    },
+    {
+     "id": "rip-how",
+     "q": "RIP แลกข้อมูลเส้นทางอย่างไร",
+     "x": "ส่ง distance vector ทั้งตารางให้เพื่อนบ้านทุก 30 วินาทีบน UDP port 520 ใช้ hop เป็น metric และ 16 hop = ไปไม่ถึง",
+     "why": "RIP = distance-vector, periodic update ทุก 30 วินาที, hop count, 16 = infinity"
+    },
+    {
+     "id": "eigrp-fail",
+     "q": "EIGRP ทำอะไรเมื่อเส้นทางหลัก (successor) ล่ม",
+     "x": "ถ้ามีเส้นทางสำรองที่ผ่าน feasibility condition จะสลับไปใช้ทันที แต่ถ้าไม่มี route จะเป็น ACTIVE และส่ง Query ถามเพื่อนบ้าน",
+     "why": "feasible successor สลับได้ทันที (DUAL) ถ้าไม่มีต้อง Query เพื่อนบ้าน"
+    },
+    {
+     "id": "bgp-learn",
+     "q": "BGP เรียนรู้และกระจายเส้นทางอย่างไร",
+     "x": "Gateway เรียนรู้ prefix จาก AS ข้างเคียงผ่าน eBGP แล้วกระจายให้ router ทุกตัวใน AS ผ่าน iBGP บน TCP port 179",
+     "why": "eBGP รับจาก AS อื่น, iBGP กระจายภายใน, คุยผ่าน TCP 179"
+    },
+    {
+     "id": "bgp-select",
+     "q": "BGP เลือกเส้นทางเมื่อมีหลายเส้นไป prefix เดียวกัน",
+     "x": "มีวิธีการจัดการเส้นทางดังนี้ local preference สูงสุด → AS-PATH สั้นสุด → NEXT-HOP ที่ใกล้ที่สุด (hot potato)",
+     "why": "ลำดับการเลือกเส้นทางของ BGP ตามสไลด์"
+    },
+    {
+     "id": "snmp-get",
+     "q": "SNMP ดึงข้อมูลจากอุปกรณ์อย่างไร",
+     "x": "manager ส่ง GetRequest หรือ GetBulkRequest ไปยัง agent ที่ UDP port 161 แล้ว agent ตอบด้วย Response",
+     "why": "request/response mode ผ่าน UDP 161"
+    },
+    {
+     "id": "snmp-trap",
+     "q": "SNMP แจ้งเหตุผิดปกติอย่างไร",
+     "x": "agent ส่ง trap ไปยัง manager ทาง UDP port 162 ทันทีที่เกิดเหตุ โดยไม่ต้องรอ request",
+     "why": "trap mode ผ่าน UDP 162"
+    },
+    {
+     "id": "of-fwd",
+     "q": "OpenFlow ส่งต่อแพ็กเก็ตอย่างไร",
+     "x": "Switch เทียบ header ของแพ็กเก็ตกับ rule ที่ controller ติดตั้งไว้ แล้วทำ action ตาม rule เช่น forward, drop หรือส่งให้ controller",
+     "why": "generalized forwarding = match + action"
+    },
+    {
+     "id": "icmp-tr",
+     "q": "ICMP ทำให้ traceroute หา router แต่ละ hop ได้อย่างไร",
+     "x": "ส่ง UDP segment ที่ TTL เพิ่มทีละ 1 router ระหว่างทางตอบ type 11 code 0 จนปลายทางตอบ type 3 code 3",
+     "why": "TTL expired จาก router แต่ละ hop และ port unreachable จากปลายทาง = หยุด"
+    },
+    {
+     "id": "ospf-area",
+     "q": "OSPF รองรับเครือข่ายขนาดใหญ่อย่างไร",
+     "x": "แบ่งเป็นหลาย area โดยทุก area ต่อเข้า Area 0 (backbone) ให้ LSA flood เฉพาะใน area และ area border router สรุปเส้นทางเข้า backbone",
+     "why": "hierarchical OSPF ลดขนาด LSDB และ traffic"
+    },
+    {
+     "id": "ospf-hello",
+     "q": "OSPF ค้นหาเพื่อนบ้านอย่างไร",
+     "x": "ส่ง Hello packet เป็นระยะเพื่อค้นหาและสร้าง adjacency กับ router ข้างเคียง",
+     "why": "neighbor discovery ขั้นแรกของ OSPF"
+    },
+    {
+     "id": "rip-loop",
+     "q": "RIP ป้องกัน routing loop อย่างไร",
+     "x": "ใช้ split horizon ไม่ส่งเส้นทางกลับไปทางที่ได้รับมา ร่วมกับ hold-down timer และจำกัดที่ 15 hop",
+     "why": "loop prevention ของ RIP"
+    },
+    {
+     "id": "eigrp-upd",
+     "q": "EIGRP คำนวณและอัปเดตเส้นทางอย่างไร",
+     "x": "ใช้ DUAL กับ metric ที่คิดจาก bandwidth และ delay แล้วส่ง update เฉพาะส่วนที่เปลี่ยนให้ router ที่เกี่ยวข้อง",
+     "why": "partial & bounded update + DUAL"
+    },
+    {
+     "id": "bgp-loop",
+     "q": "BGP ป้องกัน routing loop อย่างไร",
+     "x": "ถ้าพบหมายเลข AS ของตัวเองอยู่ใน AS-PATH ของเส้นทางที่ได้รับ จะไม่รับเส้นทางนั้น",
+     "why": "AS-PATH loop detection"
+    },
+    {
+     "id": "bgp-err",
+     "q": "BGP แจ้ง error และปิด session อย่างไร",
+     "x": "ส่ง NOTIFICATION แจ้ง error ของ message ที่ได้รับ แล้วปิด TCP connection กับ peer",
+     "why": "NOTIFICATION message"
+    },
+    {
+     "id": "bgp-wd",
+     "q": "BGP ถอนเส้นทางที่ใช้ไม่ได้แล้วอย่างไร",
+     "x": "ส่ง UPDATE ที่ระบุเส้นทางที่ถอน (withdrawn routes) ไปให้ peer",
+     "why": "UPDATE ใช้ทั้งประกาศและถอน path"
+    },
+    {
+     "id": "snmp-set",
+     "q": "SNMP ตั้งค่าอุปกรณ์อย่างไร",
+     "x": "manager ส่ง SetRequest เพื่อเปลี่ยนค่าใน MIB ของ agent แล้ว agent ตอบด้วย Response",
+     "why": "SetRequest: manager → agent"
+    },
+    {
+     "id": "of-miss",
+     "q": "OpenFlow จัดการแพ็กเก็ตแรกที่ไม่ match rule ใดอย่างไร",
+     "x": "switch ส่ง packet-in ให้ controller แล้ว controller ส่ง modify-state ติดตั้ง flow entry ใหม่ (และ packet-out ปล่อยแพ็กเก็ตนั้น)",
+     "why": "packet-in → modify-state"
+    },
+    {
+     "id": "sdn-fail",
+     "q": "SDN รับมือเมื่อลิงก์ของ switch ล่มอย่างไร",
+     "x": "switch ส่ง port status ให้ controller ซึ่งอัปเดต link state รัน Dijkstra แล้วติดตั้ง flow table ใหม่ลง switch",
+     "why": "ลำดับ 6 ขั้นในสไลด์"
+    },
+    {
+     "id": "icmp-err",
+     "q": "ICMP แจ้ง error ให้ต้นทางอย่างไร",
+     "x": "router ทิ้ง datagram แล้วส่ง ICMP ที่มี type, code และ header กับ 8 bytes แรกของ datagram ห่อใน IP กลับไปที่ต้นทาง",
+     "why": "หลักการแจ้ง error ของ ICMP"
+    },
+    {
+     "id": "icmp-ping",
+     "q": "ping ใช้ ICMP ทดสอบการเชื่อมต่ออย่างไร",
+     "x": "ส่ง ICMP echo request (type 8) แล้วปลายทางตอบกลับด้วย echo reply (type 0)",
+     "why": "ping = type 8 / type 0"
+    },
+    {
+     "id": "ipv6-mtu",
+     "q": "IPv6 router จัดการแพ็กเก็ตที่ใหญ่เกิน MTU อย่างไร",
+     "x": "ทิ้งแพ็กเก็ตแล้วส่ง ICMPv6 Packet Too Big กลับไปให้ต้นทางลดขนาดเอง โดยไม่ fragment ระหว่างทาง",
+     "why": "IPv6 ไม่ให้ router fragment"
+    },
+    {
+     "id": "of-fw",
+     "q": "OpenFlow ทำหน้าที่ firewall ได้อย่างไร",
+     "x": "match IP address และ TCP/UDP port แล้วทำ action permit หรือ deny เช่น TCP dst port 22 → drop",
+     "why": "OpenFlow abstraction: firewall"
+    }
+   ],
+   "dis": [
+    {
+     "id": "D0",
+     "x": "ใช้จำนวน hop เป็น metric และสลับไปใช้ feasible successor ทันทีเมื่อเส้นทางหลักล่ม",
+     "why": "ผสมผิด: hop count เป็นของ RIP แต่ feasible successor เป็นของ EIGRP (EIGRP ใช้ bandwidth + delay)"
+    },
+    {
+     "id": "D1",
+     "x": "ส่ง LSA ทุก 30 วินาทีผ่าน TCP port 179 เพื่อให้ได้ reliable delivery",
+     "why": "ผสมผิด: LSA เป็นของ OSPF ซึ่งส่งบน IP โดยตรง ส่วน TCP 179 เป็นของ BGP และ 30 วินาทีเป็นรอบของ RIP"
+    },
+    {
+     "id": "D2",
+     "x": "manager ส่ง trap ไปยัง agent ทาง UDP port 161 เพื่อขอข้อมูลจากอุปกรณ์",
+     "why": "ผิด: trap ส่งจาก agent ไป manager ทาง UDP 162 ส่วนการขอข้อมูลใช้ Get"
+    },
+    {
+     "id": "D3",
+     "x": "controller ส่ง packet-in ไปให้ switch เพื่อติดตั้ง flow entry ใหม่",
+     "why": "ผิดทิศ: packet-in ส่งจาก switch ไป controller ส่วนการติดตั้ง flow ใช้ modify-state"
+    },
+    {
+     "id": "D4",
+     "x": "router ระหว่างทางส่ง ICMP type 3 code 3 กลับเมื่อ TTL ของแพ็กเก็ตหมด",
+     "why": "ผิด: TTL หมดคือ type 11 code 0 ส่วน 3/3 คือ port unreachable จากปลายทาง"
+    },
+    {
+     "id": "D5",
+     "x": "ใช้ Dijkstra บนแผนที่ของทั้ง Internet เพื่อเลือกเส้นทางที่ bandwidth สูงที่สุดระหว่าง AS",
+     "why": "ผิด: BGP เป็น path-vector เลือกตาม policy ไม่มีใครเห็นแผนที่ทั้ง Internet"
+    },
+    {
+     "id": "D6",
+     "x": "flood LSA ให้ทุก router ใน area แล้วรัน DUAL หาเส้นทางที่ hop น้อยที่สุด",
+     "why": "ผสมผิด: LSA เป็นของ OSPF (ใช้ Dijkstra) DUAL เป็นของ EIGRP และ hop เป็นของ RIP"
+    },
+    {
+     "id": "D7",
+     "x": "ส่งทั้งตารางให้เพื่อนบ้านทุก 30 วินาทีบน UDP port 520 แล้วรัน Dijkstra หา least-cost path",
+     "why": "ผสมผิด: ส่งทั้งตารางทุก 30 วินาทีเป็นของ RIP (Bellman-Ford) ไม่ได้ใช้ Dijkstra"
+    },
+    {
+     "id": "D8",
+     "x": "switch คำนวณเส้นทางเองด้วย Dijkstra แล้วแจ้งผลให้ controller ด้วย modify-state",
+     "why": "ผิด: ใน SDN controller เป็นผู้คำนวณ และ modify-state ส่งจาก controller ไป switch"
+    },
+    {
+     "id": "D9",
+     "x": "agent ส่ง GetBulkRequest ไปยัง manager ทาง UDP port 162 เมื่อเกิดเหตุ",
+     "why": "ผิด: GetBulkRequest ส่งจาก manager ไป agent ส่วนการแจ้งเหตุคือ trap"
+    }
+   ]
+  }
+ },
+ "net-rp-paperR": {
+  "id": "net-rp-paperR",
+  "t": "แบบข้อสอบจริง (สุ่มชุดใหม่)",
+  "sub": "net",
+  "back": "#net-rp",
+  "mode": "paper",
+  "title": "แบบทดสอบ เรื่อง Network Layer",
+  "per": 10,
+  "nd": 2,
+  "bank": {
+   "qs": [
+    {
+     "id": "ospf-calc",
+     "q": "OSPF คำนวณเส้นทางอย่างไร",
+     "x": "ทุก router มีแผนที่ topology ทั้ง area แล้วรัน Dijkstra หา least-cost path ไปทุกปลายทางเอง",
+     "why": "OSPF เป็น link-state: ทุกตัวมี LSDB เหมือนกัน แล้วคำนวณเองด้วย Dijkstra (SPF)"
+    },
+    {
+     "id": "ospf-when",
+     "q": "OSPF ส่งข้อมูลสถานะลิงก์เมื่อใด",
+     "x": "flood LSA เมื่อ cost หรือสถานะ up/down ของลิงก์เปลี่ยน และส่งซ้ำเป็นระยะอย่างน้อยทุก 30 นาที",
+     "why": "LSA ส่งเมื่อมีการเปลี่ยน (ไม่ใช่ทุก 30 วินาที) และ refresh เป็นระยะทุก 30 นาที"
+    },
+    {
+     "id": "rip-how",
+     "q": "RIP แลกข้อมูลเส้นทางอย่างไร",
+     "x": "ส่ง distance vector ทั้งตารางให้เพื่อนบ้านทุก 30 วินาทีบน UDP port 520 ใช้ hop เป็น metric และ 16 hop = ไปไม่ถึง",
+     "why": "RIP = distance-vector, periodic update ทุก 30 วินาที, hop count, 16 = infinity"
+    },
+    {
+     "id": "eigrp-fail",
+     "q": "EIGRP ทำอะไรเมื่อเส้นทางหลัก (successor) ล่ม",
+     "x": "ถ้ามีเส้นทางสำรองที่ผ่าน feasibility condition จะสลับไปใช้ทันที แต่ถ้าไม่มี route จะเป็น ACTIVE และส่ง Query ถามเพื่อนบ้าน",
+     "why": "feasible successor สลับได้ทันที (DUAL) ถ้าไม่มีต้อง Query เพื่อนบ้าน"
+    },
+    {
+     "id": "bgp-learn",
+     "q": "BGP เรียนรู้และกระจายเส้นทางอย่างไร",
+     "x": "Gateway เรียนรู้ prefix จาก AS ข้างเคียงผ่าน eBGP แล้วกระจายให้ router ทุกตัวใน AS ผ่าน iBGP บน TCP port 179",
+     "why": "eBGP รับจาก AS อื่น, iBGP กระจายภายใน, คุยผ่าน TCP 179"
+    },
+    {
+     "id": "bgp-select",
+     "q": "BGP เลือกเส้นทางเมื่อมีหลายเส้นไป prefix เดียวกัน",
+     "x": "มีวิธีการจัดการเส้นทางดังนี้ local preference สูงสุด → AS-PATH สั้นสุด → NEXT-HOP ที่ใกล้ที่สุด (hot potato)",
+     "why": "ลำดับการเลือกเส้นทางของ BGP ตามสไลด์"
+    },
+    {
+     "id": "snmp-get",
+     "q": "SNMP ดึงข้อมูลจากอุปกรณ์อย่างไร",
+     "x": "manager ส่ง GetRequest หรือ GetBulkRequest ไปยัง agent ที่ UDP port 161 แล้ว agent ตอบด้วย Response",
+     "why": "request/response mode ผ่าน UDP 161"
+    },
+    {
+     "id": "snmp-trap",
+     "q": "SNMP แจ้งเหตุผิดปกติอย่างไร",
+     "x": "agent ส่ง trap ไปยัง manager ทาง UDP port 162 ทันทีที่เกิดเหตุ โดยไม่ต้องรอ request",
+     "why": "trap mode ผ่าน UDP 162"
+    },
+    {
+     "id": "of-fwd",
+     "q": "OpenFlow ส่งต่อแพ็กเก็ตอย่างไร",
+     "x": "Switch เทียบ header ของแพ็กเก็ตกับ rule ที่ controller ติดตั้งไว้ แล้วทำ action ตาม rule เช่น forward, drop หรือส่งให้ controller",
+     "why": "generalized forwarding = match + action"
+    },
+    {
+     "id": "icmp-tr",
+     "q": "ICMP ทำให้ traceroute หา router แต่ละ hop ได้อย่างไร",
+     "x": "ส่ง UDP segment ที่ TTL เพิ่มทีละ 1 router ระหว่างทางตอบ type 11 code 0 จนปลายทางตอบ type 3 code 3",
+     "why": "TTL expired จาก router แต่ละ hop และ port unreachable จากปลายทาง = หยุด"
+    },
+    {
+     "id": "ospf-area",
+     "q": "OSPF รองรับเครือข่ายขนาดใหญ่อย่างไร",
+     "x": "แบ่งเป็นหลาย area โดยทุก area ต่อเข้า Area 0 (backbone) ให้ LSA flood เฉพาะใน area และ area border router สรุปเส้นทางเข้า backbone",
+     "why": "hierarchical OSPF ลดขนาด LSDB และ traffic"
+    },
+    {
+     "id": "ospf-hello",
+     "q": "OSPF ค้นหาเพื่อนบ้านอย่างไร",
+     "x": "ส่ง Hello packet เป็นระยะเพื่อค้นหาและสร้าง adjacency กับ router ข้างเคียง",
+     "why": "neighbor discovery ขั้นแรกของ OSPF"
+    },
+    {
+     "id": "rip-loop",
+     "q": "RIP ป้องกัน routing loop อย่างไร",
+     "x": "ใช้ split horizon ไม่ส่งเส้นทางกลับไปทางที่ได้รับมา ร่วมกับ hold-down timer และจำกัดที่ 15 hop",
+     "why": "loop prevention ของ RIP"
+    },
+    {
+     "id": "eigrp-upd",
+     "q": "EIGRP คำนวณและอัปเดตเส้นทางอย่างไร",
+     "x": "ใช้ DUAL กับ metric ที่คิดจาก bandwidth และ delay แล้วส่ง update เฉพาะส่วนที่เปลี่ยนให้ router ที่เกี่ยวข้อง",
+     "why": "partial & bounded update + DUAL"
+    },
+    {
+     "id": "bgp-loop",
+     "q": "BGP ป้องกัน routing loop อย่างไร",
+     "x": "ถ้าพบหมายเลข AS ของตัวเองอยู่ใน AS-PATH ของเส้นทางที่ได้รับ จะไม่รับเส้นทางนั้น",
+     "why": "AS-PATH loop detection"
+    },
+    {
+     "id": "bgp-err",
+     "q": "BGP แจ้ง error และปิด session อย่างไร",
+     "x": "ส่ง NOTIFICATION แจ้ง error ของ message ที่ได้รับ แล้วปิด TCP connection กับ peer",
+     "why": "NOTIFICATION message"
+    },
+    {
+     "id": "bgp-wd",
+     "q": "BGP ถอนเส้นทางที่ใช้ไม่ได้แล้วอย่างไร",
+     "x": "ส่ง UPDATE ที่ระบุเส้นทางที่ถอน (withdrawn routes) ไปให้ peer",
+     "why": "UPDATE ใช้ทั้งประกาศและถอน path"
+    },
+    {
+     "id": "snmp-set",
+     "q": "SNMP ตั้งค่าอุปกรณ์อย่างไร",
+     "x": "manager ส่ง SetRequest เพื่อเปลี่ยนค่าใน MIB ของ agent แล้ว agent ตอบด้วย Response",
+     "why": "SetRequest: manager → agent"
+    },
+    {
+     "id": "of-miss",
+     "q": "OpenFlow จัดการแพ็กเก็ตแรกที่ไม่ match rule ใดอย่างไร",
+     "x": "switch ส่ง packet-in ให้ controller แล้ว controller ส่ง modify-state ติดตั้ง flow entry ใหม่ (และ packet-out ปล่อยแพ็กเก็ตนั้น)",
+     "why": "packet-in → modify-state"
+    },
+    {
+     "id": "sdn-fail",
+     "q": "SDN รับมือเมื่อลิงก์ของ switch ล่มอย่างไร",
+     "x": "switch ส่ง port status ให้ controller ซึ่งอัปเดต link state รัน Dijkstra แล้วติดตั้ง flow table ใหม่ลง switch",
+     "why": "ลำดับ 6 ขั้นในสไลด์"
+    },
+    {
+     "id": "icmp-err",
+     "q": "ICMP แจ้ง error ให้ต้นทางอย่างไร",
+     "x": "router ทิ้ง datagram แล้วส่ง ICMP ที่มี type, code และ header กับ 8 bytes แรกของ datagram ห่อใน IP กลับไปที่ต้นทาง",
+     "why": "หลักการแจ้ง error ของ ICMP"
+    },
+    {
+     "id": "icmp-ping",
+     "q": "ping ใช้ ICMP ทดสอบการเชื่อมต่ออย่างไร",
+     "x": "ส่ง ICMP echo request (type 8) แล้วปลายทางตอบกลับด้วย echo reply (type 0)",
+     "why": "ping = type 8 / type 0"
+    },
+    {
+     "id": "ipv6-mtu",
+     "q": "IPv6 router จัดการแพ็กเก็ตที่ใหญ่เกิน MTU อย่างไร",
+     "x": "ทิ้งแพ็กเก็ตแล้วส่ง ICMPv6 Packet Too Big กลับไปให้ต้นทางลดขนาดเอง โดยไม่ fragment ระหว่างทาง",
+     "why": "IPv6 ไม่ให้ router fragment"
+    },
+    {
+     "id": "of-fw",
+     "q": "OpenFlow ทำหน้าที่ firewall ได้อย่างไร",
+     "x": "match IP address และ TCP/UDP port แล้วทำ action permit หรือ deny เช่น TCP dst port 22 → drop",
+     "why": "OpenFlow abstraction: firewall"
+    }
+   ],
+   "dis": [
+    {
+     "id": "D0",
+     "x": "ใช้จำนวน hop เป็น metric และสลับไปใช้ feasible successor ทันทีเมื่อเส้นทางหลักล่ม",
+     "why": "ผสมผิด: hop count เป็นของ RIP แต่ feasible successor เป็นของ EIGRP (EIGRP ใช้ bandwidth + delay)"
+    },
+    {
+     "id": "D1",
+     "x": "ส่ง LSA ทุก 30 วินาทีผ่าน TCP port 179 เพื่อให้ได้ reliable delivery",
+     "why": "ผสมผิด: LSA เป็นของ OSPF ซึ่งส่งบน IP โดยตรง ส่วน TCP 179 เป็นของ BGP และ 30 วินาทีเป็นรอบของ RIP"
+    },
+    {
+     "id": "D2",
+     "x": "manager ส่ง trap ไปยัง agent ทาง UDP port 161 เพื่อขอข้อมูลจากอุปกรณ์",
+     "why": "ผิด: trap ส่งจาก agent ไป manager ทาง UDP 162 ส่วนการขอข้อมูลใช้ Get"
+    },
+    {
+     "id": "D3",
+     "x": "controller ส่ง packet-in ไปให้ switch เพื่อติดตั้ง flow entry ใหม่",
+     "why": "ผิดทิศ: packet-in ส่งจาก switch ไป controller ส่วนการติดตั้ง flow ใช้ modify-state"
+    },
+    {
+     "id": "D4",
+     "x": "router ระหว่างทางส่ง ICMP type 3 code 3 กลับเมื่อ TTL ของแพ็กเก็ตหมด",
+     "why": "ผิด: TTL หมดคือ type 11 code 0 ส่วน 3/3 คือ port unreachable จากปลายทาง"
+    },
+    {
+     "id": "D5",
+     "x": "ใช้ Dijkstra บนแผนที่ของทั้ง Internet เพื่อเลือกเส้นทางที่ bandwidth สูงที่สุดระหว่าง AS",
+     "why": "ผิด: BGP เป็น path-vector เลือกตาม policy ไม่มีใครเห็นแผนที่ทั้ง Internet"
+    },
+    {
+     "id": "D6",
+     "x": "flood LSA ให้ทุก router ใน area แล้วรัน DUAL หาเส้นทางที่ hop น้อยที่สุด",
+     "why": "ผสมผิด: LSA เป็นของ OSPF (ใช้ Dijkstra) DUAL เป็นของ EIGRP และ hop เป็นของ RIP"
+    },
+    {
+     "id": "D7",
+     "x": "ส่งทั้งตารางให้เพื่อนบ้านทุก 30 วินาทีบน UDP port 520 แล้วรัน Dijkstra หา least-cost path",
+     "why": "ผสมผิด: ส่งทั้งตารางทุก 30 วินาทีเป็นของ RIP (Bellman-Ford) ไม่ได้ใช้ Dijkstra"
+    },
+    {
+     "id": "D8",
+     "x": "switch คำนวณเส้นทางเองด้วย Dijkstra แล้วแจ้งผลให้ controller ด้วย modify-state",
+     "why": "ผิด: ใน SDN controller เป็นผู้คำนวณ และ modify-state ส่งจาก controller ไป switch"
+    },
+    {
+     "id": "D9",
+     "x": "agent ส่ง GetBulkRequest ไปยัง manager ทาง UDP port 162 เมื่อเกิดเหตุ",
+     "why": "ผิด: GetBulkRequest ส่งจาก manager ไป agent ส่วนการแจ้งเหตุคือ trap"
+    }
+   ]
+  }
+ },
  "net-rp": {
   "id": "net-rp",
   "t": "ลากข้อความไปหา protocol ที่ถูกต้อง",
