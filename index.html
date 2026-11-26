@@ -350,9 +350,9 @@ a.task:hover{border-color:var(--grape);transform:translateY(-2px)}
 @media (max-width:700px){.chapHead{flex-direction:column;align-items:stretch}.tabs{display:flex;width:100%}.tabs button{flex:1 1 0;padding-inline:6px}.topActs{display:grid;grid-template-columns:1fr 1fr;width:100%}.markRead{grid-column:1/-1}.stepNav{display:contents}.step{min-width:0;justify-content:center}.step span:not(.arr){overflow:hidden;text-overflow:ellipsis}}
 
 /* practice modes on home */
-.modes4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:16px}
-@media (max-width:1100px){.modes4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:420px){.modes4{grid-template-columns:minmax(0,1fr)}}
+.modes6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:16px}
+@media (max-width:1100px){.modes6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.modes6{grid-template-columns:minmax(0,1fr)}}
 .mtile{display:flex;gap:14px;align-items:center;padding:16px;border-radius:20px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .45s var(--pop),box-shadow .3s}
 .mtile:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
 .mtile:active{transform:scale(.97)}
@@ -360,6 +360,16 @@ a.task:hover{border-color:var(--grape);transform:translateY(-2px)}
 .mtile b{display:block;font-size:16px}
 .mtile small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);font-size:13px;line-height:1.45;min-height:calc(2em * 1.45)}
 .mtile > div{min-width:0}
+.scheduleGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.examCard{position:relative;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c1,var(--grape));border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.examCard.soon{box-shadow:0 0 0 2px color-mix(in srgb,var(--coral) 40%,transparent),var(--shadow)}
+.examCard h2{margin:0 0 4px;font-size:18px}.examCard p{margin:4px 0;color:var(--muted)}
+.examCard .examDate{color:var(--c1,var(--grape));font-weight:700}.examCard .examActs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.examCard .examActs a{font-size:13px;height:38px;padding:0 12px}
+.examNote{padding:14px 16px;border-radius:16px;background:var(--sunk);color:var(--muted);margin:0 0 16px}
+.filterBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-8px 0 16px}
+.filterBar .fchip{height:36px}.filterCount{margin-left:auto;color:var(--muted);font-size:13px}
+@media (max-width:620px){.scheduleGrid{grid-template-columns:minmax(0,1fr)}}
 /* mock exam */
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px clamp(16px,3vw,26px);box-shadow:var(--shadow);margin-bottom:16px}
 .panel h3{margin:0 0 10px;font-size:16px}
@@ -731,6 +741,7 @@ a.chap:hover .num{background:var(--c1)}
   <a class="brand" href="#"><span class="logo">D</span>สมุดติว DST</a>
   <nav class="crumbs" id="crumbs" aria-label="ตำแหน่ง"></nav>
   <div class="tools">
+    <a class="tool" href="#schedule" data-t="schedule" aria-label="ตารางสอบ"><span class="ic">▦</span><span class="tx">ตารางสอบ</span></a>
     <a class="tool" href="#search" data-t="search" aria-label="ค้นหา"><span class="ic">⌕</span><span class="tx">ค้นหา</span></a>
     <a class="tool" href="#exam" data-t="exam" aria-label="ข้อสอบจำลอง"><span class="ic">⏱</span><span class="tx">สอบจำลอง</span></a>
     <a class="tool" href="#code" data-t="code" aria-label="ฝึกเขียนโค้ด"><span class="ic">{}</span><span class="tx">ฝึกโค้ด</span></a>
@@ -753,6 +764,14 @@ a.chap:hover .num{background:var(--c1)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script>
 const CHAP_GROUPS = {ca:{t:"Computer Architecture", s:""}, os:{t:"OS System · Lecture 1–5", s:"ส่วน Operating Systems ของ ITDS211 · Final 30% (รวมคะแนนกับส่วน Computer Architecture)"}, q2:{t:"Quiz 2 · DFD + Git + Unit Test", s:"สอบ อ. 10 พ.ย. 10.45 (Sec 2) · พ. 11 พ.ย. 11.15 (Sec 1) · closed-book"}};
+const EXAMS = [
+  {date:"2026-11-30", dateLabel:"จันทร์ 30 พฤศจิกายน 2026", code:"ITDS232", course:"Computer Network Lab", time:"17:30–18:30", href:"#nlab-10", color:"--sky", topics:["Lab 10 · Basic Router Configuration","Lab 11 · Troubleshoot Default Gateway Issues","Lab 12 · Ping and Traceroute","Lab 13 · TCP and UDP Communications","Lab 14 · Configure Secure Passwords and SSH","Lab 15 · Secure Network Devices"]},
+  {date:"2026-12-02", dateLabel:"พุธ 2 ธันวาคม 2026", code:"ITDS211", course:"Computer Architecture and Operating Systems", time:"12:30–14:00", href:"#arch", color:"--grape"},
+  {date:"2026-12-03", dateLabel:"พฤหัสบดี 3 ธันวาคม 2026", code:"ITDS241", course:"Web Technologies and Applications", time:"12:30–14:00", href:"#web", color:"--sky"},
+  {date:"2026-12-04", dateLabel:"ศุกร์ 4 ธันวาคม 2026", code:"ITDS212", course:"Computer System Lab", time:"15:00–16:30", href:"#sys", color:"--pink"},
+  {date:"2026-12-08", dateLabel:"อังคาร 8 ธันวาคม 2026", code:"ITDS261", course:"Introduction to Software Engineering", time:"12:30–14:30", href:"#se", color:"--coral"},
+  {date:"2026-12-09", dateLabel:"พุธ 9 ธันวาคม 2026", code:"ITDS231", course:"Computer Networks", time:"12:30–14:30", href:"#net", color:"--mint"}
+];
 const SUBJECTS = [
   {id:"web", code:"ITDS241", short:"WEB", name:"Web Technologies and Applications", c:["--sky","--grape"], kind:"สอบเขียนโค้ด", chapters:[
     {id:"web-09", num:"L9", title:"Node.js Part I", sub:"Modules, Path/URL/FS, HTTP server, routing", st:"ready"},
@@ -778,7 +797,8 @@ const SUBJECTS = [
     {id:"nlab-11", num:"Lab 11", title:"Troubleshoot Default Gateway Issues", sub:"PT 10.3.5: 4 faults, IP ผิดวง, gateway ผิด/ไม่มี, switch SVI", st:"ready"},
     {id:"nlab-12", num:"Lab 12", title:"Ping and Traceroute", sub:"PT 13.2.7: tracert หา hop ที่ขาด, R2 IP ผิดวง, PC4 IPv6 gateway", st:"ready"},
     {id:"nlab-13", num:"Lab 13", title:"TCP and UDP Communications", sub:"PT 14.8.1: simulation, ports 80/21/53/25/110, handshake, multiplexing", st:"ready"},
-    {id:"nlab-14", num:"Lab 14", title:"Configure Secure Passwords and SSH", sub:"PT 16.4.6: enable secret, min-length, RSA 1024, login block-for, SSH only", st:"ready"}]},
+    {id:"nlab-14", num:"Lab 14", title:"Configure Secure Passwords and SSH", sub:"PT 16.4.6: enable secret, min-length, RSA 1024, login block-for, SSH only", st:"ready"},
+    {id:"nlab-15", num:"Lab 15", title:"Secure Network Devices", sub:"รอเนื้อหาแล็บจากผู้ใช้", st:"missing"}]},
   {id:"se", code:"ITDS261", short:"SE", name:"Introduction to Software Engineering", c:["--coral","--sun"], kind:"ทฤษฎี", chapters:[
     {id:"se-09", num:"L9", title:"Design, Architecture and Methodology", sub:"architectural styles, transform mapping, cohesion/coupling", st:"ready"},
     {id:"se-10", num:"L10", title:"Implementation & Code Review", sub:"paradigms, comments, refactoring, Fagan inspection", st:"ready"},
@@ -824,6 +844,14 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const cv = s => `--c1:var(${s.c[0]});--c2:var(${s.c[1]})`;
 const findChap = id => { for (const s of SUBJECTS){ const c = s.chapters.find(c => c.id === id); if (c) return {s, c}; } return null; };
 function daysTo(y, m, d){ const n = new Date(); return Math.ceil((new Date(y, m - 1, d) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5); }
+function examIn(e){ const [y, m, d] = e.date.split("-").map(Number); return daysTo(y, m, d); }
+function nextExam(){ return EXAMS.find(e => examIn(e) >= 0) || null; }
+function studyTarget(){
+  const e = nextExam(), s = e && SUBJECTS.find(x => x.code === e.code);
+  if (!s) return {href:"#schedule", label:"ดูตารางสอบ"};
+  const c = s.chapters.find(x => x.st === "ready" && !isRead(x.id)) || s.chapters.find(x => x.st === "ready");
+  return c ? {href:"#" + c.id + "-quick", label:`${s.code} · ${c.num} ${c.title}`} : {href:e.href, label:`${s.code} · ${s.name}`};
+}
 function setCrumbs(parts){
   crumbs.innerHTML = parts.map((p, i) => p.href ? `<a href="${p.href}">${esc(p.t)}</a>` : `<span class="cur">${esc(p.t)}</span>`).join("");
 }
@@ -836,7 +864,7 @@ function countUp(el, to){
 
 function renderHome(){
   setCrumbs([]);
-  const proj = daysTo(2026, 11, 20), exam = daysTo(2026, 12, 1);
+  const e1 = nextExam(), e2 = e1 && EXAMS[EXAMS.indexOf(e1) + 1], target = studyTarget();
   const all = SUBJECTS.flatMap(s => s.chapters.filter(c => c.st === "ready"));
   const done = all.filter(c => isRead(c.id)).length, pct = all.length ? Math.round(done / all.length * 100) : 0;
   let i = 0;
@@ -847,23 +875,45 @@ function renderHome(){
         <h1>วันนี้อ่านวิชาไหนดี?</h1>
         <p>ทุกบทมีสรุปละเอียดไว้อ่านแทนเลคเชอร์ และสรุปสั้นไว้ทวนก่อนเข้าห้องสอบ</p></div>
       <div class="stats">
-        <div class="stat"><b data-count="${Math.max(proj, 0)}">0</b><small>วัน ถึงส่ง Project Web<br>20 พ.ย. 23:55</small></div>
-        <div class="stat"><b data-count="${Math.max(exam, 0)}">0</b><small>วัน ถึงสอบ<br>(ประมาณ 1 ธ.ค.)</small></div>
+        <div class="stat"><b data-count="${e1 ? Math.max(examIn(e1), 0) : 0}">0</b><small>${e1 ? `วันถึงสอบ ${e1.code}<br>${e1.dateLabel}` : "ไม่มีสอบที่กำลังจะมาถึง"}</small></div>
+        <div class="stat"><b data-count="${e2 ? Math.max(examIn(e2), 0) : 0}">0</b><small>${e2 ? `สอบถัดไป · ${e2.code}<br>${e2.dateLabel}` : "ดูตารางสอบทั้งหมด"}</small></div>
         <div class="stat wide"><span class="ring" style="--p:${pct}" data-v="${pct}%"></span><small>อ่านไปแล้ว <b style="display:inline;font-size:inherit">${done}</b> จาก ${all.length} บท<br>สู้ ๆ อีกนิดเดียว!</small></div>
       </div>
     </section>
     ${todayCard()}
-    <div class="shelfHead"><h2>โหมดฝึก</h2><span>ทวนแบบไม่ต้องเลือกบท</span></div>
-    <div class="modes4">
-      <a class="mtile pop" style="--i:2;--c1:var(--grape);--c2:var(--coral)" href="#exam"><span class="mi">⏱</span><div><b>ข้อสอบจำลอง</b><small>สุ่มข้อจากทุกบท จับเวลา แล้วบอกว่าบทไหนอ่อน</small></div></a>
-      <a class="mtile pop" style="--i:3;--c1:var(--sky);--c2:var(--grape)" href="#code"><span class="mi">{}</span><div><b>ฝึกเขียนโค้ด Web</b><small>${codeDoneCount()} โจทย์ Node.js / Express / Web Service พร้อมเฉลย</small></div></a>
-      <a class="mtile pop" style="--i:4;--c1:var(--mint);--c2:var(--sky)" href="#calc"><span class="mi">#</span><div><b>ฝึกคำนวณ Network</b><small>โจทย์สุ่ม fragment, subnet, VLSM ตรวจคำตอบทีละช่อง</small></div></a>
-      <a class="mtile pop" style="--i:5;--c1:var(--coral);--c2:var(--sun)" href="#wrong"><span class="mi">✎</span><div><b>สมุดข้อที่ผิด</b><small>${Object.keys(wrong).length ? Object.keys(wrong).length + " ข้อรอทวน" : "ยังไม่มีข้อที่ผิด"}</small></div></a>
+    <div class="shelfHead"><h2>เริ่มอ่านและโหมดฝึก</h2><span>ไปยังสิ่งที่ต้องทำได้ในคลิกเดียว</span></div>
+    <div class="modes6">
+      <a class="mtile pop" style="--i:1;--c1:var(--coral);--c2:var(--sun)" href="#schedule"><span class="mi">▦</span><div><b>ตารางสอบ</b><small>ดูวัน เวลา และทางเข้าอ่านของทุกวิชา</small></div></a>
+      <a class="mtile pop" style="--i:2;--c1:var(--sky);--c2:var(--grape)" href="${target.href}"><span class="mi">→</span><div><b>เริ่มอ่านวิชาที่สอบใกล้สุด</b><small>${esc(target.label)}</small></div></a>
+      <a class="mtile pop" style="--i:3;--c1:var(--grape);--c2:var(--coral)" href="#exam"><span class="mi">⏱</span><div><b>ข้อสอบจำลอง</b><small>สุ่มข้อจากบทต่าง ๆ พร้อมจับเวลา</small></div></a>
+      <a class="mtile pop" style="--i:4;--c1:var(--pink);--c2:var(--grape)" href="#cards"><span class="mi">▤</span><div><b>Flashcard</b><small>ทวนคำศัพท์และแนวคิดสำคัญ</small></div></a>
+      <a class="mtile pop" style="--i:5;--c1:var(--sky);--c2:var(--grape)" href="#code"><span class="mi">{}</span><div><b>ฝึกเขียนโค้ด Web</b><small>${codeDoneCount()} โจทย์ Node.js / Express / Web Service</small></div></a>
+      <a class="mtile pop" style="--i:6;--c1:var(--mint);--c2:var(--sky)" href="#calc"><span class="mi">#</span><div><b>ฝึกคำนวณ Network</b><small>ฝึก fragmentation, subnet และ VLSM</small></div></a>
+      <a class="mtile pop" style="--i:7;--c1:var(--coral);--c2:var(--sun)" href="#wrong"><span class="mi">✎</span><div><b>สมุดข้อที่ผิด</b><small>${Object.keys(wrong).length ? Object.keys(wrong).length + " ข้อรอทวน" : "ยังไม่มีข้อที่ผิด"}</small></div></a>
     </div>
     <div class="shelfHead"><h2>ทุกวิชา</h2><span>${SUBJECTS.length} วิชา · ${all.length} บทพร้อมอ่าน</span></div>
     <div class="shelf">${GROUPS.flatMap(([lbl, col, ids]) => ids.map(id => card(id, i++, ({"Software Engineering":"SE","Architecture & Systems":"Systems"})[lbl] || lbl))).join("")}</div>`;
   app.querySelectorAll("[data-count]").forEach(el => countUp(el, +el.dataset.count));
   requestAnimationFrame(() => app.querySelectorAll(".bar i").forEach(b => b.style.width = b.dataset.w));
+}
+function renderSchedule(){
+  setCrumbs([{t:"ตารางสอบ"}]);
+  scrollTo(0, 0);
+  const upcoming = nextExam();
+  app.innerHTML = `<div class="phead"><div><h1>ตารางสอบปลายภาค</h1><p>ภาคเรียน 1/2026 · เลือกวิชาเพื่อเปิดสมุดติวของวิชานั้น</p></div><a class="btn" href="#">⌂ หน้าแรก</a></div>
+    <div class="examNote">ห้องสอบและที่นั่งยังไม่ประกาศ (TBA) · รายละเอียดคะแนนที่แสดงมีเฉพาะวิชาที่ได้รับประกาศแล้ว</div>
+    <div class="scheduleGrid">${EXAMS.map(e => {
+      const days = examIn(e), status = days < 0 ? `สอบแล้ว ${Math.abs(days)} วัน` : days === 0 ? "สอบวันนี้" : `อีก ${days} วัน`;
+      const nlab = e.code === "ITDS232";
+      return `<article class="examCard${days >= 0 && days <= 2 ? " soon" : ""}" style="--c1:var(${e.color})">
+        <p class="examDate">${esc(e.dateLabel)} · ${status}</p><h2>${esc(e.code)} · ${esc(e.course)}</h2>
+        <p>เวลา ${esc(e.time)} · ห้องสอบ TBA · ที่นั่ง TBA</p>
+        ${nlab ? `<p><b>คะแนนเต็ม 100:</b> Packet Tracer 70 คะแนน (ส่งภาพเปอร์เซ็นต์ผลใน Finex) · เขียนตอบ 30 คะแนน</p>
+          <div class="examNote" style="margin:10px 0 0"><b>หัวข้อที่แจ้ง:</b><ol>${e.topics.map((t,i) => `<li>${i < 5 ? `<a href="#nlab-${i+10}">${esc(t)}</a>` : `<span>${esc(t)} · รอเนื้อหาจากผู้ใช้</span>`}</li>`).join("")}</ol></div>` : ""}
+        <div class="examActs"><a class="btn pri" href="${e.href}">เปิดวิชาและบทเรียน</a>${nlab ? `<a class="btn" href="#nlab-10-quick">สรุป Lab 10</a>` : ""}</div>
+      </article>`;
+    }).join("")}</div>
+    ${upcoming ? `<p class="examNote" style="margin-top:16px">สอบถัดไป: <b>${esc(upcoming.code)}</b> วันที่ ${esc(upcoming.dateLabel)} เวลา ${esc(upcoming.time)}</p>` : `<p class="examNote" style="margin-top:16px">สอบครบตามตารางแล้ว</p>`}`;
 }
 function card(id, i, grp){
   const s = SUBJECTS.find(x => x.id === id);
@@ -880,10 +930,11 @@ function card(id, i, grp){
 function renderSubject(s){
   setCrumbs([{t:s.code}]);
   const tile = (c, i) => {
+    const readState = c.st !== "ready" ? "pending" : isRead(c.id) ? "yes" : "no";
     const inner = `<span class="num">${c.num}</span><span class="t"><span class="tt">${esc(c.title)}</span><small>${esc(c.sub)}</small>
       ${c.st === "ready" ? `<span class="chip c">พร้อมอ่าน</span>` : `<span class="chip no">ยังไม่มีสไลด์</span>`}</span>
       ${isRead(c.id) ? `<span class="done" aria-label="อ่านแล้ว">✓</span>` : ""}`;
-    return c.st === "ready" ? `<a class="chap pop" style="--i:${i}" href="#${c.id}">${inner}</a>` : `<div class="chap off pop" style="--i:${i}">${inner}</div>`;
+    return c.st === "ready" ? `<a class="chap pop" data-read="${readState}" style="--i:${i}" href="#${c.id}">${inner}</a>` : `<div class="chap off pop" data-read="${readState}" style="--i:${i}">${inner}</div>`;
   };
   const sections = [];
   s.chapters.forEach(c => { const g = c.grp || ""; let sec = sections.find(x => x.g === g); if (!sec){ sec = {g, list:[]}; sections.push(sec); } sec.list.push(c); });
@@ -897,8 +948,21 @@ function renderSubject(s){
       <span class="badge">${s.short}</span>
       <div><div class="eyebrow">${s.code} · ${s.kind}</div><h1>${esc(s.name)}</h1>
       <p>${s.chapters.length} บท · อ่านแล้ว ${done} บท</p></div></section>
-    ${s.chapters.length ? (rows ? `<div style="${cv(s)}">${rows}</div>` : `<div class="chapters" style="${cv(s)}">${s.chapters.map(tile).join("")}</div>`) :
+    ${s.chapters.length ? `<div class="filterBar" style="${cv(s)}" role="group" aria-label="กรองบทเรียน">
+      <button class="fchip" data-filter="all" aria-pressed="true">ทั้งหมด</button><button class="fchip" data-filter="no" aria-pressed="false">ยังไม่อ่าน</button><button class="fchip" data-filter="yes" aria-pressed="false">อ่านแล้ว</button><span class="filterCount" id="filterCount"></span>
+      </div>${rows ? `<div style="${cv(s)}">${rows}</div>` : `<div class="chapters" style="${cv(s)}">${s.chapters.map(tile).join("")}</div>`}` :
       `<div class="empty pop"><div class="ico">📂</div><p>ยังไม่มีไฟล์ของวิชานี้<br>พอได้สไลด์แล้ววางไว้ในโฟลเดอร์ Year 2 DST แล้วบอก Claude ได้เลย</p></div>`}`;
+  const chapterEls = [...app.querySelectorAll(".chap[data-read]")], count = document.getElementById("filterCount");
+  const showChapters = filter => {
+    let visible = 0;
+    chapterEls.forEach(el => { const show = filter === "all" || el.dataset.read === filter; el.hidden = !show; if (show) visible++; });
+    app.querySelectorAll(".chapGrp").forEach(group => { group.hidden = ![...group.querySelectorAll(".chap[data-read]")].some(el => !el.hidden); });
+    if (count) count.textContent = `แสดง ${visible} จาก ${chapterEls.length} บท`;
+  };
+  app.querySelectorAll("[data-filter]").forEach(btn => btn.onclick = () => {
+    app.querySelectorAll("[data-filter]").forEach(b => b.setAttribute("aria-pressed", b === btn)); showChapters(btn.dataset.filter);
+  });
+  showChapters("all");
 }
 
 async function load(path){
@@ -1152,12 +1216,13 @@ function taskItem(t){
   return `<a class="task ${isRead(hit.c.id) && !m[2] ? "done" : ""}" style="${cv(hit.s)}" href="#${t}"><span class="dot"></span>${lbl}${hit.s.code} ${hit.c.num} ${esc(hit.c.title)}</a>`;
 }
 function todayCard(){
-  const k = dayKey(new Date()), list = PLAN[k];
+  const k = dayKey(new Date()), list = PLAN[k], examToday = EXAMS.find(e => examIn(e) === 0), upcoming = nextExam();
   const n = streak();
-  const body = list ? `<div class="tasks">${list.map(taskItem).join("")}</div>`
-    : new Date() > new Date(2026, 10, 29) ? `<div class="tasks"><a class="task" href="#wrong"><span class="dot"></span>ทวนสมุดข้อที่ผิด</a><a class="task" href="#cards"><span class="dot"></span>ทวน Flashcard</a></div>`
-    : `<div class="tasks"><span class="task">ยังไม่ถึงวันเริ่มแผน</span></div>`;
-  return `<section class="today pop" style="--i:1"><div><h2>วันนี้อ่านอะไร</h2><p class="sub">ตามแผนอ่าน${list ? "" : " · ช่วงทบทวนก่อนสอบ"}</p>${body}</div>
+  const body = examToday ? `<div class="tasks"><a class="task" href="${examToday.href}"><span class="dot"></span>สอบวันนี้ · ${esc(examToday.code)} ${esc(examToday.time)}</a><a class="task" href="#schedule"><span class="dot"></span>ดูตารางสอบ</a></div>`
+    : list ? `<div class="tasks">${list.map(taskItem).join("")}</div>`
+    : upcoming ? `<div class="tasks"><a class="task" href="${upcoming.href}"><span class="dot"></span>ทบทวน ${esc(upcoming.code)} · ${esc(upcoming.dateLabel)}</a><a class="task" href="#schedule"><span class="dot"></span>ดูตารางสอบ</a><a class="task" href="#wrong"><span class="dot"></span>ทวนข้อที่ผิด</a></div>`
+    : `<div class="tasks"><a class="task" href="#wrong"><span class="dot"></span>ทวนสมุดข้อที่ผิด</a><a class="task" href="#cards"><span class="dot"></span>ทวน Flashcard</a></div>`;
+  return `<section class="today pop" style="--i:1"><div><h2>${examToday ? "วันนี้มีสอบ" : "วันนี้อ่านอะไร"}</h2><p class="sub">${examToday ? "ขอให้ทำข้อสอบได้เต็มที่" : list ? "ตามแผนอ่าน" : upcoming ? `สอบถัดไปอีก ${examIn(upcoming)} วัน` : "ช่วงทบทวน"}</p>${body}</div>
     <div class="streak" title="จำนวนวันติดต่อกันที่ทำเครื่องหมายอ่านแล้วหรือทำแบบฝึกหัด"><b>${n}</b><small>วันติดต่อกัน</small></div></section>`;
 }
 
@@ -1189,7 +1254,7 @@ async function buildIndex(){
   for (const s of SUBJECTS) for (const c of s.chapters) if (c.st === "ready")
     jobs.push(load(`content/${c.id}.md`).then(md => {
       let sec = "", buf = [];
-      const flush = () => { if (buf.length) out.push({s, c, sec, text: buf.join(" ").replace(/[`*#>|_]/g, " ").replace(/\s+/g, " ")}); buf = []; };
+      const flush = () => { if (buf.length) out.push({s, c, sec, meta:`${s.code} ${s.name} ${c.num} ${c.title}`, text: buf.join(" ").replace(/[`*#>|_]/g, " ").replace(/\s+/g, " ")}); buf = []; };
       md.split("\n").forEach(line => { if (/^##\s/.test(line)){ flush(); sec = line.replace(/^##\s+/, ""); } else buf.push(line); });
       flush();
     }).catch(() => {}));
@@ -1209,13 +1274,15 @@ function renderSearch(){
     if (q.length < 2){ hits.innerHTML = `<div class="empty"><div class="ico">⌕</div><p>พิมพ์อย่างน้อย 2 ตัวอักษร</p></div>`; return; }
     hits.innerHTML = `<div class="loading"><i></i><i></i><i></i></div>`;
     const idx = await buildIndex(), ql = q.toLowerCase();
-    const found = idx.filter(r => (r.sec + " " + r.text).toLowerCase().includes(ql)).slice(0, 40);
+    const found = idx.map(r => ({...r, titleHit:(r.meta + " " + r.sec).toLowerCase().includes(ql)}))
+      .filter(r => (r.meta + " " + r.sec + " " + r.text).toLowerCase().includes(ql))
+      .sort((a,b) => Number(b.titleHit) - Number(a.titleHit)).slice(0, 40);
     if (!found.length){ hits.innerHTML = `<div class="empty"><div class="ico">🤔</div><p>ไม่พบ "${esc(q)}" ลองคำอื่นหรือสะกดภาษาอังกฤษ</p></div>`; return; }
     const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "ig");
     hits.innerHTML = found.map((r, i) => {
       const pos = r.text.toLowerCase().indexOf(ql), a = Math.max(0, pos - 60);
-      const snip = pos >= 0 ? (a ? "…" : "") + r.text.slice(a, a + 180) + "…" : r.text.slice(0, 160) + "…";
-      return `<a class="hit pop" style="${cv(r.s)};--i:${Math.min(i, 8)}" href="#${r.c.id}" data-sec="${esc(r.sec)}"><div class="where">${r.s.code} · ${r.c.num} ${esc(r.c.title)}</div>
+      const snip = pos >= 0 ? (a ? "…" : "") + r.text.slice(a, a + 180) + "…" : r.sec ? `${r.sec} · ${r.text.slice(0, 140)}…` : r.text.slice(0, 160) + "…";
+      return `<a class="hit pop" style="${cv(r.s)};--i:${Math.min(i, 8)}" href="#${r.c.id}" data-sec="${esc(r.sec)}"><div class="where">${esc(r.s.code)} · ${esc(r.c.num)} ${esc(r.c.title)}</div>
         <div class="sec">${esc(r.sec).replace(re, m => `<mark>${m}</mark>`)}</div><div class="snip">${esc(snip).replace(re, m => `<mark>${m}</mark>`)}</div></a>`;
     }).join("");
     hits.querySelectorAll(".hit").forEach(h => h.onclick = () => { pendingSec = h.dataset.sec; });
@@ -2756,6 +2823,7 @@ function route(){
   readbar.style.width = "0";
   document.querySelectorAll(".tool[data-t]").forEach(a => a.classList.toggle("on", a.dataset.t === h || (a.dataset.t === "code" && h.startsWith("code-")) || (a.dataset.t === "exam" && h.startsWith("exam:"))));
   if (!h) return renderHome();
+  if (h === "schedule") return renderSchedule();
   if (h === "wrong") return renderWrong();
   if (h === "notes") return renderNotes();
   if (h === "dfderr") return renderDfdErr();
