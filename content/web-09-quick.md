@@ -62,3 +62,13 @@ let c = fs.readFileSync(p, "utf8");                                   // sync
 - browser ขอ `/favicon.ico` เองทุกครั้ง
 - `console.log` ใน Node ไม่ใช่ `window.console.log`
 - 200 = OK, 404 = Not Found
+
+## จุดเช็กจากชุดสไลด์ทฤษฎี
+
+> 🧠 [เริ่มทบทวนทฤษฎี ITDS241](#web-review) · [สรุปก่อนสอบ](#web-09-quick) · [แบบฝึกบทนี้](#web-09-quiz)
+
+- **Client/Server และ Node.js event loop:** Single-thread ในแผนภาพหมายถึงการจัดการหลักของ JavaScript และ event loop ขณะงาน I/O อาจทำผ่านส่วนอื่น (69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 5–19)
+
+- **Global objects, modules, Path และ URL:** path ของไฟล์และ pathname ใน URL มีหน้าที่คนละบริบท (69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 20–31)
+
+- **File System, HTTP server และ route พื้นฐาน:** อย่าดึงผลของ fs.readFile ไปใช้ก่อน callback ทำงาน และอย่าลืมจบ response (69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 32–55)

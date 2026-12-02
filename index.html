@@ -279,7 +279,7 @@ a.step.next:hover .arr{transform:translateX(5px)}
 .tool .cnt{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--coral);color:#fff;font-size:11px;display:grid;place-items:center}
 .tool .cnt:empty{display:none}
 @media (max-width:1240px){.tool .tx{display:none}.tool{padding:0 10px}}
-@media (max-width:560px){header.top .wrap{row-gap:4px}.crumbs{order:3;flex-basis:100%}}
+@media (max-width:560px){header.top .wrap{row-gap:4px}.tools{max-width:100%;flex-wrap:wrap}.crumbs{order:3;flex-basis:100%}}
 /* today */
 .today{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px 20px;box-shadow:var(--shadow);margin:-10px 0 8px}
 .today h2{margin:0 0 4px;font-size:19px}
@@ -772,16 +772,23 @@ const EXAMS = [
   {date:"2026-12-08", dateLabel:"อังคาร 8 ธันวาคม 2026", code:"ITDS261", course:"Introduction to Software Engineering", time:"12:30–14:30", href:"#se", color:"--coral"},
   {date:"2026-12-09", dateLabel:"พุธ 9 ธันวาคม 2026", code:"ITDS231", course:"Computer Networks", time:"12:30–14:30", href:"#net", color:"--mint"}
 ];
-const QUIZ_IDS = new Set(["arch-8","os-1","os-2","os-3","os-4","os-5","net-4","net-5","net-6","net-final","net-q3","net-ais","net-rp","nlab-10","nlab-11","nlab-12","nlab-13","nlab-14","se-09","se-10","se-11","se-12","se-13","sel-8","sel-9","sel-10","sel-q2","sel-q2a","sel-q2b","sel-q2c","sel-q2d","sys-10","sys-11","sys-12","sys-13","web-09","web-10","web-11","web-12","web-13","web-ex","wlab-11","wlab-12"]);
+const QUIZ_IDS = new Set(["web-01","web-02","web-03","web-04","web-05","web-06","web-14","arch-8","os-1","os-2","os-3","os-4","os-5","net-4","net-5","net-6","net-final","net-q3","net-ais","net-rp","nlab-10","nlab-11","nlab-12","nlab-13","nlab-14","se-09","se-10","se-11","se-12","se-13","sel-8","sel-9","sel-10","sel-q2","sel-q2a","sel-q2b","sel-q2c","sel-q2d","sys-10","sys-11","sys-12","sys-13","web-09","web-10","web-11","web-12","web-13","web-ex","wlab-11","wlab-12"]);
 const SUBJECTS = [
-  {id:"web", code:"ITDS241", short:"WEB", name:"Web Technologies and Applications", c:["--sky","--grape"], kind:"สอบเขียนโค้ด", chapters:[
+  {id:"web", code:"ITDS241", short:"WEB", name:"Web Technologies and Applications", c:["--sky","--grape"], kind:"ทฤษฎี · ฝึกอ่านโค้ด", chapters:[
+    {id:"web-review", num:"เริ่มที่นี่", title:"ทบทวนทฤษฎี · แผนอ่าน + ฝึก 20/70 ข้อ", sub:"12 บท · 45 หัวข้อ · 135 คำถาม · ขอบเขตสอบจริงยังไม่ทราบ", st:"ready"},
+    {id:"web-01", num:"L1", title:"โลกเว็บและ HTML พื้นฐาน", sub:"Internet, WWW และทางเดินของ HTTP · โครงสร้าง HTML และการซ้อนแท็ก · ลิงก์ รูป รายการ และตาราง", st:"ready"},
+    {id:"web-02", num:"L2", title:"สื่อ ฟอร์ม และ Semantic HTML", sub:"Audio, Video และ YouTube · องค์ประกอบและการตรวจค่าฟอร์ม · การส่งฟอร์มและ GET/POST · Semantic elements และ layout", st:"ready"},
+    {id:"web-03", num:"L3", title:"CSS Selectors และ Cascade", sub:"Selector และ specificity · External, Internal, Inline และลำดับ Cascade · Box model, หน่วย และ float/clear", st:"ready"},
+    {id:"web-04", num:"L4", title:"Layout, Responsive Design และ Bootstrap", sub:"Float layout และ Flexbox · Responsive Web Design และ media query · Bootstrap grid และ breakpoint", st:"ready"},
+    {id:"web-05", num:"L5", title:"JavaScript พื้นฐานและ Control Flow", sub:"Script, ตัวแปรและชนิดข้อมูล · Operators และลำดับคำนวณ · Branch, Loop และการไล่ Flow", st:"ready"},
+    {id:"web-06", num:"L6", title:"Functions, OOP, DOM และ Events", sub:"Function, first-class และ callback · Scope, lifetime และ closure · Constructor, class และ inheritance · DOM tree, การเลือก element และ events", st:"ready"},
     {id:"web-09", num:"L9", title:"Node.js Part I", sub:"Modules, Path/URL/FS, HTTP server, routing", st:"ready"},
     {id:"web-10", num:"L10", title:"Node.js Part II: Express", sub:"Express, Router, 404, static files, modular routes, form GET/POST", st:"ready"},
     {id:"web-11", num:"L11", title:"Node.js Part III", sub:".env, Cookies, Session, MySQL", st:"ready"},
     {id:"web-12", num:"L12", title:"Web Services", sub:"HTTP, XML/JSON, Storage, REST, fetch", st:"ready"},
     {id:"web-13", num:"L13", title:"Web Services with Node.js", sub:"CRUD service, CORS, JWT, Axios", st:"ready"},
     {id:"web-ex", num:"แนวสอบ", title:"แนวข้อสอบอาจารย์ (L9–L13)", sub:"ต่างกันไง · Output · Error ตรงไหน · นี่คืออะไร · เติมโค้ด", st:"ready"},
-    {id:"web-14", num:"L14", title:"Trends in Web Application Framework", sub:"ยังไม่มีสไลด์", st:"missing"}]},
+    {id:"web-14", num:"L14", title:"Introduction to React 1", sub:"Components, props, class state, lifecycle, events, lists และ forms", st:"ready"}]},
   {id:"wlab", code:"ITDS242", short:"WL", name:"Web Technologies Lab", c:["--grape","--sky"], kind:"Lab เขียนโค้ด", chapters:[
     {id:"wlab-11", num:"Lab 11", title:"Express + MySQL ค้นหาอาจารย์", sub:"form POST, mysql2, found/notfound", st:"ready"},
     {id:"wlab-12", num:"Lab 12", title:"เรียก spoonacular ด้วย fetch", sub:"Web Service สาธารณะ", st:"ready"}]},
@@ -891,6 +898,7 @@ function renderHome(){
       <a class="mtile pop" style="--i:5;--c1:var(--sky);--c2:var(--grape)" href="#code"><span class="mi">{}</span><div><b>ฝึกเขียนโค้ด Web</b><small>${codeDoneCount()} โจทย์ Node.js / Express / Web Service</small></div></a>
       <a class="mtile pop" style="--i:6;--c1:var(--mint);--c2:var(--sky)" href="#calc"><span class="mi">#</span><div><b>ฝึกคำนวณ Network</b><small>ฝึก fragmentation, subnet และ VLSM</small></div></a>
       <a class="mtile pop" style="--i:7;--c1:var(--coral);--c2:var(--sun)" href="#wrong"><span class="mi">✎</span><div><b>สมุดข้อที่ผิด</b><small>${Object.keys(wrong).length ? Object.keys(wrong).length + " ข้อรอทวน" : "ยังไม่มีข้อที่ผิด"}</small></div></a>
+      <a class="mtile pop" style="--i:8;--c1:var(--sky);--c2:var(--grape)" href="#web-review"><span class="mi">▤</span><div><b>ITDS241 ทบทวนทฤษฎี</b><small>เริ่มอ่าน 12 บท · แผนแบ่งเวลา · ฝึก 20/70 ข้อ</small></div></a>
     </div>
     <div class="shelfHead"><h2>ทุกวิชา</h2><span>${SUBJECTS.length} วิชา · ${all.length} บทพร้อมอ่าน</span></div>
     <div class="shelf">${GROUPS.flatMap(([lbl, col, ids]) => ids.map(id => card(id, i++, ({"Software Engineering":"SE","Architecture & Systems":"Systems"})[lbl] || lbl))).join("")}</div>`;
@@ -949,6 +957,7 @@ function renderSubject(s){
       <span class="badge">${s.short}</span>
       <div><div class="eyebrow">${s.code} · ${s.kind}</div><h1>${esc(s.name)}</h1>
       <p>${s.chapters.length} บท · อ่านแล้ว ${done} บท</p></div></section>
+    ${s.id === "web" ? `<div class="panel"><h2>ทบทวนทฤษฎี ITDS241</h2><p>บท 1–6 และ 9–14 · บท 7–8 ไม่มีในชุดไฟล์ · ยังไม่ทราบขอบเขตสอบจริง</p><div class="fchips"><a class="btn pri" href="#web-review">เริ่มอ่านตามเวลาที่เหลือ</a><a class="btn" href="#exam:web-theory">ฝึก 20/70 ข้อ</a></div></div>` : ""}
     ${s.chapters.length ? `<div class="filterBar" style="${cv(s)}" role="group" aria-label="กรองบทเรียน">
       <button class="fchip" data-filter="all" aria-pressed="true">ทั้งหมด</button><button class="fchip" data-filter="no" aria-pressed="false">ยังไม่อ่าน</button><button class="fchip" data-filter="yes" aria-pressed="false">อ่านแล้ว</button><button class="fchip" data-filter="quiz" aria-pressed="false">มีแบบฝึก</button><span class="filterCount" id="filterCount"></span>
       </div>${rows ? `<div style="${cv(s)}">${rows}</div>` : `<div class="chapters" style="${cv(s)}">${s.chapters.map(tile).join("")}</div>`}` :
@@ -1004,7 +1013,7 @@ async function renderChapter(hit, mode){
       <div class="tabs" role="tablist" aria-label="รูปแบบสรุป"><span class="ind" id="ind"></span>
         <button role="tab" aria-selected="${mode === "detail"}" data-go="#${c.id}">สรุปละเอียด</button>
         <button role="tab" aria-selected="${mode === "quick"}" data-go="#${c.id}-quick">สรุปก่อนสอบ</button>
-        <button role="tab" aria-selected="${mode === "quiz"}" data-go="#${c.id}-quiz">แบบฝึกหัด</button>
+        <button role="tab" aria-selected="${mode === "quiz"}" data-go="${c.id === "web-review" ? "#exam:web-theory" : "#" + c.id + "-quiz"}">แบบฝึกหัด</button>
       </div>
       <div class="topActs">
         <button class="markRead" id="markRead" aria-pressed="${isRead(c.id)}"><span class="box">${isRead(c.id) ? "✓" : ""}</span><span class="lbl">${isRead(c.id) ? "อ่านแล้ว" : "ทำเครื่องหมายว่าอ่านแล้ว"}</span></button>
@@ -1347,6 +1356,7 @@ async function examPool(ids){
   return pool;
 }
 const EXAM_TOPICS = [
+  {k:"web-theory", t:"ITDS241 ทฤษฎีจากสไลด์ 12 บท · ฝึก 20/70 ข้อ", sub:"web", theory241:true, ch:["web-01","web-02","web-03","web-04","web-05","web-06","web-09","web-10","web-11","web-12","web-13","web-14"]},
   {k:"web-q", t:"Web Quiz จริง L12–L13 (เลือก 10 ข้อ = 15 นาที)", sub:"web", ch:["web-12","web-13","web13t-rest","web13t-ws","web13t-test","web13t-cors","web13t-auth","web13t-jwt","web13t-axios"]},
   {k:"web-ex", t:"Web แนวข้อสอบอาจารย์ (L9–L13)", sub:"web", ch:["web-ex"]},
   {k:"web-13", t:"Web L13 · Web Services with Node.js", sub:"web", ch:["web-13","web-12"]},
@@ -1361,6 +1371,9 @@ const EXAM_TOPICS = [
   {k:"net-q3", t:"Network Quiz 3 (คำนวณ)", sub:"net", ch:["net-q3","net-4"]},
   {k:"nlab", t:"Network Lab 10–14", sub:"nlab", ch:["nlab-10","nlab-11","nlab-12","nlab-13","nlab-14"]}
 ];
+function filterExamTopic(pool, topic){
+  return pool.filter(q => topic.ch.includes(q.cid) && (topic.theory241 ? q.theory241 : topic.k !== "web-q" || !q.theory241));
+}
 const examActive = () => location.hash === "#exam" || location.hash.startsWith("#exam:");
 async function renderExam(topicArg){
   clearInterval(examTimer);
@@ -1370,10 +1383,10 @@ async function renderExam(topicArg){
   let sel = new Set(cfg.subs.filter(id => subs.some(s => s.id === id))), n = cfg.n;
   if (!sel.size) sel = new Set(["web"]);
   const hist = store.get("dst-exam-hist", []);
-  const LENS = [[10, 15], [20, 30], [30, 45]];
+  const LENS = [[10, 15], [20, 30], [30, 45], [70, 90]];
   let topic = EXAM_TOPICS.find(t => t.k === topicArg) || null;
   const draw = async () => {
-    let pool = topic ? (await examPool([topic.sub])).filter(q => topic.ch.includes(q.cid)) : await examPool([...sel]);
+    let pool = topic ? filterExamTopic(await examPool([topic.sub]), topic) : await examPool([...sel]);
     if (!examActive()) return;
     app.innerHTML = `<div class="phead"><div><h1>ข้อสอบจำลอง</h1><p>สุ่มข้อจากแบบฝึกหัดทุกบทของวิชาที่เลือก ตอบให้ครบก่อนหมดเวลา แล้วค่อยดูเฉลยทีเดียวตอนส่ง</p></div></div>
       <div class="panel"><h3>1. เลือกขอบเขต</h3>
@@ -1388,17 +1401,17 @@ async function renderExam(topicArg){
     app.querySelectorAll(".fchip.sbj").forEach(b => b.onclick = () => { const id = b.dataset.id; if (topic){ topic = null; sel = new Set([id]); } else if (sel.has(id)){ if (sel.size > 1) sel.delete(id); } else sel.add(id); history.replaceState(null, "", "#exam"); save(); draw(); });
     app.querySelectorAll(".fchip.tpc").forEach(b => b.onclick = () => { topic = topic && topic.k === b.dataset.k ? null : EXAM_TOPICS.find(t => t.k === b.dataset.k); history.replaceState(null, "", topic ? "#exam:" + topic.k : "#exam"); draw(); });
     app.querySelectorAll(".seg button").forEach(b => b.onclick = () => { n = +b.dataset.n; save(); app.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
-    document.getElementById("go").onclick = () => startExam(shuffle(pool).slice(0, n), (LENS.find(l => l[0] === n) || LENS[1])[1], [...sel], topic ? topic.t : null);
+    document.getElementById("go").onclick = () => startExam(shuffle(pool).slice(0, n), (LENS.find(l => l[0] === n) || LENS[1])[1], [...sel], topic ? topic.t : null, topic ? topic.k : null);
   };
   const save = () => store.set("dst-exam-cfg", {subs:[...sel], n});
   app.innerHTML = `<div class="loading"><i></i><i></i><i></i></div>`;
   await draw();
   scrollTo(0, 0);
 }
-function startExam(qs, mins, subIds, topicName){
+function startExam(qs, mins, subIds, topicName, topicKey = null){
   const K = ["ก","ข","ค","ง","จ"], ans = new Array(qs.length).fill(null);
   const end = Date.now() + mins * 60000, t0 = Date.now();
-  let armed = false, finished = false, instant = store.get("dst-exam-instant", true);
+  let armed = false, finished = false, instant = topicKey === "web-theory" ? false : store.get("dst-exam-instant", true);
   const shown = new Array(qs.length).fill(false);
   app.innerHTML = `<div class="phead"><div><h1>ข้อสอบจำลอง</h1><p>${qs.length} ข้อ · ${mins} นาที · <span id="emode"></span></p></div>
       <div class="fchips"><button class="fchip" id="einst" style="--c1:var(--mint);--c2:var(--mint)" aria-pressed="${instant}">เฉลยทันทีเมื่อกดตอบ</button></div></div>
@@ -1469,7 +1482,7 @@ function startExam(qs, mins, subIds, topicName){
       <div class="bdown">${rows.map(r => `<div class="brow" style="${r.q.cv}"><span class="nm">${esc(r.q.srcLabel)} ${esc(r.q.chTitle)}</span><b>${r.ok}/${r.n}</b><span class="bar"><i style="width:${r.ok / r.n * 100}%"></i></span>${r.ok < r.n ? `<a href="#${r.q.cid}-quick">ทวนบทนี้ →</a>` : `<span class="chip ok">ผ่าน</span>`}</div>`).join("")}</div>
       <p class="note" style="color:var(--muted);font-size:14px">ข้อที่ผิดหรือไม่ได้ตอบถูกเก็บไว้ในสมุดข้อที่ผิดแล้ว · เฉลยทุกข้ออยู่ด้านล่าง</p>
       <div class="resBtns"><button class="btn pri" id="eagain">ทำชุดใหม่</button><a class="btn" href="#wrong" style="text-decoration:none;color:inherit">ไปสมุดข้อที่ผิด</a></div></div>`);
-    document.getElementById("eagain").onclick = renderExam;
+    document.getElementById("eagain").onclick = () => renderExam(topicKey);
     scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
   }
   scrollTo(0, 0);

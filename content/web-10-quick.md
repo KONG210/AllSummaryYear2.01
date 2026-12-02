@@ -53,3 +53,13 @@ app.listen(port, () => console.log(`Server listening on port: ${port}`));
 - relative path `../public/x.css` ใช้ไม่ได้กับ sendFile → ใช้ express.static
 - `href` ใน navbar ต้องตรงกับ route
 - body-parser รวมอยู่ใน Express ตั้งแต่ 4.16
+
+## จุดเช็กจากชุดสไลด์ทฤษฎี
+
+> 🧠 [เริ่มทบทวนทฤษฎี ITDS241](#web-review) · [สรุปก่อนสอบ](#web-10-quick) · [แบบฝึกบทนี้](#web-10-quiz)
+
+- **Express, npm, route และ Router:** เมื่อ Router ถูก mount ที่ prefix ต้องอ่าน path ที่ mount รวมกับ path ใน Router (69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 14–31, 35–38)
+
+- **Static files กับหน้า HTML:** หน้า HTML เปิดได้แล้ว CSS อาจยังโหลดไม่สำเร็จ ถ้า URL ของไฟล์ไม่ตรงกับการตั้งค่า static (69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 32–34)
+
+- **Express รับ GET query กับ POST body:** ชื่อ route ต้องตรงกับ action, HTTP method ต้องตรงกับ method และโค้ดต้องอ่านจากตำแหน่งที่ถูก (69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 39–52)

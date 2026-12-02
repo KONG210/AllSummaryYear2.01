@@ -512,3 +512,83 @@ myServer.listen(8081);
 - [x] Modularity, module.exports, require, Built-in modules
 - [x] Path, URL, FS (async/sync, read one/multiple, callback hell, sync version)
 - [x] HTTP module, create server 1–3, run, test, req/res, routing + ตัวอย่าง bbq/shabu
+
+> 🧠 [เริ่มทบทวนทฤษฎี ITDS241](#web-review) · [สรุปก่อนสอบ](#web-09-quick) · [แบบฝึกบทนี้](#web-09-quiz)
+
+
+
+## เช็กทฤษฎีจากสไลด์ที่ได้รับ
+
+ลองตอบก่อนเปิดเฉลย แต่ละหัวข้อระบุหน้า PDF เพื่อกลับไปตรวจในสไลด์ของตนเอง
+
+### Client/Server และ Node.js event loop
+
+69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 5–19
+
+**จุดเช็ก:** Single-thread ในแผนภาพหมายถึงการจัดการหลักของ JavaScript และ event loop ขณะงาน I/O อาจทำผ่านส่วนอื่น
+
+<details>
+<summary>Node.js ทำให้ใช้ JavaScript ที่ไหนได้ตามบทนี้</summary>
+<p>นอกเบราว์เซอร์ เช่น ฝั่งเซิร์ฟเวอร์</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 5–19</small></p>
+</details>
+
+<details>
+<summary>ข้อดีที่ภาพสไลด์ยกให้ non-blocking คืออะไร</summary>
+<p>รับงานต่อได้ระหว่างรอ I/O และค่อยตอบเมื่องานเสร็จ</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 5–19</small></p>
+</details>
+
+<details>
+<summary>เบราว์เซอร์กับเว็บเซิร์ฟเวอร์ส่งอะไรให้กัน</summary>
+<p>เบราว์เซอร์ส่ง request และเว็บเซิร์ฟเวอร์ส่ง response</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 5–19</small></p>
+</details>
+
+### Global objects, modules, Path และ URL
+
+69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 20–31
+
+**จุดเช็ก:** path ของไฟล์และ pathname ใน URL มีหน้าที่คนละบริบท
+
+<details>
+<summary>module.exports กับ require ต่างกันอย่างไร</summary>
+<p>ตัวแรกกำหนดสิ่งที่ส่งออก ตัวหลังนำ module เข้ามา</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 20–31</small></p>
+</details>
+
+<details>
+<summary>อยากแยกนามสกุลไฟล์ใช้ Path method ใด</summary>
+<p>path.extname()</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 20–31</small></p>
+</details>
+
+<details>
+<summary>ส่วน query แยกจาก pathname ด้วยสัญลักษณ์ใดใน URL ตัวอย่าง</summary>
+<p>?</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 20–31</small></p>
+</details>
+
+### File System, HTTP server และ route พื้นฐาน
+
+69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 32–55
+
+**จุดเช็ก:** อย่าดึงผลของ fs.readFile ไปใช้ก่อน callback ทำงาน และอย่าลืมจบ response
+
+<details>
+<summary>fs.readFileSync กับ fs.readFile ต่างกันตรงไหน</summary>
+<p>readFileSync รอจนอ่านเสร็จ ส่วน readFile ส่งผลผ่าน callback ในตัวอย่าง</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 32–55</small></p>
+</details>
+
+<details>
+<summary>handler ของ http.createServer ในสไลด์ได้ object ใด</summary>
+<p>request และ response</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 32–55</small></p>
+</details>
+
+<details>
+<summary>URL ไม่ตรง route ที่รองรับ ตัวอย่างตั้งสถานะอะไร</summary>
+<p>404</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 32–55</small></p>
+</details>

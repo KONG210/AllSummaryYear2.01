@@ -68,3 +68,15 @@ app.listen(process.env.PORT, () => console.log(`Server listening on port: ${proc
 - 401 = ไม่มีสิทธิ์ · 404 = ไม่พบ
 - ตัวอย่าง insert ในสไลด์ใช้ GET เพื่อความง่าย แต่ปกติใช้ **POST**
 - Template engine (Pug/EJS) แทนตัวแปรใน template แล้วได้ HTML
+
+## จุดเช็กจากชุดสไลด์ทฤษฎี
+
+> 🧠 [เริ่มทบทวนทฤษฎี ITDS241](#web-review) · [สรุปก่อนสอบ](#web-11-quick) · [แบบฝึกบทนี้](#web-11-quiz)
+
+- **npm scripts และ .env:** .env เป็นค่ากำหนดสภาพแวดล้อม ส่วน package.json เก็บข้อมูลแพ็กเกจและ scripts (69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 8–14)
+
+- **HTTP stateless และ cookies:** โปรโตคอลยัง stateless แอปใช้ cookie เป็นข้อมูลประกอบสำหรับคำขอแต่ละครั้ง (69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 15–29)
+
+- **Session ฝั่งเซิร์ฟเวอร์:** แยก session ID ที่ browser ใช้เชื่อมคำขอออกจากข้อมูล session ที่ server เก็บ (69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 30–34)
+
+- **MySQL connection และผลของ SQL:** หน้า 49 ใช้ GET เพื่อสาธิต INSERT และระบุว่าโดยปกติใช้ POST (69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 35–50)

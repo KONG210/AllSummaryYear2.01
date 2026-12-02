@@ -8,7 +8,7 @@
 
 > 🔗 ภาพใหญ่: Express ช่วยทำ server/routing → `.env` เก็บค่าตั้งค่า (port, รหัส DB, secret) → HTTP จำอะไรไม่ได้ (stateless) จึงต้องใช้ **cookie** (เก็บฝั่ง client) หรือ **session** (เก็บฝั่ง server) → สุดท้ายต่อ **MySQL** ด้วย `mysql2` เพื่อ query ข้อมูลจริง ทั้งหมดนี้คือสิ่งที่ WebLab_11 และ Project ใช้
 
-> ℹ️ สไลด์ L10 (Part II Express) ยังไม่มี — ส่วน RECAP ในบทนี้คือสรุป Express ที่อาจารย์ทวนไว้
+> ℹ️ อ่าน Express และการรับค่าฟอร์มต่อได้ใน [L10 · Node.js Part II](#web-10) ส่วน RECAP ในบทนี้คือสิ่งที่อาจารย์ทวนก่อนเข้าสู่ Cookies, Session และ Database
 
 ---
 
@@ -464,3 +464,107 @@ router.get("/add241", function (req, res) {
 - [x] Cookie & session intro, stateless, cookies def, cookie-parser, create/retrieve/specific, expire/maxAge/clear, login/logout
 - [x] Session, express-session, MemoryStore, options, pageview
 - [x] DB: mysql2, recap DB, tinycollege, SQL, Workbench, prepare user, project, connection, SELECT, INSERT, extra
+
+> 🧠 [เริ่มทบทวนทฤษฎี ITDS241](#web-review) · [สรุปก่อนสอบ](#web-11-quick) · [แบบฝึกบทนี้](#web-11-quiz)
+
+
+
+## เช็กทฤษฎีจากสไลด์ที่ได้รับ
+
+ลองตอบก่อนเปิดเฉลย แต่ละหัวข้อระบุหน้า PDF เพื่อกลับไปตรวจในสไลด์ของตนเอง
+
+### npm scripts และ .env
+
+69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 8–14
+
+**จุดเช็ก:** .env เป็นค่ากำหนดสภาพแวดล้อม ส่วน package.json เก็บข้อมูลแพ็กเกจและ scripts
+
+<details>
+<summary>สไลด์โหลด .env ด้วย package ใด</summary>
+<p>dotenv</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 8–14</small></p>
+</details>
+
+<details>
+<summary>อ่านค่าพอร์ตจาก environment ผ่านอะไร</summary>
+<p>process.env.PORT ในตัวอย่าง</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 8–14</small></p>
+</details>
+
+<details>
+<summary>npm run dev จะไปหาคำสั่ง dev จากที่ใด</summary>
+<p>scripts ใน package.json</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 8–14</small></p>
+</details>
+
+### HTTP stateless และ cookies
+
+69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 15–29
+
+**จุดเช็ก:** โปรโตคอลยัง stateless แอปใช้ cookie เป็นข้อมูลประกอบสำหรับคำขอแต่ละครั้ง
+
+<details>
+<summary>ทำไมแอปต้องมีข้อมูลเสริมเมื่อใช้ HTTP เพื่อจำการเข้าสู่ระบบ</summary>
+<p>HTTP ไม่ผูกคำขอครั้งใหม่กับคำขอก่อนให้เอง</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 15–29</small></p>
+</details>
+
+<details>
+<summary>ตัวอย่าง Express ใช้อะไรลบ cookie</summary>
+<p>res.clearCookie(...)</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 15–29</small></p>
+</details>
+
+<details>
+<summary>ตัวอย่างอ่าน cookies จากที่ไหน</summary>
+<p>req.cookies หลัง middleware cookie-parser</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 15–29</small></p>
+</details>
+
+### Session ฝั่งเซิร์ฟเวอร์
+
+69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 30–34
+
+**จุดเช็ก:** แยก session ID ที่ browser ใช้เชื่อมคำขอออกจากข้อมูล session ที่ server เก็บ
+
+<details>
+<summary>ข้อมูล session ในตัวอย่างเก็บที่ใด</summary>
+<p>ฝั่ง server</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 30–34</small></p>
+</details>
+
+<details>
+<summary>handler เข้าถึงค่า session จากอะไร</summary>
+<p>req.session</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 30–34</small></p>
+</details>
+
+<details>
+<summary>secret ใน express-session ใช้ทำอะไรในตัวอย่าง</summary>
+<p>ใช้ลงลายมือชื่อ session ID</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 30–34</small></p>
+</details>
+
+### MySQL connection และผลของ SQL
+
+69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 35–50
+
+**จุดเช็ก:** หน้า 49 ใช้ GET เพื่อสาธิต INSERT และระบุว่าโดยปกติใช้ POST
+
+<details>
+<summary>SELECT กับ INSERT ต่างกันอย่างไร</summary>
+<p>SELECT อ่านข้อมูล ส่วน INSERT เพิ่มข้อมูล</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 35–50</small></p>
+</details>
+
+<details>
+<summary>ตัวอย่างดูจำนวนแถวที่ INSERT ได้จากค่าใด</summary>
+<p>results.affectedRows</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 35–50</small></p>
+</details>
+
+<details>
+<summary>เหตุใดจึงไม่สรุปว่า INSERT ควรใช้ GET จาก slide ตัวอย่าง</summary>
+<p>ตัวสไลด์ระบุว่า GET ใช้เฉพาะสาธิต และปกติใช้ POST</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 35–50</small></p>
+</details>

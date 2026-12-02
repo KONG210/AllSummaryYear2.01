@@ -78,3 +78,15 @@ axios.get(url, { params: { query: "pizza" }, responseType: "json" }).then(res =>
 - validation ผิด → **400**, token ผิด → **401**
 - `expiresIn: "1h"` อยู่ใน options (arg ที่ 3) ไม่ใช่ใน payload
 - axios ข้อมูลอยู่ที่ `res.data` · fetch ต้อง `await res.json()`
+
+## จุดเช็กจากชุดสไลด์ทฤษฎี
+
+> 🧠 [เริ่มทบทวนทฤษฎี ITDS241](#web-review) · [สรุปก่อนสอบ](#web-13-quick) · [แบบฝึกบทนี้](#web-13-quiz)
+
+- **Student API และการทดสอบ CRUD:** ดู method คู่กับ path เสมอ เช่น /student เดียวกันรองรับคำขอคนละหน้าที่ (ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 3–37)
+
+- **Same-origin policy และ CORS:** เปลี่ยนแค่ port ใน localhost ก็ยังทำให้ origin ต่างกันได้ (ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 38–45)
+
+- **Token authentication และ JWT:** การ sign ใช้ตรวจความถูกต้องตาม flow สไลด์ ส่วนการเก็บ JWT อย่างปลอดภัยเป็นคำถามเปิดที่หน้า 66 (ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 46–66)
+
+- **Axios และการไล่ตรวจ Node.js:** อย่าสลับ params กับ data เมื่ออ่าน config ในโจทย์ (ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 67–82)

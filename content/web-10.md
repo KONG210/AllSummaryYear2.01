@@ -429,3 +429,83 @@ router.post("/form-post", function (req, res) {
 - [x] Router middleware, route table, server + routing, sendFile, __dirname, path.join, outputs, 404 handler
 - [x] Navigation bar, static files (problem + solution), modular routes
 - [x] Form handling principles, HTML form, action/method, show form route, GET + req.query, POST + middleware + req.body
+
+> 🧠 [เริ่มทบทวนทฤษฎี ITDS241](#web-review) · [สรุปก่อนสอบ](#web-10-quick) · [แบบฝึกบทนี้](#web-10-quiz)
+
+
+
+## เช็กทฤษฎีจากสไลด์ที่ได้รับ
+
+ลองตอบก่อนเปิดเฉลย แต่ละหัวข้อระบุหน้า PDF เพื่อกลับไปตรวจในสไลด์ของตนเอง
+
+### Express, npm, route และ Router
+
+69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 14–31, 35–38
+
+**จุดเช็ก:** เมื่อ Router ถูก mount ที่ prefix ต้องอ่าน path ที่ mount รวมกับ path ใน Router
+
+<details>
+<summary>คำสั่ง npm init ช่วยสร้างไฟล์ใด</summary>
+<p>package.json</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 14–31, 35–38</small></p>
+</details>
+
+<details>
+<summary>สามส่วนที่ควรดูเพื่อรู้ว่า route ทำอะไรคืออะไร</summary>
+<p>HTTP method, path และ handler</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 14–31, 35–38</small></p>
+</details>
+
+<details>
+<summary>ใช้ express.Router() เพื่ออะไร</summary>
+<p>รวม route ที่เกี่ยวข้อง แล้ว mount เข้ากับแอปด้วย app.use</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 14–31, 35–38</small></p>
+</details>
+
+### Static files กับหน้า HTML
+
+69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 32–34
+
+**จุดเช็ก:** หน้า HTML เปิดได้แล้ว CSS อาจยังโหลดไม่สำเร็จ ถ้า URL ของไฟล์ไม่ตรงกับการตั้งค่า static
+
+<details>
+<summary>รูปกับ CSS ควรเสิร์ฟด้วย middleware อะไรในตัวอย่าง</summary>
+<p>express.static</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 32–34</small></p>
+</details>
+
+<details>
+<summary>ทำไมส่ง HTML สำเร็จแต่หน้าอาจไม่มี CSS</summary>
+<p>เบราว์เซอร์ยังต้องขอไฟล์ CSS แยกตาม href และเส้นทางต้องถูกต้อง</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 32–34</small></p>
+</details>
+
+<details>
+<summary>static file ที่บทนี้ยกตัวอย่างมีอะไร</summary>
+<p>ไฟล์สไตล์ CSS และรูปภาพ</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 32–34</small></p>
+</details>
+
+### Express รับ GET query กับ POST body
+
+69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 39–52
+
+**จุดเช็ก:** ชื่อ route ต้องตรงกับ action, HTTP method ต้องตรงกับ method และโค้ดต้องอ่านจากตำแหน่งที่ถูก
+
+<details>
+<summary>อ่านค่าฟอร์ม GET จาก object ใด</summary>
+<p>req.query</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 39–52</small></p>
+</details>
+
+<details>
+<summary>ทำไม handler POST ที่อ่าน req.body ต้องมี middleware</summary>
+<p>เพื่อแปลงข้อมูล form URL-encoded เป็นค่าที่เข้าถึงด้วยคีย์</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 39–52</small></p>
+</details>
+
+<details>
+<summary>name ของ input มีผลต่อโค้ดหลังบ้านอย่างไร</summary>
+<p>เป็นชื่อคีย์ที่ server ใช้ดึงค่าของช่องนั้น</p>
+<p><small>อ้างอิง: 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 39–52</small></p>
+</details>
