@@ -63,3 +63,19 @@ readyState: 0 UNSENT · 1 OPENED · 2 HEADERS_RECEIVED · 3 LOADING · 4 DONE
 - Stateless = ทุก request ต้องมีข้อมูลครบ
 - Cacheable ข้อเสีย: ข้อมูลเก่า (stale) → reliability ลด
 - Uniform interface ข้อเสีย: ลดประสิทธิภาพ
+
+## จุดเช็กจากชุดสไลด์ทฤษฎี
+
+> 🧠 [เริ่มทบทวนทฤษฎี ITDS241](#web-review) · [สรุปก่อนสอบ](#web-12-quick) · [แบบฝึกบทนี้](#web-12-quiz)
+
+- **Architecture layers และ tiers:** นับ tier จากการจัดวางส่วนที่รันจริง และนับ layer จากบทบาทของแต่ละส่วน (ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 4–11)
+
+- **HTTP message, headers และ status codes:** status code บอกผลการประมวลผล ส่วน HTTP method บอกการกระทำที่ขอ (ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 12–31)
+
+- **XML และที่เก็บข้อมูลในเบราว์เซอร์:** sessionStorage เป็นที่เก็บฝั่ง browser ส่วน session ในบท 11 เก็บรายละเอียดบน server (ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 32–44)
+
+- **JSON object, array และการแปลง:** JavaScript object คือค่าที่สคริปต์ใช้ได้โดยตรง ส่วน JSON text คือรูปแบบข้อความ (ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 45–54)
+
+- **Web Service, REST constraints และ resource methods:** PUT เป็น idempotent ตามสไลด์ คือทำคำขอเดิมซ้ำมีผลต่อ resource เหมือนทำครั้งเดียว ส่วน POST ไม่มีการรับประกันแบบนั้น (ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 55–76)
+
+- **XMLHttpRequest และ Fetch:** response.json() เป็นอีกขั้นหลังได้ Response และต้องรอผลก่อนใช้ข้อมูล (ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 77–89)

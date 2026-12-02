@@ -496,3 +496,155 @@ function getConferenceResponses() {
 - [x] Web Services, open standards, WS vs API
 - [x] REST, constraints 6 ข้อ, uniform interface 4 ข้อ, identifying example, methods, PUT vs POST, representation, self-descriptive, HATEOAS, layered, code on demand
 - [x] JS and WS: XHR (open, send, events, properties, responseType, readyState), Fetch (2 stages, example)
+
+> 🧠 [เริ่มทบทวนทฤษฎี ITDS241](#web-review) · [สรุปก่อนสอบ](#web-12-quick) · [แบบฝึกบทนี้](#web-12-quiz)
+
+
+
+## เช็กทฤษฎีจากสไลด์ที่ได้รับ
+
+ลองตอบก่อนเปิดเฉลย แต่ละหัวข้อระบุหน้า PDF เพื่อกลับไปตรวจในสไลด์ของตนเอง
+
+### Architecture layers และ tiers
+
+ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 4–11
+
+**จุดเช็ก:** นับ tier จากการจัดวางส่วนที่รันจริง และนับ layer จากบทบาทของแต่ละส่วน
+
+<details>
+<summary>สาม layer ในตัวอย่างคืออะไร</summary>
+<p>Presentation, application logic และ resource management</p>
+<p><small>อ้างอิง: ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 4–11</small></p>
+</details>
+
+<details>
+<summary>ข้อแตกต่างหลักระหว่าง layer กับ tier คืออะไร</summary>
+<p>Layer แบ่งตามหน้าที่ Tier แบ่งตามการจัดวางส่วนที่รัน</p>
+<p><small>อ้างอิง: ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 4–11</small></p>
+</details>
+
+<details>
+<summary>ทำไมสไลด์เรียก 2-tier ว่า client–server</summary>
+<p>เพราะการจัดวางหลักแยกเป็นสองฝั่งคือ client กับ server</p>
+<p><small>อ้างอิง: ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 4–11</small></p>
+</details>
+
+### HTTP message, headers และ status codes
+
+ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 12–31
+
+**จุดเช็ก:** status code บอกผลการประมวลผล ส่วน HTTP method บอกการกระทำที่ขอ
+
+<details>
+<summary>สามส่วนหลักของ HTTP request คืออะไร</summary>
+<p>Request line, request headers และ request body ตามกรณี</p>
+<p><small>อ้างอิง: ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 12–31</small></p>
+</details>
+
+<details>
+<summary>ถ้าหา resource ไม่พบใช้ code ตัวอย่างใด</summary>
+<p>404</p>
+<p><small>อ้างอิง: ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 12–31</small></p>
+</details>
+
+<details>
+<summary>Content-Type ทำหน้าที่อะไร</summary>
+<p>เป็น header ระบุชนิดของเนื้อหา</p>
+<p><small>อ้างอิง: ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 12–31</small></p>
+</details>
+
+### XML และที่เก็บข้อมูลในเบราว์เซอร์
+
+ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 32–44
+
+**จุดเช็ก:** sessionStorage เป็นที่เก็บฝั่ง browser ส่วน session ในบท 11 เก็บรายละเอียดบน server
+
+<details>
+<summary>XML มี root node กี่ตัวในต้นไม้ของเอกสารหนึ่ง</summary>
+<p>หนึ่ง root</p>
+<p><small>อ้างอิง: ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 32–44</small></p>
+</details>
+
+<details>
+<summary>อะไรถูกแนบกลับไปกับ HTTP request ที่เกี่ยวข้องโดยอัตโนมัติ</summary>
+<p>Cookie</p>
+<p><small>อ้างอิง: ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 32–44</small></p>
+</details>
+
+<details>
+<summary>refresh แท็บเดิมทำให้ sessionStorage หายตามสไลด์ไหม</summary>
+<p>ยังคงข้อมูลอยู่</p>
+<p><small>อ้างอิง: ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 32–44</small></p>
+</details>
+
+### JSON object, array และการแปลง
+
+ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 45–54
+
+**จุดเช็ก:** JavaScript object คือค่าที่สคริปต์ใช้ได้โดยตรง ส่วน JSON text คือรูปแบบข้อความ
+
+<details>
+<summary>จะเตรียม object สำหรับบันทึกลง localStorage ในตัวอย่างด้วยอะไร</summary>
+<p>JSON.stringify()</p>
+<p><small>อ้างอิง: ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 45–54</small></p>
+</details>
+
+<details>
+<summary>จะแปลง JSON text กลับเป็นค่าใน JavaScript ด้วยอะไร</summary>
+<p>JSON.parse()</p>
+<p><small>อ้างอิง: ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 45–54</small></p>
+</details>
+
+<details>
+<summary>ชื่อคีย์ใน JSON object ตัวอย่างใช้เครื่องหมายใด</summary>
+<p>Double quotes</p>
+<p><small>อ้างอิง: ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 45–54</small></p>
+</details>
+
+### Web Service, REST constraints และ resource methods
+
+ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 55–76
+
+**จุดเช็ก:** PUT เป็น idempotent ตามสไลด์ คือทำคำขอเดิมซ้ำมีผลต่อ resource เหมือนทำครั้งเดียว ส่วน POST ไม่มีการรับประกันแบบนั้น
+
+<details>
+<summary>API แบบไหนจัดเป็น Web Service ตามบทนี้</summary>
+<p>API ที่ให้ซอฟต์แวร์สื่อสารกันผ่านเครือข่าย</p>
+<p><small>อ้างอิง: ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 55–76</small></p>
+</details>
+
+<details>
+<summary>REST constraint ใดเป็น optional</summary>
+<p>Code on demand</p>
+<p><small>อ้างอิง: ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 55–76</small></p>
+</details>
+
+<details>
+<summary>ถ้าจะแก้เฉพาะบางฟิลด์ ของ resource ใช้ method ใดตามตาราง</summary>
+<p>PATCH</p>
+<p><small>อ้างอิง: ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 55–76</small></p>
+</details>
+
+### XMLHttpRequest และ Fetch
+
+ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 77–89
+
+**จุดเช็ก:** response.json() เป็นอีกขั้นหลังได้ Response และต้องรอผลก่อนใช้ข้อมูล
+
+<details>
+<summary>สองขั้นของ fetch ตามสไลด์คืออะไร</summary>
+<p>รอ Response แล้วรออ่านหรือแปลง body ด้วย method เช่น response.json()</p>
+<p><small>อ้างอิง: ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 77–89</small></p>
+</details>
+
+<details>
+<summary>status 404 ทำให้ response.ok เป็นอะไร</summary>
+<p>false เพราะอยู่นอกช่วง 200–299</p>
+<p><small>อ้างอิง: ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 77–89</small></p>
+</details>
+
+<details>
+<summary>XMLHttpRequest ใช้คำสั่งอะไรหลังตั้งค่าคำขอด้วย open</summary>
+<p>send()</p>
+<p><small>อ้างอิง: ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 77–89</small></p>
+</details>

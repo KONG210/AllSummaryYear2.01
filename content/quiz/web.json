@@ -80,6 +80,150 @@
     "นี่คือ .port",
     "นี่คือ .pathname"
    ]
+  },
+  {
+   "q": "Node.js ทำให้ใช้ JavaScript ที่ไหนได้ตามบทนี้",
+   "c": [
+    "นอกเบราว์เซอร์ เช่น ฝั่งเซิร์ฟเวอร์",
+    "รับงานต่อได้ระหว่างรอ I/O และค่อยตอบเมื่องานเสร็จ",
+    "เบราว์เซอร์ส่ง request และเว็บเซิร์ฟเวอร์ส่ง response"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: นอกเบราว์เซอร์ เช่น ฝั่งเซิร์ฟเวอร์ · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 5–19",
+    "ข้อความนี้ตอบคำถาม «ข้อดีที่ภาพสไลด์ยกให้ non-blocking คืออะไร» ส่วนข้อนี้ต้องตอบ: นอกเบราว์เซอร์ เช่น ฝั่งเซิร์ฟเวอร์ · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 5–19",
+    "ข้อความนี้ตอบคำถาม «เบราว์เซอร์กับเว็บเซิร์ฟเวอร์ส่งอะไรให้กัน» ส่วนข้อนี้ต้องตอบ: นอกเบราว์เซอร์ เช่น ฝั่งเซิร์ฟเวอร์ · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 5–19"
+   ],
+   "theory241": true,
+   "topic": "topic-9-1"
+  },
+  {
+   "q": "ข้อดีที่ภาพสไลด์ยกให้ non-blocking คืออะไร",
+   "c": [
+    "นอกเบราว์เซอร์ เช่น ฝั่งเซิร์ฟเวอร์",
+    "รับงานต่อได้ระหว่างรอ I/O และค่อยตอบเมื่องานเสร็จ",
+    "เบราว์เซอร์ส่ง request และเว็บเซิร์ฟเวอร์ส่ง response"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «Node.js ทำให้ใช้ JavaScript ที่ไหนได้ตามบทนี้» ส่วนข้อนี้ต้องตอบ: รับงานต่อได้ระหว่างรอ I/O และค่อยตอบเมื่องานเสร็จ · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 5–19",
+    "ถูกต้อง: รับงานต่อได้ระหว่างรอ I/O และค่อยตอบเมื่องานเสร็จ · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 5–19",
+    "ข้อความนี้ตอบคำถาม «เบราว์เซอร์กับเว็บเซิร์ฟเวอร์ส่งอะไรให้กัน» ส่วนข้อนี้ต้องตอบ: รับงานต่อได้ระหว่างรอ I/O และค่อยตอบเมื่องานเสร็จ · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 5–19"
+   ],
+   "theory241": true,
+   "topic": "topic-9-1"
+  },
+  {
+   "q": "เบราว์เซอร์กับเว็บเซิร์ฟเวอร์ส่งอะไรให้กัน",
+   "c": [
+    "นอกเบราว์เซอร์ เช่น ฝั่งเซิร์ฟเวอร์",
+    "รับงานต่อได้ระหว่างรอ I/O และค่อยตอบเมื่องานเสร็จ",
+    "เบราว์เซอร์ส่ง request และเว็บเซิร์ฟเวอร์ส่ง response"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «Node.js ทำให้ใช้ JavaScript ที่ไหนได้ตามบทนี้» ส่วนข้อนี้ต้องตอบ: เบราว์เซอร์ส่ง request และเว็บเซิร์ฟเวอร์ส่ง response · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 5–19",
+    "ข้อความนี้ตอบคำถาม «ข้อดีที่ภาพสไลด์ยกให้ non-blocking คืออะไร» ส่วนข้อนี้ต้องตอบ: เบราว์เซอร์ส่ง request และเว็บเซิร์ฟเวอร์ส่ง response · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 5–19",
+    "ถูกต้อง: เบราว์เซอร์ส่ง request และเว็บเซิร์ฟเวอร์ส่ง response · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 5–19"
+   ],
+   "theory241": true,
+   "topic": "topic-9-1"
+  },
+  {
+   "q": "module.exports กับ require ต่างกันอย่างไร",
+   "c": [
+    "ตัวแรกกำหนดสิ่งที่ส่งออก ตัวหลังนำ module เข้ามา",
+    "path.extname()",
+    "?"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: ตัวแรกกำหนดสิ่งที่ส่งออก ตัวหลังนำ module เข้ามา · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 20–31",
+    "ข้อความนี้ตอบคำถาม «อยากแยกนามสกุลไฟล์ใช้ Path method ใด» ส่วนข้อนี้ต้องตอบ: ตัวแรกกำหนดสิ่งที่ส่งออก ตัวหลังนำ module เข้ามา · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 20–31",
+    "ข้อความนี้ตอบคำถาม «ส่วน query แยกจาก pathname ด้วยสัญลักษณ์ใดใน URL ตัวอย่าง» ส่วนข้อนี้ต้องตอบ: ตัวแรกกำหนดสิ่งที่ส่งออก ตัวหลังนำ module เข้ามา · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 20–31"
+   ],
+   "theory241": true,
+   "topic": "topic-9-2"
+  },
+  {
+   "q": "อยากแยกนามสกุลไฟล์ใช้ Path method ใด",
+   "c": [
+    "ตัวแรกกำหนดสิ่งที่ส่งออก ตัวหลังนำ module เข้ามา",
+    "path.extname()",
+    "?"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «module.exports กับ require ต่างกันอย่างไร» ส่วนข้อนี้ต้องตอบ: path.extname() · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 20–31",
+    "ถูกต้อง: path.extname() · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 20–31",
+    "ข้อความนี้ตอบคำถาม «ส่วน query แยกจาก pathname ด้วยสัญลักษณ์ใดใน URL ตัวอย่าง» ส่วนข้อนี้ต้องตอบ: path.extname() · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 20–31"
+   ],
+   "theory241": true,
+   "topic": "topic-9-2"
+  },
+  {
+   "q": "ส่วน query แยกจาก pathname ด้วยสัญลักษณ์ใดใน URL ตัวอย่าง",
+   "c": [
+    "ตัวแรกกำหนดสิ่งที่ส่งออก ตัวหลังนำ module เข้ามา",
+    "path.extname()",
+    "?"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «module.exports กับ require ต่างกันอย่างไร» ส่วนข้อนี้ต้องตอบ: ? · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 20–31",
+    "ข้อความนี้ตอบคำถาม «อยากแยกนามสกุลไฟล์ใช้ Path method ใด» ส่วนข้อนี้ต้องตอบ: ? · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 20–31",
+    "ถูกต้อง: ? · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 20–31"
+   ],
+   "theory241": true,
+   "topic": "topic-9-2"
+  },
+  {
+   "q": "fs.readFileSync กับ fs.readFile ต่างกันตรงไหน",
+   "c": [
+    "readFileSync รอจนอ่านเสร็จ ส่วน readFile ส่งผลผ่าน callback ในตัวอย่าง",
+    "request และ response",
+    "404"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: readFileSync รอจนอ่านเสร็จ ส่วน readFile ส่งผลผ่าน callback ในตัวอย่าง · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 32–55",
+    "ข้อความนี้ตอบคำถาม «handler ของ http.createServer ในสไลด์ได้ object ใด» ส่วนข้อนี้ต้องตอบ: readFileSync รอจนอ่านเสร็จ ส่วน readFile ส่งผลผ่าน callback ในตัวอย่าง · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 32–55",
+    "ข้อความนี้ตอบคำถาม «URL ไม่ตรง route ที่รองรับ ตัวอย่างตั้งสถานะอะไร» ส่วนข้อนี้ต้องตอบ: readFileSync รอจนอ่านเสร็จ ส่วน readFile ส่งผลผ่าน callback ในตัวอย่าง · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 32–55"
+   ],
+   "theory241": true,
+   "topic": "topic-9-3"
+  },
+  {
+   "q": "handler ของ http.createServer ในสไลด์ได้ object ใด",
+   "c": [
+    "readFileSync รอจนอ่านเสร็จ ส่วน readFile ส่งผลผ่าน callback ในตัวอย่าง",
+    "request และ response",
+    "404"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «fs.readFileSync กับ fs.readFile ต่างกันตรงไหน» ส่วนข้อนี้ต้องตอบ: request และ response · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 32–55",
+    "ถูกต้อง: request และ response · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 32–55",
+    "ข้อความนี้ตอบคำถาม «URL ไม่ตรง route ที่รองรับ ตัวอย่างตั้งสถานะอะไร» ส่วนข้อนี้ต้องตอบ: request และ response · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 32–55"
+   ],
+   "theory241": true,
+   "topic": "topic-9-3"
+  },
+  {
+   "q": "URL ไม่ตรง route ที่รองรับ ตัวอย่างตั้งสถานะอะไร",
+   "c": [
+    "readFileSync รอจนอ่านเสร็จ ส่วน readFile ส่งผลผ่าน callback ในตัวอย่าง",
+    "request และ response",
+    "404"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «fs.readFileSync กับ fs.readFile ต่างกันตรงไหน» ส่วนข้อนี้ต้องตอบ: 404 · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 32–55",
+    "ข้อความนี้ตอบคำถาม «handler ของ http.createServer ในสไลด์ได้ object ใด» ส่วนข้อนี้ต้องตอบ: 404 · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 32–55",
+    "ถูกต้อง: 404 · อ้างอิง 69-1-ITDS241-Lecture09-NodeJS-Part-I_261109_150624.pdf · PDF หน้า 32–55"
+   ],
+   "theory241": true,
+   "topic": "topic-9-3"
   }
  ],
  "web-10": [
@@ -162,6 +306,150 @@
     "ถูกต้อง: static directory ถูก mount ที่ / จึงอ้างจากใน public ตรง ๆ → /images/a.png",
     "absolute path ของเครื่องใช้ใน HTML ไม่ได้ browser เข้าถึงไม่ได้"
    ]
+  },
+  {
+   "q": "คำสั่ง npm init ช่วยสร้างไฟล์ใด",
+   "c": [
+    "package.json",
+    "HTTP method, path และ handler",
+    "รวม route ที่เกี่ยวข้อง แล้ว mount เข้ากับแอปด้วย app.use"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: package.json · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 14–31, 35–38",
+    "ข้อความนี้ตอบคำถาม «สามส่วนที่ควรดูเพื่อรู้ว่า route ทำอะไรคืออะไร» ส่วนข้อนี้ต้องตอบ: package.json · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 14–31, 35–38",
+    "ข้อความนี้ตอบคำถาม «ใช้ express.Router() เพื่ออะไร» ส่วนข้อนี้ต้องตอบ: package.json · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 14–31, 35–38"
+   ],
+   "theory241": true,
+   "topic": "topic-10-1"
+  },
+  {
+   "q": "สามส่วนที่ควรดูเพื่อรู้ว่า route ทำอะไรคืออะไร",
+   "c": [
+    "package.json",
+    "HTTP method, path และ handler",
+    "รวม route ที่เกี่ยวข้อง แล้ว mount เข้ากับแอปด้วย app.use"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «คำสั่ง npm init ช่วยสร้างไฟล์ใด» ส่วนข้อนี้ต้องตอบ: HTTP method, path และ handler · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 14–31, 35–38",
+    "ถูกต้อง: HTTP method, path และ handler · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 14–31, 35–38",
+    "ข้อความนี้ตอบคำถาม «ใช้ express.Router() เพื่ออะไร» ส่วนข้อนี้ต้องตอบ: HTTP method, path และ handler · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 14–31, 35–38"
+   ],
+   "theory241": true,
+   "topic": "topic-10-1"
+  },
+  {
+   "q": "ใช้ express.Router() เพื่ออะไร",
+   "c": [
+    "package.json",
+    "HTTP method, path และ handler",
+    "รวม route ที่เกี่ยวข้อง แล้ว mount เข้ากับแอปด้วย app.use"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «คำสั่ง npm init ช่วยสร้างไฟล์ใด» ส่วนข้อนี้ต้องตอบ: รวม route ที่เกี่ยวข้อง แล้ว mount เข้ากับแอปด้วย app.use · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 14–31, 35–38",
+    "ข้อความนี้ตอบคำถาม «สามส่วนที่ควรดูเพื่อรู้ว่า route ทำอะไรคืออะไร» ส่วนข้อนี้ต้องตอบ: รวม route ที่เกี่ยวข้อง แล้ว mount เข้ากับแอปด้วย app.use · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 14–31, 35–38",
+    "ถูกต้อง: รวม route ที่เกี่ยวข้อง แล้ว mount เข้ากับแอปด้วย app.use · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 14–31, 35–38"
+   ],
+   "theory241": true,
+   "topic": "topic-10-1"
+  },
+  {
+   "q": "รูปกับ CSS ควรเสิร์ฟด้วย middleware อะไรในตัวอย่าง",
+   "c": [
+    "express.static",
+    "เบราว์เซอร์ยังต้องขอไฟล์ CSS แยกตาม href และเส้นทางต้องถูกต้อง",
+    "ไฟล์สไตล์ CSS และรูปภาพ"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: express.static · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 32–34",
+    "ข้อความนี้ตอบคำถาม «ทำไมส่ง HTML สำเร็จแต่หน้าอาจไม่มี CSS» ส่วนข้อนี้ต้องตอบ: express.static · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 32–34",
+    "ข้อความนี้ตอบคำถาม «static file ที่บทนี้ยกตัวอย่างมีอะไร» ส่วนข้อนี้ต้องตอบ: express.static · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 32–34"
+   ],
+   "theory241": true,
+   "topic": "topic-10-2"
+  },
+  {
+   "q": "ทำไมส่ง HTML สำเร็จแต่หน้าอาจไม่มี CSS",
+   "c": [
+    "express.static",
+    "เบราว์เซอร์ยังต้องขอไฟล์ CSS แยกตาม href และเส้นทางต้องถูกต้อง",
+    "ไฟล์สไตล์ CSS และรูปภาพ"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «รูปกับ CSS ควรเสิร์ฟด้วย middleware อะไรในตัวอย่าง» ส่วนข้อนี้ต้องตอบ: เบราว์เซอร์ยังต้องขอไฟล์ CSS แยกตาม href และเส้นทางต้องถูกต้อง · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 32–34",
+    "ถูกต้อง: เบราว์เซอร์ยังต้องขอไฟล์ CSS แยกตาม href และเส้นทางต้องถูกต้อง · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 32–34",
+    "ข้อความนี้ตอบคำถาม «static file ที่บทนี้ยกตัวอย่างมีอะไร» ส่วนข้อนี้ต้องตอบ: เบราว์เซอร์ยังต้องขอไฟล์ CSS แยกตาม href และเส้นทางต้องถูกต้อง · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 32–34"
+   ],
+   "theory241": true,
+   "topic": "topic-10-2"
+  },
+  {
+   "q": "static file ที่บทนี้ยกตัวอย่างมีอะไร",
+   "c": [
+    "express.static",
+    "เบราว์เซอร์ยังต้องขอไฟล์ CSS แยกตาม href และเส้นทางต้องถูกต้อง",
+    "ไฟล์สไตล์ CSS และรูปภาพ"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «รูปกับ CSS ควรเสิร์ฟด้วย middleware อะไรในตัวอย่าง» ส่วนข้อนี้ต้องตอบ: ไฟล์สไตล์ CSS และรูปภาพ · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 32–34",
+    "ข้อความนี้ตอบคำถาม «ทำไมส่ง HTML สำเร็จแต่หน้าอาจไม่มี CSS» ส่วนข้อนี้ต้องตอบ: ไฟล์สไตล์ CSS และรูปภาพ · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 32–34",
+    "ถูกต้อง: ไฟล์สไตล์ CSS และรูปภาพ · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 32–34"
+   ],
+   "theory241": true,
+   "topic": "topic-10-2"
+  },
+  {
+   "q": "อ่านค่าฟอร์ม GET จาก object ใด",
+   "c": [
+    "req.query",
+    "เพื่อแปลงข้อมูล form URL-encoded เป็นค่าที่เข้าถึงด้วยคีย์",
+    "เป็นชื่อคีย์ที่ server ใช้ดึงค่าของช่องนั้น"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: req.query · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 39–52",
+    "ข้อความนี้ตอบคำถาม «ทำไม handler POST ที่อ่าน req.body ต้องมี middleware» ส่วนข้อนี้ต้องตอบ: req.query · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 39–52",
+    "ข้อความนี้ตอบคำถาม «name ของ input มีผลต่อโค้ดหลังบ้านอย่างไร» ส่วนข้อนี้ต้องตอบ: req.query · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 39–52"
+   ],
+   "theory241": true,
+   "topic": "topic-10-3"
+  },
+  {
+   "q": "ทำไม handler POST ที่อ่าน req.body ต้องมี middleware",
+   "c": [
+    "req.query",
+    "เพื่อแปลงข้อมูล form URL-encoded เป็นค่าที่เข้าถึงด้วยคีย์",
+    "เป็นชื่อคีย์ที่ server ใช้ดึงค่าของช่องนั้น"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «อ่านค่าฟอร์ม GET จาก object ใด» ส่วนข้อนี้ต้องตอบ: เพื่อแปลงข้อมูล form URL-encoded เป็นค่าที่เข้าถึงด้วยคีย์ · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 39–52",
+    "ถูกต้อง: เพื่อแปลงข้อมูล form URL-encoded เป็นค่าที่เข้าถึงด้วยคีย์ · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 39–52",
+    "ข้อความนี้ตอบคำถาม «name ของ input มีผลต่อโค้ดหลังบ้านอย่างไร» ส่วนข้อนี้ต้องตอบ: เพื่อแปลงข้อมูล form URL-encoded เป็นค่าที่เข้าถึงด้วยคีย์ · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 39–52"
+   ],
+   "theory241": true,
+   "topic": "topic-10-3"
+  },
+  {
+   "q": "name ของ input มีผลต่อโค้ดหลังบ้านอย่างไร",
+   "c": [
+    "req.query",
+    "เพื่อแปลงข้อมูล form URL-encoded เป็นค่าที่เข้าถึงด้วยคีย์",
+    "เป็นชื่อคีย์ที่ server ใช้ดึงค่าของช่องนั้น"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «อ่านค่าฟอร์ม GET จาก object ใด» ส่วนข้อนี้ต้องตอบ: เป็นชื่อคีย์ที่ server ใช้ดึงค่าของช่องนั้น · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 39–52",
+    "ข้อความนี้ตอบคำถาม «ทำไม handler POST ที่อ่าน req.body ต้องมี middleware» ส่วนข้อนี้ต้องตอบ: เป็นชื่อคีย์ที่ server ใช้ดึงค่าของช่องนั้น · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 39–52",
+    "ถูกต้อง: เป็นชื่อคีย์ที่ server ใช้ดึงค่าของช่องนั้น · อ้างอิง 69-1-ITDS241-Lecture10-Nodejs-Part-II_261109_170725.pdf · PDF หน้า 39–52"
+   ],
+   "theory241": true,
+   "topic": "topic-10-3"
   }
  ],
  "web-11": [
@@ -244,6 +532,198 @@
     "mysql2 ไม่มี property นี้",
     "error ใช้เช็กข้อผิดพลาด ไม่ได้นับแถว"
    ]
+  },
+  {
+   "q": "สไลด์โหลด .env ด้วย package ใด",
+   "c": [
+    "dotenv",
+    "process.env.PORT ในตัวอย่าง",
+    "scripts ใน package.json"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: dotenv · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 8–14",
+    "ข้อความนี้ตอบคำถาม «อ่านค่าพอร์ตจาก environment ผ่านอะไร» ส่วนข้อนี้ต้องตอบ: dotenv · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 8–14",
+    "ข้อความนี้ตอบคำถาม «npm run dev จะไปหาคำสั่ง dev จากที่ใด» ส่วนข้อนี้ต้องตอบ: dotenv · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 8–14"
+   ],
+   "theory241": true,
+   "topic": "topic-11-1"
+  },
+  {
+   "q": "อ่านค่าพอร์ตจาก environment ผ่านอะไร",
+   "c": [
+    "dotenv",
+    "process.env.PORT ในตัวอย่าง",
+    "scripts ใน package.json"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «สไลด์โหลด .env ด้วย package ใด» ส่วนข้อนี้ต้องตอบ: process.env.PORT ในตัวอย่าง · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 8–14",
+    "ถูกต้อง: process.env.PORT ในตัวอย่าง · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 8–14",
+    "ข้อความนี้ตอบคำถาม «npm run dev จะไปหาคำสั่ง dev จากที่ใด» ส่วนข้อนี้ต้องตอบ: process.env.PORT ในตัวอย่าง · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 8–14"
+   ],
+   "theory241": true,
+   "topic": "topic-11-1"
+  },
+  {
+   "q": "npm run dev จะไปหาคำสั่ง dev จากที่ใด",
+   "c": [
+    "dotenv",
+    "process.env.PORT ในตัวอย่าง",
+    "scripts ใน package.json"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «สไลด์โหลด .env ด้วย package ใด» ส่วนข้อนี้ต้องตอบ: scripts ใน package.json · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 8–14",
+    "ข้อความนี้ตอบคำถาม «อ่านค่าพอร์ตจาก environment ผ่านอะไร» ส่วนข้อนี้ต้องตอบ: scripts ใน package.json · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 8–14",
+    "ถูกต้อง: scripts ใน package.json · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 8–14"
+   ],
+   "theory241": true,
+   "topic": "topic-11-1"
+  },
+  {
+   "q": "ทำไมแอปต้องมีข้อมูลเสริมเมื่อใช้ HTTP เพื่อจำการเข้าสู่ระบบ",
+   "c": [
+    "HTTP ไม่ผูกคำขอครั้งใหม่กับคำขอก่อนให้เอง",
+    "res.clearCookie(...)",
+    "req.cookies หลัง middleware cookie-parser"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: HTTP ไม่ผูกคำขอครั้งใหม่กับคำขอก่อนให้เอง · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 15–29",
+    "ข้อความนี้ตอบคำถาม «ตัวอย่าง Express ใช้อะไรลบ cookie» ส่วนข้อนี้ต้องตอบ: HTTP ไม่ผูกคำขอครั้งใหม่กับคำขอก่อนให้เอง · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 15–29",
+    "ข้อความนี้ตอบคำถาม «ตัวอย่างอ่าน cookies จากที่ไหน» ส่วนข้อนี้ต้องตอบ: HTTP ไม่ผูกคำขอครั้งใหม่กับคำขอก่อนให้เอง · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 15–29"
+   ],
+   "theory241": true,
+   "topic": "topic-11-2"
+  },
+  {
+   "q": "ตัวอย่าง Express ใช้อะไรลบ cookie",
+   "c": [
+    "HTTP ไม่ผูกคำขอครั้งใหม่กับคำขอก่อนให้เอง",
+    "res.clearCookie(...)",
+    "req.cookies หลัง middleware cookie-parser"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «ทำไมแอปต้องมีข้อมูลเสริมเมื่อใช้ HTTP เพื่อจำการเข้าสู่ระบบ» ส่วนข้อนี้ต้องตอบ: res.clearCookie(...) · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 15–29",
+    "ถูกต้อง: res.clearCookie(...) · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 15–29",
+    "ข้อความนี้ตอบคำถาม «ตัวอย่างอ่าน cookies จากที่ไหน» ส่วนข้อนี้ต้องตอบ: res.clearCookie(...) · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 15–29"
+   ],
+   "theory241": true,
+   "topic": "topic-11-2"
+  },
+  {
+   "q": "ตัวอย่างอ่าน cookies จากที่ไหน",
+   "c": [
+    "HTTP ไม่ผูกคำขอครั้งใหม่กับคำขอก่อนให้เอง",
+    "res.clearCookie(...)",
+    "req.cookies หลัง middleware cookie-parser"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «ทำไมแอปต้องมีข้อมูลเสริมเมื่อใช้ HTTP เพื่อจำการเข้าสู่ระบบ» ส่วนข้อนี้ต้องตอบ: req.cookies หลัง middleware cookie-parser · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 15–29",
+    "ข้อความนี้ตอบคำถาม «ตัวอย่าง Express ใช้อะไรลบ cookie» ส่วนข้อนี้ต้องตอบ: req.cookies หลัง middleware cookie-parser · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 15–29",
+    "ถูกต้อง: req.cookies หลัง middleware cookie-parser · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 15–29"
+   ],
+   "theory241": true,
+   "topic": "topic-11-2"
+  },
+  {
+   "q": "ข้อมูล session ในตัวอย่างเก็บที่ใด",
+   "c": [
+    "ฝั่ง server",
+    "req.session",
+    "ใช้ลงลายมือชื่อ session ID"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: ฝั่ง server · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 30–34",
+    "ข้อความนี้ตอบคำถาม «handler เข้าถึงค่า session จากอะไร» ส่วนข้อนี้ต้องตอบ: ฝั่ง server · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 30–34",
+    "ข้อความนี้ตอบคำถาม «secret ใน express-session ใช้ทำอะไรในตัวอย่าง» ส่วนข้อนี้ต้องตอบ: ฝั่ง server · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 30–34"
+   ],
+   "theory241": true,
+   "topic": "topic-11-3"
+  },
+  {
+   "q": "handler เข้าถึงค่า session จากอะไร",
+   "c": [
+    "ฝั่ง server",
+    "req.session",
+    "ใช้ลงลายมือชื่อ session ID"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «ข้อมูล session ในตัวอย่างเก็บที่ใด» ส่วนข้อนี้ต้องตอบ: req.session · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 30–34",
+    "ถูกต้อง: req.session · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 30–34",
+    "ข้อความนี้ตอบคำถาม «secret ใน express-session ใช้ทำอะไรในตัวอย่าง» ส่วนข้อนี้ต้องตอบ: req.session · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 30–34"
+   ],
+   "theory241": true,
+   "topic": "topic-11-3"
+  },
+  {
+   "q": "secret ใน express-session ใช้ทำอะไรในตัวอย่าง",
+   "c": [
+    "ฝั่ง server",
+    "req.session",
+    "ใช้ลงลายมือชื่อ session ID"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «ข้อมูล session ในตัวอย่างเก็บที่ใด» ส่วนข้อนี้ต้องตอบ: ใช้ลงลายมือชื่อ session ID · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 30–34",
+    "ข้อความนี้ตอบคำถาม «handler เข้าถึงค่า session จากอะไร» ส่วนข้อนี้ต้องตอบ: ใช้ลงลายมือชื่อ session ID · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 30–34",
+    "ถูกต้อง: ใช้ลงลายมือชื่อ session ID · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 30–34"
+   ],
+   "theory241": true,
+   "topic": "topic-11-3"
+  },
+  {
+   "q": "SELECT กับ INSERT ต่างกันอย่างไร",
+   "c": [
+    "SELECT อ่านข้อมูล ส่วน INSERT เพิ่มข้อมูล",
+    "results.affectedRows",
+    "ตัวสไลด์ระบุว่า GET ใช้เฉพาะสาธิต และปกติใช้ POST"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: SELECT อ่านข้อมูล ส่วน INSERT เพิ่มข้อมูล · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 35–50",
+    "ข้อความนี้ตอบคำถาม «ตัวอย่างดูจำนวนแถวที่ INSERT ได้จากค่าใด» ส่วนข้อนี้ต้องตอบ: SELECT อ่านข้อมูล ส่วน INSERT เพิ่มข้อมูล · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 35–50",
+    "ข้อความนี้ตอบคำถาม «เหตุใดจึงไม่สรุปว่า INSERT ควรใช้ GET จาก slide ตัวอย่าง» ส่วนข้อนี้ต้องตอบ: SELECT อ่านข้อมูล ส่วน INSERT เพิ่มข้อมูล · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 35–50"
+   ],
+   "theory241": true,
+   "topic": "topic-11-4"
+  },
+  {
+   "q": "ตัวอย่างดูจำนวนแถวที่ INSERT ได้จากค่าใด",
+   "c": [
+    "SELECT อ่านข้อมูล ส่วน INSERT เพิ่มข้อมูล",
+    "results.affectedRows",
+    "ตัวสไลด์ระบุว่า GET ใช้เฉพาะสาธิต และปกติใช้ POST"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «SELECT กับ INSERT ต่างกันอย่างไร» ส่วนข้อนี้ต้องตอบ: results.affectedRows · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 35–50",
+    "ถูกต้อง: results.affectedRows · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 35–50",
+    "ข้อความนี้ตอบคำถาม «เหตุใดจึงไม่สรุปว่า INSERT ควรใช้ GET จาก slide ตัวอย่าง» ส่วนข้อนี้ต้องตอบ: results.affectedRows · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 35–50"
+   ],
+   "theory241": true,
+   "topic": "topic-11-4"
+  },
+  {
+   "q": "เหตุใดจึงไม่สรุปว่า INSERT ควรใช้ GET จาก slide ตัวอย่าง",
+   "c": [
+    "SELECT อ่านข้อมูล ส่วน INSERT เพิ่มข้อมูล",
+    "results.affectedRows",
+    "ตัวสไลด์ระบุว่า GET ใช้เฉพาะสาธิต และปกติใช้ POST"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «SELECT กับ INSERT ต่างกันอย่างไร» ส่วนข้อนี้ต้องตอบ: ตัวสไลด์ระบุว่า GET ใช้เฉพาะสาธิต และปกติใช้ POST · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 35–50",
+    "ข้อความนี้ตอบคำถาม «ตัวอย่างดูจำนวนแถวที่ INSERT ได้จากค่าใด» ส่วนข้อนี้ต้องตอบ: ตัวสไลด์ระบุว่า GET ใช้เฉพาะสาธิต และปกติใช้ POST · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 35–50",
+    "ถูกต้อง: ตัวสไลด์ระบุว่า GET ใช้เฉพาะสาธิต และปกติใช้ POST · อ้างอิง 69-1-ITDS241-Lecture11-Nodejs-Part-III_261104_210624.pdf · PDF หน้า 35–50"
+   ],
+   "theory241": true,
+   "topic": "topic-11-4"
   }
  ],
  "web-12": [
@@ -326,6 +806,294 @@
     "fetch ไม่ retry เอง",
     "fetch ไม่เปลี่ยนหน้าเว็บ"
    ]
+  },
+  {
+   "q": "สาม layer ในตัวอย่างคืออะไร",
+   "c": [
+    "Presentation, application logic และ resource management",
+    "Layer แบ่งตามหน้าที่ Tier แบ่งตามการจัดวางส่วนที่รัน",
+    "เพราะการจัดวางหลักแยกเป็นสองฝั่งคือ client กับ server"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: Presentation, application logic และ resource management · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 4–11",
+    "ข้อความนี้ตอบคำถาม «ข้อแตกต่างหลักระหว่าง layer กับ tier คืออะไร» ส่วนข้อนี้ต้องตอบ: Presentation, application logic และ resource management · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 4–11",
+    "ข้อความนี้ตอบคำถาม «ทำไมสไลด์เรียก 2-tier ว่า client–server» ส่วนข้อนี้ต้องตอบ: Presentation, application logic และ resource management · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 4–11"
+   ],
+   "theory241": true,
+   "topic": "topic-12-1"
+  },
+  {
+   "q": "ข้อแตกต่างหลักระหว่าง layer กับ tier คืออะไร",
+   "c": [
+    "Presentation, application logic และ resource management",
+    "Layer แบ่งตามหน้าที่ Tier แบ่งตามการจัดวางส่วนที่รัน",
+    "เพราะการจัดวางหลักแยกเป็นสองฝั่งคือ client กับ server"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «สาม layer ในตัวอย่างคืออะไร» ส่วนข้อนี้ต้องตอบ: Layer แบ่งตามหน้าที่ Tier แบ่งตามการจัดวางส่วนที่รัน · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 4–11",
+    "ถูกต้อง: Layer แบ่งตามหน้าที่ Tier แบ่งตามการจัดวางส่วนที่รัน · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 4–11",
+    "ข้อความนี้ตอบคำถาม «ทำไมสไลด์เรียก 2-tier ว่า client–server» ส่วนข้อนี้ต้องตอบ: Layer แบ่งตามหน้าที่ Tier แบ่งตามการจัดวางส่วนที่รัน · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 4–11"
+   ],
+   "theory241": true,
+   "topic": "topic-12-1"
+  },
+  {
+   "q": "ทำไมสไลด์เรียก 2-tier ว่า client–server",
+   "c": [
+    "Presentation, application logic และ resource management",
+    "Layer แบ่งตามหน้าที่ Tier แบ่งตามการจัดวางส่วนที่รัน",
+    "เพราะการจัดวางหลักแยกเป็นสองฝั่งคือ client กับ server"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «สาม layer ในตัวอย่างคืออะไร» ส่วนข้อนี้ต้องตอบ: เพราะการจัดวางหลักแยกเป็นสองฝั่งคือ client กับ server · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 4–11",
+    "ข้อความนี้ตอบคำถาม «ข้อแตกต่างหลักระหว่าง layer กับ tier คืออะไร» ส่วนข้อนี้ต้องตอบ: เพราะการจัดวางหลักแยกเป็นสองฝั่งคือ client กับ server · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 4–11",
+    "ถูกต้อง: เพราะการจัดวางหลักแยกเป็นสองฝั่งคือ client กับ server · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 4–11"
+   ],
+   "theory241": true,
+   "topic": "topic-12-1"
+  },
+  {
+   "q": "สามส่วนหลักของ HTTP request คืออะไร",
+   "c": [
+    "Request line, request headers และ request body ตามกรณี",
+    "404",
+    "เป็น header ระบุชนิดของเนื้อหา"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: Request line, request headers และ request body ตามกรณี · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 12–31",
+    "ข้อความนี้ตอบคำถาม «ถ้าหา resource ไม่พบใช้ code ตัวอย่างใด» ส่วนข้อนี้ต้องตอบ: Request line, request headers และ request body ตามกรณี · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 12–31",
+    "ข้อความนี้ตอบคำถาม «Content-Type ทำหน้าที่อะไร» ส่วนข้อนี้ต้องตอบ: Request line, request headers และ request body ตามกรณี · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 12–31"
+   ],
+   "theory241": true,
+   "topic": "topic-12-2"
+  },
+  {
+   "q": "ถ้าหา resource ไม่พบใช้ code ตัวอย่างใด",
+   "c": [
+    "Request line, request headers และ request body ตามกรณี",
+    "404",
+    "เป็น header ระบุชนิดของเนื้อหา"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «สามส่วนหลักของ HTTP request คืออะไร» ส่วนข้อนี้ต้องตอบ: 404 · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 12–31",
+    "ถูกต้อง: 404 · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 12–31",
+    "ข้อความนี้ตอบคำถาม «Content-Type ทำหน้าที่อะไร» ส่วนข้อนี้ต้องตอบ: 404 · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 12–31"
+   ],
+   "theory241": true,
+   "topic": "topic-12-2"
+  },
+  {
+   "q": "Content-Type ทำหน้าที่อะไร",
+   "c": [
+    "Request line, request headers และ request body ตามกรณี",
+    "404",
+    "เป็น header ระบุชนิดของเนื้อหา"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «สามส่วนหลักของ HTTP request คืออะไร» ส่วนข้อนี้ต้องตอบ: เป็น header ระบุชนิดของเนื้อหา · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 12–31",
+    "ข้อความนี้ตอบคำถาม «ถ้าหา resource ไม่พบใช้ code ตัวอย่างใด» ส่วนข้อนี้ต้องตอบ: เป็น header ระบุชนิดของเนื้อหา · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 12–31",
+    "ถูกต้อง: เป็น header ระบุชนิดของเนื้อหา · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 12–31"
+   ],
+   "theory241": true,
+   "topic": "topic-12-2"
+  },
+  {
+   "q": "XML มี root node กี่ตัวในต้นไม้ของเอกสารหนึ่ง",
+   "c": [
+    "หนึ่ง root",
+    "Cookie",
+    "ยังคงข้อมูลอยู่"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: หนึ่ง root · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 32–44",
+    "ข้อความนี้ตอบคำถาม «อะไรถูกแนบกลับไปกับ HTTP request ที่เกี่ยวข้องโดยอัตโนมัติ» ส่วนข้อนี้ต้องตอบ: หนึ่ง root · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 32–44",
+    "ข้อความนี้ตอบคำถาม «refresh แท็บเดิมทำให้ sessionStorage หายตามสไลด์ไหม» ส่วนข้อนี้ต้องตอบ: หนึ่ง root · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 32–44"
+   ],
+   "theory241": true,
+   "topic": "topic-12-3"
+  },
+  {
+   "q": "อะไรถูกแนบกลับไปกับ HTTP request ที่เกี่ยวข้องโดยอัตโนมัติ",
+   "c": [
+    "หนึ่ง root",
+    "Cookie",
+    "ยังคงข้อมูลอยู่"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «XML มี root node กี่ตัวในต้นไม้ของเอกสารหนึ่ง» ส่วนข้อนี้ต้องตอบ: Cookie · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 32–44",
+    "ถูกต้อง: Cookie · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 32–44",
+    "ข้อความนี้ตอบคำถาม «refresh แท็บเดิมทำให้ sessionStorage หายตามสไลด์ไหม» ส่วนข้อนี้ต้องตอบ: Cookie · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 32–44"
+   ],
+   "theory241": true,
+   "topic": "topic-12-3"
+  },
+  {
+   "q": "refresh แท็บเดิมทำให้ sessionStorage หายตามสไลด์ไหม",
+   "c": [
+    "หนึ่ง root",
+    "Cookie",
+    "ยังคงข้อมูลอยู่"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «XML มี root node กี่ตัวในต้นไม้ของเอกสารหนึ่ง» ส่วนข้อนี้ต้องตอบ: ยังคงข้อมูลอยู่ · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 32–44",
+    "ข้อความนี้ตอบคำถาม «อะไรถูกแนบกลับไปกับ HTTP request ที่เกี่ยวข้องโดยอัตโนมัติ» ส่วนข้อนี้ต้องตอบ: ยังคงข้อมูลอยู่ · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 32–44",
+    "ถูกต้อง: ยังคงข้อมูลอยู่ · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 32–44"
+   ],
+   "theory241": true,
+   "topic": "topic-12-3"
+  },
+  {
+   "q": "จะเตรียม object สำหรับบันทึกลง localStorage ในตัวอย่างด้วยอะไร",
+   "c": [
+    "JSON.stringify()",
+    "JSON.parse()",
+    "Double quotes"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: JSON.stringify() · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 45–54",
+    "ข้อความนี้ตอบคำถาม «จะแปลง JSON text กลับเป็นค่าใน JavaScript ด้วยอะไร» ส่วนข้อนี้ต้องตอบ: JSON.stringify() · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 45–54",
+    "ข้อความนี้ตอบคำถาม «ชื่อคีย์ใน JSON object ตัวอย่างใช้เครื่องหมายใด» ส่วนข้อนี้ต้องตอบ: JSON.stringify() · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 45–54"
+   ],
+   "theory241": true,
+   "topic": "topic-12-4"
+  },
+  {
+   "q": "จะแปลง JSON text กลับเป็นค่าใน JavaScript ด้วยอะไร",
+   "c": [
+    "JSON.stringify()",
+    "JSON.parse()",
+    "Double quotes"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «จะเตรียม object สำหรับบันทึกลง localStorage ในตัวอย่างด้วยอะไร» ส่วนข้อนี้ต้องตอบ: JSON.parse() · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 45–54",
+    "ถูกต้อง: JSON.parse() · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 45–54",
+    "ข้อความนี้ตอบคำถาม «ชื่อคีย์ใน JSON object ตัวอย่างใช้เครื่องหมายใด» ส่วนข้อนี้ต้องตอบ: JSON.parse() · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 45–54"
+   ],
+   "theory241": true,
+   "topic": "topic-12-4"
+  },
+  {
+   "q": "ชื่อคีย์ใน JSON object ตัวอย่างใช้เครื่องหมายใด",
+   "c": [
+    "JSON.stringify()",
+    "JSON.parse()",
+    "Double quotes"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «จะเตรียม object สำหรับบันทึกลง localStorage ในตัวอย่างด้วยอะไร» ส่วนข้อนี้ต้องตอบ: Double quotes · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 45–54",
+    "ข้อความนี้ตอบคำถาม «จะแปลง JSON text กลับเป็นค่าใน JavaScript ด้วยอะไร» ส่วนข้อนี้ต้องตอบ: Double quotes · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 45–54",
+    "ถูกต้อง: Double quotes · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 45–54"
+   ],
+   "theory241": true,
+   "topic": "topic-12-4"
+  },
+  {
+   "q": "API แบบไหนจัดเป็น Web Service ตามบทนี้",
+   "c": [
+    "API ที่ให้ซอฟต์แวร์สื่อสารกันผ่านเครือข่าย",
+    "Code on demand",
+    "PATCH"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: API ที่ให้ซอฟต์แวร์สื่อสารกันผ่านเครือข่าย · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 55–76",
+    "ข้อความนี้ตอบคำถาม «REST constraint ใดเป็น optional» ส่วนข้อนี้ต้องตอบ: API ที่ให้ซอฟต์แวร์สื่อสารกันผ่านเครือข่าย · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 55–76",
+    "ข้อความนี้ตอบคำถาม «ถ้าจะแก้เฉพาะบางฟิลด์ ของ resource ใช้ method ใดตามตาราง» ส่วนข้อนี้ต้องตอบ: API ที่ให้ซอฟต์แวร์สื่อสารกันผ่านเครือข่าย · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 55–76"
+   ],
+   "theory241": true,
+   "topic": "topic-12-5"
+  },
+  {
+   "q": "REST constraint ใดเป็น optional",
+   "c": [
+    "API ที่ให้ซอฟต์แวร์สื่อสารกันผ่านเครือข่าย",
+    "Code on demand",
+    "PATCH"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «API แบบไหนจัดเป็น Web Service ตามบทนี้» ส่วนข้อนี้ต้องตอบ: Code on demand · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 55–76",
+    "ถูกต้อง: Code on demand · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 55–76",
+    "ข้อความนี้ตอบคำถาม «ถ้าจะแก้เฉพาะบางฟิลด์ ของ resource ใช้ method ใดตามตาราง» ส่วนข้อนี้ต้องตอบ: Code on demand · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 55–76"
+   ],
+   "theory241": true,
+   "topic": "topic-12-5"
+  },
+  {
+   "q": "ถ้าจะแก้เฉพาะบางฟิลด์ ของ resource ใช้ method ใดตามตาราง",
+   "c": [
+    "API ที่ให้ซอฟต์แวร์สื่อสารกันผ่านเครือข่าย",
+    "Code on demand",
+    "PATCH"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «API แบบไหนจัดเป็น Web Service ตามบทนี้» ส่วนข้อนี้ต้องตอบ: PATCH · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 55–76",
+    "ข้อความนี้ตอบคำถาม «REST constraint ใดเป็น optional» ส่วนข้อนี้ต้องตอบ: PATCH · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 55–76",
+    "ถูกต้อง: PATCH · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 55–76"
+   ],
+   "theory241": true,
+   "topic": "topic-12-5"
+  },
+  {
+   "q": "สองขั้นของ fetch ตามสไลด์คืออะไร",
+   "c": [
+    "รอ Response แล้วรออ่านหรือแปลง body ด้วย method เช่น response.json()",
+    "false เพราะอยู่นอกช่วง 200–299",
+    "send()"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: รอ Response แล้วรออ่านหรือแปลง body ด้วย method เช่น response.json() · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 77–89",
+    "ข้อความนี้ตอบคำถาม «status 404 ทำให้ response.ok เป็นอะไร» ส่วนข้อนี้ต้องตอบ: รอ Response แล้วรออ่านหรือแปลง body ด้วย method เช่น response.json() · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 77–89",
+    "ข้อความนี้ตอบคำถาม «XMLHttpRequest ใช้คำสั่งอะไรหลังตั้งค่าคำขอด้วย open» ส่วนข้อนี้ต้องตอบ: รอ Response แล้วรออ่านหรือแปลง body ด้วย method เช่น response.json() · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 77–89"
+   ],
+   "theory241": true,
+   "topic": "topic-12-6"
+  },
+  {
+   "q": "status 404 ทำให้ response.ok เป็นอะไร",
+   "c": [
+    "รอ Response แล้วรออ่านหรือแปลง body ด้วย method เช่น response.json()",
+    "false เพราะอยู่นอกช่วง 200–299",
+    "send()"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «สองขั้นของ fetch ตามสไลด์คืออะไร» ส่วนข้อนี้ต้องตอบ: false เพราะอยู่นอกช่วง 200–299 · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 77–89",
+    "ถูกต้อง: false เพราะอยู่นอกช่วง 200–299 · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 77–89",
+    "ข้อความนี้ตอบคำถาม «XMLHttpRequest ใช้คำสั่งอะไรหลังตั้งค่าคำขอด้วย open» ส่วนข้อนี้ต้องตอบ: false เพราะอยู่นอกช่วง 200–299 · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 77–89"
+   ],
+   "theory241": true,
+   "topic": "topic-12-6"
+  },
+  {
+   "q": "XMLHttpRequest ใช้คำสั่งอะไรหลังตั้งค่าคำขอด้วย open",
+   "c": [
+    "รอ Response แล้วรออ่านหรือแปลง body ด้วย method เช่น response.json()",
+    "false เพราะอยู่นอกช่วง 200–299",
+    "send()"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «สองขั้นของ fetch ตามสไลด์คืออะไร» ส่วนข้อนี้ต้องตอบ: send() · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 77–89",
+    "ข้อความนี้ตอบคำถาม «status 404 ทำให้ response.ok เป็นอะไร» ส่วนข้อนี้ต้องตอบ: send() · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 77–89",
+    "ถูกต้อง: send() · อ้างอิง ITDS241-Lecture12-Web Services_261117_230237.pdf · PDF หน้า 77–89"
+   ],
+   "theory241": true,
+   "topic": "topic-12-6"
   }
  ],
  "web-13": [
@@ -600,6 +1368,198 @@
     "settings.json เป็นการตั้งค่าทั่วไปของ VSCode",
     ".env เก็บค่าลับของแอป ไม่เกี่ยวกับ debugger"
    ]
+  },
+  {
+   "q": "อ่านนักศึกษาหนึ่งคนตามตัวอย่างใช้ method และ route ใด",
+   "c": [
+    "GET /student/:id",
+    "เส้นทางแรกอ่านทั้งหมด เส้นทางหลังอ่านตาม ID เดียว",
+    "ส่ง HTTP request โดยระบุ method, URL และข้อมูลที่เกี่ยวข้อง แล้วตรวจ response จาก service"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: GET /student/:id · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 3–37",
+    "ข้อความนี้ตอบคำถาม «GET /students ต่างจาก GET /student/:id อย่างไร» ส่วนข้อนี้ต้องตอบ: GET /student/:id · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 3–37",
+    "ข้อความนี้ตอบคำถาม «Postman ช่วยทดสอบส่วนใด» ส่วนข้อนี้ต้องตอบ: GET /student/:id · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 3–37"
+   ],
+   "theory241": true,
+   "topic": "topic-13-1"
+  },
+  {
+   "q": "GET /students ต่างจาก GET /student/:id อย่างไร",
+   "c": [
+    "GET /student/:id",
+    "เส้นทางแรกอ่านทั้งหมด เส้นทางหลังอ่านตาม ID เดียว",
+    "ส่ง HTTP request โดยระบุ method, URL และข้อมูลที่เกี่ยวข้อง แล้วตรวจ response จาก service"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «อ่านนักศึกษาหนึ่งคนตามตัวอย่างใช้ method และ route ใด» ส่วนข้อนี้ต้องตอบ: เส้นทางแรกอ่านทั้งหมด เส้นทางหลังอ่านตาม ID เดียว · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 3–37",
+    "ถูกต้อง: เส้นทางแรกอ่านทั้งหมด เส้นทางหลังอ่านตาม ID เดียว · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 3–37",
+    "ข้อความนี้ตอบคำถาม «Postman ช่วยทดสอบส่วนใด» ส่วนข้อนี้ต้องตอบ: เส้นทางแรกอ่านทั้งหมด เส้นทางหลังอ่านตาม ID เดียว · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 3–37"
+   ],
+   "theory241": true,
+   "topic": "topic-13-1"
+  },
+  {
+   "q": "Postman ช่วยทดสอบส่วนใด",
+   "c": [
+    "GET /student/:id",
+    "เส้นทางแรกอ่านทั้งหมด เส้นทางหลังอ่านตาม ID เดียว",
+    "ส่ง HTTP request โดยระบุ method, URL และข้อมูลที่เกี่ยวข้อง แล้วตรวจ response จาก service"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «อ่านนักศึกษาหนึ่งคนตามตัวอย่างใช้ method และ route ใด» ส่วนข้อนี้ต้องตอบ: ส่ง HTTP request โดยระบุ method, URL และข้อมูลที่เกี่ยวข้อง แล้วตรวจ response จาก service · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 3–37",
+    "ข้อความนี้ตอบคำถาม «GET /students ต่างจาก GET /student/:id อย่างไร» ส่วนข้อนี้ต้องตอบ: ส่ง HTTP request โดยระบุ method, URL และข้อมูลที่เกี่ยวข้อง แล้วตรวจ response จาก service · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 3–37",
+    "ถูกต้อง: ส่ง HTTP request โดยระบุ method, URL และข้อมูลที่เกี่ยวข้อง แล้วตรวจ response จาก service · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 3–37"
+   ],
+   "theory241": true,
+   "topic": "topic-13-1"
+  },
+  {
+   "q": "origin ประกอบด้วยอะไร",
+   "c": [
+    "Protocol, hostname และ port",
+    "คนละ origin เพราะ port ต่างกัน",
+    "กำหนด origins และ HTTP methods ที่อนุญาตได้ในตัวอย่าง"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: Protocol, hostname และ port · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 38–45",
+    "ข้อความนี้ตอบคำถาม «localhost สองพอร์ตถือว่า origin เดียวกันไหม» ส่วนข้อนี้ต้องตอบ: Protocol, hostname และ port · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 38–45",
+    "ข้อความนี้ตอบคำถาม «middleware cors ในสไลด์กำหนดอะไรได้บ้าง» ส่วนข้อนี้ต้องตอบ: Protocol, hostname และ port · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 38–45"
+   ],
+   "theory241": true,
+   "topic": "topic-13-2"
+  },
+  {
+   "q": "localhost สองพอร์ตถือว่า origin เดียวกันไหม",
+   "c": [
+    "Protocol, hostname และ port",
+    "คนละ origin เพราะ port ต่างกัน",
+    "กำหนด origins และ HTTP methods ที่อนุญาตได้ในตัวอย่าง"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «origin ประกอบด้วยอะไร» ส่วนข้อนี้ต้องตอบ: คนละ origin เพราะ port ต่างกัน · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 38–45",
+    "ถูกต้อง: คนละ origin เพราะ port ต่างกัน · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 38–45",
+    "ข้อความนี้ตอบคำถาม «middleware cors ในสไลด์กำหนดอะไรได้บ้าง» ส่วนข้อนี้ต้องตอบ: คนละ origin เพราะ port ต่างกัน · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 38–45"
+   ],
+   "theory241": true,
+   "topic": "topic-13-2"
+  },
+  {
+   "q": "middleware cors ในสไลด์กำหนดอะไรได้บ้าง",
+   "c": [
+    "Protocol, hostname และ port",
+    "คนละ origin เพราะ port ต่างกัน",
+    "กำหนด origins และ HTTP methods ที่อนุญาตได้ในตัวอย่าง"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «origin ประกอบด้วยอะไร» ส่วนข้อนี้ต้องตอบ: กำหนด origins และ HTTP methods ที่อนุญาตได้ในตัวอย่าง · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 38–45",
+    "ข้อความนี้ตอบคำถาม «localhost สองพอร์ตถือว่า origin เดียวกันไหม» ส่วนข้อนี้ต้องตอบ: กำหนด origins และ HTTP methods ที่อนุญาตได้ในตัวอย่าง · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 38–45",
+    "ถูกต้อง: กำหนด origins และ HTTP methods ที่อนุญาตได้ในตัวอย่าง · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 38–45"
+   ],
+   "theory241": true,
+   "topic": "topic-13-2"
+  },
+  {
+   "q": "JWT มีกี่ส่วนและชื่ออะไร",
+   "c": [
+    "สามส่วน Header, Payload และ Signature",
+    "เวลาหมดอายุของ token",
+    "ตอบ HTTP 401 Authentication failed"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: สามส่วน Header, Payload และ Signature · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 46–66",
+    "ข้อความนี้ตอบคำถาม «claim exp ใช้บอกอะไร» ส่วนข้อนี้ต้องตอบ: สามส่วน Header, Payload และ Signature · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 46–66",
+    "ข้อความนี้ตอบคำถาม «middleware ทำอะไรเมื่อ verify ไม่ผ่านในตัวอย่าง» ส่วนข้อนี้ต้องตอบ: สามส่วน Header, Payload และ Signature · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 46–66"
+   ],
+   "theory241": true,
+   "topic": "topic-13-3"
+  },
+  {
+   "q": "claim exp ใช้บอกอะไร",
+   "c": [
+    "สามส่วน Header, Payload และ Signature",
+    "เวลาหมดอายุของ token",
+    "ตอบ HTTP 401 Authentication failed"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «JWT มีกี่ส่วนและชื่ออะไร» ส่วนข้อนี้ต้องตอบ: เวลาหมดอายุของ token · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 46–66",
+    "ถูกต้อง: เวลาหมดอายุของ token · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 46–66",
+    "ข้อความนี้ตอบคำถาม «middleware ทำอะไรเมื่อ verify ไม่ผ่านในตัวอย่าง» ส่วนข้อนี้ต้องตอบ: เวลาหมดอายุของ token · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 46–66"
+   ],
+   "theory241": true,
+   "topic": "topic-13-3"
+  },
+  {
+   "q": "middleware ทำอะไรเมื่อ verify ไม่ผ่านในตัวอย่าง",
+   "c": [
+    "สามส่วน Header, Payload และ Signature",
+    "เวลาหมดอายุของ token",
+    "ตอบ HTTP 401 Authentication failed"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «JWT มีกี่ส่วนและชื่ออะไร» ส่วนข้อนี้ต้องตอบ: ตอบ HTTP 401 Authentication failed · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 46–66",
+    "ข้อความนี้ตอบคำถาม «claim exp ใช้บอกอะไร» ส่วนข้อนี้ต้องตอบ: ตอบ HTTP 401 Authentication failed · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 46–66",
+    "ถูกต้อง: ตอบ HTTP 401 Authentication failed · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 46–66"
+   ],
+   "theory241": true,
+   "topic": "topic-13-3"
+  },
+  {
+   "q": "ใน axios(config) ค่าใดไปใน URL",
+   "c": [
+    "params",
+    "data",
+    "Breakpoint ใน debugger"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: params · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 67–82",
+    "ข้อความนี้ตอบคำถาม «ค่าใดเป็นข้อมูล request body» ส่วนข้อนี้ต้องตอบ: params · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 67–82",
+    "ข้อความนี้ตอบคำถาม «หยุดรันที่บรรทัดที่ต้องการตรวจด้วยอะไร» ส่วนข้อนี้ต้องตอบ: params · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 67–82"
+   ],
+   "theory241": true,
+   "topic": "topic-13-4"
+  },
+  {
+   "q": "ค่าใดเป็นข้อมูล request body",
+   "c": [
+    "params",
+    "data",
+    "Breakpoint ใน debugger"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «ใน axios(config) ค่าใดไปใน URL» ส่วนข้อนี้ต้องตอบ: data · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 67–82",
+    "ถูกต้อง: data · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 67–82",
+    "ข้อความนี้ตอบคำถาม «หยุดรันที่บรรทัดที่ต้องการตรวจด้วยอะไร» ส่วนข้อนี้ต้องตอบ: data · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 67–82"
+   ],
+   "theory241": true,
+   "topic": "topic-13-4"
+  },
+  {
+   "q": "หยุดรันที่บรรทัดที่ต้องการตรวจด้วยอะไร",
+   "c": [
+    "params",
+    "data",
+    "Breakpoint ใน debugger"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «ใน axios(config) ค่าใดไปใน URL» ส่วนข้อนี้ต้องตอบ: Breakpoint ใน debugger · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 67–82",
+    "ข้อความนี้ตอบคำถาม «ค่าใดเป็นข้อมูล request body» ส่วนข้อนี้ต้องตอบ: Breakpoint ใน debugger · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 67–82",
+    "ถูกต้อง: Breakpoint ใน debugger · อ้างอิง ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 67–82"
+   ],
+   "theory241": true,
+   "topic": "topic-13-4"
   }
  ],
  "web-ex": [
@@ -2051,6 +3011,1220 @@
     "รีสตาร์ตเครื่องไม่เกี่ยว",
     "Postman ใช้ส่ง request ไม่ได้หยุดดูตัวแปร"
    ]
+  }
+ ],
+ "web-01": [
+  {
+   "q": "TCP และ IP ต่างกันอย่างไร",
+   "c": [
+    "TCP แบ่งและประกอบ packet ส่วน IP ช่วยส่ง packet ไปยังปลายทาง",
+    "DNS ช่วยจับคู่ชื่อโดเมนกับ IP ส่วน port ระบุบริการ",
+    "เบราว์เซอร์ส่ง HTTP request รับ response แล้วแสดงผล"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: TCP แบ่งและประกอบ packet ส่วน IP ช่วยส่ง packet ไปยังปลายทาง · อ้างอิง Web_Lec1.pdf · PDF หน้า 5–19",
+    "ข้อความนี้ตอบคำถาม «DNS กับ port ตอบคำถามอะไรคนละอย่าง» ส่วนข้อนี้ต้องตอบ: TCP แบ่งและประกอบ packet ส่วน IP ช่วยส่ง packet ไปยังปลายทาง · อ้างอิง Web_Lec1.pdf · PDF หน้า 5–19",
+    "ข้อความนี้ตอบคำถาม «ใครเริ่มการขอหน้าเว็บ และใครแสดงผล» ส่วนข้อนี้ต้องตอบ: TCP แบ่งและประกอบ packet ส่วน IP ช่วยส่ง packet ไปยังปลายทาง · อ้างอิง Web_Lec1.pdf · PDF หน้า 5–19"
+   ],
+   "theory241": true,
+   "topic": "topic-1-1"
+  },
+  {
+   "q": "DNS กับ port ตอบคำถามอะไรคนละอย่าง",
+   "c": [
+    "TCP แบ่งและประกอบ packet ส่วน IP ช่วยส่ง packet ไปยังปลายทาง",
+    "DNS ช่วยจับคู่ชื่อโดเมนกับ IP ส่วน port ระบุบริการ",
+    "เบราว์เซอร์ส่ง HTTP request รับ response แล้วแสดงผล"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «TCP และ IP ต่างกันอย่างไร» ส่วนข้อนี้ต้องตอบ: DNS ช่วยจับคู่ชื่อโดเมนกับ IP ส่วน port ระบุบริการ · อ้างอิง Web_Lec1.pdf · PDF หน้า 5–19",
+    "ถูกต้อง: DNS ช่วยจับคู่ชื่อโดเมนกับ IP ส่วน port ระบุบริการ · อ้างอิง Web_Lec1.pdf · PDF หน้า 5–19",
+    "ข้อความนี้ตอบคำถาม «ใครเริ่มการขอหน้าเว็บ และใครแสดงผล» ส่วนข้อนี้ต้องตอบ: DNS ช่วยจับคู่ชื่อโดเมนกับ IP ส่วน port ระบุบริการ · อ้างอิง Web_Lec1.pdf · PDF หน้า 5–19"
+   ],
+   "theory241": true,
+   "topic": "topic-1-1"
+  },
+  {
+   "q": "ใครเริ่มการขอหน้าเว็บ และใครแสดงผล",
+   "c": [
+    "TCP แบ่งและประกอบ packet ส่วน IP ช่วยส่ง packet ไปยังปลายทาง",
+    "DNS ช่วยจับคู่ชื่อโดเมนกับ IP ส่วน port ระบุบริการ",
+    "เบราว์เซอร์ส่ง HTTP request รับ response แล้วแสดงผล"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «TCP และ IP ต่างกันอย่างไร» ส่วนข้อนี้ต้องตอบ: เบราว์เซอร์ส่ง HTTP request รับ response แล้วแสดงผล · อ้างอิง Web_Lec1.pdf · PDF หน้า 5–19",
+    "ข้อความนี้ตอบคำถาม «DNS กับ port ตอบคำถามอะไรคนละอย่าง» ส่วนข้อนี้ต้องตอบ: เบราว์เซอร์ส่ง HTTP request รับ response แล้วแสดงผล · อ้างอิง Web_Lec1.pdf · PDF หน้า 5–19",
+    "ถูกต้อง: เบราว์เซอร์ส่ง HTTP request รับ response แล้วแสดงผล · อ้างอิง Web_Lec1.pdf · PDF หน้า 5–19"
+   ],
+   "theory241": true,
+   "topic": "topic-1-1"
+  },
+  {
+   "q": "DOCTYPE ต้องอยู่ตรงไหน",
+   "c": [
+    "ก่อน <html> ที่ต้นเอกสาร",
+    "<br>",
+    "ปิด </strong> ก่อน </p>"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: ก่อน <html> ที่ต้นเอกสาร · อ้างอิง Web_Lec1.pdf · PDF หน้า 20–41",
+    "ข้อความนี้ตอบคำถาม «กรณีต้องขึ้นบรรทัดใหม่ภายในย่อหน้า ใช้แท็กอะไร» ส่วนข้อนี้ต้องตอบ: ก่อน <html> ที่ต้นเอกสาร · อ้างอิง Web_Lec1.pdf · PDF หน้า 20–41",
+    "ข้อความนี้ตอบคำถาม «ถ้าเปิด <p> แล้วเปิด <strong> ต่อ จะปิดลำดับไหน» ส่วนข้อนี้ต้องตอบ: ก่อน <html> ที่ต้นเอกสาร · อ้างอิง Web_Lec1.pdf · PDF หน้า 20–41"
+   ],
+   "theory241": true,
+   "topic": "topic-1-2"
+  },
+  {
+   "q": "กรณีต้องขึ้นบรรทัดใหม่ภายในย่อหน้า ใช้แท็กอะไร",
+   "c": [
+    "ก่อน <html> ที่ต้นเอกสาร",
+    "<br>",
+    "ปิด </strong> ก่อน </p>"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «DOCTYPE ต้องอยู่ตรงไหน» ส่วนข้อนี้ต้องตอบ: <br> · อ้างอิง Web_Lec1.pdf · PDF หน้า 20–41",
+    "ถูกต้อง: <br> · อ้างอิง Web_Lec1.pdf · PDF หน้า 20–41",
+    "ข้อความนี้ตอบคำถาม «ถ้าเปิด <p> แล้วเปิด <strong> ต่อ จะปิดลำดับไหน» ส่วนข้อนี้ต้องตอบ: <br> · อ้างอิง Web_Lec1.pdf · PDF หน้า 20–41"
+   ],
+   "theory241": true,
+   "topic": "topic-1-2"
+  },
+  {
+   "q": "ถ้าเปิด <p> แล้วเปิด <strong> ต่อ จะปิดลำดับไหน",
+   "c": [
+    "ก่อน <html> ที่ต้นเอกสาร",
+    "<br>",
+    "ปิด </strong> ก่อน </p>"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «DOCTYPE ต้องอยู่ตรงไหน» ส่วนข้อนี้ต้องตอบ: ปิด </strong> ก่อน </p> · อ้างอิง Web_Lec1.pdf · PDF หน้า 20–41",
+    "ข้อความนี้ตอบคำถาม «กรณีต้องขึ้นบรรทัดใหม่ภายในย่อหน้า ใช้แท็กอะไร» ส่วนข้อนี้ต้องตอบ: ปิด </strong> ก่อน </p> · อ้างอิง Web_Lec1.pdf · PDF หน้า 20–41",
+    "ถูกต้อง: ปิด </strong> ก่อน </p> · อ้างอิง Web_Lec1.pdf · PDF หน้า 20–41"
+   ],
+   "theory241": true,
+   "topic": "topic-1-2"
+  },
+  {
+   "q": "แท็กไหนต่างกันระหว่างเซลล์หัวตารางกับเซลล์ข้อมูล",
+   "c": [
+    "<th> ใช้กับหัวตาราง ส่วน <td> ใช้กับข้อมูล",
+    "colspan=\"3\"",
+    "ใช้ &lt;"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: <th> ใช้กับหัวตาราง ส่วน <td> ใช้กับข้อมูล · อ้างอิง Web_Lec1.pdf · PDF หน้า 42–66",
+    "ข้อความนี้ตอบคำถาม «ถ้าหัวตารางกินพื้นที่สามคอลัมน์ใช้ attribute ใด» ส่วนข้อนี้ต้องตอบ: <th> ใช้กับหัวตาราง ส่วน <td> ใช้กับข้อมูล · อ้างอิง Web_Lec1.pdf · PDF หน้า 42–66",
+    "ข้อความนี้ตอบคำถาม «จะเขียนเครื่องหมาย < ให้แสดงเป็นข้อความได้อย่างไร» ส่วนข้อนี้ต้องตอบ: <th> ใช้กับหัวตาราง ส่วน <td> ใช้กับข้อมูล · อ้างอิง Web_Lec1.pdf · PDF หน้า 42–66"
+   ],
+   "theory241": true,
+   "topic": "topic-1-3"
+  },
+  {
+   "q": "ถ้าหัวตารางกินพื้นที่สามคอลัมน์ใช้ attribute ใด",
+   "c": [
+    "<th> ใช้กับหัวตาราง ส่วน <td> ใช้กับข้อมูล",
+    "colspan=\"3\"",
+    "ใช้ &lt;"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «แท็กไหนต่างกันระหว่างเซลล์หัวตารางกับเซลล์ข้อมูล» ส่วนข้อนี้ต้องตอบ: colspan=\"3\" · อ้างอิง Web_Lec1.pdf · PDF หน้า 42–66",
+    "ถูกต้อง: colspan=\"3\" · อ้างอิง Web_Lec1.pdf · PDF หน้า 42–66",
+    "ข้อความนี้ตอบคำถาม «จะเขียนเครื่องหมาย < ให้แสดงเป็นข้อความได้อย่างไร» ส่วนข้อนี้ต้องตอบ: colspan=\"3\" · อ้างอิง Web_Lec1.pdf · PDF หน้า 42–66"
+   ],
+   "theory241": true,
+   "topic": "topic-1-3"
+  },
+  {
+   "q": "จะเขียนเครื่องหมาย < ให้แสดงเป็นข้อความได้อย่างไร",
+   "c": [
+    "<th> ใช้กับหัวตาราง ส่วน <td> ใช้กับข้อมูล",
+    "colspan=\"3\"",
+    "ใช้ &lt;"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «แท็กไหนต่างกันระหว่างเซลล์หัวตารางกับเซลล์ข้อมูล» ส่วนข้อนี้ต้องตอบ: ใช้ &lt; · อ้างอิง Web_Lec1.pdf · PDF หน้า 42–66",
+    "ข้อความนี้ตอบคำถาม «ถ้าหัวตารางกินพื้นที่สามคอลัมน์ใช้ attribute ใด» ส่วนข้อนี้ต้องตอบ: ใช้ &lt; · อ้างอิง Web_Lec1.pdf · PDF หน้า 42–66",
+    "ถูกต้อง: ใช้ &lt; · อ้างอิง Web_Lec1.pdf · PDF หน้า 42–66"
+   ],
+   "theory241": true,
+   "topic": "topic-1-3"
+  }
+ ],
+ "web-02": [
+  {
+   "q": "แท็กหลักสำหรับเสียงในหน้าเว็บคืออะไร",
+   "c": [
+    "<audio>",
+    "<iframe>",
+    "แสดงตัวควบคุมการเล่น"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: <audio> · อ้างอิง Web_Lec2.pdf · PDF หน้า 10–13",
+    "ข้อความนี้ตอบคำถาม «สไลด์ฝัง YouTube ด้วยแท็กใด» ส่วนข้อนี้ต้องตอบ: <audio> · อ้างอิง Web_Lec2.pdf · PDF หน้า 10–13",
+    "ข้อความนี้ตอบคำถาม «controls มีผลกับผู้ใช้อย่างไร» ส่วนข้อนี้ต้องตอบ: <audio> · อ้างอิง Web_Lec2.pdf · PDF หน้า 10–13"
+   ],
+   "theory241": true,
+   "topic": "topic-2-1"
+  },
+  {
+   "q": "สไลด์ฝัง YouTube ด้วยแท็กใด",
+   "c": [
+    "<audio>",
+    "<iframe>",
+    "แสดงตัวควบคุมการเล่น"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «แท็กหลักสำหรับเสียงในหน้าเว็บคืออะไร» ส่วนข้อนี้ต้องตอบ: <iframe> · อ้างอิง Web_Lec2.pdf · PDF หน้า 10–13",
+    "ถูกต้อง: <iframe> · อ้างอิง Web_Lec2.pdf · PDF หน้า 10–13",
+    "ข้อความนี้ตอบคำถาม «controls มีผลกับผู้ใช้อย่างไร» ส่วนข้อนี้ต้องตอบ: <iframe> · อ้างอิง Web_Lec2.pdf · PDF หน้า 10–13"
+   ],
+   "theory241": true,
+   "topic": "topic-2-1"
+  },
+  {
+   "q": "controls มีผลกับผู้ใช้อย่างไร",
+   "c": [
+    "<audio>",
+    "<iframe>",
+    "แสดงตัวควบคุมการเล่น"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «แท็กหลักสำหรับเสียงในหน้าเว็บคืออะไร» ส่วนข้อนี้ต้องตอบ: แสดงตัวควบคุมการเล่น · อ้างอิง Web_Lec2.pdf · PDF หน้า 10–13",
+    "ข้อความนี้ตอบคำถาม «สไลด์ฝัง YouTube ด้วยแท็กใด» ส่วนข้อนี้ต้องตอบ: แสดงตัวควบคุมการเล่น · อ้างอิง Web_Lec2.pdf · PDF หน้า 10–13",
+    "ถูกต้อง: แสดงตัวควบคุมการเล่น · อ้างอิง Web_Lec2.pdf · PDF หน้า 10–13"
+   ],
+   "theory241": true,
+   "topic": "topic-2-1"
+  },
+  {
+   "q": "radio กับ checkbox เหมาะกับการเลือกต่างกันอย่างไร",
+   "c": [
+    "radio ในกลุ่มเดียวกันเลือกได้หนึ่ง ส่วน checkbox ใช้เลือกได้หลายข้อ",
+    "pattern",
+    "<textarea>"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: radio ในกลุ่มเดียวกันเลือกได้หนึ่ง ส่วน checkbox ใช้เลือกได้หลายข้อ · อ้างอิง Web_Lec2.pdf · PDF หน้า 14–39",
+    "ข้อความนี้ตอบคำถาม «ใช้ attribute ใดบังคับให้ค่าเข้ารูปแบบ» ส่วนข้อนี้ต้องตอบ: radio ในกลุ่มเดียวกันเลือกได้หนึ่ง ส่วน checkbox ใช้เลือกได้หลายข้อ · อ้างอิง Web_Lec2.pdf · PDF หน้า 14–39",
+    "ข้อความนี้ตอบคำถาม «แท็กไหนรับข้อความหลายบรรทัด» ส่วนข้อนี้ต้องตอบ: radio ในกลุ่มเดียวกันเลือกได้หนึ่ง ส่วน checkbox ใช้เลือกได้หลายข้อ · อ้างอิง Web_Lec2.pdf · PDF หน้า 14–39"
+   ],
+   "theory241": true,
+   "topic": "topic-2-2"
+  },
+  {
+   "q": "ใช้ attribute ใดบังคับให้ค่าเข้ารูปแบบ",
+   "c": [
+    "radio ในกลุ่มเดียวกันเลือกได้หนึ่ง ส่วน checkbox ใช้เลือกได้หลายข้อ",
+    "pattern",
+    "<textarea>"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «radio กับ checkbox เหมาะกับการเลือกต่างกันอย่างไร» ส่วนข้อนี้ต้องตอบ: pattern · อ้างอิง Web_Lec2.pdf · PDF หน้า 14–39",
+    "ถูกต้อง: pattern · อ้างอิง Web_Lec2.pdf · PDF หน้า 14–39",
+    "ข้อความนี้ตอบคำถาม «แท็กไหนรับข้อความหลายบรรทัด» ส่วนข้อนี้ต้องตอบ: pattern · อ้างอิง Web_Lec2.pdf · PDF หน้า 14–39"
+   ],
+   "theory241": true,
+   "topic": "topic-2-2"
+  },
+  {
+   "q": "แท็กไหนรับข้อความหลายบรรทัด",
+   "c": [
+    "radio ในกลุ่มเดียวกันเลือกได้หนึ่ง ส่วน checkbox ใช้เลือกได้หลายข้อ",
+    "pattern",
+    "<textarea>"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «radio กับ checkbox เหมาะกับการเลือกต่างกันอย่างไร» ส่วนข้อนี้ต้องตอบ: <textarea> · อ้างอิง Web_Lec2.pdf · PDF หน้า 14–39",
+    "ข้อความนี้ตอบคำถาม «ใช้ attribute ใดบังคับให้ค่าเข้ารูปแบบ» ส่วนข้อนี้ต้องตอบ: <textarea> · อ้างอิง Web_Lec2.pdf · PDF หน้า 14–39",
+    "ถูกต้อง: <textarea> · อ้างอิง Web_Lec2.pdf · PDF หน้า 14–39"
+   ],
+   "theory241": true,
+   "topic": "topic-2-2"
+  },
+  {
+   "q": "คู่ชื่อ–ค่าใน URL ของฟอร์มตัวอย่างมาจาก method ใด",
+   "c": [
+    "GET",
+    "ใน request body",
+    "name"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: GET · อ้างอิง Web_Lec2.pdf · PDF หน้า 40–44",
+    "ข้อความนี้ตอบคำถาม «POST ของฟอร์มวางข้อมูลที่ใด» ส่วนข้อนี้ต้องตอบ: GET · อ้างอิง Web_Lec2.pdf · PDF หน้า 40–44",
+    "ข้อความนี้ตอบคำถาม «attribute ใดเป็นชื่อคีย์ที่ฝั่งเซิร์ฟเวอร์เห็น» ส่วนข้อนี้ต้องตอบ: GET · อ้างอิง Web_Lec2.pdf · PDF หน้า 40–44"
+   ],
+   "theory241": true,
+   "topic": "topic-2-3"
+  },
+  {
+   "q": "POST ของฟอร์มวางข้อมูลที่ใด",
+   "c": [
+    "GET",
+    "ใน request body",
+    "name"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «คู่ชื่อ–ค่าใน URL ของฟอร์มตัวอย่างมาจาก method ใด» ส่วนข้อนี้ต้องตอบ: ใน request body · อ้างอิง Web_Lec2.pdf · PDF หน้า 40–44",
+    "ถูกต้อง: ใน request body · อ้างอิง Web_Lec2.pdf · PDF หน้า 40–44",
+    "ข้อความนี้ตอบคำถาม «attribute ใดเป็นชื่อคีย์ที่ฝั่งเซิร์ฟเวอร์เห็น» ส่วนข้อนี้ต้องตอบ: ใน request body · อ้างอิง Web_Lec2.pdf · PDF หน้า 40–44"
+   ],
+   "theory241": true,
+   "topic": "topic-2-3"
+  },
+  {
+   "q": "attribute ใดเป็นชื่อคีย์ที่ฝั่งเซิร์ฟเวอร์เห็น",
+   "c": [
+    "GET",
+    "ใน request body",
+    "name"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «คู่ชื่อ–ค่าใน URL ของฟอร์มตัวอย่างมาจาก method ใด» ส่วนข้อนี้ต้องตอบ: name · อ้างอิง Web_Lec2.pdf · PDF หน้า 40–44",
+    "ข้อความนี้ตอบคำถาม «POST ของฟอร์มวางข้อมูลที่ใด» ส่วนข้อนี้ต้องตอบ: name · อ้างอิง Web_Lec2.pdf · PDF หน้า 40–44",
+    "ถูกต้อง: name · อ้างอิง Web_Lec2.pdf · PDF หน้า 40–44"
+   ],
+   "theory241": true,
+   "topic": "topic-2-3"
+  },
+  {
+   "q": "ส่วนที่รวมลิงก์นำทางหลักควรใช้แท็กใด",
+   "c": [
+    "<nav>",
+    "<article> เพราะเป็นเนื้อหาอิสระ",
+    "ได้ และ article ก็ซ้อนใน section ได้"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: <nav> · อ้างอิง Web_Lec2.pdf · PDF หน้า 45–62",
+    "ข้อความนี้ตอบคำถาม «โพสต์ที่อ่านรู้เรื่องได้เมื่อแยกออกมาเหมาะกับ section หรือ article» ส่วนข้อนี้ต้องตอบ: <nav> · อ้างอิง Web_Lec2.pdf · PDF หน้า 45–62",
+    "ข้อความนี้ตอบคำถาม «section ซ้อนใน article ได้ไหม» ส่วนข้อนี้ต้องตอบ: <nav> · อ้างอิง Web_Lec2.pdf · PDF หน้า 45–62"
+   ],
+   "theory241": true,
+   "topic": "topic-2-4"
+  },
+  {
+   "q": "โพสต์ที่อ่านรู้เรื่องได้เมื่อแยกออกมาเหมาะกับ section หรือ article",
+   "c": [
+    "<nav>",
+    "<article> เพราะเป็นเนื้อหาอิสระ",
+    "ได้ และ article ก็ซ้อนใน section ได้"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «ส่วนที่รวมลิงก์นำทางหลักควรใช้แท็กใด» ส่วนข้อนี้ต้องตอบ: <article> เพราะเป็นเนื้อหาอิสระ · อ้างอิง Web_Lec2.pdf · PDF หน้า 45–62",
+    "ถูกต้อง: <article> เพราะเป็นเนื้อหาอิสระ · อ้างอิง Web_Lec2.pdf · PDF หน้า 45–62",
+    "ข้อความนี้ตอบคำถาม «section ซ้อนใน article ได้ไหม» ส่วนข้อนี้ต้องตอบ: <article> เพราะเป็นเนื้อหาอิสระ · อ้างอิง Web_Lec2.pdf · PDF หน้า 45–62"
+   ],
+   "theory241": true,
+   "topic": "topic-2-4"
+  },
+  {
+   "q": "section ซ้อนใน article ได้ไหม",
+   "c": [
+    "<nav>",
+    "<article> เพราะเป็นเนื้อหาอิสระ",
+    "ได้ และ article ก็ซ้อนใน section ได้"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «ส่วนที่รวมลิงก์นำทางหลักควรใช้แท็กใด» ส่วนข้อนี้ต้องตอบ: ได้ และ article ก็ซ้อนใน section ได้ · อ้างอิง Web_Lec2.pdf · PDF หน้า 45–62",
+    "ข้อความนี้ตอบคำถาม «โพสต์ที่อ่านรู้เรื่องได้เมื่อแยกออกมาเหมาะกับ section หรือ article» ส่วนข้อนี้ต้องตอบ: ได้ และ article ก็ซ้อนใน section ได้ · อ้างอิง Web_Lec2.pdf · PDF หน้า 45–62",
+    "ถูกต้อง: ได้ และ article ก็ซ้อนใน section ได้ · อ้างอิง Web_Lec2.pdf · PDF หน้า 45–62"
+   ],
+   "theory241": true,
+   "topic": "topic-2-4"
+  }
+ ],
+ "web-03": [
+  {
+   "q": "ระหว่าง #header3, .style_h1 และ h1 ในตัวอย่าง อะไรชนะเมื่อ match ทั้งหมด",
+   "c": [
+    "#header3 เพราะ ID มี specificity สูงกว่า",
+    "กฎ h1 ที่ประกาศทีหลัง",
+    "เลือก <p> ที่มี class note"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: #header3 เพราะ ID มี specificity สูงกว่า · อ้างอิง Web_Lec3.pdf · PDF หน้า 5–23",
+    "ข้อความนี้ตอบคำถาม «ถ้า h1 สองกฎตั้งพื้นหลังต่างกัน และเงื่อนไขอื่นเท่ากัน กฎไหนชนะ» ส่วนข้อนี้ต้องตอบ: #header3 เพราะ ID มี specificity สูงกว่า · อ้างอิง Web_Lec3.pdf · PDF หน้า 5–23",
+    "ข้อความนี้ตอบคำถาม «p.note ใช้เลือกอะไร» ส่วนข้อนี้ต้องตอบ: #header3 เพราะ ID มี specificity สูงกว่า · อ้างอิง Web_Lec3.pdf · PDF หน้า 5–23"
+   ],
+   "theory241": true,
+   "topic": "topic-3-1"
+  },
+  {
+   "q": "ถ้า h1 สองกฎตั้งพื้นหลังต่างกัน และเงื่อนไขอื่นเท่ากัน กฎไหนชนะ",
+   "c": [
+    "#header3 เพราะ ID มี specificity สูงกว่า",
+    "กฎ h1 ที่ประกาศทีหลัง",
+    "เลือก <p> ที่มี class note"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «ระหว่าง #header3, .style_h1 และ h1 ในตัวอย่าง อะไรชนะเมื่อ match ทั้งหมด» ส่วนข้อนี้ต้องตอบ: กฎ h1 ที่ประกาศทีหลัง · อ้างอิง Web_Lec3.pdf · PDF หน้า 5–23",
+    "ถูกต้อง: กฎ h1 ที่ประกาศทีหลัง · อ้างอิง Web_Lec3.pdf · PDF หน้า 5–23",
+    "ข้อความนี้ตอบคำถาม «p.note ใช้เลือกอะไร» ส่วนข้อนี้ต้องตอบ: กฎ h1 ที่ประกาศทีหลัง · อ้างอิง Web_Lec3.pdf · PDF หน้า 5–23"
+   ],
+   "theory241": true,
+   "topic": "topic-3-1"
+  },
+  {
+   "q": "p.note ใช้เลือกอะไร",
+   "c": [
+    "#header3 เพราะ ID มี specificity สูงกว่า",
+    "กฎ h1 ที่ประกาศทีหลัง",
+    "เลือก <p> ที่มี class note"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «ระหว่าง #header3, .style_h1 และ h1 ในตัวอย่าง อะไรชนะเมื่อ match ทั้งหมด» ส่วนข้อนี้ต้องตอบ: เลือก <p> ที่มี class note · อ้างอิง Web_Lec3.pdf · PDF หน้า 5–23",
+    "ข้อความนี้ตอบคำถาม «ถ้า h1 สองกฎตั้งพื้นหลังต่างกัน และเงื่อนไขอื่นเท่ากัน กฎไหนชนะ» ส่วนข้อนี้ต้องตอบ: เลือก <p> ที่มี class note · อ้างอิง Web_Lec3.pdf · PDF หน้า 5–23",
+    "ถูกต้อง: เลือก <p> ที่มี class note · อ้างอิง Web_Lec3.pdf · PDF หน้า 5–23"
+   ],
+   "theory241": true,
+   "topic": "topic-3-1"
+  },
+  {
+   "q": "อยากใช้ไฟล์ CSS เดียวกับหลายหน้า ควรใช้วิธีใด",
+   "c": [
+    "External CSS ด้วย <link>",
+    "External ที่มาทีหลัง ตามเงื่อนไขตัวอย่างหน้า 36",
+    "<style> ประกาศ internal stylesheet ส่วน attribute เป็น inline ของ element นั้น"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: External CSS ด้วย <link> · อ้างอิง Web_Lec3.pdf · PDF หน้า 24–38",
+    "ข้อความนี้ตอบคำถาม «ถ้ากฎ internal กับ external specificity เท่ากัน และ external มาทีหลัง ใครชนะ» ส่วนข้อนี้ต้องตอบ: External CSS ด้วย <link> · อ้างอิง Web_Lec3.pdf · PDF หน้า 24–38",
+    "ข้อความนี้ตอบคำถาม «<style> กับ style=\"…\" ใช้ต่างกันอย่างไร» ส่วนข้อนี้ต้องตอบ: External CSS ด้วย <link> · อ้างอิง Web_Lec3.pdf · PDF หน้า 24–38"
+   ],
+   "theory241": true,
+   "topic": "topic-3-2"
+  },
+  {
+   "q": "ถ้ากฎ internal กับ external specificity เท่ากัน และ external มาทีหลัง ใครชนะ",
+   "c": [
+    "External CSS ด้วย <link>",
+    "External ที่มาทีหลัง ตามเงื่อนไขตัวอย่างหน้า 36",
+    "<style> ประกาศ internal stylesheet ส่วน attribute เป็น inline ของ element นั้น"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «อยากใช้ไฟล์ CSS เดียวกับหลายหน้า ควรใช้วิธีใด» ส่วนข้อนี้ต้องตอบ: External ที่มาทีหลัง ตามเงื่อนไขตัวอย่างหน้า 36 · อ้างอิง Web_Lec3.pdf · PDF หน้า 24–38",
+    "ถูกต้อง: External ที่มาทีหลัง ตามเงื่อนไขตัวอย่างหน้า 36 · อ้างอิง Web_Lec3.pdf · PDF หน้า 24–38",
+    "ข้อความนี้ตอบคำถาม «<style> กับ style=\"…\" ใช้ต่างกันอย่างไร» ส่วนข้อนี้ต้องตอบ: External ที่มาทีหลัง ตามเงื่อนไขตัวอย่างหน้า 36 · อ้างอิง Web_Lec3.pdf · PDF หน้า 24–38"
+   ],
+   "theory241": true,
+   "topic": "topic-3-2"
+  },
+  {
+   "q": "<style> กับ style=\"…\" ใช้ต่างกันอย่างไร",
+   "c": [
+    "External CSS ด้วย <link>",
+    "External ที่มาทีหลัง ตามเงื่อนไขตัวอย่างหน้า 36",
+    "<style> ประกาศ internal stylesheet ส่วน attribute เป็น inline ของ element นั้น"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «อยากใช้ไฟล์ CSS เดียวกับหลายหน้า ควรใช้วิธีใด» ส่วนข้อนี้ต้องตอบ: <style> ประกาศ internal stylesheet ส่วน attribute เป็น inline ของ element นั้น · อ้างอิง Web_Lec3.pdf · PDF หน้า 24–38",
+    "ข้อความนี้ตอบคำถาม «ถ้ากฎ internal กับ external specificity เท่ากัน และ external มาทีหลัง ใครชนะ» ส่วนข้อนี้ต้องตอบ: <style> ประกาศ internal stylesheet ส่วน attribute เป็น inline ของ element นั้น · อ้างอิง Web_Lec3.pdf · PDF หน้า 24–38",
+    "ถูกต้อง: <style> ประกาศ internal stylesheet ส่วน attribute เป็น inline ของ element นั้น · อ้างอิง Web_Lec3.pdf · PDF หน้า 24–38"
+   ],
+   "theory241": true,
+   "topic": "topic-3-2"
+  },
+  {
+   "q": "ช่องว่างระหว่างเนื้อหากับขอบคืออะไร",
+   "c": [
+    "padding",
+    "Relative length unit",
+    "float ลอยกล่องไปด้านข้าง ส่วน clear ระบุด้านที่ส่วนถัดไปจะไม่ไหลข้างกล่องลอย"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: padding · อ้างอิง Web_Lec3.pdf · PDF หน้า 39–55",
+    "ข้อความนี้ตอบคำถาม «หน่วย % อยู่ในกลุ่มไหน» ส่วนข้อนี้ต้องตอบ: padding · อ้างอิง Web_Lec3.pdf · PDF หน้า 39–55",
+    "ข้อความนี้ตอบคำถาม «float กับ clear ทำหน้าที่อย่างไร» ส่วนข้อนี้ต้องตอบ: padding · อ้างอิง Web_Lec3.pdf · PDF หน้า 39–55"
+   ],
+   "theory241": true,
+   "topic": "topic-3-3"
+  },
+  {
+   "q": "หน่วย % อยู่ในกลุ่มไหน",
+   "c": [
+    "padding",
+    "Relative length unit",
+    "float ลอยกล่องไปด้านข้าง ส่วน clear ระบุด้านที่ส่วนถัดไปจะไม่ไหลข้างกล่องลอย"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «ช่องว่างระหว่างเนื้อหากับขอบคืออะไร» ส่วนข้อนี้ต้องตอบ: Relative length unit · อ้างอิง Web_Lec3.pdf · PDF หน้า 39–55",
+    "ถูกต้อง: Relative length unit · อ้างอิง Web_Lec3.pdf · PDF หน้า 39–55",
+    "ข้อความนี้ตอบคำถาม «float กับ clear ทำหน้าที่อย่างไร» ส่วนข้อนี้ต้องตอบ: Relative length unit · อ้างอิง Web_Lec3.pdf · PDF หน้า 39–55"
+   ],
+   "theory241": true,
+   "topic": "topic-3-3"
+  },
+  {
+   "q": "float กับ clear ทำหน้าที่อย่างไร",
+   "c": [
+    "padding",
+    "Relative length unit",
+    "float ลอยกล่องไปด้านข้าง ส่วน clear ระบุด้านที่ส่วนถัดไปจะไม่ไหลข้างกล่องลอย"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «ช่องว่างระหว่างเนื้อหากับขอบคืออะไร» ส่วนข้อนี้ต้องตอบ: float ลอยกล่องไปด้านข้าง ส่วน clear ระบุด้านที่ส่วนถัดไปจะไม่ไหลข้างกล่องลอย · อ้างอิง Web_Lec3.pdf · PDF หน้า 39–55",
+    "ข้อความนี้ตอบคำถาม «หน่วย % อยู่ในกลุ่มไหน» ส่วนข้อนี้ต้องตอบ: float ลอยกล่องไปด้านข้าง ส่วน clear ระบุด้านที่ส่วนถัดไปจะไม่ไหลข้างกล่องลอย · อ้างอิง Web_Lec3.pdf · PDF หน้า 39–55",
+    "ถูกต้อง: float ลอยกล่องไปด้านข้าง ส่วน clear ระบุด้านที่ส่วนถัดไปจะไม่ไหลข้างกล่องลอย · อ้างอิง Web_Lec3.pdf · PDF หน้า 39–55"
+   ],
+   "theory241": true,
+   "topic": "topic-3-3"
+  }
+ ],
+ "web-04": [
+  {
+   "q": "display: flex ต้องตั้งที่ไหนเพื่อจัดลูกโดยตรง",
+   "c": [
+    "ที่ flex container หรือ parent",
+    "flex-wrap",
+    "เปลี่ยนจากแนวนอนเป็นแนวตั้งในตัวอย่าง"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: ที่ flex container หรือ parent · อ้างอิง Web_Lec4.pdf · PDF หน้า 13–32",
+    "ข้อความนี้ตอบคำถาม «property ใดให้ flex items ขึ้นแถวเมื่อที่ไม่พอ» ส่วนข้อนี้ต้องตอบ: ที่ flex container หรือ parent · อ้างอิง Web_Lec4.pdf · PDF หน้า 13–32",
+    "ข้อความนี้ตอบคำถาม «ถ้าเปลี่ยน flex-direction จาก row เป็น column แกนหลักเปลี่ยนอย่างไร» ส่วนข้อนี้ต้องตอบ: ที่ flex container หรือ parent · อ้างอิง Web_Lec4.pdf · PDF หน้า 13–32"
+   ],
+   "theory241": true,
+   "topic": "topic-4-1"
+  },
+  {
+   "q": "property ใดให้ flex items ขึ้นแถวเมื่อที่ไม่พอ",
+   "c": [
+    "ที่ flex container หรือ parent",
+    "flex-wrap",
+    "เปลี่ยนจากแนวนอนเป็นแนวตั้งในตัวอย่าง"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «display: flex ต้องตั้งที่ไหนเพื่อจัดลูกโดยตรง» ส่วนข้อนี้ต้องตอบ: flex-wrap · อ้างอิง Web_Lec4.pdf · PDF หน้า 13–32",
+    "ถูกต้อง: flex-wrap · อ้างอิง Web_Lec4.pdf · PDF หน้า 13–32",
+    "ข้อความนี้ตอบคำถาม «ถ้าเปลี่ยน flex-direction จาก row เป็น column แกนหลักเปลี่ยนอย่างไร» ส่วนข้อนี้ต้องตอบ: flex-wrap · อ้างอิง Web_Lec4.pdf · PDF หน้า 13–32"
+   ],
+   "theory241": true,
+   "topic": "topic-4-1"
+  },
+  {
+   "q": "ถ้าเปลี่ยน flex-direction จาก row เป็น column แกนหลักเปลี่ยนอย่างไร",
+   "c": [
+    "ที่ flex container หรือ parent",
+    "flex-wrap",
+    "เปลี่ยนจากแนวนอนเป็นแนวตั้งในตัวอย่าง"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «display: flex ต้องตั้งที่ไหนเพื่อจัดลูกโดยตรง» ส่วนข้อนี้ต้องตอบ: เปลี่ยนจากแนวนอนเป็นแนวตั้งในตัวอย่าง · อ้างอิง Web_Lec4.pdf · PDF หน้า 13–32",
+    "ข้อความนี้ตอบคำถาม «property ใดให้ flex items ขึ้นแถวเมื่อที่ไม่พอ» ส่วนข้อนี้ต้องตอบ: เปลี่ยนจากแนวนอนเป็นแนวตั้งในตัวอย่าง · อ้างอิง Web_Lec4.pdf · PDF หน้า 13–32",
+    "ถูกต้อง: เปลี่ยนจากแนวนอนเป็นแนวตั้งในตัวอย่าง · อ้างอิง Web_Lec4.pdf · PDF หน้า 13–32"
+   ],
+   "theory241": true,
+   "topic": "topic-4-1"
+  },
+  {
+   "q": "meta viewport อยู่ในส่วนไหน",
+   "c": [
+    "<head>",
+    "ให้ความกว้าง viewport สอดคล้องกับความกว้างอุปกรณ์",
+    "Media query เช่น @media ที่ใช้เงื่อนไขความกว้าง"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: <head> · อ้างอิง Web_Lec4.pdf · PDF หน้า 33–45",
+    "ข้อความนี้ตอบคำถาม «ค่า width=device-width บอกเบราว์เซอร์อะไร» ส่วนข้อนี้ต้องตอบ: <head> · อ้างอิง Web_Lec4.pdf · PDF หน้า 33–45",
+    "ข้อความนี้ตอบคำถาม «CSS ส่วนใดเลือกกฎตามความกว้าง» ส่วนข้อนี้ต้องตอบ: <head> · อ้างอิง Web_Lec4.pdf · PDF หน้า 33–45"
+   ],
+   "theory241": true,
+   "topic": "topic-4-2"
+  },
+  {
+   "q": "ค่า width=device-width บอกเบราว์เซอร์อะไร",
+   "c": [
+    "<head>",
+    "ให้ความกว้าง viewport สอดคล้องกับความกว้างอุปกรณ์",
+    "Media query เช่น @media ที่ใช้เงื่อนไขความกว้าง"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «meta viewport อยู่ในส่วนไหน» ส่วนข้อนี้ต้องตอบ: ให้ความกว้าง viewport สอดคล้องกับความกว้างอุปกรณ์ · อ้างอิง Web_Lec4.pdf · PDF หน้า 33–45",
+    "ถูกต้อง: ให้ความกว้าง viewport สอดคล้องกับความกว้างอุปกรณ์ · อ้างอิง Web_Lec4.pdf · PDF หน้า 33–45",
+    "ข้อความนี้ตอบคำถาม «CSS ส่วนใดเลือกกฎตามความกว้าง» ส่วนข้อนี้ต้องตอบ: ให้ความกว้าง viewport สอดคล้องกับความกว้างอุปกรณ์ · อ้างอิง Web_Lec4.pdf · PDF หน้า 33–45"
+   ],
+   "theory241": true,
+   "topic": "topic-4-2"
+  },
+  {
+   "q": "CSS ส่วนใดเลือกกฎตามความกว้าง",
+   "c": [
+    "<head>",
+    "ให้ความกว้าง viewport สอดคล้องกับความกว้างอุปกรณ์",
+    "Media query เช่น @media ที่ใช้เงื่อนไขความกว้าง"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «meta viewport อยู่ในส่วนไหน» ส่วนข้อนี้ต้องตอบ: Media query เช่น @media ที่ใช้เงื่อนไขความกว้าง · อ้างอิง Web_Lec4.pdf · PDF หน้า 33–45",
+    "ข้อความนี้ตอบคำถาม «ค่า width=device-width บอกเบราว์เซอร์อะไร» ส่วนข้อนี้ต้องตอบ: Media query เช่น @media ที่ใช้เงื่อนไขความกว้าง · อ้างอิง Web_Lec4.pdf · PDF หน้า 33–45",
+    "ถูกต้อง: Media query เช่น @media ที่ใช้เงื่อนไขความกว้าง · อ้างอิง Web_Lec4.pdf · PDF หน้า 33–45"
+   ],
+   "theory241": true,
+   "topic": "topic-4-2"
+  },
+  {
+   "q": "Bootstrap grid มาตรฐานแบ่งกี่หน่วย",
+   "c": [
+    "12 หน่วยต่อแถว",
+    ".container-fluid",
+    "container → row → columns"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: 12 หน่วยต่อแถว · อ้างอิง Web_Lec4.pdf · PDF หน้า 46–63",
+    "ข้อความนี้ตอบคำถาม «คลาส container ใดกว้างเต็มทุก breakpoint» ส่วนข้อนี้ต้องตอบ: 12 หน่วยต่อแถว · อ้างอิง Web_Lec4.pdf · PDF หน้า 46–63",
+    "ข้อความนี้ตอบคำถาม «ลำดับองค์ประกอบจากชั้นนอกเข้าชั้นในคืออะไร» ส่วนข้อนี้ต้องตอบ: 12 หน่วยต่อแถว · อ้างอิง Web_Lec4.pdf · PDF หน้า 46–63"
+   ],
+   "theory241": true,
+   "topic": "topic-4-3"
+  },
+  {
+   "q": "คลาส container ใดกว้างเต็มทุก breakpoint",
+   "c": [
+    "12 หน่วยต่อแถว",
+    ".container-fluid",
+    "container → row → columns"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «Bootstrap grid มาตรฐานแบ่งกี่หน่วย» ส่วนข้อนี้ต้องตอบ: .container-fluid · อ้างอิง Web_Lec4.pdf · PDF หน้า 46–63",
+    "ถูกต้อง: .container-fluid · อ้างอิง Web_Lec4.pdf · PDF หน้า 46–63",
+    "ข้อความนี้ตอบคำถาม «ลำดับองค์ประกอบจากชั้นนอกเข้าชั้นในคืออะไร» ส่วนข้อนี้ต้องตอบ: .container-fluid · อ้างอิง Web_Lec4.pdf · PDF หน้า 46–63"
+   ],
+   "theory241": true,
+   "topic": "topic-4-3"
+  },
+  {
+   "q": "ลำดับองค์ประกอบจากชั้นนอกเข้าชั้นในคืออะไร",
+   "c": [
+    "12 หน่วยต่อแถว",
+    ".container-fluid",
+    "container → row → columns"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «Bootstrap grid มาตรฐานแบ่งกี่หน่วย» ส่วนข้อนี้ต้องตอบ: container → row → columns · อ้างอิง Web_Lec4.pdf · PDF หน้า 46–63",
+    "ข้อความนี้ตอบคำถาม «คลาส container ใดกว้างเต็มทุก breakpoint» ส่วนข้อนี้ต้องตอบ: container → row → columns · อ้างอิง Web_Lec4.pdf · PDF หน้า 46–63",
+    "ถูกต้อง: container → row → columns · อ้างอิง Web_Lec4.pdf · PDF หน้า 46–63"
+   ],
+   "theory241": true,
+   "topic": "topic-4-3"
+  }
+ ],
+ "web-05": [
+  {
+   "q": "โหลดสคริปต์จากไฟล์ภายนอกใช้ attribute ใด",
+   "c": [
+    "src บน <script>",
+    "let",
+    "null ใช้ระบุความว่างโดยตั้งใจ ส่วน undefined เป็นค่าของตัวแปรที่ยังไม่ได้รับค่าในตัวอย่าง"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: src บน <script> · อ้างอิง Web_Lec5.pdf · PDF หน้า 16–48",
+    "ข้อความนี้ตอบคำถาม «ตัวแปรต้องเปลี่ยนค่าได้ใน block ใช้ let หรือ const» ส่วนข้อนี้ต้องตอบ: src บน <script> · อ้างอิง Web_Lec5.pdf · PDF หน้า 16–48",
+    "ข้อความนี้ตอบคำถาม «null กับ undefined ในสไลด์ต่างกันอย่างไร» ส่วนข้อนี้ต้องตอบ: src บน <script> · อ้างอิง Web_Lec5.pdf · PDF หน้า 16–48"
+   ],
+   "theory241": true,
+   "topic": "topic-5-1"
+  },
+  {
+   "q": "ตัวแปรต้องเปลี่ยนค่าได้ใน block ใช้ let หรือ const",
+   "c": [
+    "src บน <script>",
+    "let",
+    "null ใช้ระบุความว่างโดยตั้งใจ ส่วน undefined เป็นค่าของตัวแปรที่ยังไม่ได้รับค่าในตัวอย่าง"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «โหลดสคริปต์จากไฟล์ภายนอกใช้ attribute ใด» ส่วนข้อนี้ต้องตอบ: let · อ้างอิง Web_Lec5.pdf · PDF หน้า 16–48",
+    "ถูกต้อง: let · อ้างอิง Web_Lec5.pdf · PDF หน้า 16–48",
+    "ข้อความนี้ตอบคำถาม «null กับ undefined ในสไลด์ต่างกันอย่างไร» ส่วนข้อนี้ต้องตอบ: let · อ้างอิง Web_Lec5.pdf · PDF หน้า 16–48"
+   ],
+   "theory241": true,
+   "topic": "topic-5-1"
+  },
+  {
+   "q": "null กับ undefined ในสไลด์ต่างกันอย่างไร",
+   "c": [
+    "src บน <script>",
+    "let",
+    "null ใช้ระบุความว่างโดยตั้งใจ ส่วน undefined เป็นค่าของตัวแปรที่ยังไม่ได้รับค่าในตัวอย่าง"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «โหลดสคริปต์จากไฟล์ภายนอกใช้ attribute ใด» ส่วนข้อนี้ต้องตอบ: null ใช้ระบุความว่างโดยตั้งใจ ส่วน undefined เป็นค่าของตัวแปรที่ยังไม่ได้รับค่าในตัวอย่าง · อ้างอิง Web_Lec5.pdf · PDF หน้า 16–48",
+    "ข้อความนี้ตอบคำถาม «ตัวแปรต้องเปลี่ยนค่าได้ใน block ใช้ let หรือ const» ส่วนข้อนี้ต้องตอบ: null ใช้ระบุความว่างโดยตั้งใจ ส่วน undefined เป็นค่าของตัวแปรที่ยังไม่ได้รับค่าในตัวอย่าง · อ้างอิง Web_Lec5.pdf · PDF หน้า 16–48",
+    "ถูกต้อง: null ใช้ระบุความว่างโดยตั้งใจ ส่วน undefined เป็นค่าของตัวแปรที่ยังไม่ได้รับค่าในตัวอย่าง · อ้างอิง Web_Lec5.pdf · PDF หน้า 16–48"
+   ],
+   "theory241": true,
+   "topic": "topic-5-1"
+  },
+  {
+   "q": "ค่า \"1\" === 1 เป็นอะไรและเพราะอะไร",
+   "c": [
+    "false เพราะชนิดต่างกัน",
+    "%",
+    "14 เพราะคูณก่อนบวก"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: false เพราะชนิดต่างกัน · อ้างอิง Web_Lec5.pdf · PDF หน้า 49–56",
+    "ข้อความนี้ตอบคำถาม «ตัวดำเนินการใดให้เศษจากการหาร» ส่วนข้อนี้ต้องตอบ: false เพราะชนิดต่างกัน · อ้างอิง Web_Lec5.pdf · PDF หน้า 49–56",
+    "ข้อความนี้ตอบคำถาม «2 + 3 * 4 ได้อะไรตามลำดับในสไลด์» ส่วนข้อนี้ต้องตอบ: false เพราะชนิดต่างกัน · อ้างอิง Web_Lec5.pdf · PDF หน้า 49–56"
+   ],
+   "theory241": true,
+   "topic": "topic-5-2"
+  },
+  {
+   "q": "ตัวดำเนินการใดให้เศษจากการหาร",
+   "c": [
+    "false เพราะชนิดต่างกัน",
+    "%",
+    "14 เพราะคูณก่อนบวก"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «ค่า \"1\" === 1 เป็นอะไรและเพราะอะไร» ส่วนข้อนี้ต้องตอบ: % · อ้างอิง Web_Lec5.pdf · PDF หน้า 49–56",
+    "ถูกต้อง: % · อ้างอิง Web_Lec5.pdf · PDF หน้า 49–56",
+    "ข้อความนี้ตอบคำถาม «2 + 3 * 4 ได้อะไรตามลำดับในสไลด์» ส่วนข้อนี้ต้องตอบ: % · อ้างอิง Web_Lec5.pdf · PDF หน้า 49–56"
+   ],
+   "theory241": true,
+   "topic": "topic-5-2"
+  },
+  {
+   "q": "2 + 3 * 4 ได้อะไรตามลำดับในสไลด์",
+   "c": [
+    "false เพราะชนิดต่างกัน",
+    "%",
+    "14 เพราะคูณก่อนบวก"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «ค่า \"1\" === 1 เป็นอะไรและเพราะอะไร» ส่วนข้อนี้ต้องตอบ: 14 เพราะคูณก่อนบวก · อ้างอิง Web_Lec5.pdf · PDF หน้า 49–56",
+    "ข้อความนี้ตอบคำถาม «ตัวดำเนินการใดให้เศษจากการหาร» ส่วนข้อนี้ต้องตอบ: 14 เพราะคูณก่อนบวก · อ้างอิง Web_Lec5.pdf · PDF หน้า 49–56",
+    "ถูกต้อง: 14 เพราะคูณก่อนบวก · อ้างอิง Web_Lec5.pdf · PDF หน้า 49–56"
+   ],
+   "theory241": true,
+   "topic": "topic-5-2"
+  },
+  {
+   "q": "ลูปไหนทำอย่างน้อยหนึ่งครั้ง",
+   "c": [
+    "do…while",
+    "continue ข้ามส่วนที่เหลือของรอบปัจจุบัน ส่วน break ออกจากลูป",
+    "เพื่อให้เปลี่ยนกระดานเฉพาะการเดินที่ใช้ได้"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: do…while · อ้างอิง Web_Lec5.pdf · PDF หน้า 3–15, 57–77",
+    "ข้อความนี้ตอบคำถาม «continue ต่างจาก break อย่างไร» ส่วนข้อนี้ต้องตอบ: do…while · อ้างอิง Web_Lec5.pdf · PDF หน้า 3–15, 57–77",
+    "ข้อความนี้ตอบคำถาม «ในเกม เหตุใดต้องตรวจการเดินก่อนอัปเดตสถานะ» ส่วนข้อนี้ต้องตอบ: do…while · อ้างอิง Web_Lec5.pdf · PDF หน้า 3–15, 57–77"
+   ],
+   "theory241": true,
+   "topic": "topic-5-3"
+  },
+  {
+   "q": "continue ต่างจาก break อย่างไร",
+   "c": [
+    "do…while",
+    "continue ข้ามส่วนที่เหลือของรอบปัจจุบัน ส่วน break ออกจากลูป",
+    "เพื่อให้เปลี่ยนกระดานเฉพาะการเดินที่ใช้ได้"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «ลูปไหนทำอย่างน้อยหนึ่งครั้ง» ส่วนข้อนี้ต้องตอบ: continue ข้ามส่วนที่เหลือของรอบปัจจุบัน ส่วน break ออกจากลูป · อ้างอิง Web_Lec5.pdf · PDF หน้า 3–15, 57–77",
+    "ถูกต้อง: continue ข้ามส่วนที่เหลือของรอบปัจจุบัน ส่วน break ออกจากลูป · อ้างอิง Web_Lec5.pdf · PDF หน้า 3–15, 57–77",
+    "ข้อความนี้ตอบคำถาม «ในเกม เหตุใดต้องตรวจการเดินก่อนอัปเดตสถานะ» ส่วนข้อนี้ต้องตอบ: continue ข้ามส่วนที่เหลือของรอบปัจจุบัน ส่วน break ออกจากลูป · อ้างอิง Web_Lec5.pdf · PDF หน้า 3–15, 57–77"
+   ],
+   "theory241": true,
+   "topic": "topic-5-3"
+  },
+  {
+   "q": "ในเกม เหตุใดต้องตรวจการเดินก่อนอัปเดตสถานะ",
+   "c": [
+    "do…while",
+    "continue ข้ามส่วนที่เหลือของรอบปัจจุบัน ส่วน break ออกจากลูป",
+    "เพื่อให้เปลี่ยนกระดานเฉพาะการเดินที่ใช้ได้"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «ลูปไหนทำอย่างน้อยหนึ่งครั้ง» ส่วนข้อนี้ต้องตอบ: เพื่อให้เปลี่ยนกระดานเฉพาะการเดินที่ใช้ได้ · อ้างอิง Web_Lec5.pdf · PDF หน้า 3–15, 57–77",
+    "ข้อความนี้ตอบคำถาม «continue ต่างจาก break อย่างไร» ส่วนข้อนี้ต้องตอบ: เพื่อให้เปลี่ยนกระดานเฉพาะการเดินที่ใช้ได้ · อ้างอิง Web_Lec5.pdf · PDF หน้า 3–15, 57–77",
+    "ถูกต้อง: เพื่อให้เปลี่ยนกระดานเฉพาะการเดินที่ใช้ได้ · อ้างอิง Web_Lec5.pdf · PDF หน้า 3–15, 57–77"
+   ],
+   "theory241": true,
+   "topic": "topic-5-3"
+  }
+ ],
+ "web-06": [
+  {
+   "q": "บอกสองวิธีที่แสดงว่าฟังก์ชันเป็น first-class",
+   "c": [
+    "ตัวอย่างเช่น เก็บในตัวแปรและส่งเป็น argument",
+    "fn คือฟังก์ชันที่ filter เรียกเพื่อตรวจสมาชิก",
+    "Higher-order function"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: ตัวอย่างเช่น เก็บในตัวแปรและส่งเป็น argument · อ้างอิง Web_Lec6.pdf · PDF หน้า 3–22",
+    "ข้อความนี้ตอบคำถาม «ใน array.filter(fn) ส่วนไหนคือ callback» ส่วนข้อนี้ต้องตอบ: ตัวอย่างเช่น เก็บในตัวแปรและส่งเป็น argument · อ้างอิง Web_Lec6.pdf · PDF หน้า 3–22",
+    "ข้อความนี้ตอบคำถาม «ฟังก์ชันที่คืนอีกฟังก์ชันจัดเป็นอะไร» ส่วนข้อนี้ต้องตอบ: ตัวอย่างเช่น เก็บในตัวแปรและส่งเป็น argument · อ้างอิง Web_Lec6.pdf · PDF หน้า 3–22"
+   ],
+   "theory241": true,
+   "topic": "topic-6-1"
+  },
+  {
+   "q": "ใน array.filter(fn) ส่วนไหนคือ callback",
+   "c": [
+    "ตัวอย่างเช่น เก็บในตัวแปรและส่งเป็น argument",
+    "fn คือฟังก์ชันที่ filter เรียกเพื่อตรวจสมาชิก",
+    "Higher-order function"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «บอกสองวิธีที่แสดงว่าฟังก์ชันเป็น first-class» ส่วนข้อนี้ต้องตอบ: fn คือฟังก์ชันที่ filter เรียกเพื่อตรวจสมาชิก · อ้างอิง Web_Lec6.pdf · PDF หน้า 3–22",
+    "ถูกต้อง: fn คือฟังก์ชันที่ filter เรียกเพื่อตรวจสมาชิก · อ้างอิง Web_Lec6.pdf · PDF หน้า 3–22",
+    "ข้อความนี้ตอบคำถาม «ฟังก์ชันที่คืนอีกฟังก์ชันจัดเป็นอะไร» ส่วนข้อนี้ต้องตอบ: fn คือฟังก์ชันที่ filter เรียกเพื่อตรวจสมาชิก · อ้างอิง Web_Lec6.pdf · PDF หน้า 3–22"
+   ],
+   "theory241": true,
+   "topic": "topic-6-1"
+  },
+  {
+   "q": "ฟังก์ชันที่คืนอีกฟังก์ชันจัดเป็นอะไร",
+   "c": [
+    "ตัวอย่างเช่น เก็บในตัวแปรและส่งเป็น argument",
+    "fn คือฟังก์ชันที่ filter เรียกเพื่อตรวจสมาชิก",
+    "Higher-order function"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «บอกสองวิธีที่แสดงว่าฟังก์ชันเป็น first-class» ส่วนข้อนี้ต้องตอบ: Higher-order function · อ้างอิง Web_Lec6.pdf · PDF หน้า 3–22",
+    "ข้อความนี้ตอบคำถาม «ใน array.filter(fn) ส่วนไหนคือ callback» ส่วนข้อนี้ต้องตอบ: Higher-order function · อ้างอิง Web_Lec6.pdf · PDF หน้า 3–22",
+    "ถูกต้อง: Higher-order function · อ้างอิง Web_Lec6.pdf · PDF หน้า 3–22"
+   ],
+   "theory241": true,
+   "topic": "topic-6-1"
+  },
+  {
+   "q": "let ใน block อ่านจากนอก block ได้หรือไม่",
+   "c": [
+    "ตัวแปรนั้นอยู่ใน block จึงอ่านจากนอก block โดยใช้ชื่อนั้นไม่ได้",
+    "ระดับฟังก์ชัน",
+    "เพราะ closure รักษาการอ้างถึง name จากบริบทเดิม"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: ตัวแปรนั้นอยู่ใน block จึงอ่านจากนอก block โดยใช้ชื่อนั้นไม่ได้ · อ้างอิง Web_Lec6.pdf · PDF หน้า 23–30",
+    "ข้อความนี้ตอบคำถาม «var ที่ประกาศใน if ภายในฟังก์ชัน มี scope ระดับใด» ส่วนข้อนี้ต้องตอบ: ตัวแปรนั้นอยู่ใน block จึงอ่านจากนอก block โดยใช้ชื่อนั้นไม่ได้ · อ้างอิง Web_Lec6.pdf · PDF หน้า 23–30",
+    "ข้อความนี้ตอบคำถาม «เหตุใดฟังก์ชันที่คืนจาก displayFullname ยังเห็น name» ส่วนข้อนี้ต้องตอบ: ตัวแปรนั้นอยู่ใน block จึงอ่านจากนอก block โดยใช้ชื่อนั้นไม่ได้ · อ้างอิง Web_Lec6.pdf · PDF หน้า 23–30"
+   ],
+   "theory241": true,
+   "topic": "topic-6-2"
+  },
+  {
+   "q": "var ที่ประกาศใน if ภายในฟังก์ชัน มี scope ระดับใด",
+   "c": [
+    "ตัวแปรนั้นอยู่ใน block จึงอ่านจากนอก block โดยใช้ชื่อนั้นไม่ได้",
+    "ระดับฟังก์ชัน",
+    "เพราะ closure รักษาการอ้างถึง name จากบริบทเดิม"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «let ใน block อ่านจากนอก block ได้หรือไม่» ส่วนข้อนี้ต้องตอบ: ระดับฟังก์ชัน · อ้างอิง Web_Lec6.pdf · PDF หน้า 23–30",
+    "ถูกต้อง: ระดับฟังก์ชัน · อ้างอิง Web_Lec6.pdf · PDF หน้า 23–30",
+    "ข้อความนี้ตอบคำถาม «เหตุใดฟังก์ชันที่คืนจาก displayFullname ยังเห็น name» ส่วนข้อนี้ต้องตอบ: ระดับฟังก์ชัน · อ้างอิง Web_Lec6.pdf · PDF หน้า 23–30"
+   ],
+   "theory241": true,
+   "topic": "topic-6-2"
+  },
+  {
+   "q": "เหตุใดฟังก์ชันที่คืนจาก displayFullname ยังเห็น name",
+   "c": [
+    "ตัวแปรนั้นอยู่ใน block จึงอ่านจากนอก block โดยใช้ชื่อนั้นไม่ได้",
+    "ระดับฟังก์ชัน",
+    "เพราะ closure รักษาการอ้างถึง name จากบริบทเดิม"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «let ใน block อ่านจากนอก block ได้หรือไม่» ส่วนข้อนี้ต้องตอบ: เพราะ closure รักษาการอ้างถึง name จากบริบทเดิม · อ้างอิง Web_Lec6.pdf · PDF หน้า 23–30",
+    "ข้อความนี้ตอบคำถาม «var ที่ประกาศใน if ภายในฟังก์ชัน มี scope ระดับใด» ส่วนข้อนี้ต้องตอบ: เพราะ closure รักษาการอ้างถึง name จากบริบทเดิม · อ้างอิง Web_Lec6.pdf · PDF หน้า 23–30",
+    "ถูกต้อง: เพราะ closure รักษาการอ้างถึง name จากบริบทเดิม · อ้างอิง Web_Lec6.pdf · PDF หน้า 23–30"
+   ],
+   "theory241": true,
+   "topic": "topic-6-2"
+  },
+  {
+   "q": "สร้าง instance ใหม่ด้วย keyword ใด",
+   "c": [
+    "new",
+    "extends",
+    "เรียก constructor ของคลาสแม่เพื่อเริ่มต้นส่วนที่สืบทอด"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: new · อ้างอิง Web_Lec6.pdf · PDF หน้า 10–13, 31–42",
+    "ข้อความนี้ตอบคำถาม «subclass ประกาศการสืบทอดด้วยอะไร» ส่วนข้อนี้ต้องตอบ: new · อ้างอิง Web_Lec6.pdf · PDF หน้า 10–13, 31–42",
+    "ข้อความนี้ตอบคำถาม «super(...) ใน constructor ของคลาสลูกทำอะไร» ส่วนข้อนี้ต้องตอบ: new · อ้างอิง Web_Lec6.pdf · PDF หน้า 10–13, 31–42"
+   ],
+   "theory241": true,
+   "topic": "topic-6-3"
+  },
+  {
+   "q": "subclass ประกาศการสืบทอดด้วยอะไร",
+   "c": [
+    "new",
+    "extends",
+    "เรียก constructor ของคลาสแม่เพื่อเริ่มต้นส่วนที่สืบทอด"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «สร้าง instance ใหม่ด้วย keyword ใด» ส่วนข้อนี้ต้องตอบ: extends · อ้างอิง Web_Lec6.pdf · PDF หน้า 10–13, 31–42",
+    "ถูกต้อง: extends · อ้างอิง Web_Lec6.pdf · PDF หน้า 10–13, 31–42",
+    "ข้อความนี้ตอบคำถาม «super(...) ใน constructor ของคลาสลูกทำอะไร» ส่วนข้อนี้ต้องตอบ: extends · อ้างอิง Web_Lec6.pdf · PDF หน้า 10–13, 31–42"
+   ],
+   "theory241": true,
+   "topic": "topic-6-3"
+  },
+  {
+   "q": "super(...) ใน constructor ของคลาสลูกทำอะไร",
+   "c": [
+    "new",
+    "extends",
+    "เรียก constructor ของคลาสแม่เพื่อเริ่มต้นส่วนที่สืบทอด"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «สร้าง instance ใหม่ด้วย keyword ใด» ส่วนข้อนี้ต้องตอบ: เรียก constructor ของคลาสแม่เพื่อเริ่มต้นส่วนที่สืบทอด · อ้างอิง Web_Lec6.pdf · PDF หน้า 10–13, 31–42",
+    "ข้อความนี้ตอบคำถาม «subclass ประกาศการสืบทอดด้วยอะไร» ส่วนข้อนี้ต้องตอบ: เรียก constructor ของคลาสแม่เพื่อเริ่มต้นส่วนที่สืบทอด · อ้างอิง Web_Lec6.pdf · PDF หน้า 10–13, 31–42",
+    "ถูกต้อง: เรียก constructor ของคลาสแม่เพื่อเริ่มต้นส่วนที่สืบทอด · อ้างอิง Web_Lec6.pdf · PDF หน้า 10–13, 31–42"
+   ],
+   "theory241": true,
+   "topic": "topic-6-3"
+  },
+  {
+   "q": "ถ้าต้องการทุก element ที่ตรง .item ใช้วิธีใด",
+   "c": [
+    "document.querySelectorAll(\".item\")",
+    "removeChild() โดยเรียกจาก parent ของ node",
+    "เป็นฟังก์ชันที่ทำงานเมื่อเหตุการณ์ เช่น click เกิดขึ้น"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: document.querySelectorAll(\".item\") · อ้างอิง Web_Lec6.pdf · PDF หน้า 43–69",
+    "ข้อความนี้ตอบคำถาม «Child node จะถูกลบด้วย method ใดในตัวอย่าง» ส่วนข้อนี้ต้องตอบ: document.querySelectorAll(\".item\") · อ้างอิง Web_Lec6.pdf · PDF หน้า 43–69",
+    "ข้อความนี้ตอบคำถาม «event handler มีบทบาทอะไร» ส่วนข้อนี้ต้องตอบ: document.querySelectorAll(\".item\") · อ้างอิง Web_Lec6.pdf · PDF หน้า 43–69"
+   ],
+   "theory241": true,
+   "topic": "topic-6-4"
+  },
+  {
+   "q": "Child node จะถูกลบด้วย method ใดในตัวอย่าง",
+   "c": [
+    "document.querySelectorAll(\".item\")",
+    "removeChild() โดยเรียกจาก parent ของ node",
+    "เป็นฟังก์ชันที่ทำงานเมื่อเหตุการณ์ เช่น click เกิดขึ้น"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «ถ้าต้องการทุก element ที่ตรง .item ใช้วิธีใด» ส่วนข้อนี้ต้องตอบ: removeChild() โดยเรียกจาก parent ของ node · อ้างอิง Web_Lec6.pdf · PDF หน้า 43–69",
+    "ถูกต้อง: removeChild() โดยเรียกจาก parent ของ node · อ้างอิง Web_Lec6.pdf · PDF หน้า 43–69",
+    "ข้อความนี้ตอบคำถาม «event handler มีบทบาทอะไร» ส่วนข้อนี้ต้องตอบ: removeChild() โดยเรียกจาก parent ของ node · อ้างอิง Web_Lec6.pdf · PDF หน้า 43–69"
+   ],
+   "theory241": true,
+   "topic": "topic-6-4"
+  },
+  {
+   "q": "event handler มีบทบาทอะไร",
+   "c": [
+    "document.querySelectorAll(\".item\")",
+    "removeChild() โดยเรียกจาก parent ของ node",
+    "เป็นฟังก์ชันที่ทำงานเมื่อเหตุการณ์ เช่น click เกิดขึ้น"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «ถ้าต้องการทุก element ที่ตรง .item ใช้วิธีใด» ส่วนข้อนี้ต้องตอบ: เป็นฟังก์ชันที่ทำงานเมื่อเหตุการณ์ เช่น click เกิดขึ้น · อ้างอิง Web_Lec6.pdf · PDF หน้า 43–69",
+    "ข้อความนี้ตอบคำถาม «Child node จะถูกลบด้วย method ใดในตัวอย่าง» ส่วนข้อนี้ต้องตอบ: เป็นฟังก์ชันที่ทำงานเมื่อเหตุการณ์ เช่น click เกิดขึ้น · อ้างอิง Web_Lec6.pdf · PDF หน้า 43–69",
+    "ถูกต้อง: เป็นฟังก์ชันที่ทำงานเมื่อเหตุการณ์ เช่น click เกิดขึ้น · อ้างอิง Web_Lec6.pdf · PDF หน้า 43–69"
+   ],
+   "theory241": true,
+   "topic": "topic-6-4"
+  }
+ ],
+ "web-14": [
+  {
+   "q": "เมื่อหลาย Square ต้องอ่านข้อมูลกระดานเดียวกัน ควรเก็บที่ไหนตามตัวอย่าง",
+   "c": [
+    "Board ซึ่งเป็น parent ที่จัดการ shared state",
+    "เรียก callback ที่ Board ส่งมาเป็น prop",
+    "จาก parent ไป child"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: Board ซึ่งเป็น parent ที่จัดการ shared state · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 3–30",
+    "ข้อความนี้ตอบคำถาม «Square เปลี่ยน state ของ Board ผ่านอะไร» ส่วนข้อนี้ต้องตอบ: Board ซึ่งเป็น parent ที่จัดการ shared state · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 3–30",
+    "ข้อความนี้ตอบคำถาม «props เดินทางทิศไหนในตัวอย่าง» ส่วนข้อนี้ต้องตอบ: Board ซึ่งเป็น parent ที่จัดการ shared state · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 3–30"
+   ],
+   "theory241": true,
+   "topic": "topic-14-1"
+  },
+  {
+   "q": "Square เปลี่ยน state ของ Board ผ่านอะไร",
+   "c": [
+    "Board ซึ่งเป็น parent ที่จัดการ shared state",
+    "เรียก callback ที่ Board ส่งมาเป็น prop",
+    "จาก parent ไป child"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «เมื่อหลาย Square ต้องอ่านข้อมูลกระดานเดียวกัน ควรเก็บที่ไหนตามตัวอย่าง» ส่วนข้อนี้ต้องตอบ: เรียก callback ที่ Board ส่งมาเป็น prop · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 3–30",
+    "ถูกต้อง: เรียก callback ที่ Board ส่งมาเป็น prop · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 3–30",
+    "ข้อความนี้ตอบคำถาม «props เดินทางทิศไหนในตัวอย่าง» ส่วนข้อนี้ต้องตอบ: เรียก callback ที่ Board ส่งมาเป็น prop · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 3–30"
+   ],
+   "theory241": true,
+   "topic": "topic-14-1"
+  },
+  {
+   "q": "props เดินทางทิศไหนในตัวอย่าง",
+   "c": [
+    "Board ซึ่งเป็น parent ที่จัดการ shared state",
+    "เรียก callback ที่ Board ส่งมาเป็น prop",
+    "จาก parent ไป child"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «เมื่อหลาย Square ต้องอ่านข้อมูลกระดานเดียวกัน ควรเก็บที่ไหนตามตัวอย่าง» ส่วนข้อนี้ต้องตอบ: จาก parent ไป child · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 3–30",
+    "ข้อความนี้ตอบคำถาม «Square เปลี่ยน state ของ Board ผ่านอะไร» ส่วนข้อนี้ต้องตอบ: จาก parent ไป child · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 3–30",
+    "ถูกต้อง: จาก parent ไป child · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 3–30"
+   ],
+   "theory241": true,
+   "topic": "topic-14-1"
+  },
+  {
+   "q": "Virtual DOM เปลี่ยนแล้วทุก node จริงต้องถูกสร้างใหม่หรือไม่",
+   "c": [
+    "React ปรับส่วนที่ต่างตามกระบวนการ reconciliation",
+    "Parent → child",
+    "ตำแหน่งที่ render UI เบื้องต้น คือ browser สำหรับ CSR และ server สำหรับ SSR"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: React ปรับส่วนที่ต่างตามกระบวนการ reconciliation · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 34–48",
+    "ข้อความนี้ตอบคำถาม «One-way data binding ที่สไลด์สรุปไหลจากไหนไปไหน» ส่วนข้อนี้ต้องตอบ: React ปรับส่วนที่ต่างตามกระบวนการ reconciliation · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 34–48",
+    "ข้อความนี้ตอบคำถาม «CSR กับ SSR ต่างกันที่จุดใด» ส่วนข้อนี้ต้องตอบ: React ปรับส่วนที่ต่างตามกระบวนการ reconciliation · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 34–48"
+   ],
+   "theory241": true,
+   "topic": "topic-14-2"
+  },
+  {
+   "q": "One-way data binding ที่สไลด์สรุปไหลจากไหนไปไหน",
+   "c": [
+    "React ปรับส่วนที่ต่างตามกระบวนการ reconciliation",
+    "Parent → child",
+    "ตำแหน่งที่ render UI เบื้องต้น คือ browser สำหรับ CSR และ server สำหรับ SSR"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «Virtual DOM เปลี่ยนแล้วทุก node จริงต้องถูกสร้างใหม่หรือไม่» ส่วนข้อนี้ต้องตอบ: Parent → child · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 34–48",
+    "ถูกต้อง: Parent → child · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 34–48",
+    "ข้อความนี้ตอบคำถาม «CSR กับ SSR ต่างกันที่จุดใด» ส่วนข้อนี้ต้องตอบ: Parent → child · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 34–48"
+   ],
+   "theory241": true,
+   "topic": "topic-14-2"
+  },
+  {
+   "q": "CSR กับ SSR ต่างกันที่จุดใด",
+   "c": [
+    "React ปรับส่วนที่ต่างตามกระบวนการ reconciliation",
+    "Parent → child",
+    "ตำแหน่งที่ render UI เบื้องต้น คือ browser สำหรับ CSR และ server สำหรับ SSR"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «Virtual DOM เปลี่ยนแล้วทุก node จริงต้องถูกสร้างใหม่หรือไม่» ส่วนข้อนี้ต้องตอบ: ตำแหน่งที่ render UI เบื้องต้น คือ browser สำหรับ CSR และ server สำหรับ SSR · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 34–48",
+    "ข้อความนี้ตอบคำถาม «One-way data binding ที่สไลด์สรุปไหลจากไหนไปไหน» ส่วนข้อนี้ต้องตอบ: ตำแหน่งที่ render UI เบื้องต้น คือ browser สำหรับ CSR และ server สำหรับ SSR · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 34–48",
+    "ถูกต้อง: ตำแหน่งที่ render UI เบื้องต้น คือ browser สำหรับ CSR และ server สำหรับ SSR · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 34–48"
+   ],
+   "theory241": true,
+   "topic": "topic-14-2"
+  },
+  {
+   "q": "จะฝัง JavaScript expression ใน JSX ใช้อะไร",
+   "c": [
+    "ปีกกา {}",
+    "React.createElement(...)",
+    "this.props"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: ปีกกา {} · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 49–64",
+    "ข้อความนี้ตอบคำถาม «JSX เขียนเป็นอะไรแทนได้ตามสไลด์» ส่วนข้อนี้ต้องตอบ: ปีกกา {} · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 49–64",
+    "ข้อความนี้ตอบคำถาม «class component อ่าน props ผ่านอะไร» ส่วนข้อนี้ต้องตอบ: ปีกกา {} · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 49–64"
+   ],
+   "theory241": true,
+   "topic": "topic-14-3"
+  },
+  {
+   "q": "JSX เขียนเป็นอะไรแทนได้ตามสไลด์",
+   "c": [
+    "ปีกกา {}",
+    "React.createElement(...)",
+    "this.props"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «จะฝัง JavaScript expression ใน JSX ใช้อะไร» ส่วนข้อนี้ต้องตอบ: React.createElement(...) · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 49–64",
+    "ถูกต้อง: React.createElement(...) · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 49–64",
+    "ข้อความนี้ตอบคำถาม «class component อ่าน props ผ่านอะไร» ส่วนข้อนี้ต้องตอบ: React.createElement(...) · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 49–64"
+   ],
+   "theory241": true,
+   "topic": "topic-14-3"
+  },
+  {
+   "q": "class component อ่าน props ผ่านอะไร",
+   "c": [
+    "ปีกกา {}",
+    "React.createElement(...)",
+    "this.props"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «จะฝัง JavaScript expression ใน JSX ใช้อะไร» ส่วนข้อนี้ต้องตอบ: this.props · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 49–64",
+    "ข้อความนี้ตอบคำถาม «JSX เขียนเป็นอะไรแทนได้ตามสไลด์» ส่วนข้อนี้ต้องตอบ: this.props · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 49–64",
+    "ถูกต้อง: this.props · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 49–64"
+   ],
+   "theory241": true,
+   "topic": "topic-14-3"
+  },
+  {
+   "q": "ตัวอย่าง DateClock ตั้งและล้าง interval ใน method ใด",
+   "c": [
+    "ตั้งใน componentDidMount และล้างใน componentWillUnmount",
+    "this.setState(...)",
+    "onClick"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: ตั้งใน componentDidMount และล้างใน componentWillUnmount · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 65–83",
+    "ข้อความนี้ตอบคำถาม «จะเรียก method ใดเพื่ออัปเดต state ใน class ตัวอย่าง» ส่วนข้อนี้ต้องตอบ: ตั้งใน componentDidMount และล้างใน componentWillUnmount · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 65–83",
+    "ข้อความนี้ตอบคำถาม «ชื่อ event click ใน JSX เขียนแบบใด» ส่วนข้อนี้ต้องตอบ: ตั้งใน componentDidMount และล้างใน componentWillUnmount · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 65–83"
+   ],
+   "theory241": true,
+   "topic": "topic-14-4"
+  },
+  {
+   "q": "จะเรียก method ใดเพื่ออัปเดต state ใน class ตัวอย่าง",
+   "c": [
+    "ตั้งใน componentDidMount และล้างใน componentWillUnmount",
+    "this.setState(...)",
+    "onClick"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «ตัวอย่าง DateClock ตั้งและล้าง interval ใน method ใด» ส่วนข้อนี้ต้องตอบ: this.setState(...) · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 65–83",
+    "ถูกต้อง: this.setState(...) · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 65–83",
+    "ข้อความนี้ตอบคำถาม «ชื่อ event click ใน JSX เขียนแบบใด» ส่วนข้อนี้ต้องตอบ: this.setState(...) · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 65–83"
+   ],
+   "theory241": true,
+   "topic": "topic-14-4"
+  },
+  {
+   "q": "ชื่อ event click ใน JSX เขียนแบบใด",
+   "c": [
+    "ตั้งใน componentDidMount และล้างใน componentWillUnmount",
+    "this.setState(...)",
+    "onClick"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «ตัวอย่าง DateClock ตั้งและล้าง interval ใน method ใด» ส่วนข้อนี้ต้องตอบ: onClick · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 65–83",
+    "ข้อความนี้ตอบคำถาม «จะเรียก method ใดเพื่ออัปเดต state ใน class ตัวอย่าง» ส่วนข้อนี้ต้องตอบ: onClick · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 65–83",
+    "ถูกต้อง: onClick · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 65–83"
+   ],
+   "theory241": true,
+   "topic": "topic-14-4"
+  },
+  {
+   "q": "key ช่วย React ติดตามอะไร",
+   "c": [
+    "รายการใดเปลี่ยน ถูกเพิ่ม หรือถูกลบ",
+    "value อ่านจาก state และ onChange เปลี่ยน state",
+    "name ของ input ที่ทำให้ handler เลือกคีย์ state ได้"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: รายการใดเปลี่ยน ถูกเพิ่ม หรือถูกลบ · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 84–98",
+    "ข้อความนี้ตอบคำถาม «controlled text input รับค่าและอัปเดต state ผ่านอะไร» ส่วนข้อนี้ต้องตอบ: รายการใดเปลี่ยน ถูกเพิ่ม หรือถูกลบ · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 84–98",
+    "ข้อความนี้ตอบคำถาม «เมื่อหลาย input ใช้ handler ร่วมกัน ชื่อช่องมาจากอะไร» ส่วนข้อนี้ต้องตอบ: รายการใดเปลี่ยน ถูกเพิ่ม หรือถูกลบ · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 84–98"
+   ],
+   "theory241": true,
+   "topic": "topic-14-5"
+  },
+  {
+   "q": "controlled text input รับค่าและอัปเดต state ผ่านอะไร",
+   "c": [
+    "รายการใดเปลี่ยน ถูกเพิ่ม หรือถูกลบ",
+    "value อ่านจาก state และ onChange เปลี่ยน state",
+    "name ของ input ที่ทำให้ handler เลือกคีย์ state ได้"
+   ],
+   "a": 1,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «key ช่วย React ติดตามอะไร» ส่วนข้อนี้ต้องตอบ: value อ่านจาก state และ onChange เปลี่ยน state · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 84–98",
+    "ถูกต้อง: value อ่านจาก state และ onChange เปลี่ยน state · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 84–98",
+    "ข้อความนี้ตอบคำถาม «เมื่อหลาย input ใช้ handler ร่วมกัน ชื่อช่องมาจากอะไร» ส่วนข้อนี้ต้องตอบ: value อ่านจาก state และ onChange เปลี่ยน state · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 84–98"
+   ],
+   "theory241": true,
+   "topic": "topic-14-5"
+  },
+  {
+   "q": "เมื่อหลาย input ใช้ handler ร่วมกัน ชื่อช่องมาจากอะไร",
+   "c": [
+    "รายการใดเปลี่ยน ถูกเพิ่ม หรือถูกลบ",
+    "value อ่านจาก state และ onChange เปลี่ยน state",
+    "name ของ input ที่ทำให้ handler เลือกคีย์ state ได้"
+   ],
+   "a": 2,
+   "why": [
+    "ข้อความนี้ตอบคำถาม «key ช่วย React ติดตามอะไร» ส่วนข้อนี้ต้องตอบ: name ของ input ที่ทำให้ handler เลือกคีย์ state ได้ · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 84–98",
+    "ข้อความนี้ตอบคำถาม «controlled text input รับค่าและอัปเดต state ผ่านอะไร» ส่วนข้อนี้ต้องตอบ: name ของ input ที่ทำให้ handler เลือกคีย์ state ได้ · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 84–98",
+    "ถูกต้อง: name ของ input ที่ทำให้ handler เลือกคีย์ state ได้ · อ้างอิง ITDS241-Lecture14-Introduction to React1_261122_191720.pdf · PDF หน้า 84–98"
+   ],
+   "theory241": true,
+   "topic": "topic-14-5"
   }
  ]
 }

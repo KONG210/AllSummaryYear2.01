@@ -538,3 +538,107 @@ axios.get(searchURL, { responseType: 'json' })
 - [x] JWT: def, use cases, 3 parts, header, payload claims, signature, packages, sign, verify, implementation 1–6, open question
 - [x] Axios: packages list, install, advantages, methods, config, spoonacular example, student WS example
 - [x] VSCode debugger
+
+> 🧠 [เริ่มทบทวนทฤษฎี ITDS241](#web-review) · [สรุปก่อนสอบ](#web-13-quick) · [แบบฝึกบทนี้](#web-13-quiz)
+
+
+
+## เช็กทฤษฎีจากสไลด์ที่ได้รับ
+
+ลองตอบก่อนเปิดเฉลย แต่ละหัวข้อระบุหน้า PDF เพื่อกลับไปตรวจในสไลด์ของตนเอง
+
+### Student API และการทดสอบ CRUD
+
+ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 3–37
+
+**จุดเช็ก:** ดู method คู่กับ path เสมอ เช่น /student เดียวกันรองรับคำขอคนละหน้าที่
+
+<details>
+<summary>อ่านนักศึกษาหนึ่งคนตามตัวอย่างใช้ method และ route ใด</summary>
+<p>GET /student/:id</p>
+<p><small>อ้างอิง: ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 3–37</small></p>
+</details>
+
+<details>
+<summary>GET /students ต่างจาก GET /student/:id อย่างไร</summary>
+<p>เส้นทางแรกอ่านทั้งหมด เส้นทางหลังอ่านตาม ID เดียว</p>
+<p><small>อ้างอิง: ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 3–37</small></p>
+</details>
+
+<details>
+<summary>Postman ช่วยทดสอบส่วนใด</summary>
+<p>ส่ง HTTP request โดยระบุ method, URL และข้อมูลที่เกี่ยวข้อง แล้วตรวจ response จาก service</p>
+<p><small>อ้างอิง: ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 3–37</small></p>
+</details>
+
+### Same-origin policy และ CORS
+
+ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 38–45
+
+**จุดเช็ก:** เปลี่ยนแค่ port ใน localhost ก็ยังทำให้ origin ต่างกันได้
+
+<details>
+<summary>origin ประกอบด้วยอะไร</summary>
+<p>Protocol, hostname และ port</p>
+<p><small>อ้างอิง: ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 38–45</small></p>
+</details>
+
+<details>
+<summary>localhost สองพอร์ตถือว่า origin เดียวกันไหม</summary>
+<p>คนละ origin เพราะ port ต่างกัน</p>
+<p><small>อ้างอิง: ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 38–45</small></p>
+</details>
+
+<details>
+<summary>middleware cors ในสไลด์กำหนดอะไรได้บ้าง</summary>
+<p>กำหนด origins และ HTTP methods ที่อนุญาตได้ในตัวอย่าง</p>
+<p><small>อ้างอิง: ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 38–45</small></p>
+</details>
+
+### Token authentication และ JWT
+
+ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 46–66
+
+**จุดเช็ก:** การ sign ใช้ตรวจความถูกต้องตาม flow สไลด์ ส่วนการเก็บ JWT อย่างปลอดภัยเป็นคำถามเปิดที่หน้า 66
+
+<details>
+<summary>JWT มีกี่ส่วนและชื่ออะไร</summary>
+<p>สามส่วน Header, Payload และ Signature</p>
+<p><small>อ้างอิง: ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 46–66</small></p>
+</details>
+
+<details>
+<summary>claim exp ใช้บอกอะไร</summary>
+<p>เวลาหมดอายุของ token</p>
+<p><small>อ้างอิง: ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 46–66</small></p>
+</details>
+
+<details>
+<summary>middleware ทำอะไรเมื่อ verify ไม่ผ่านในตัวอย่าง</summary>
+<p>ตอบ HTTP 401 Authentication failed</p>
+<p><small>อ้างอิง: ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 46–66</small></p>
+</details>
+
+### Axios และการไล่ตรวจ Node.js
+
+ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 67–82
+
+**จุดเช็ก:** อย่าสลับ params กับ data เมื่ออ่าน config ในโจทย์
+
+<details>
+<summary>ใน axios(config) ค่าใดไปใน URL</summary>
+<p>params</p>
+<p><small>อ้างอิง: ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 67–82</small></p>
+</details>
+
+<details>
+<summary>ค่าใดเป็นข้อมูล request body</summary>
+<p>data</p>
+<p><small>อ้างอิง: ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 67–82</small></p>
+</details>
+
+<details>
+<summary>หยุดรันที่บรรทัดที่ต้องการตรวจด้วยอะไร</summary>
+<p>Breakpoint ใน debugger</p>
+<p><small>อ้างอิง: ITDS241-Lecture13-Web Services with Nodejs_261119_093003.pdf · PDF หน้า 67–82</small></p>
+</details>

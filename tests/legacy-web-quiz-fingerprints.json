@@ -1,0 +1,54 @@
+{
+  "web-09": {
+    "count": 5,
+    "sha256": "e3b3b79e11a53917851e55bf800875ed4ff3f05b95096f25645ec5cf1105d03e"
+  },
+  "web-10": {
+    "count": 5,
+    "sha256": "b7d3dbbda4e17a9615327cbf64470513dac886c788e6378f2eecc753aa7e262b"
+  },
+  "web-11": {
+    "count": 5,
+    "sha256": "28a21c02d4b5da9e930009bd651379dd319e2a74fcb98cd26303a44cd37a25ed"
+  },
+  "web-12": {
+    "count": 5,
+    "sha256": "f4d30db5004878c6f903fc111a6436fe4f54b25a212be0f5627738d382244041"
+  },
+  "web-13": {
+    "count": 17,
+    "sha256": "b3dd32c42a3f067bac9425762f7e5c71d0b31d22d423df038aec3041f1c30ccb"
+  },
+  "web-ex": {
+    "count": 32,
+    "sha256": "fa2a308802e3e0ee77886c39b8133dd72f12105d6b9c76507b4b655972ef5a6e"
+  },
+  "web13t-rest": {
+    "count": 8,
+    "sha256": "e186b6771c830965cf3cb79b25f039f8a2ccd74e186365c7ab342d33ac257dd9"
+  },
+  "web13t-ws": {
+    "count": 10,
+    "sha256": "9e0846340917336b2fd9788109cfb38cb8d29fafe4f1dc6d63dec4aa20258a5b"
+  },
+  "web13t-test": {
+    "count": 6,
+    "sha256": "4a1b030eaac95bec5cba0cc63a8075acd40251eca0fc7300cdff6473748de7bb"
+  },
+  "web13t-cors": {
+    "count": 8,
+    "sha256": "48eba011b89a03eee72d69058277b0f30b28e286dea86f4d25d0d1a1fe52fc6d"
+  },
+  "web13t-auth": {
+    "count": 6,
+    "sha256": "e97b1efd1c39236f560f251bde70c4757f43cdf160cb5c772c58bc5ed50f4fe2"
+  },
+  "web13t-jwt": {
+    "count": 10,
+    "sha256": "bcedcdff38c512bf5a30a7c1a18bcd9d95c64b39586e554d5da20506acc10b11"
+  },
+  "web13t-axios": {
+    "count": 8,
+    "sha256": "61c8ecc0db36fe5f1e767ddf53a3e717831a7343d4e211a07d7ab2044b868933"
+  }
+}
