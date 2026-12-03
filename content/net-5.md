@@ -4,6 +4,8 @@
 
 ## ภาพรวมของบท
 
+> ⚡ **สรุป 10 วิ:** Network Layer (Control Plane) คือสมองที่คำนวณและสร้าง forwarding table โดยแบ่งการ routing ออกเป็น **Intra-AS** เน้นประสิทธิภาพด้วย **OSPF** และ **Inter-AS** เน้นนโยบายด้วย **BGP (eBGP/iBGP)** หรือรวมศูนย์ด้วย **SDN Controller (OpenFlow)** พร้อมใช้ **ICMP** รายงาน error/ping/traceroute และ **SNMP/NETCONF** บริหารจัดการเครือข่าย
+
 **เป้าหมาย**
 - เข้าใจหลักการของ **network control plane**: traditional routing, **SDN controllers**, network management/configuration
 - การใช้งานจริงบน Internet: **OSPF, BGP**, OpenFlow, ODL และ ONOS controllers, **ICMP**, **SNMP**
@@ -115,6 +117,32 @@
 | ทำอะไร | รับ/ประกาศเส้นทางกับเพื่อนบ้าน | กระจายเส้นทางภายใน |
 
 **gateway router รันทั้ง eBGP และ iBGP**
+
+```mermaid
+flowchart LR
+    subgraph AS1["AS1 (Intra-AS: OSPF + iBGP)"]
+        R1a["Router 1a"]
+        R1b["Router 1b"]
+        GW1["Gateway 1c"]
+        R1a <-->|"OSPF / iBGP"| GW1
+        R1b <-->|"OSPF / iBGP"| GW1
+    end
+    subgraph AS2["AS2 (Intra-AS: OSPF + iBGP)"]
+        GW2a["Gateway 2a"]
+        R2b["Router 2b"]
+        GW2c["Gateway 2c"]
+        GW2a <-->|"OSPF / iBGP"| R2b
+        R2b <-->|"OSPF / iBGP"| GW2c
+    end
+    subgraph AS3["AS3 (Intra-AS: OSPF + iBGP)"]
+        GW3["Gateway 3a"]
+        X["Subnet X"]
+        GW3 --- X
+    end
+    GW1 <-->|"Inter-AS: eBGP"| GW2a
+    GW2c <-->|"Inter-AS: eBGP"| GW3
+    GW1 <-->|"Inter-AS: eBGP"| GW3
+```
 
 ### 🔹 BGP basics
 - **BGP session:** BGP router 2 ตัว (**"peers"**) แลก BGP message ผ่าน **TCP connection แบบกึ่งถาวร (semi-permanent)**

@@ -7,6 +7,8 @@
 
 ## ภาพรวมของบท
 
+> ⚡ **สรุป 10 วิ:** ดิสก์ช้ากว่า CPU มหาศาลเพราะ **Seek Time** — OS จึงใช้ **Disk Arm Scheduling** (FIFO/SSF/Elevator) ลดระยะขยับหัวอ่าน, ติดตามพื้นที่ว่างด้วย **Linked List หรือ Bitmap**, ปล่อยให้ **DMA + Interrupts** โอนข้อมูลแทน CPU เพื่อไม่ให้ Busy Wait, และจัดชั้น **I/O Software Layers** ให้โปรแกรมเรียกใช้อุปกรณ์ได้แบบเป็นอิสระจากฮาร์ดแวร์
+
 **Outline:** Disk Hardware → Disk Formatting → Disk Arm Scheduling Algorithms → Disk Space Management → I/O Device Management
 
 **จะได้เรียนอะไร**
@@ -106,6 +108,50 @@
 | **SSF** (Shortest Seek First) | เลือกคำขอที่อยู่ **ใกล้หัวอ่านที่สุด** ก่อน | `11 → 12 → 9 → 16 → 1 → 34 → 36` | `1 + 3 + 7 + 15 + 33 + 2` = **61 cylinders** | ลดระยะทางได้มาก แต่เกิด **Starvation** ได้ง่าย (คำขอที่อยู่ขอบๆ เช่น 1, 34, 36 อาจไม่ได้ถูกบริการถ้ามีคำขอใหม่แถวกลาง เช่น 8, 13, 6 เข้ามาเรื่อยๆ) |
 | **Elevator (SCAN)** | วิ่งขึ้น (หรือลง) ไปเรื่อยๆ จนสุดคำขอในทิศทางนั้น แล้วค่อย **กลับทิศ** | *(สมมติวิ่งขึ้นก่อน)* `11 → 12 → 16 → 34 → 36 → 9 → 1` | `1 + 4 + 18 + 2 + 27 + 8` = **60 cylinders** | **ไม่เกิด Starvation**, มีขอบเขตบน (upper bound) แน่นอนคือ **2 × จำนวน cylinders** (มักขยับมากกว่า SSF ในภาพรวม แต่ยุติธรรมกว่า) |
 
+> 🧮 **ตัวอย่างคำนวณ 1 (โจทย์จริง HW5 ข้อ 1 — Disk Arm Scheduling):**
+> มีลำดับ Disk Requests ดังนี้: `8, 1, 33, 16, 28, 9, 12` โดยแขนหัวอ่านเริ่มต้นที่ Track **`8`**
+> จงคำนวณจำนวน **Arm Movement** รวมสำหรับ (1) **FIFO**, (2) **Shortest Seek First (SSF)** และ (3) **Elevator Algorithm**
+
+<details>
+<summary>คลิกดูวิธีทำทีละขั้น</summary>
+
+*(เรียงคำขอที่เหลือจากน้อยไปมากเพื่อช่วยดูง่าย: `1, [8], 9, 12, 16, 28, 33`)*
+
+**1) FIFO (First In, First Out)** — บริการตามลำดับคำขอที่เข้ามา:
+- ลำดับ: `8 → 1 → 33 → 16 → 28 → 9 → 12`
+- คำนวณระยะแต่ละช่วง:
+  - `|8 − 1| = 7`
+  - `|1 − 33| = 32`
+  - `|33 − 16| = 17`
+  - `|16 − 28| = 12`
+  - `|28 − 9| = 19`
+  - `|9 − 12| = 3`
+- **รวม FIFO:** `7 + 32 + 17 + 12 + 19 + 3` = **90 tracks**
+
+**2) Shortest Seek First (SSF)** — เลือก Track ที่อยู่ใกล้หัวอ่านปัจจุบันที่สุดเสมอ:
+- จาก `8`: ใกล้สุดคือ `9` (ห่าง 1, เทียบกับ `1` ห่าง 7)
+- จาก `9`: ใกล้สุดคือ `12` (ห่าง 3)
+- จาก `12`: ใกล้สุดคือ `16` (ห่าง 4)
+- จาก `16`: ใกล้สุดคือ `28` (ห่าง 12, เทียบกับ `1` ห่าง 15)
+- จาก `28`: ใกล้สุดคือ `33` (ห่าง 5)
+- จาก `33`: เหลือตัวสุดท้ายคือ `1` (ห่าง 32)
+- ลำดับ: `8 → 9 → 12 → 16 → 28 → 33 → 1`
+- **รวม SSF:** `1 + 3 + 4 + 12 + 5 + 32` = **57 tracks** *(เช็กลัด: `(33 − 8) + (33 − 1) = 25 + 32 = 57`)*
+
+**3) Elevator Algorithm** *(ระวัง! ผลลัพธ์ขึ้นอยู่กับทิศทางเริ่มต้นของหัวอ่าน ควรระบุสมมติฐานให้ชัดในข้อสอบ)*:
+- **กรณี A: เริ่มวิ่งขึ้น (UP — ไปเลขมากก่อน ตามตัวอย่างในสไลด์)**
+  - ลำดับ: `8 → 9 → 12 → 16 → 28 → 33 → 1`
+  - ระยะแต่ละช่วง: `1 + 3 + 4 + 12 + 5 + 32`
+  - **รวม Elevator (UP):** **57 tracks** *(เช็กลัด: `(33 − 8) + (33 − 1) = 25 + 32 = 57`)*
+- **กรณี B: เริ่มวิ่งลง (DOWN — ไปเลขน้อยก่อน)**
+  - ลำดับ: `8 → 1 → 9 → 12 → 16 → 28 → 33`
+  - ระยะแต่ละช่วง: `|8 − 1| + |1 − 9| + |9 − 12| + |12 − 16| + |16 − 28| + |28 − 33| = 7 + 8 + 3 + 4 + 12 + 5`
+  - **รวม Elevator (DOWN):** **39 tracks** *(เช็กลัด: `(8 − 1) + (33 − 1) = 7 + 32 = 39`)*
+
+**สรุป:** FIFO = **90** · SSF = **57** · Elevator = **57 (UP)** หรือ **39 (DOWN)**
+
+</details>
+
 ### 🔹 ข้อควรรู้เพิ่มเติมของ Disk Driver & Controller
 
 - **One seek for multiple requests:** ถ้ามีหลายคำขออยู่ใน **cylinder เดียวกัน** driver ควรบริการให้จบใน seek เดียว
@@ -130,6 +176,47 @@ File system ทุกตัวหั่นไฟล์ออกเป็น **Fi
 |---|---|---|
 | **Linked List** | เก็บ address ของ block ว่างไว้ในตัว free disk blocks เอง | • ขนาด **Dynamic** (หดลงเมื่อดิสก์ถูกใช้งานมากขึ้น)<br>• ไม่เสียพื้นที่เพิ่ม (เพราะใช้ free block เก็บ และนำไปใช้ต่อได้เมื่อรายการหดลง)<br>• เก็บแค่ **1 block** ของ address ใน memory ก็พอจัดสรรได้<br>• หาพื้นที่ต่อเนื่อง (**contiguous space**) ได้ยาก |
 | **Bitmap** | ใช้ 1 bit แทน 1 block (ว่าง = 1, ใช้แล้ว = 0 หรือกลับกัน) | • ขนาด **Static** แต่มัก **เล็กกว่า Linked List** มาก<br>• เมื่อดิสก์ใกล้เต็มมากๆ Linked List อาจหดจนเล็กกว่า Bitmap ได้ |
+
+> 🧮 **ตัวอย่างคำนวณ 2 (โจทย์จริง HW5 ข้อ 2 — Free Space Management: Linked List vs Bitmap):**
+> ถ้า **Block size = 4 KB** และ **Disk block number = 32 bits** สำหรับดิสก์ขนาด **256 GB** (สมมติกรณีดิสก์ว่างทั้งหมด)
+> จงหาจำนวน Blocks ที่ต้องใช้เก็บรายการ Free blocks เมื่อใช้ (1) **Linked List** และ (2) **Bitmap**
+
+<details>
+<summary>คลิกดูวิธีทำทีละขั้น</summary>
+
+**ขั้นที่ 0: หาจำนวน Block ทั้งหมดของดิสก์ (แปลงเป็นเลขยกกำลังฐาน 2)**
+- `Disk Size = 256 GB = 2^8 × 2^30 bytes = 2^38 bytes`
+- `Block Size = 4 KB = 2^2 × 2^10 bytes = 2^12 bytes`
+- `Block Number Size = 32 bits = 4 bytes = 2^2 bytes`
+```
+Total Disk Blocks = 2^38 ÷ 2^12 = 2^26 blocks = 67,108,864 blocks
+```
+
+**1) วิธี Linked List (กรณีดิสก์ว่างทั้งหมด — Worst Case):**
+- 1 Block ขนาด `4,096 bytes` เก็บ Block number ขนาด `4 bytes` ได้ทั้งหมด `4,096 ÷ 4 = 1,024` ช่อง
+- **จุดสำคัญตามหนังสือ Tanenbaum:** ต้องกันไว้ **1 ช่องสุดท้าย** ในแต่ละ block สำหรับเป็น **pointer ชี้ไป linked-list block ถัดไป**
+- ดังนั้น 1 block เก็บหมายเลขของ Free block ได้จริง = `1,024 − 1 = 1,023` รายการ
+```
+จำนวน Blocks สำหรับ Linked List = ceil(67,108,864 ÷ 1,023)
+                                = ceil(65,600.0625...)
+                                = 65,601 blocks
+```
+*(ตรวจหารลงตัว: `65,600 × 1,023 = 67,108,800`, เศษ `64` รายการ → ต้องใช้เพิ่มอีก 1 block รวมเป็น **65,601 blocks** · หมายเหตุ: หากคิดแบบประมาณไม่หักช่อง pointer จะได้ `2^26 ÷ 2^10 = 2^16 = 65,536 blocks`)*
+
+**2) วิธี Bitmap:**
+- ใช้ **1 bit ต่อ 1 block** → ต้องใช้พื้นที่รวม `2^26 bits`
+- แปลงเป็น Bytes (`÷ 8 = ÷ 2^3`): `2^26 ÷ 2^3 = 2^23 bytes (= 8 MB)`
+- แปลงเป็นจำนวน Blocks (`÷ 4 KB = ÷ 2^12 bytes`):
+```
+จำนวน Blocks สำหรับ Bitmap = 2^23 ÷ 2^12
+                           = 2^11 blocks
+                           = 2,048 blocks
+```
+*(คิดอีกแบบ: 1 block = `4,096 × 8 = 32,768 bits = 2^15 bits` → `2^26 ÷ 2^15 = 2^11 = 2,048 blocks`)*
+
+**สรุปเปรียบเทียบ:** เมื่อดิสก์ว่าง **Bitmap (2,048 blocks)** ประหยัดกว่า **Linked List (65,601 blocks)** ถึงประมาณ **32 เท่า**! (Linked List จะเล็กกว่า Bitmap ก็ต่อเมื่อดิสก์เกือบเต็มจนเหลือพื้นที่ว่างน้อยกว่า ~3.1%)
+
+</details>
 
 ### 🔹 Disk Quotas
 
@@ -211,3 +298,11 @@ File system ทุกตัวหั่นไฟล์ออกเป็น **Fi
   3. **Error Reporting**
   4. **Allocating and releasing dedicated devices**
   5. **Providing a device-independent block size**
+
+```mermaid
+flowchart TD
+    L1["1. User-Level I/O Software (Libraries, Spooling)"] -->|"I/O Request"| L2["2. Device-Independent OS Software (Naming, Protection, Buffering, Block Size)"]
+    L2 -->|"Uniform Driver Call"| L3["3. Device Drivers (Hardware-Specific Setup and Control)"]
+    L3 -->|"Write Controller Registers"| L4["4. Interrupt Handlers (ISR Wakeup Driver on Completion)"]
+    L4 <-->|"Interrupt Signal / Status"| L5["5. Hardware (Device Controller and Physical Device)"]
+```

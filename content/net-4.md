@@ -2,6 +2,8 @@
 
 ## ภาพรวมของบท
 
+> ⚡ **สรุป 10 วิ:** Network Layer (Data Plane) ทำหน้าที่ **Forwarding** ในระดับฮาร์ดแวร์ (ns) เพื่อย้าย IP datagram จาก input ไป output port โดยอาศัย **IPv4/IPv6 addressing**, การแบ่งวงด้วย **CIDR/Subnetting/VLSM**, การแจก IP อัตโนมัติด้วย **DHCP**, การแปลง IP ด้วย **NAT**, และการส่งต่อแบบยืดหยุ่นด้วย **Match+Action (OpenFlow/SDN)**
+
 **เป้าหมาย**
 - เข้าใจหลักการของบริการชั้น network โดยเน้น **data plane**: service model, **forwarding vs routing**, **addressing**, **generalized forwarding**, Internet architecture
 - ดูการใช้งานจริงบน Internet: **IP protocol**, **NAT**, **middleboxes** (firewall, load balancer)
@@ -81,6 +83,22 @@
 ส่วนประกอบ: **router input ports** → **high-speed switching fabric** → **router output ports** + routing processor
 
 > ⭐ data plane = ฮาร์ดแวร์ เร็วระดับ ns · control plane = ซอฟต์แวร์ ช้ากว่า ระดับ ms
+
+```mermaid
+flowchart TB
+    subgraph CP["Control Plane - Routing (Software, ms)"]
+        RP["Routing Processor (OSPF / BGP / SDN Controller)"]
+        RT["Routing Table / Path Computation"]
+        RP --> RT
+    end
+    subgraph DP["Data Plane - Forwarding (Hardware, ns)"]
+        IN["Input Ports (Lookup)"]
+        SF["High-Speed Switching Fabric"]
+        OUT["Output Ports (Queueing)"]
+        IN --> SF --> OUT
+    end
+    RT -->|"Install Forwarding Table"| IN
+```
 
 ---
 
@@ -390,6 +408,16 @@ Subnet mask octet สุดท้าย = 256 − block size
 3. **DHCP request** — host ขอใช้ IP นั้น
 4. **DHCP ack** — server ยืนยัน
 
+```mermaid
+sequenceDiagram
+    participant Client as Client (Port 68)
+    participant Server as DHCP Server (Port 67)
+    Client->>Server: 1. DHCP Discover - Broadcast 255.255.255.255 (txID 654)
+    Server->>Client: 2. DHCP Offer - Offer IP 223.1.2.4, Lease 3600s (txID 654)
+    Client->>Server: 3. DHCP Request - Request IP 223.1.2.4, Broadcast (txID 655)
+    Server->>Client: 4. DHCP ACK - Confirm IP 223.1.2.4, Gateway, Mask, DNS (txID 655)
+```
+
 | ข้อความ | src | dest | yiaddr | transaction ID |
 |---|---|---|---|---|
 | Discover | 0.0.0.0, **68** | 255.255.255.255, **67** | 0.0.0.0 | 654 |
@@ -443,6 +471,17 @@ Subnet mask octet สุดท้าย = 256 − block size
 | 4 | NAT แปลง dest กลับส่งให้ host | 128.119.40.186, 80 | **10.0.0.1, 3345** |
 
 NAT table: `WAN 138.76.29.7, 5001 ↔ LAN 10.0.0.1, 3345`
+
+```mermaid
+flowchart LR
+    H["Host LAN (10.0.0.1:3345)"]
+    NAT["NAT Router (Table: 10.0.0.1:3345 ↔ 138.76.29.7:5001)"]
+    W["Web Server (128.119.40.186:80)"]
+    H -->|"1. Outbound Src 10.0.0.1:3345"| NAT
+    NAT -->|"2. Rewrite Src 138.76.29.7:5001"| W
+    W -->|"3. Reply Dst 138.76.29.7:5001"| NAT
+    NAT -->|"4. Rewrite Dst 10.0.0.1:3345"| H
+```
 
 ### 🔹 NAT เป็นที่ถกเถียง (controversial)
 - router "ควร" ทำงานแค่ถึง **layer 3** (แต่ NAT ยุ่งกับ port = layer 4)
@@ -597,6 +636,106 @@ NAT table: `WAN 138.76.29.7, 5001 ↔ LAN 10.0.0.1, 3345`
 | โทรศัพท์ศตวรรษที่ 20 | **network switches** |
 | Internet ก่อน 2005 | **edge** (ปลายทาง) |
 | Internet หลัง 2005 | **programmable network devices** + infrastructure ระดับ app ขนาดใหญ่ที่ edge |
+
+---
+
+## ตัวอย่างโจทย์คำนวณทีละขั้น
+
+> 🧮 **ตัวอย่างที่ 1: IPv4 Fragmentation** — แพ็กเก็ต IPv4 ขนาด **4,000 bytes** (รวม IP header **20 bytes**, ID = `777`) ต้องส่งผ่านลิงก์ที่มี **MTU = 1,500 bytes** จงหาขนาด payload ต่อชิ้น, Total Length, MF flag และ Fragment Offset ของทุก fragment
+
+<details>
+<summary>คลิกดูวิธีทำทีละขั้น</summary>
+
+1. **หาขนาด Payload ต้นฉบับ:**
+   - Payload รวม = `4,000 − 20 = 3,980 bytes` (ช่วง byte `0` ถึง `3,979`)
+2. **หาขนาด Payload สูงสุดต่อ Fragment (ต้องหาร 8 ลงตัว):**
+   - `MTU − Header = 1,500 − 20 = 1,480 bytes`
+   - ตรวจการหาร 8: `1,480 ÷ 8 = 185` ลงตัวพอดี → ใช้ **1,480 bytes** ต่อชิ้น
+   - *(สูตรทั่วไป: `floor((MTU − 20) / 8) × 8`)*
+3. **คำนวณทีละ Fragment (ทั้งหมด 3 ชิ้น):**
+   - **Fragment 1:**
+     - Payload = `1,480 bytes` (byte `0 – 1,479`)
+     - Total Length = `1,480 + 20 = 1,500 bytes`
+     - MF = `1` (ยังมีชิ้นถัดไป)
+     - Offset = `0 ÷ 8 = 0`
+   - **Fragment 2:** (เหลือ payload `3,980 − 1,480 = 2,500 bytes`)
+     - Payload = `1,480 bytes` (byte `1,480 – 2,959`)
+     - Total Length = `1,480 + 20 = 1,500 bytes`
+     - MF = `1` (ยังมีชิ้นถัดไป)
+     - Offset = `1,480 ÷ 8 = 185`
+   - **Fragment 3 (ชิ้นสุดท้าย):** (เหลือ payload `2,500 − 1,480 = 1,020 bytes`)
+     - Payload = `1,020 bytes` (byte `2,960 – 3,979`)
+     - Total Length = `1,020 + 20 = 1,040 bytes`
+     - MF = `0` (ชิ้นสุดท้ายแล้ว)
+     - Offset = `2,960 ÷ 8 = 370`
+
+| Fragment | ID | Payload (bytes) | ช่วง Byte | Total Length | MF | Offset |
+|---|---|---|---|---|---|---|
+| 1 | 777 | 1,480 | 0–1,479 | **1,500** | **1** | **0** |
+| 2 | 777 | 1,480 | 1,480–2,959 | **1,500** | **1** | **185** |
+| 3 | 777 | 1,020 | 2,960–3,979 | **1,040** | **0** | **370** |
+
+**ตรวจคำตอบ:** `1,480 + 1,480 + 1,020 = 3,980 bytes` ตรงกับ payload ต้นฉบับ *(หมายเหตุ: หากโจทย์ระบุว่า 4,000 bytes คือ pure payload ไม่รวม header ชิ้นที่ 3 จะมี payload 1,040 bytes และ Total Length = 1,060 bytes โดย MF = 0 และ Offset = 370 เท่าเดิม)*
+
+</details>
+
+> 🧮 **ตัวอย่างที่ 2: CIDR Subnetting** — กำหนด IP `192.168.10.130/26` จงหา **Subnet Mask, Block Size, Network ID, Broadcast Address** และ **Usable Host Range**
+
+<details>
+<summary>คลิกดูวิธีทำทีละขั้น</summary>
+
+1. **หาจำนวน Host bits และ Block Size:**
+   - Prefix = `/26` → Host bits = `32 − 26 = 6 bits`
+   - Block size (จำนวน IP ทั้งหมดต่อวง) = `2^6 = 64`
+   - จำนวน Host ที่ใช้งานได้ = `64 − 2 = 62 เครื่อง`
+2. **หา Subnet Mask:**
+   - 3 octet แรกเป็น `1` ทั้งหมด (24 bits) = `255.255.255`
+   - octet ที่ 4 เหลือ network bits `26 − 24 = 2 bits` → `11000000₂ = 128 + 64 = 192` (หรือใช้สูตร `256 − 64 = 192`)
+   - **Subnet Mask = `255.255.255.192`**
+3. **หา Network ID ของ `.130`:**
+   - ไล่ช่วงทีละ 64: `.0–.63`, `.64–.127`, **`.128–.191`**, `.192–.255`
+   - หรือใช้สูตร: `floor(130 / 64) × 64 = 2 × 64 = 128`
+   - **Network ID = `192.168.10.128`**
+4. **หา Broadcast Address:**
+   - วงถัดไปเริ่มที่ `128 + 64 = 192` → ลบ 1 ได้ `.191`
+   - **Broadcast Address = `192.168.10.191`**
+5. **หา Usable Host Range:**
+   - First Usable IP = Network + 1 = **`192.168.10.129`**
+   - Last Usable IP = Broadcast − 1 = **`192.168.10.190`**
+   - ตรวจ: `192.168.10.130` อยู่ในช่วง `.129 – .190` และมีทั้งหมด `190 − 129 + 1 = 62` เบอร์ ✓
+
+</details>
+
+> 🧮 **ตัวอย่างที่ 3: VLSM (Variable Length Subnet Mask)** — ได้รับเครือข่าย `192.168.1.0/24` ต้องการแบ่งให้ **Dept A (100 hosts)**, **Dept B (50 hosts)** และ **Dept C (20 hosts)** ให้ประหยัด IP ที่สุด จงระบุ Prefix, Mask, Network ID, Usable Range และ Broadcast ของทุกแผนก
+
+<details>
+<summary>คลิกดูวิธีทำทีละขั้น</summary>
+
+1. **เรียงลำดับจากแผนกที่ต้องการ Host มากไปน้อย:** Dept A (100) → Dept B (50) → Dept C (20)
+2. **จัดสรร Dept A (100 hosts):**
+   - ต้องมี IP อย่างน้อย `100 + 2 = 102` เบอร์ → เลือก `2^7 = 128` (`7` host bits)
+   - Prefix = `32 − 7 = /25` · Mask = `255.255.255.128`
+   - ช่วง IP: `.0 – .127` → Network **`192.168.1.0/25`**, Usable **`192.168.1.1 – 192.168.1.126`** (126 เบอร์), Broadcast **`192.168.1.127`**
+3. **จัดสรร Dept B (50 hosts):**
+   - ต้องมี IP อย่างน้อย `50 + 2 = 52` เบอร์ → เลือก `2^6 = 64` (`6` host bits)
+   - Prefix = `32 − 6 = /26` · Mask = `255.255.255.192`
+   - เริ่มต่อจาก `.127` คือ `.128` (ตรวจ: `128 ÷ 64 = 2` ลงตัว ✓)
+   - ช่วง IP: `.128 – .191` (`128 + 64 − 1`) → Network **`192.168.1.128/26`**, Usable **`192.168.1.129 – 192.168.1.190`** (62 เบอร์), Broadcast **`192.168.1.191`**
+4. **จัดสรร Dept C (20 hosts):**
+   - ต้องมี IP อย่างน้อย `20 + 2 = 22` เบอร์ → เลือก `2^5 = 32` (`5` host bits)
+   - Prefix = `32 − 5 = /27` · Mask = `255.255.255.224`
+   - เริ่มต่อจาก `.191` คือ `.192` (ตรวจ: `192 ÷ 32 = 6` ลงตัว ✓)
+   - ช่วง IP: `.192 – .223` (`192 + 32 − 1`) → Network **`192.168.1.192/27`**, Usable **`192.168.1.193 – 192.168.1.222`** (30 เบอร์), Broadcast **`192.168.1.223`**
+
+| แผนก | Hosts ที่ขอ | Block Size | Network / Prefix | Subnet Mask | Usable Host Range | Broadcast |
+|---|---|---|---|---|---|---|
+| **Dept A** | 100 | 128 | `192.168.1.0/25` | `255.255.255.128` | `.1 – .126` (126) | `.127` |
+| **Dept B** | 50 | 64 | `192.168.1.128/26` | `255.255.255.192` | `.129 – .190` (62) | `.191` |
+| **Dept C** | 20 | 32 | `192.168.1.192/27` | `255.255.255.224` | `.193 – .222` (30) | `.223` |
+
+**IP ที่เหลือไว้ขยายต่อ:** `192.168.1.224 – 192.168.1.255` (32 IP = 1 วง `/27`) · ตรวจผลรวม: `128 + 64 + 32 + 32 = 256` ✓
+
+</details>
 
 ---
 

@@ -8,6 +8,8 @@
 
 ## ภาพรวมของบท
 
+> ⚡ **สรุป 10 วิ:** OS แยกพื้นที่ความจำของแต่ละ Process ด้วย **Virtual Memory + Paging** โดยให้ **MMU + TLB + Page Table** แปล Virtual Address (Page + Offset) เป็น Physical Frame + Offset อัตโนมัติ และเมื่อ RAM เต็มจนเกิด **Page Fault** จะใช้ **Page Replacement** (FIFO, Clock, LRU, Aging, Working Set) เลือกหน้าที่ควรถูกไล่ออก
+
 **Outline:** Memory Hierarchy → No Memory Abstraction → A Memory Abstraction: Address Spaces (base & limit, swapping, bitmap/free list, fit algorithms) → Virtual Memory → Paging (page table, TLB, multilevel, inverted) → Page Replacement Algorithms
 
 > 🔗 ภาพใหญ่: memory มีหลายชั้น (cache–RAM–disk) → ถ้า **ไม่มี abstraction** ทุกโปรแกรมใช้ address จริง ชนกัน/ทำ OS พัง → ให้ **address space** แต่ละ process ด้วย **base & limit** → memory ไม่พอใช้ **swapping** (เกิด hole → ต้องจัดการ free memory ด้วย bitmap/list + fit algorithms) → โปรแกรมใหญ่ขึ้น (bloatware) → **virtual memory**: แบ่งเป็น **page** ใส่แค่บางส่วนใน RAM → **MMU + page table** แปล address (เร็วขึ้นด้วย **TLB**, ตารางใหญ่แก้ด้วย **multilevel/inverted**) → เมื่อ **page fault** ต้องเลือกหน้าที่จะไล่ออก → **page replacement algorithms**
@@ -213,6 +215,36 @@ physical     = frame number × page size + offset
 - page 2 → frame **6** (`110`) present = 1
 - physical = `110 000000000100` = 6 × 4096 + 4 = **24580**
 
+> 🧮 **ตัวอย่างคำนวณ 1 (แนว HW3 ข้อ 1 — แปล Virtual/Physical Address จากจำนวนบิต):**
+> ระบบหนึ่งใช้ **Virtual Address 16 bits** (แบ่งเป็น Page Number **4 bits** + Offset **12 bits**) และ **Physical Address 15 bits** (แบ่งเป็น Frame Number **3 bits** + Offset **12 bits**) โดยมีข้อมูลบางส่วนใน Page Table ดังนี้: `Page 0 → Frame 2 (Present=1)`, `Page 7 → Frame 5 (Present=1)`, `Page 8 → Unmapped (Present=0)`
+> จงหา: (1) Page Size (2) ขนาด Virtual Memory (3) ขนาด Physical Memory (4) Physical Address ของ `VA = 1,000` และ (5) Physical Address ของ `VA = 30,000`
+
+<details>
+<summary>คลิกดูวิธีทำทีละขั้น</summary>
+
+1. **หา Page Size (จากจำนวนบิตของ Offset):**
+   - Offset = `12 bits` → `Page Size = 2^12 bytes = 4,096 bytes = 4 KB`
+2. **หาจำนวน Pages และขนาด Virtual Memory:**
+   - Page Number = `4 bits` → มี `2^4 = 16 virtual pages`
+   - `Virtual Memory Size = 2^16 bytes = 16 × 4 KB = 64 KB (65,536 bytes)`
+3. **หาจำนวน Frames และขนาด Physical Memory:**
+   - Frame Number = `3 bits` → มี `2^3 = 8 physical frames`
+   - `Physical Memory Size = 2^15 bytes = 8 × 4 KB = 32 KB (32,768 bytes)`
+4. **แปล `Virtual Address = 1,000`:**
+   - `Page Number = floor(1,000 ÷ 4,096) = 0`
+   - `Offset = 1,000 mod 4,096 = 1,000`
+   - เปิด Page Table: `Page 0 → Frame 2` (`Present = 1`)
+   - `Physical Address = (2 × 4,096) + 1,000 = 8,192 + 1,000 =` **9,192**
+5. **แปล `Virtual Address = 30,000`:**
+   - ตรวจช่วง: `7 × 4,096 = 28,672` และ `8 × 4,096 = 32,768`
+   - `Page Number = floor(30,000 ÷ 4,096) = 7`
+   - `Offset = 30,000 − 28,672 = 1,328`
+   - เปิด Page Table: `Page 7 → Frame 5` (`Present = 1`)
+   - `Physical Address = (5 × 4,096) + 1,328 = 20,480 + 1,328 =` **21,808**
+   - *(ข้อควรระวังตอนสอบ: หากในรูป Page Table ของโจทย์จริง `Page 7` มี `Present = 0` / ขีด `X` คำตอบจะเป็น **Page Fault** แทน!)*
+
+</details>
+
 ### 🔹 ปัญหาใหญ่ 2 ข้อของ paging
 
 1. **การแปล virtual → physical ต้องเร็ว** (ทำทุกครั้งที่อ้าง memory)
@@ -237,6 +269,21 @@ physical     = frame number × page size + offset
 4. **ไม่เจอ (TLB miss)** → MMU ไปค้น **page table** ตามปกติ แล้ว **ไล่ entry หนึ่งออกจาก TLB** และใส่ entry ที่เพิ่งค้นได้แทน
 
 > ⭐ TLB ได้ผลเพราะโปรแกรมมักใช้ page เดิมซ้ำๆ ในช่วงสั้นๆ (locality)
+
+```mermaid
+flowchart TD
+    VA["Virtual Address (Page Number p + Offset d)"] --> TLB{"TLB Lookup (Parallel)"}
+    TLB -->|"TLB Hit"| PROT{"Check Protection Bits"}
+    PROT -->|"Valid"| PA["Physical Address (Frame f + Offset d)"]
+    PROT -->|"Violation"| PFAULT["Protection Fault"]
+    TLB -->|"TLB Miss"| PT["Lookup Page Table Entry (Index p)"]
+    PT --> PRES{"Present Bit = 1?"}
+    PRES -->|"Yes (In RAM)"| UPD["Update TLB Entry"]
+    UPD --> PA
+    PRES -->|"No (Present = 0)"| PF["Page Fault Trap to OS"]
+    PF --> LOAD["OS Loads Page from Disk and Updates Page Table"]
+    LOAD --> RESTART["Restart Instruction"]
+```
 
 ### 🔹 Page Tables for Large Memories
 
@@ -398,6 +445,51 @@ Reference string: `1 2 3 4 1 2 5 1 2 3 4 5`
 | Fault | F | F | F | F | F | F | F | – | – | F | F | – |
 
 → FIFO = **9 faults** · LRU = **10 faults** · Optimal = **7 faults** (ต่ำสุดเสมอ)
+
+> 🧮 **ตัวอย่างคำนวณ 2 (โจทย์จริง HW3 ข้อ 2 — เปรียบเทียบ FIFO vs LRU vs Optimal):**
+> ระบบมีหน่วยความจำ **3 Page Frames** (เริ่มจากว่างเปล่า) และมีลำดับ Page References 12 ครั้งดังนี้:
+> `0, 1, 2, 3, 0, 4, 3, 7, 0, 1, 2, 3`
+> จงไล่ตารางสถานะของ Frames ทีละขั้นและนับจำนวน **Page Faults** ของ **FIFO**, **LRU** และ **Optimal**
+
+<details>
+<summary>คลิกดูวิธีทำทีละขั้น</summary>
+
+**1) FIFO (ไล่หน้าที่เข้ามานานที่สุด — เรียงในช่องจาก เก่าสุด → ใหม่สุด)**
+
+| ขั้นที่ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Ref** | **0** | **1** | **2** | **3** | **0** | **4** | **3** | **7** | **0** | **1** | **2** | **3** |
+| **Queue** | `0` | `0,1` | `0,1,2` | `1,2,3` | `2,3,0` | `3,0,4` | `3,0,4` | `0,4,7` | `0,4,7` | `4,7,1` | `7,1,2` | `1,2,3` |
+| **Evict** | – | – | – | 0 | 1 | 2 | – | 3 | – | 0 | 4 | 7 |
+| **ผลลัพธ์** | **F** | **F** | **F** | **F** | **F** | **F** | Hit | **F** | Hit | **F** | **F** | **F** |
+
+→ **FIFO = 10 Page Faults** (Hit 2 ครั้งที่ขั้น 7 และ 9)
+
+**2) LRU (ไล่หน้าที่ไม่ได้ถูกใช้นานที่สุด — เรียงในช่องจาก เก่าสุด/LRU → เพิ่งใช้ล่าสุด/MRU)**
+
+| ขั้นที่ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Ref** | **0** | **1** | **2** | **3** | **0** | **4** | **3** | **7** | **0** | **1** | **2** | **3** |
+| **LRU→MRU** | `0` | `0,1` | `0,1,2` | `1,2,3` | `2,3,0` | `3,0,4` | `0,4,3` | `4,3,7` | `3,7,0` | `7,0,1` | `0,1,2` | `1,2,3` |
+| **Evict** | – | – | – | 0 | 1 | 2 | – | 0 | 4 | 3 | 7 | 0 |
+| **ผลลัพธ์** | **F** | **F** | **F** | **F** | **F** | **F** | Hit | **F** | **F** | **F** | **F** | **F** |
+
+→ **LRU = 11 Page Faults** (Hit 1 ครั้งที่ขั้น 7 · สังเกตว่าขั้น 7 เมื่อ Hit `3` ต้องย้าย `3` มาอยู่ขวาสุดเป็น MRU ทำให้ขั้น 8 ต้องไล่ `0` ออกแทน ทั้งที่ขั้น 9 เรียก `0` พอดี!)
+
+**3) Optimal (มองไปข้างหน้า ไล่หน้าที่จะถูกใช้อีกนานที่สุดหรือไม่ถูกใช้อีกเลย)**
+
+| ขั้นที่ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Ref** | **0** | **1** | **2** | **3** | **0** | **4** | **3** | **7** | **0** | **1** | **2** | **3** |
+| **Frames** | `0` | `0,1` | `0,1,2` | `0,1,3` | `0,1,3` | `0,3,4` | `0,3,4` | `0,3,7` | `0,3,7` | `0,3,1` | `1,3,2` | `1,3,2` |
+| **Evict** | – | – | – | 2 (ใช้ขั้น 11) | – | 1 (ใช้ขั้น 10) | – | 4 (ไม่ใช้อีก) | – | 7 (ไม่ใช้อีก) | 0 (ไม่ใช้อีก) | – |
+| **ผลลัพธ์** | **F** | **F** | **F** | **F** | Hit | **F** | Hit | **F** | Hit | **F** | **F** | Hit |
+
+→ **Optimal = 8 Page Faults** (Hit 4 ครั้งที่ขั้น 5, 7, 9, 12 — น้อยที่สุดที่เป็นไปได้!)
+
+**สรุป:** `Optimal (8 faults) < FIFO (10 faults) < LRU (11 faults)`
+
+</details>
 
 ---
 

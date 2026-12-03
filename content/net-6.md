@@ -4,6 +4,8 @@
 
 ## ภาพรวมของบท
 
+> ⚡ **สรุป 10 วิ:** Transport Layer เชื่อมการสื่อสารระดับ **process-to-process** ที่ end host ด้วย **Port (Mux/Demux)** มี 2 โปรโตคอลหลักคือ **UDP** (เร็ว, connectionless, demux ด้วย dest port) และ **TCP** (reliable ด้วย Seq/ACK/Timeout, 3-Way Handshake, **Flow Control** ด้วย `rwnd`, และ **Congestion Control** แบบ AIMD/Slow Start/CA/Fast Recovery ด้วย `cwnd`) รวมถึงยุคใหม่ **QUIC (HTTP/3)** บน UDP ที่ตัดปัญหา HOL blocking
+
 **เป้าหมาย**
 - เข้าใจหลักการของบริการ transport layer: **multiplexing/demultiplexing, reliable data transfer, flow control, congestion control**
 - รู้จัก protocol จริง: **UDP** (connectionless), **TCP** (connection-oriented, reliable), **TCP congestion control**
@@ -297,6 +299,20 @@ RcvBuffer = buffered data + rwnd (free buffer space)
 | `req_conn(x)` และ `data(x+1)` เก่าถูก retransmit มาถึงภายหลัง | server **รับข้อมูลซ้ำ (dup data accepted)** |
 
 ### 🔹 TCP 3-way handshake
+
+```mermaid
+sequenceDiagram
+    participant Client as Client (Host A)
+    participant Server as Server (Host B - LISTEN)
+    Client->>Server: 1. SYN (SYN=1, Seq=x)
+    Note over Client: State becomes SYN_SENT
+    Note over Server: State becomes SYN_RCVD
+    Server->>Client: 2. SYN-ACK (SYN=1, Seq=y, ACK=1, ACKnum=x+1)
+    Note over Client: State becomes ESTABLISHED
+    Client->>Server: 3. ACK (ACK=1, Seq=x+1, ACKnum=y+1, optional data)
+    Note over Server: State becomes ESTABLISHED
+```
+
 | ขั้น | ผู้ส่ง | Segment | state |
 |---|---|---|---|
 | 1 | client เลือก initial seq **x** | **SYN**: SYNbit=1, Seq=x | client → **SYNSENT** |
@@ -370,6 +386,25 @@ TCP rate ≈ cwnd / RTT   bytes/sec
 - ใช้ตัวแปร **ssthresh**: เมื่อเกิด loss **ssthresh = cwnd / 2** (ค่า cwnd ก่อน loss)
 
 ### 🔹 Summary: TCP congestion control (state machine)
+
+```mermaid
+flowchart LR
+    START(["Start: cwnd = 1 MSS, ssthresh = 64 KB"])
+    SS["Slow Start (cwnd ×2 per RTT)"]
+    CA["Congestion Avoidance (cwnd +1 MSS per RTT)"]
+    FR["Fast Recovery (cwnd = ssthresh + 3 MSS)"]
+
+    START --> SS
+    SS -->|"cwnd ≥ ssthresh"| CA
+    SS -->|"Timeout: ssthresh = cwnd/2, cwnd = 1"| SS
+    SS -->|"3 Dup ACKs: ssthresh = cwnd/2"| FR
+    CA -->|"Timeout: ssthresh = cwnd/2, cwnd = 1"| SS
+    CA -->|"3 Dup ACKs: ssthresh = cwnd/2"| FR
+    FR -->|"New ACK: cwnd = ssthresh"| CA
+    FR -->|"Dup ACK: cwnd += 1 MSS"| FR
+    FR -->|"Timeout: ssthresh = cwnd/2, cwnd = 1"| SS
+```
+
 | State | เมื่อได้ new ACK | ไปสถานะอื่นเมื่อ |
 |---|---|---|
 | **Slow start** (เริ่ม cwnd = 1 MSS, ssthresh = 64 KB) | cwnd += 1 MSS (×2 ต่อ RTT) | **cwnd > ssthresh → congestion avoidance** · timeout → ssthresh = cwnd/2, cwnd = 1 (อยู่ slow start) · 3 dup ACK → fast recovery |
@@ -479,6 +514,101 @@ TCP มักใช้ **network-assisted congestion control**:
 avg TCP throughput = (3/4) × W / RTT   bytes/sec
 ```
 🧮 ตัวอย่าง: W = 64,000 bytes, RTT = 100 ms → 0.75 × 64,000 / 0.1 = **480,000 bytes/s** (3.84 Mbps)
+
+---
+
+## ตัวอย่างโจทย์คำนวณทีละขั้น
+
+> 🧮 **ตัวอย่างที่ 1: คำนวณ TCP `EstimatedRTT`, `DevRTT` และ `TimeoutInterval`** — กำหนดค่าเริ่มต้น `EstimatedRTT = 200 ms`, `DevRTT = 20 ms`, `α = 0.125`, `β = 0.25` หากได้รับค่า `SampleRTT` สองรอบติดกันคือ **รอบที่ 1 = 240 ms** และ **รอบที่ 2 = 185 ms** จงคำนวณ `EstimatedRTT`, `DevRTT` และ `TimeoutInterval` ในแต่ละรอบ
+
+<details>
+<summary>คลิกดูวิธีทำทีละขั้น</summary>
+
+**สูตรที่ใช้:**
+- `EstimatedRTT = (1 − α) × EstimatedRTT + α × SampleRTT` (โดย `1 − α = 0.875`)
+- `DevRTT = (1 − β) × DevRTT + β × |SampleRTT − EstimatedRTT|` (โดย `1 − β = 0.75`)
+- `TimeoutInterval = EstimatedRTT + 4 × DevRTT`
+
+**รอบที่ 1 (`SampleRTT₁ = 240 ms`):**
+1. **คำนวณ `EstimatedRTT₁`:**
+   - `EstimatedRTT₁ = 0.875 × 200 + 0.125 × 240`
+   - `= 175 + 30 = 205 ms`
+2. **คำนวณ `DevRTT₁`:**
+   - ส่วนต่าง `|SampleRTT₁ − EstimatedRTT₁| = |240 − 205| = 35 ms`
+   - `DevRTT₁ = 0.75 × 20 + 0.25 × 35`
+   - `= 15 + 8.75 = 23.75 ms`
+3. **คำนวณ `TimeoutInterval₁`:**
+   - `TimeoutInterval₁ = 205 + 4 × 23.75`
+   - `= 205 + 95 = 300 ms`
+
+**รอบที่ 2 (`SampleRTT₂ = 185 ms`):** *(นำค่าจากรอบที่ 1 มาคิดต่อ)*
+1. **คำนวณ `EstimatedRTT₂`:**
+   - `EstimatedRTT₂ = 0.875 × 205 + 0.125 × 185`
+   - `= 179.375 + 23.125 = 202.5 ms`
+2. **คำนวณ `DevRTT₂`:**
+   - ส่วนต่าง `|SampleRTT₂ − EstimatedRTT₂| = |185 − 202.5| = 17.5 ms`
+   - `DevRTT₂ = 0.75 × 23.75 + 0.25 × 17.5`
+   - `= 17.8125 + 4.375 = 22.1875 ms`
+3. **คำนวณ `TimeoutInterval₂`:**
+   - `TimeoutInterval₂ = 202.5 + 4 × 22.1875`
+   - `= 202.5 + 88.75 = 291.25 ms`
+
+| รอบ | SampleRTT | EstimatedRTT | DevRTT | TimeoutInterval |
+|---|---|---|---|---|
+| เริ่มต้น | — | 200 ms | 20 ms | 280 ms |
+| **1** | 240 ms | **205 ms** | **23.75 ms** | **300 ms** |
+| **2** | 185 ms | **202.5 ms** | **22.1875 ms** | **291.25 ms** |
+
+</details>
+
+> 🧮 **ตัวอย่างที่ 2: ไล่ค่า `cwnd` และ `ssthresh` ทีละรอบ (TCP Reno vs Timeout)** — กำหนดค่าเริ่มต้น `cwnd = 1 MSS`, `ssthresh = 4 MSS` และเกิด **Packet Loss ในรอบที่ 7 (`cwnd = 8 MSS`)** จงไล่ค่า `cwnd`, `ssthresh` และสถานะทีละรอบตั้งแต่ RTT 1 จนถึง RTT 10 โดยเปรียบเทียบกรณี **3 Duplicate ACKs** กับกรณี **Timeout**
+
+<details>
+<summary>คลิกดูวิธีทำทีละขั้น</summary>
+
+**ช่วงที่ 1: รอบที่ 1–7 (ก่อนเกิด Loss — เหมือนกันทั้งสองกรณี)**
+- **RTT 1:** `cwnd = 1 MSS`, `ssthresh = 4 MSS` → **Slow Start**
+- **RTT 2:** `cwnd = 2 MSS` (`1 × 2`), `ssthresh = 4 MSS` → **Slow Start**
+- **RTT 3:** `cwnd = 4 MSS` (`2 × 2`), `ssthresh = 4 MSS` → **ถึง `ssthresh` เปลี่ยนเข้า Congestion Avoidance (CA)**
+- **RTT 4:** `cwnd = 5 MSS` (`+1`), `ssthresh = 4 MSS` → **Congestion Avoidance**
+- **RTT 5:** `cwnd = 6 MSS` (`+1`), `ssthresh = 4 MSS` → **Congestion Avoidance**
+- **RTT 6:** `cwnd = 7 MSS` (`+1`), `ssthresh = 4 MSS` → **Congestion Avoidance**
+- **RTT 7:** `cwnd = 8 MSS` (`+1`), `ssthresh = 4 MSS` → **เกิด Packet Loss ที่ `cwnd = 8 MSS`**
+
+---
+
+**กรณี A: Loss ถูกตรวจพบด้วย 3 Duplicate ACKs (TCP Reno)**
+- อัปเดต `ssthresh = cwnd / 2 = 8 / 2 = 4 MSS`
+- เข้า **Fast Recovery:** ตั้ง `cwnd = ssthresh + 3 = 4 + 3 = 7 MSS` และ retransmit segment ที่หายทันที
+- **RTT 8 (เมื่อได้รับ New ACK):** ออกจาก Fast Recovery ตั้ง `cwnd = ssthresh = 4 MSS` → **Congestion Avoidance**
+- **RTT 9:** `cwnd = 5 MSS` (`+1`) → **Congestion Avoidance**
+- **RTT 10:** `cwnd = 6 MSS` (`+1`) → **Congestion Avoidance**
+*(หมายเหตุ: ถ้าเป็น **TCP Tahoe** แม้จะเป็น 3 Dup ACKs ก็จะลด `cwnd = 1 MSS` และเข้า Slow Start เหมือนกรณี Timeout)*
+
+---
+
+**กรณี B: Loss ถูกตรวจพบด้วย Timeout (ทั้ง TCP Reno และ Tahoe)**
+- อัปเดต `ssthresh = cwnd / 2 = 8 / 2 = 4 MSS`
+- รีเซ็ต `cwnd = 1 MSS` → กลับเข้า **Slow Start**
+- **RTT 8:** `cwnd = 1 MSS`, `ssthresh = 4 MSS` → **Slow Start**
+- **RTT 9:** `cwnd = 2 MSS` (`1 × 2`), `ssthresh = 4 MSS` → **Slow Start**
+- **RTT 10:** `cwnd = 4 MSS` (`2 × 2`), `ssthresh = 4 MSS` → **ถึง `ssthresh` เปลี่ยนเข้า Congestion Avoidance**
+- **RTT 11:** `cwnd = 5 MSS` (`+1`), `ssthresh = 4 MSS` → **Congestion Avoidance**
+
+| รอบ (RTT) | กรณี A: 3 Dup ACKs (Reno) — `cwnd / ssthresh` (State) | กรณี B: Timeout — `cwnd / ssthresh` (State) |
+|---|---|---|
+| 1 | `1 / 4` (Slow Start) | `1 / 4` (Slow Start) |
+| 2 | `2 / 4` (Slow Start) | `2 / 4` (Slow Start) |
+| 3 | `4 / 4` (Slow Start → CA) | `4 / 4` (Slow Start → CA) |
+| 4 | `5 / 4` (CA) | `5 / 4` (CA) |
+| 5 | `6 / 4` (CA) | `6 / 4` (CA) |
+| 6 | `7 / 4` (CA) | `7 / 4` (CA) |
+| **7 (Loss)** | `8 / 4` → **3 Dup ACKs** (`ssthresh = 4`, FR `cwnd = 7`) | `8 / 4` → **Timeout** (`ssthresh = 4`, reset `cwnd = 1`) |
+| 8 | **`4 / 4` (CA)** | **`1 / 4` (Slow Start)** |
+| 9 | **`5 / 4` (CA)** | **`2 / 4` (Slow Start)** |
+| 10 | **`6 / 4` (CA)** | **`4 / 4` (Slow Start → CA)** |
+
+</details>
 
 ---
 

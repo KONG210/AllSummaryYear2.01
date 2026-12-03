@@ -7,6 +7,8 @@
 
 ## ภาพรวมของบท
 
+> ⚡ **สรุป 10 วิ:** File System คือ abstraction ที่ซ่อนความซับซ้อนของดิสก์ให้เป็น **ไฟล์และโฟลเดอร์** พร้อมสิทธิ์การเข้าถึง (ACL/rwx) และจัดการว่าแต่ละไฟล์เก็บอยู่ที่ block ไหนด้วย 4 วิธีหลัก — **Contiguous**, **Linked List**, **FAT** (ตารางใน RAM กินแรมเยอะ) และ **I-node** (เก็บเฉพาะไฟล์ที่เปิด + รองรับ Hard/Symbolic Links)
+
 **Outline:** Information Storage → Files and Directories → Sharing and Protection → File-System Implementation → File-System Management & Optimization → Example File Systems
 
 > 🔗 ภาพใหญ่: เก็บข้อมูลใน address space ไม่พอ (เล็ก, หายเมื่อจบ, แชร์ยาก) → ใช้ดิสก์ แต่ interface ต่ำเกิน → OS สร้าง abstraction ใหม่ = **File** (คู่กับ Process ↔ CPU, Address space ↔ RAM) → มุมผู้ใช้: **ไฟล์, directory, path, mounting, sharing/protection** → มุมผู้สร้าง OS: **layout บนดิสก์, FCB/i-node, การจัดสรร block (contiguous / linked / FAT / i-node), directory structure, links**
@@ -345,6 +347,40 @@ block size = **1 KB**, FAT entry = **4 bytes**, ดิสก์ **1 TB** · FAT 
 
 **Linked-List vs FAT** (รูปเปรียบเทียบ): linked list เก็บ pointer **ในตัว block บนดิสก์** · FAT ดึง pointer ทั้งหมดมา **รวมในตารางใน memory**
 
+> 🧮 **ตัวอย่างคำนวณ (โจทย์จริง HW4 ข้อ 1 — คำนวณจำนวน Block และขนาด FAT ด้วยเลขยกกำลังฐาน 2):**
+> ถ้า **Block size = 4 KB** และ **Disk address = 32 bits** สำหรับดิสก์ขนาด **128 GB**
+> จงหา: (1) จำนวน Block ทั้งหมดของดิสก์นี้ และ (2) ขนาดของตาราง FAT ของดิสก์นี้
+
+<details>
+<summary>คลิกดูวิธีทำทีละขั้น</summary>
+
+**แปลงหน่วยทุกค่าเป็นเลขยกกำลังฐาน 2 ก่อน (ช่วยลดโอกาสคิดเลขผิด!):**
+- `Disk Size = 128 GB = 2^7 × 2^30 bytes = 2^37 bytes`
+- `Block Size = 4 KB = 2^2 × 2^10 bytes = 2^12 bytes`
+- `1 FAT Entry (Disk address) = 32 bits = 32 ÷ 8 = 4 bytes = 2^2 bytes`
+
+**1) จำนวน Block ทั้งหมดของดิสก์:**
+```
+จำนวน Block = Disk Size ÷ Block Size
+            = 2^37 ÷ 2^12
+            = 2^(37 − 12)
+            = 2^25 blocks
+            = 33,554,432 blocks
+```
+*(ตรวจคำตอบ: `2^20 = 1,048,576`, คูณ `2^5 = 32` ได้ `33,554,432 blocks`)*
+
+**2) ขนาดของ FAT (ต้องมี 1 entry ต่อทุกๆ 1 block บนดิสก์):**
+```
+ขนาด FAT = จำนวน Block × ขนาดต่อ 1 Entry
+         = 2^25 × 2^2 bytes
+         = 2^27 bytes
+         = 2^7 × 2^20 bytes
+         = 128 MB
+```
+*(ตรวจคำตอบแบบทศนิยม: `33,554,432 × 4 = 134,217,728 bytes` → หาร `1,048,576 (1 MB)` = **128 MB** เป๊ะ!)*
+
+</details>
+
 ### 🔹 4) I-nodes (Index-Node)
 
 - **แต่ละไฟล์มี i-node** เก็บ **attributes + address ของ disk block**
@@ -362,6 +398,32 @@ block size = **1 KB**, FAT entry = **4 bytes**, ดิสก์ **1 TB** · FAT 
 
 **ตัวอย่างเพิ่ม (คำนวณ combined scheme):** block 1 KB, pointer 4 bytes → 1 index block ชี้ได้ 256 block · i-node มี 10 direct + 1 single + 1 double
 - ขนาดไฟล์สูงสุด = (10 + 256 + 256²) × 1 KB = 65,802 KB ≈ **64 MB**
+
+> 🧮 **ตัวอย่างคำนวณเสริม (โจทย์จริง HW4 ข้อ 2 — ขนาดไฟล์สูงสุดของ Unix i-node):**
+> สมมติ i-node มี **10 Direct blocks** และมีเฉพาะ **1 Single indirect block** โดยใช้ **Block size = 4 KB** และ **Disk address = 32 bits (4 bytes)** ขนาดไฟล์สูงสุดที่เป็นไปได้คือเท่าไร?
+
+<details>
+<summary>คลิกดูวิธีทำทีละขั้น</summary>
+
+1. **จำนวน Pointer ที่เก็บได้ใน 1 Single Indirect Block:**
+   ```
+   Pointers ต่อ 1 Block = Block Size ÷ Address Size
+                        = 4 KB ÷ 4 bytes
+                        = 4,096 ÷ 4 = 1,024 pointers (= 2^10)
+   ```
+2. **จำนวน Data Blocks สูงสุดต่อ 1 ไฟล์:**
+   ```
+   Total Blocks = Direct blocks + Single indirect blocks
+                = 10 + 1,024 = 1,034 blocks
+   ```
+3. **ขนาดไฟล์สูงสุดที่เป็นไปได้:**
+   ```
+   Max File Size = 1,034 × 4 KB
+                 = 4,136 KB
+                 = 4,235,264 bytes  (≈ 4.04 MB)
+   ```
+
+</details>
 
 ---
 

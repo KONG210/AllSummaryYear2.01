@@ -7,6 +7,8 @@
 
 ## ภาพรวมของบท
 
+> ⚡ **สรุป 10 วิ:** CPU Scheduling คือวิธีที่ OS เลือก Process มารันเมื่อ CPU ว่าง เพื่อทำ Turnaround/Response ให้ต่ำและ CPU ไม่ว่างงาน — **FIFO** ง่ายแต่ติด Convoy Effect, **SJF/STCF** ทำ Turnaround ต่ำสุดแต่ต้องรู้ขนาดงานล่วงหน้า, **RR** ตอบสนองไวแต่ Turnaround แย่, ส่วน **MLFQ** ใช้หลายคิวเรียนรู้จากพฤติกรรมเพื่อรวมข้อดีทั้งสองอย่างเข้าด้วยกัน
+
 **Outline:** Introduction to Scheduling → Scheduling algorithms (**FIFO, SJF, STCF, Priority, Round Robin**) → Incorporating I/O → **Multi-level Feedback Queue (MLFQ)** → Examples of scheduling (Linux, Windows)
 
 > 🔗 ภาพใหญ่: process สลับ **CPU burst / I/O burst** → ตอน I/O CPU ว่าง → OS **สลับไป process อื่น** (multiprogramming) → ต้องมี **scheduling policy** เลือกตัวถัดไป → วัดด้วย **metrics** (turnaround, response, waiting…) → FIFO ง่ายแต่ convoy → **SJF/STCF** ดีที่ turnaround แต่ต้องรู้ความยาวงาน → **RR** ดีที่ response → **MLFQ** รวมข้อดีโดย **เรียนรู้จากพฤติกรรม** → OS จริงใช้ priority + แนวคิดคล้ายกัน
@@ -217,6 +219,91 @@ Average Turnaround = ((120 − 0) + (20 − 10) + (30 − 10)) / 3 = **50**
 
 - **q ควรใหญ่กว่าเวลา context switch มากๆ**
 - ตัวอย่าง: time slice = 10 ms, context switch = 1 ms → ประมาณ **10% ของเวลาเสียไปกับการสลับ**
+
+### 🔹 ตัวอย่างคำนวณแนวการบ้าน (HW2): เปรียบเทียบ FCFS, SJF, Priority และ Round Robin
+
+> 🧮 **โจทย์ตัวอย่าง (แนว HW2):** มี 5 processes (`P1`–`P5`) มาถึงพร้อมกันที่ `t = 0` ตามลำดับ `P1, P2, P3, P4, P5` (กำหนด **Priority เลขน้อย = สำคัญกว่า** และ Round Robin ใช้ `q = 1 s`) จงวาด Gantt Chart และหา **Average Turnaround Time** และ **Average Waiting Time** ของทั้ง 4 วิธี
+>
+> | Process | CPU Burst (s) | Priority |
+> |---|---|---|
+> | P1 | 6 | 3 |
+> | P2 | 2 | 1 |
+> | P3 | 4 | 4 |
+> | P4 | 1 | 5 |
+> | P5 | 3 | 2 |
+
+<details>
+<summary>คลิกดูวิธีทำทีละขั้น</summary>
+
+*(เวลาทำงานรวมทุก process = `6 + 2 + 4 + 1 + 3 = 16 s` · เนื่องจากทุกตัวมาที่ `t = 0` จึงได้ `Turnaround = Completion − 0` และ `Waiting = Turnaround − Burst`)*
+
+**1) FCFS (First Come, First Served)** — รันตามลำดับที่มา: `P1 → P2 → P3 → P4 → P5`
+```
+|    P1    | P2 |   P3   |P4|  P5  |
+0          6    8        12 13     16
+```
+| Process | Burst | Completion (= Turnaround) | Waiting (= TAT − Burst) |
+|---|---|---|---|
+| P1 | 6 | 6 | 6 − 6 = 0 |
+| P2 | 2 | 8 | 8 − 2 = 6 |
+| P3 | 4 | 12 | 12 − 4 = 8 |
+| P4 | 1 | 13 | 13 − 1 = 12 |
+| P5 | 3 | 16 | 16 − 3 = 13 |
+| **รวม / เฉลี่ย** | **16** | `55 / 5` = **11.0 s** | `39 / 5` = **7.8 s** |
+
+**2) SJF (Shortest Job First, Non-preemptive)** — เรียงตาม Burst สั้น → ยาว: `P4(1) → P2(2) → P5(3) → P3(4) → P1(6)`
+```
+|P4| P2 |  P5  |   P3   |    P1    |
+0  1    3      6        10         16
+```
+| Process | Burst | Turnaround | Waiting |
+|---|---|---|---|
+| P1 | 6 | 16 | 16 − 6 = 10 |
+| P2 | 2 | 3 | 3 − 2 = 1 |
+| P3 | 4 | 10 | 10 − 4 = 6 |
+| P4 | 1 | 1 | 1 − 1 = 0 |
+| P5 | 3 | 6 | 6 − 3 = 3 |
+| **รวม / เฉลี่ย** | **16** | `36 / 5` = **7.2 s** | `20 / 5` = **4.0 s** |
+
+**3) Priority (Non-preemptive, เลขน้อย = สำคัญสูง)** — ลำดับ: `P2(1) → P5(2) → P1(3) → P3(4) → P4(5)`
+```
+| P2 |  P5  |    P1    |   P3   |P4|
+0    2      5          11       15 16
+```
+| Process | Burst | Turnaround | Waiting |
+|---|---|---|---|
+| P1 | 6 | 11 | 11 − 6 = 5 |
+| P2 | 2 | 2 | 2 − 2 = 0 |
+| P3 | 4 | 15 | 15 − 4 = 11 |
+| P4 | 1 | 16 | 16 − 1 = 15 |
+| P5 | 3 | 5 | 5 − 3 = 2 |
+| **รวม / เฉลี่ย** | **16** | `49 / 5` = **9.8 s** | `33 / 5` = **6.6 s** |
+
+**4) Round Robin (`q = 1 s`)** — วนคนละ 1 วินาทีตามคิว `P1 → P2 → P3 → P4 → P5`:
+- รอบ 1 (`0–5`): `P1`(เหลือ 5), `P2`(เหลือ 1), `P3`(เหลือ 3), **`P4`(จบที่ 4)**, `P5`(เหลือ 2)
+- รอบ 2 (`5–9`): `P1`(เหลือ 4), **`P2`(จบที่ 7)**, `P3`(เหลือ 2), `P5`(เหลือ 1)
+- รอบ 3 (`9–12`): `P1`(เหลือ 3), `P3`(เหลือ 1), **`P5`(จบที่ 12)**
+- รอบ 4 (`12–14`): `P1`(เหลือ 2), **`P3`(จบที่ 14)**
+- รอบ 5 (`14–16`): `P1`(เหลือ 1), **`P1`(จบที่ 16)**
+
+```
+|P1|P2|P3|P4|P5|P1|P2|P3|P5|P1|P3|P5|P1|P3|P1|P1|
+0  1  2  3  4  5  6  7  8  9  10 11 12 13 14 15 16
+```
+| Process | Burst | Turnaround (เวลาจบ) | Waiting (= TAT − Burst) |
+|---|---|---|---|
+| P1 | 6 | 16 | 16 − 6 = 10 |
+| P2 | 2 | 7 | 7 − 2 = 5 |
+| P3 | 4 | 14 | 14 − 4 = 10 |
+| P4 | 1 | 4 | 4 − 1 = 3 |
+| P5 | 3 | 12 | 12 − 3 = 9 |
+| **รวม / เฉลี่ย** | **16** | `53 / 5` = **10.6 s** | `37 / 5` = **7.4 s** |
+
+**สรุปเปรียบเทียบ:**
+- **SJF** ให้ Average Turnaround (`7.2 s`) และ Average Waiting (`4.0 s`) **ต่ำที่สุดเสมอ** เมื่อทุกงานมาพร้อมกัน
+- **RR (`q = 1`)** มี Turnaround สูงกว่า SJF (`10.6 s`) แต่ได้ **Average Response Time = `(0+1+2+3+4)/5 = 2.0 s`** ซึ่งเร็วกว่าทุกวิธี!
+
+</details>
 
 ---
 
