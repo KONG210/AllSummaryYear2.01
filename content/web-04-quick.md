@@ -1,25 +1,64 @@
 # L4 · สรุปก่อนสอบ
 
-> 🧠 [เริ่มทบทวนทฤษฎี ITDS241](#web-review) · [สรุปก่อนสอบ](#web-04-quick) · [แบบฝึกบทนี้](#web-04-quiz)
+## 🧠 ต้องเข้าใจ
+- **Cascading Order:** Inline CSS (`style=""`) > Internal CSS (`<style>`) > External CSS (`<link>`) > Browser Default (ใกล้ตัวสุดชนะ)
+- **Layout 5 แบบ:** Table (ไม่แนะนำ), Float (`float` + `clear`), **Flexbox** (`display: flex`), CSS Framework (Bootstrap), CSS Grid
+- **Flexbox:** แยกเป็น **Flex Container** (ตัวแม่ ใส่ `display: flex`) และ **Flex Items** (ลูกโดยตรง) — ไม่ต้องใช้ `float`/`clear`
+- **RWD & Mobile-first:** ออกแบบสำหรับ**มือถือก่อน** (เช่น เรียงคอลัมน์แนวตั้ง) แล้วใช้ `@media screen and (min-width: ...)` ขยายสำหรับจอใหญ่
+- **Bootstrap 5 Grid:** สร้างบน Flexbox, 1 แถวมี **12 คอลัมน์**, โครงสร้างบังคับ `container` → `row` → `col` → `content`
 
-## 1. Float layout และ Flexbox
+## 📌 Syntax ที่ต้องเขียนได้
 
-ตั้ง display: flex บน parent ของกล่องที่จะจัด
+```html
+<!-- External CSS & Viewport (ต้องอยู่ใน <head>) -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="stylesheet" href="myStyle.css" />
+```
 
-- **Flex items:** ลูกโดยตรงของ flex container
-- Web_Lec4.pdf · PDF หน้า 13–32
+```css
+/* Flexbox Container */
+.container {
+  display: flex;
+  flex-direction: row;           /* row | column | row-reverse | column-reverse */
+  flex-wrap: wrap;               /* nowrap | wrap */
+  justify-content: space-evenly; /* flex-start | flex-end | center | space-between | space-around | space-evenly */
+  align-items: center;           /* flex-start | flex-end | center */
+}
 
-## 2. Responsive Web Design และ media query
+/* Clearfix สำหรับ Float */
+.row::after {
+  content: "";
+  display: table;
+  clear: both;
+}
 
-viewport คือพื้นที่มองเห็น ส่วน breakpoint คือค่าที่ใช้ตัดสินว่าใช้กฎใด
+/* Media Query (Mobile-first: จอกว้าง >= 600px) */
+@media screen and (min-width: 600px) {
+  .container { flex-direction: row; }
+}
+```
 
-- **Viewport:** พื้นที่ของหน้าเว็บที่ผู้ใช้มองเห็น
-- Web_Lec4.pdf · PDF หน้า 33–45
+```html
+<!-- Bootstrap Grid (ผลรวมต่อ row <= 12) -->
+<main class="container-fluid">
+  <section class="row">
+    <div class="col-sm-8">8 units</div>
+    <div class="col-sm-4">4 units</div>
+  </section>
+</main>
+```
 
-## 3. Bootstrap grid และ breakpoint
+## ⭐ ต้องจำ
+| หัวข้อ | สิ่งที่ต้องจำ |
+|---|---|
+| ลำดับความสำคัญ CSS | Inline > Internal > External > Browser Default |
+| `justify-content` vs `align-items` | แกนหลัก (`flex-direction`) vs แกนขวาง |
+| `.container` vs `.container-fluid` | มี `max-width` ตาม breakpoint vs กว้าง `100%` ตลอด |
+| `col-sm-6` | แบ่งครึ่ง (6/12) เมื่อจอ >= 576px, ถ้าน้อยกว่าจะซ้อนแนวตั้ง |
+| แท็ก Layout เชิงความหมาย | `<header>`, `<nav>`, `<article>`, `<section>`, `<footer>`, `<div>` |
 
-เลขใน col-sm-* หมายถึงจำนวนช่องใน grid และ sm เป็นเงื่อนไขขนาด ไม่ใช่เลขพิกเซล
-
-- **Bootstrap grid:** ระบบจัดแถวและคอลัมน์แบบ responsive ที่คิดความกว้างบนฐาน 12 ช่อง
-- Web_Lec4.pdf · PDF หน้า 46–63
-
+## ⚠️ มักสับสน
+- `min-width: 600px` แปลว่าจอ **600px ขึ้นไป** (ไม่ใช่เล็กกว่า 600px); `max-width: 768px` แปลว่าจอ **768px ลงมา**
+- ใช้ `float` แล้วลืม `clear: both` (หรือ `.row::after` clearfix) → footer จะลอยขึ้นไปซ้อนกับคอลัมน์
+- ลืม `<meta name="viewport" content="width=device-width, initial-scale=1.0">` → Media Query บนมือถือจะไม่ทำงานตามขนาดจอจริง
+- ใช้ `<style>` ในไฟล์ `.css` หรือลืม `rel="stylesheet"` ใน `<link>` → CSS ไม่แสดงผล

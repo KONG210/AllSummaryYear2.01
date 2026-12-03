@@ -1,32 +1,63 @@
 # L2 · สรุปก่อนสอบ
 
-> 🧠 [เริ่มทบทวนทฤษฎี ITDS241](#web-review) · [สรุปก่อนสอบ](#web-02-quick) · [แบบฝึกบทนี้](#web-02-quiz)
+> 🧠 [เริ่มทบทวนทฤษฎี ITDS241](#web-review) · [แบบฝึกบทนี้](#web-02-quiz)
 
-## 1. Audio, Video และ YouTube
+## 🧠 ต้องเข้าใจ
+- **HTML5 Media**: เล่นเสียง/วิดีโอได้โดยไม่ต้องใช้ปลั๊กอิน (`<audio>`, `<video>`) ส่วน YouTube ใช้ `<iframe>` กับ `/embed/VIDEO_ID`
+- **Form Flow**: กด Submit → Browser เช็ก **Validation** ก่อน → ถ้าผ่านจึงส่งข้อมูลไปที่ **`action`** ด้วยวิธี **`method`** (`GET` หรือ `POST`)
+- **`GET` vs `POST`**: `GET` ส่งข้อมูลผ่าน **URL** (`?name=value`) · `POST` แพ็กข้อมูลใน **HTTP packet body**
+- **Semantic Elements** บอกความหมายของโครงสร้างเว็บให้ Browser, Screen Reader และ Search Engine เข้าใจ แทนการใช้ `<div>` ทั้งหมด
 
-สื่อที่ฝังจาก YouTube ในตัวอย่างใช้ &lt;iframe&gt;
+## 📌 Syntax ที่ต้องเขียนได้
 
-- **controls:** attribute ที่ให้เบราว์เซอร์แสดงตัวควบคุมการเล่นสื่อ
-- Web_Lec2.pdf · PDF หน้า 10–13
+```html
+<!-- Audio, Video, YouTube -->
+<audio controls autoplay>
+    <source src="song.mp3" type="audio/mp3">
+</audio>
+<video width="320" height="240" controls>
+    <source src="clip.mp4" type="video/mp4">
+</video>
+<iframe width="320" height="240" src="https://www.youtube.com/embed/62bIsvRcPv0"></iframe>
+```
 
-## 2. องค์ประกอบและการตรวจค่าฟอร์ม
+```html
+<!-- Form + Validation + Elements -->
+<form action="save.html" method="POST">
+    <fieldset>
+        <legend>Profile</legend>
+        <label for="tel">Mobile:</label>
+        <input type="tel" id="tel" name="mobile" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="XXX-XXX-XXXX" required>
+        <input type="email" name="email" placeholder="Your e-mail" required>
+        <input type="date" name="bd" max="2022-01-01">
 
-placeholder เป็นข้อความบอกใบ้ ส่วน required เป็นเงื่อนไขว่าต้องกรอก
+        <input type="radio" name="gr" value="A" checked>A
+        <input type="radio" name="gr" value="B">B
+        <input type="checkbox" name="food" value="SW">Sandwich
 
-- **pattern:** regular expression ที่ค่าของ input ต้องตรงตามรูปแบบ
-- Web_Lec2.pdf · PDF หน้า 14–39
+        <textarea rows="3" cols="20" name="addr"></textarea>
+        <select name="major">
+            <option value="IT" selected>IT</option>
+        </select>
 
-## 3. การส่งฟอร์มและ GET/POST
+        <button type="submit">Submit</button>
+        <button type="reset">Clear</button>
+    </fieldset>
+</form>
+```
 
-POST ซ่อนข้อมูลจากแถบ URL ตามตัวอย่าง การส่งข้อมูลไปตรวจยังเกิดขึ้นทาง HTTP
+## ⭐ ต้องจำ
+| หัวข้อ | รายละเอียดสำคัญ |
+|---|---|
+| **Audio Formats** | MP3, WAV, OGG |
+| **Video Formats** | MP4, WebM, OGG |
+| **Button 3 Types** | `submit` (ส่งฟอร์ม) · `reset` (ล้างค่า) · `button` (ปุ่มทั่วไป) |
+| **Validation Attributes** | `required`, `pattern`, `title`, `placeholder`, `min`, `max` |
+| **Regex ตัวอย่าง** | `[A-Za-z]{3}` (ตัวอักษร 3 ตัว) · `[A-Z]{5,}` (พิมพ์ใหญ่ 5+ ตัว) · `.{2,4}` (ใด ๆ 2–4 ตัว) |
+| **6 Semantic Tags** | `<header>`, `<nav>`, `<section>`, `<article>`, `<aside>`, `<footer>` |
 
-- **action:** ปลายทางที่ฟอร์มจะส่งข้อมูล
-- Web_Lec2.pdf · PDF หน้า 40–44
-
-## 4. Semantic elements และ layout
-
-เลือก semantic tag ตามบทบาทของเนื้อหา แล้วใช้ CSS คุมตำแหน่ง
-
-- **article:** ส่วนเนื้อหาที่เข้าใจได้ด้วยตนเอง
-- Web_Lec2.pdf · PDF หน้า 45–62
-
+## ⚠️ มักสับสน
+- **`radio` vs `checkbox`**: ทั้งคู่ต้องตั้ง **`name` เหมือนกัน** เพื่อจัดกลุ่ม แต่ `radio` เลือกได้ 1 ข้อ ส่วน `checkbox` เลือกได้หลายข้อ (และใช้ `checked` ตั้งค่าเริ่มต้น ส่วน `<option>` ใช้ `selected`)
+- **`<label for="x">`** จับคู่กับ **`id="x"`** ไม่ใช่ `name="x"` — แต่เวลาส่งข้อมูลฟอร์มไป server จะส่งคู่ **`name=value`**
+- **`<article>` vs `<section>`**: `<article>` คือเนื้อหาที่สมบูรณ์จบในตัวเอง (เช่น ข่าว/โพสต์) ส่วน `<section>` คือการแบ่งหมวดหมู่ในหน้าเว็บ (ซ้อนกันได้ทั้งสองทาง)
+- แค่เขียน Semantic tags อย่างเดียว **ยังไม่เกิด Layout หลายคอลัมน์** ต้องใช้ CSS จัดการต่อ

@@ -1,115 +1,222 @@
-# L3 · CSS Selectors และ Cascade
+# L3 · Cascading Style Sheets (CSS Part I)
 
-> 🧠 [เริ่มทบทวนทฤษฎี ITDS241](#web-review) · [สรุปก่อนสอบ](#web-03-quick) · [แบบฝึกบทนี้](#web-03-quiz)
+> 🎯 **ฝึกบทนี้:** [แบบฝึกหัด](#web-03-quiz) · [สรุปก่อนสอบ](#web-03-quick) · [ทบทวนทฤษฎี ITDS241](#web-review)
 
-**เป้าหมาย:** เขียน CSS ด้วย selector, property และ value ประยุกต์ style sheet กับ HTML และอธิบายกฎที่ชนะเมื่อประกาศชนกัน
+## ภาพรวมของบท
 
-อ้างอิง: Web_Lec3.pdf (56 หน้า) · เลขหน้าในชุดนี้นับตาม PDF
+ในบทที่ 1–2 เราใช้ HTML วางโครงสร้างและเนื้อหาของหน้าเว็บไปแล้ว แต่หน้าตาที่ได้ยังเป็นขาว-ดำเรียบ ๆ เรียงจากบนลงล่าง บทนี้จึงนำ **CSS (Cascading Style Sheets)** เข้ามาควบคุมหน้าตา สี ฟอนต์ กรอบ และการจัดวางตำแหน่งของ element บนหน้าเว็บ ตั้งแต่ไวยากรณ์พื้นฐาน Selectors, Specificity, วิธีแทรก CSS ทั้ง 3 แบบ, Cascading Order ไปจนถึง Box Model และ Alignment
 
-> ลำดับอ่านเป็นคำแนะนำแบ่งเวลา ไม่ใช่การคาดการณ์ข้อสอบ ขอบเขตสอบจริงยังไม่ทราบ
+**เป้าหมายของบท (Course Objective)**
+- ควบคุมการแสดงผลและรูปลักษณ์ของเว็บไซต์ด้วย Style Sheets ได้
+- เขียน CSS ด้วยองค์ประกอบ **Selector, Property, Value** ได้ถูกต้อง
+- นำ CSS ไปใช้ในเอกสาร HTML ทั้ง 3 รูปแบบได้: **Inline, Internal และ External** รวมถึงเข้าใจลำดับความสำคัญ (Specificity & Cascading Order)
 
-## 1. Selector และ specificity
+**ลำดับเนื้อหา:** CSS คืออะไร & Syntax → สีใน CSS → CSS Selectors & Specificity → วิธีแทรก CSS 3 แบบ & Cascading Order → Properties พื้นฐาน (Font, Border, Box Model, Dimension & Units, Float & Clear) → ตัวอย่างการประยุกต์จัด Alignment และ Navigation Bar
 
-**ลำดับอ่าน: อ่านก่อน** · Web_Lec3.pdf · PDF หน้า 5–23
+> 🔗 ภาพใหญ่: HTML ทำหน้าที่บอกว่า "นี่คือหัวข้อ นี่คือเมนู นี่คือย่อหน้า" ส่วน CSS แยกหน้าที่ออกมาบอกว่า "หัวข้อนี้สีน้ำเงิน เมนูนี้เรียงแนวนอน ย่อหน้านี้กว้าง 80% และอยู่กึ่งกลาง" — ยิ่งใช้ External CSS ไฟล์เดียวคุมทั้งเว็บ ก็ยิ่งแก้ดีไซน์ทั้งเว็บไซต์ได้จากไฟล์เดียว
 
-CSS เขียนเป็น selector กับชุดคำประกาศ property: value กฎอาจเลือก element, .class, #id, ทุก element ด้วย * หรือเลือกตามสถานะเช่น :hover เมื่อกฎชนกันในเงื่อนไขเดียวกัน ตัวอย่างให้ ID ชนะ class และ class ชนะ element
+---
 
-- เครื่องหมาย comma รวมหลาย selector ให้ใช้กฎเดียวกัน
-- ช่องว่างระหว่าง selector ใช้เลือก descendant
-- เมื่อ specificity เท่ากัน กฎที่ประกาศทีหลังได้ใช้
+## 1. CSS คืออะไร และ CSS Syntax
 
-> 📌 **Specificity:** น้ำหนักของ selector เมื่อหลายกฎตั้ง property เดียวกันให้ element เดียว
+### 🔹 นิยามของ CSS
 
-> ⭐ **จุดแยกให้ได้:** .notice เลือก class ส่วน #notice เลือก id
+> 📌 **Definition:** **CSS (Cascading Style Sheets)** คือภาษาที่ใช้กำหนดวิธีการแสดงผล (layout, สี, ฟอนต์, ระยะห่าง) ของ HTML elements บนหน้าจอ กระดาษ หรือสื่ออื่น ๆ โดย **แยกส่วนการจัดรูปแบบออกจาก HTML tags**
 
-### ลองตอบด้วยตนเอง
+### 🔹 โครงสร้างคำสั่ง CSS (CSS Syntax)
 
-<details>
-<summary>ระหว่าง #header3, .style_h1 และ h1 ในตัวอย่าง อะไรชนะเมื่อ match ทั้งหมด</summary>
-<p>#header3 เพราะ ID มี specificity สูงกว่า</p>
-<p><small>อ้างอิง: Web_Lec3.pdf · PDF หน้า 5–23</small></p>
-</details>
+```css
+/* นี่คือ Comment ใน CSS */
+header {
+    background-color: darkblue;
+    text-align: center;
+    padding: 30px;
+    font-size: 35px;
+    color: white;
+}
+```
 
-<details>
-<summary>ถ้า h1 สองกฎตั้งพื้นหลังต่างกัน และเงื่อนไขอื่นเท่ากัน กฎไหนชนะ</summary>
-<p>กฎ h1 ที่ประกาศทีหลัง</p>
-<p><small>อ้างอิง: Web_Lec3.pdf · PDF หน้า 5–23</small></p>
-</details>
+- **Selector** (`header`): ตัวชี้เป้าว่าจะนำสไตล์นี้ไปใช้กับ HTML element ไหน
+- **Declaration Block** (`{ ... }`): กลุ่มคำสั่งตกแต่งภายในปีกกา
+- **Declaration** (`color: white;`): 1 คำสั่ง ประกอบด้วย **`property: value;`** คั่นด้วยโคลอน (`:`) และปิดท้ายด้วยเซมิโคลอน (`;`)
 
-<details>
-<summary>p.note ใช้เลือกอะไร</summary>
-<p>เลือก &lt;p&gt; ที่มี class note</p>
-<p><small>อ้างอิง: Web_Lec3.pdf · PDF หน้า 5–23</small></p>
-</details>
+### 🔹 การกำหนดสี (HTML/CSS Color Code)
 
-## 2. External, Internal, Inline และลำดับ Cascade
+กำหนดได้ทั้ง **ชื่อสีมาตรฐาน** (เช่น `darkblue`, `coral`, `red`) และ **รหัสเลขฐานสิบหก RGB Hexadecimal** (`#RRGGBB`):
+- `#FF0000` (red), `#00FF00` (green), `#0000FF` (blue), `#FFA500` (orange), `#FFD700` (gold)
 
-**ลำดับอ่าน: อ่านก่อน** · Web_Lec3.pdf · PDF หน้า 24–38
+---
 
-External นำ CSS เข้าโดย &lt;link&gt; ภายใน &lt;head&gt; ส่วน internal ใช้ &lt;style&gt; และ inline เขียนใน style attribute ของ element ตัวอย่างสไลด์ให้ inline ชนะ และแสดงว่าระหว่าง internal กับ external ที่น้ำหนักเท่ากัน ลำดับที่ประกาศเป็นตัวตัดสิน
+## 2. CSS Selectors และ Specificity
 
-- External แชร์กฎให้หลาย HTML ได้
-- เบราว์เซอร์มีค่าเริ่มต้นเมื่อไม่มีกฎมาแทน
-- PDF หน้า 35 แสดงตัวอย่าง internal หลัง external ส่วนหน้า 36 สลับลำดับ
+### 🔹 Selectors พื้นฐานที่ต้องใช้คล่อง
 
-> 📌 **Inline CSS:** กฎ CSS ใน style attribute ของ element
+สมมติเรามี HTML ชุดนี้:
+```html
+<article>
+    <p id="p1">This is paragraph 1</p>
+    <div class="clsSp">This is another div</div>
+    <p class="clsSp">This is paragraph 2</p>
+</article>
+<p>This is paragraph 3</p>
+```
 
-> ⭐ **จุดแยกให้ได้:** กฎสั้น ๆ ในหน้า 35 เป็นผลของตัวอย่าง ให้ใช้หน้า 36 ประกอบเมื่อเจอคำถามเรื่องลำดับ internal กับ external
+| ชนิด Selector | รูปแบบ | ตัวอย่าง | เลือกอะไรบ้าง |
+|---|---|---|---|
+| **Universal** | `*` | `* { color: coral; }` | ทุก element บนหน้าเว็บ |
+| **Element** | `tag` | `p { color: coral; }` | `<p>` ทุกตัวในหน้า |
+| **Class** | `.className` | `.clsSp { color: coral; }` | ทุก element ที่มี `class="clsSp"` |
+| **Element + Class** | `tag.className` | `p.clsSp { color: coral; }` | เฉพาะ `<p>` ที่มี `class="clsSp"` (ไม่โดน `<div>`) |
+| **ID** | `#idName` | `#p1 { color: coral; }` | element เดียวที่มี `id="p1"` (ID ต้องไม่ซ้ำกันในหน้า) |
+| **Grouping** | `sel1, sel2` | `#p1, .clsSp { ... }` | ใช้สไตล์เดียวกันกับหลาย selector (คั่นด้วยจุลภาค `,`) |
+| **Descendant** | `parent child` | `article p { ... }` | `<p>` ทุกตัวที่อยู่ข้างใน `<article>` (คั่นด้วยเว้นวรรค) |
+| **Pseudo-class** | `tag:state` | `a:hover`, `a:active` | เลือกตามสถานะพิเศษของ element |
 
-### ลองตอบด้วยตนเอง
+**หมายเหตุเพิ่มเติม:**
+- **Multiple classes:** 1 element มีหลาย class ได้โดยคั่นด้วยเว้นวรรค เช่น `<p class="line red">` จะได้สไตล์จากทั้ง `.line` และ `.red`
+- **Pseudo-class ของลิงก์ (`<a>`):**
+  - `a` → สถานะปกติ
+  - `a:hover` → เมื่อเอาเมาส์ไปชี้ (mouse-over)
+  - `a:active` → ขณะกำลังคลิกเลือก (being clicked)
 
-<details>
-<summary>อยากใช้ไฟล์ CSS เดียวกับหลายหน้า ควรใช้วิธีใด</summary>
-<p>External CSS ด้วย &lt;link&gt;</p>
-<p><small>อ้างอิง: Web_Lec3.pdf · PDF หน้า 24–38</small></p>
-</details>
+### 🔹 CSS Specificity (เมื่อกฎชนกัน ใครชนะ?)
 
-<details>
-<summary>ถ้ากฎ internal กับ external specificity เท่ากัน และ external มาทีหลัง ใครชนะ</summary>
-<p>External ที่มาทีหลัง ตามเงื่อนไขตัวอย่างหน้า 36</p>
-<p><small>อ้างอิง: Web_Lec3.pdf · PDF หน้า 24–38</small></p>
-</details>
+เมื่อมีกฎ CSS หลายข้อชี้ไปที่ element เดียวกัน และกำหนด property เดียวกัน (เช่น `background-color`) ลำดับความเฉพาะเจาะจง (**Specificity**) จะตัดสินว่ากฎไหนชนะ:
 
-<details>
-<summary>&lt;style&gt; กับ style="…" ใช้ต่างกันอย่างไร</summary>
-<p>&lt;style&gt; ประกาศ internal stylesheet ส่วน attribute เป็น inline ของ element นั้น</p>
-<p><small>อ้างอิง: Web_Lec3.pdf · PDF หน้า 24–38</small></p>
-</details>
+> 🔥 **ลำดับความสำคัญ (จากมากไปน้อย):** **ID (`#id`) > Class (`.class`) / Pseudo-class > Element (`tag`)**
+> และถ้า **Specificity เท่ากัน** → กฎที่เขียน **ทีหลังสุด (latest rule)** จะชนะ
 
-## 3. Box model, หน่วย และ float/clear
+**ตัวอย่างวิเคราะห์ตามสไลด์:**
+```html
+<h1 id="blue" class="green">This is our tester</h1>
+```
+```css
+#header { background-color: blue; }      /* id="header" ไม่ตรงกับ id="blue"! */
+h1.green { background-color: green; }    /* element + class = ชนะ! */
+h1 { background-color: yellow; }         /* element */
+.red { background-color: red; }          /* class="red" ไม่ตรง */
+```
+ผลลัพธ์: พื้นหลังของ `<h1>` เป็นสี **`green`** เพราะ `#header` ไม่ตรงกับ `id="blue"` และ `h1.green` มี specificity สูงกว่า `h1`
 
-**ลำดับอ่าน: อ่านต่อ** · Web_Lec3.pdf · PDF หน้า 39–55
+---
 
-จากในออกนอกกล่อง CSS ประกอบด้วย content, padding, border และ margin เลือกหน่วยความยาวคงที่เช่น px หรือหน่วยสัมพัทธ์เช่น em, rem และ % การใช้ float ในตัวอย่างทำให้กล่องลอยไปด้านข้าง และ clear คุมการไหลต่อรอบกล่องลอย
+## 3. วิธีเพิ่ม CSS ทั้ง 3 แบบ และ Cascading Order
 
-- padding อยู่ข้างใน border ส่วน margin เว้นด้านนอก
-- border shorthand ในสไลด์รวม width, style และ color
-- font-family เรียงฟอนต์สำรอง ส่วน navigation bar ตัวอย่างปรับจากรายการลิงก์
+### 🔹 3 วิธีในการใส่ CSS ให้เอกสาร HTML
 
-> 📌 **Box model:** content → padding → border → margin
+| วิธี | ตำแหน่งที่เขียน | ข้อดี / การใช้งาน |
+|---|---|---|
+| **1. External CSS** | แยกเป็นไฟล์ `.css` ต่างหาก แล้วเชื่อมใน `<head>` ด้วย `<link rel="stylesheet" href="myStyle.css" />` | **แนะนำที่สุด** — ใช้ CSS ไฟล์เดียวคุมหน้าเว็บได้หลายสิบหน้า แก้ที่เดียวเปลี่ยนทั้งเว็บ |
+| **2. Internal CSS** | เขียนในแท็ก `<style> ... </style>` ภายใน `<head>` ของไฟล์ HTML | ใช้เมื่อหน้า HTML นั้นมีสไตล์เฉพาะตัวต่างจากหน้าอื่น |
+| **3. Inline CSS** | เขียนใน attribute `style="..."` ของแท็ก HTML โดยตรง | ใช้ปรับเฉพาะ element เดียวแบบเร่งด่วน (ไม่เหมาะกับงานใหญ่เพราะแก้ยาก) |
 
-> ⭐ **จุดแยกให้ได้:** อย่าสลับ padding กับ margin และดูว่า clear เคลียร์ด้านใด
+### 🔹 Cascading Order (ลำดับการทับซ้อน)
 
-### ลองตอบด้วยตนเอง
+> 📌 **Rule:** **Inline CSS > Internal CSS ≈ External CSS > Browser Default**
 
-<details>
-<summary>ช่องว่างระหว่างเนื้อหากับขอบคืออะไร</summary>
-<p>padding</p>
-<p><small>อ้างอิง: Web_Lec3.pdf · PDF หน้า 39–55</small></p>
-</details>
+> ⚠️ **จุดที่คนมักเข้าใจผิด (ออกสอบบ่อย!):**
+> **Internal CSS และ External CSS มีลำดับความสำคัญเท่ากัน!** ไม่ใช่ว่า Internal จะชนะ External เสมอไป — ตัวที่ถูกโหลดหรือเขียน **ทีหลัง** ใน `<head>` จะเป็นตัวชนะ (เมื่อ Specificity เท่ากัน)
 
-<details>
-<summary>หน่วย % อยู่ในกลุ่มไหน</summary>
-<p>Relative length unit</p>
-<p><small>อ้างอิง: Web_Lec3.pdf · PDF หน้า 39–55</small></p>
-</details>
+ดูตัวอย่างเปรียบเทียบ:
+```html
+<head>
+    <style>
+        h1 { background-color: deeppink; }
+    </style>
+    <link rel="stylesheet" href="myStyle.css" /> <!-- ในไฟล์นี้มี h1 { background-color: orange; } -->
+</head>
+```
+ในเคสนี้ `<link>` (External) อยู่ **หลัง** `<style>` (Internal) และทั้งคู่ใช้ selector `h1` เท่ากัน → ผลลัพธ์คือสี **`orange`**!
+แต่ถ้า Internal ใช้ `.colored` (Class) ส่วน External ใช้ `h1` (Element) → **`.colored` ชนะ** เพราะ **Specificity** ของ Class สูงกว่า Element (Specificity มาก่อนลำดับก่อน-หลัง)
 
-<details>
-<summary>float กับ clear ทำหน้าที่อย่างไร</summary>
-<p>float ลอยกล่องไปด้านข้าง ส่วน clear ระบุด้านที่ส่วนถัดไปจะไม่ไหลข้างกล่องลอย</p>
-<p><small>อ้างอิง: Web_Lec3.pdf · PDF หน้า 39–55</small></p>
-</details>
+---
 
-## ทวนจบแล้วไปต่อ
+## 4. Properties พื้นฐาน: Font, Border, Box Model, Units, Float
 
-[กลับหน้าแผนอ่าน](#web-review) · [ทำแบบฝึกบทนี้](#web-03-quiz) · [ฝึกทฤษฎี 20/70 ข้อ](#exam:web-theory)
+### 🔹 Font Properties
+
+```css
+.exampleFont {
+    color: #4F4F4F;
+    font-family: Arial, Helvetica, sans-serif; /* ใส่สำรองหลายชื่อ จบด้วย generic family */
+    font-size: 2em;       /* หน่วย px หรือ em */
+    font-weight: bold;    /* normal | bold | 600 */
+    font-style: italic;
+}
+```
+- **Specific font-family** (เช่น `Arial`, `Courier New`) vs **Generic font-family** (เช่น `sans-serif`, `serif`, `monospace` ที่เกือบทุก browser รองรับ)
+
+### 🔹 Border และ Box Model
+
+ทุก HTML element เปรียบเสมือนกล่องสี่เหลี่ยม (**Box Model**) ที่เรียงจากชั้นในสุดออกไปนอกสุด:
+**Content** (เนื้อหา) → **Padding** (ช่องว่างระหว่างเนื้อหากับขอบ) → **Border** (เส้นขอบ) → **Margin** (ระยะห่างนอกเส้นขอบกับ element อื่น)
+
+```css
+.exampleBorder {
+    border-color: #FF5511;
+    border-width: 2px;
+    border-style: dashed; /* solid | dotted | dashed | hidden */
+    border-radius: 12px;  /* ทำมุมโค้ง */
+}
+
+.exampleBox {
+    width: 600px;
+    border: 5px solid gray; /* shorthand: width style color */
+    margin: 40px;           /* นอกกรอบ */
+    padding: 20px;          /* ในกรอบ */
+}
+```
+
+### 🔹 Dimension (`width`, `height`) และ CSS Units
+
+- **Absolute Length Units** (ขนาดคงที่): `px`, `pt`, `cm`, `mm`, `in`
+- **Relative Length Units** (ขนาดสัมพัทธ์กับ element อื่น — ยืดหยุ่นตามหน้าจอ):
+  - `%` — สัมพัทธ์กับขนาดของ container แม่ (เช่น `.outerBox` กว้าง `80%` ของจอ และ `.innerBox` กว้าง `50%` ของ `.outerBox`)
+  - `em` — สัมพัทธ์กับ `font-size`
+  - `rem` — สัมพัทธ์กับ root font-size
+
+### 🔹 Float และ Clear
+
+- `float: left | right | none;` — ดัน element (เช่น รูปภาพ) ให้ลอยชิดซ้ายหรือขวา แล้วให้ข้อความไหลล้อมรอบ
+- `clear: left | right | both | none;` — ห้ามไม่ให้มี element ลอยอยู่ด้านข้างในฝั่งที่ระบุ (เช่น `p { clear: left; }` จะผลักย่อหน้าลงไปอยู่ใต้รูปที่ `float: left` แทนที่จะไหลข้าง ๆ)
+
+---
+
+## 5. CSS in Action: Alignment และ Navigation Bar
+
+### 🔹 จัดกล่องให้อยู่กึ่งกลาง (Center Alignment)
+
+ใช้ `width` ที่น้อยกว่า 100% คู่กับ `margin: auto;` เพื่อจัด block element ให้อยู่กึ่งกลางแนวนอน:
+
+```css
+section {
+    width: 80%;
+    margin: auto; /* จัดกึ่งกลางแนวนอน */
+}
+p {
+    border: 1px grey dashed;
+    padding: 10px;
+}
+```
+
+### 🔹 สร้าง Navigation Bar จาก `<nav>` และ `<a>`
+
+ปกติแท็ก `<a>` เป็น inline element (กว้างเท่าตัวอักษร) เมื่ออยากให้ลิงก์ใน `<nav>` กดง่ายเต็มแถบเหมือนปุ่มเมนู ให้เปลี่ยนเป็น `display: block;` และเอาขีดเส้นใต้ออกด้วย `text-decoration: none;`:
+
+```css
+nav {
+    display: block;
+    padding: 10px;
+}
+nav a {
+    display: block;              /* กินพื้นที่เต็มความกว้าง ขึ้นบรรทัดใหม่ต่อลิงก์ */
+    background-color: #AED6F1;
+    padding: 5px;
+    font-family: Arial, sans-serif;
+    color: #1F618D;
+    text-align: center;
+    text-decoration: none;       /* ลบขีดเส้นใต้ของลิงก์ออก */
+}
+```
+
+> ⭐ เคล็ดลับจำสอบ: `margin: auto;` ใช้จัด **block element** ให้อยู่กึ่งกลาง ส่วน `text-align: center;` ใช้จัด **ข้อความข้างใน** ให้อยู่กึ่งกลาง · `display: block;` ทำให้ element ขึ้นบรรทัดใหม่และกินพื้นที่เต็มความกว้างของ container

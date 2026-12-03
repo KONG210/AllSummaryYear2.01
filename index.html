@@ -812,7 +812,9 @@ const SUBJECTS = [
     {id:"se-10", num:"L10", title:"Implementation & Code Review", sub:"paradigms, comments, refactoring, Fagan inspection", st:"ready"},
     {id:"se-11", num:"L11", title:"Version Control System", sub:"CM, Git, branching model", st:"ready"},
     {id:"se-12", num:"L12", title:"Testing", sub:"QA/QC, V&V, ECP, BVA, path analysis", st:"ready"},
-    {id:"se-13", num:"L13", title:"Unit, Integration and System Testing", sub:"JUnit, regression, usability, exercises", st:"ready"}]},
+    {id:"se-13", num:"L13", title:"Unit, Integration and System Testing", sub:"JUnit, regression, usability, exercises", st:"ready"},
+    {id:"se-14", num:"L14", title:"Agentic Software Engineering", sub:"LLM vs Agent, Tools/Skills/Connectors/Memory, Spec–Generate–Verify–Refine, Practices vs Failure Modes", st:"ready"},
+    {id:"se-final", num:"Final", title:"แนวข้อสอบ Final (40%)", sub:"A4 1 แผ่น · Part 1 (15 คะแนน): UI Design, Design, Code Review, VCS, Testing, ASE · Part 2 (25 คะแนน): DFD, ECP/BVA, Path", st:"ready"}]},
   {id:"sel", code:"ITDS262", short:"SL", name:"Software Engineering Lab", c:["--sun","--coral"], kind:"Lab", chapters:[
     {id:"sel-8", num:"Lab 8", title:"AI-assisted Programming Workshop", sub:"vibe coding, prompt design, reflection", st:"ready"},
     {id:"sel-9", num:"Lab 9", title:"Git and Code Review", sub:"git commands, branching, pull request review", st:"ready"},
@@ -828,7 +830,9 @@ const SUBJECTS = [
     {id:"os-2", num:"OS 2", title:"Process", sub:"process states, PCB, fork/wait/exec, system call, trap, context switch", st:"ready", grp:"os"},
     {id:"os-3", num:"OS 3", title:"CPU Scheduling", sub:"FIFO, SJF, STCF, Priority, RR, MLFQ, Linux CFS, Windows", st:"ready", grp:"os"},
     {id:"os-4", num:"OS 4", title:"Memory Management", sub:"base/limit, swapping, fits, paging, TLB, page replacement", st:"ready", grp:"os"},
-    {id:"os-5", num:"OS 5", title:"File Systems", sub:"files, directories, ACL, FAT, i-node, links", st:"ready", grp:"os"}]},
+    {id:"os-5", num:"OS 5", title:"File Systems", sub:"files, directories, ACL, FAT, i-node, links", st:"ready", grp:"os"},
+    {id:"os-6", num:"OS 6", title:"Disk and I/O Management", sub:"disk geometry, FIFO/SSF/Elevator scheduling, free space (bitmap/linked list), RAID, I/O", st:"ready", grp:"os"},
+    {id:"os-7", num:"OS 7", title:"Synchronization and Deadlocks", sub:"race condition, critical section, mutex/semaphore, 4 Coffman conditions, deadlock handling", st:"ready", grp:"os"}]},
   {id:"sys", code:"ITDS212", short:"SYS", name:"Computer System Lab", c:["--pink","--grape"], kind:"Lab", chapters:[
     {id:"sys-10", num:"Lab 10", title:"Shell scripts", sub:"bash basics (สไลด์ test1–27 ยังไม่มี)", st:"ready"},
     {id:"sys-11", num:"Lab 11", title:"Process and Threads", sub:"fork(), pthread", st:"ready"},
@@ -872,7 +876,7 @@ function countUp(el, to){
 
 function renderHome(){
   setCrumbs([]);
-  const e1 = nextExam(), e2 = e1 && EXAMS[EXAMS.indexOf(e1) + 1], target = studyTarget();
+  const e1 = nextExam(), e2 = e1 && EXAMS[EXAMS.indexOf(e1) + 1];
   const all = SUBJECTS.flatMap(s => s.chapters.filter(c => c.st === "ready"));
   const done = all.filter(c => isRead(c.id)).length, pct = all.length ? Math.round(done / all.length * 100) : 0;
   let i = 0;
@@ -888,18 +892,6 @@ function renderHome(){
         <div class="stat wide"><span class="ring" style="--p:${pct}" data-v="${pct}%"></span><small>อ่านไปแล้ว <b style="display:inline;font-size:inherit">${done}</b> จาก ${all.length} บท<br>สู้ ๆ อีกนิดเดียว!</small></div>
       </div>
     </section>
-    ${todayCard()}
-    <div class="shelfHead"><h2>เริ่มอ่านและโหมดฝึก</h2><span>ไปยังสิ่งที่ต้องทำได้ในคลิกเดียว</span></div>
-    <div class="modes6">
-      <a class="mtile pop" style="--i:1;--c1:var(--coral);--c2:var(--sun)" href="#schedule"><span class="mi">▦</span><div><b>ตารางสอบ</b><small>ดูวัน เวลา และทางเข้าอ่านของทุกวิชา</small></div></a>
-      <a class="mtile pop" style="--i:2;--c1:var(--sky);--c2:var(--grape)" href="${target.href}"><span class="mi">→</span><div><b>เริ่มอ่านวิชาที่สอบใกล้สุด</b><small>${esc(target.label)}</small></div></a>
-      <a class="mtile pop" style="--i:3;--c1:var(--grape);--c2:var(--coral)" href="#exam"><span class="mi">⏱</span><div><b>ข้อสอบจำลอง</b><small>สุ่มข้อจากบทต่าง ๆ พร้อมจับเวลา</small></div></a>
-      <a class="mtile pop" style="--i:4;--c1:var(--pink);--c2:var(--grape)" href="#cards"><span class="mi">▤</span><div><b>Flashcard</b><small>ทวนคำศัพท์และแนวคิดสำคัญ</small></div></a>
-      <a class="mtile pop" style="--i:5;--c1:var(--sky);--c2:var(--grape)" href="#code"><span class="mi">{}</span><div><b>ฝึกเขียนโค้ด Web</b><small>${codeDoneCount()} โจทย์ Node.js / Express / Web Service</small></div></a>
-      <a class="mtile pop" style="--i:6;--c1:var(--mint);--c2:var(--sky)" href="#calc"><span class="mi">#</span><div><b>ฝึกคำนวณ Network</b><small>ฝึก fragmentation, subnet และ VLSM</small></div></a>
-      <a class="mtile pop" style="--i:7;--c1:var(--coral);--c2:var(--sun)" href="#wrong"><span class="mi">✎</span><div><b>สมุดข้อที่ผิด</b><small>${Object.keys(wrong).length ? Object.keys(wrong).length + " ข้อรอทวน" : "ยังไม่มีข้อที่ผิด"}</small></div></a>
-      <a class="mtile pop" style="--i:8;--c1:var(--sky);--c2:var(--grape)" href="#web-review"><span class="mi">▤</span><div><b>ITDS241 ทบทวนทฤษฎี</b><small>เริ่มอ่าน 12 บท · แผนแบ่งเวลา · ฝึก 20/70 ข้อ</small></div></a>
-    </div>
     <div class="shelfHead"><h2>ทุกวิชา</h2><span>${SUBJECTS.length} วิชา · ${all.length} บทพร้อมอ่าน</span></div>
     <div class="shelf">${GROUPS.flatMap(([lbl, col, ids]) => ids.map(id => card(id, i++, ({"Software Engineering":"SE","Architecture & Systems":"Systems"})[lbl] || lbl))).join("")}</div>`;
   app.querySelectorAll("[data-count]").forEach(el => countUp(el, +el.dataset.count));

@@ -1,115 +1,279 @@
-# L5 · JavaScript พื้นฐานและ Control Flow
+# L5 · Introduction to JavaScript
 
-> 🧠 [เริ่มทบทวนทฤษฎี ITDS241](#web-review) · [สรุปก่อนสอบ](#web-05-quick) · [แบบฝึกบทนี้](#web-05-quiz)
+> 🎯 **ฝึกบทนี้:** [แบบฝึกหัด](#web-05-quiz) · [สรุปก่อนสอบ](#web-05-quick) · [ทบทวนทฤษฎี ITDS241](#web-review)
 
-**เป้าหมาย:** อธิบายบทบาทของ JavaScript เขียนสคริปต์พื้นฐาน และเลือกโครงสร้างควบคุมการทำงาน
+## ภาพรวมของบท
 
-อ้างอิง: Web_Lec5.pdf (78 หน้า) · เลขหน้าในชุดนี้นับตาม PDF
+บทนี้เป็นการก้าวเข้าสู่ **JavaScript (JS)** — ภาษาที่ทำให้หน้าเว็บนิ่ง ๆ (HTML + CSS) มีชีวิตชีวา โต้ตอบกับผู้ใช้ได้จริง โดยเปิดบทด้วยโปรเจกต์ตัวอย่าง **เกม Tic Tac Toe** แล้วเจาะลึกพื้นฐานภาษา JS ตั้งแต่ตัวแปร ชนิดข้อมูล Built-in Objects ตัวดำเนินการ ไปจนถึงโครงสร้างควบคุมการทำงาน (เงื่อนไขและลูป)
 
-> ลำดับอ่านเป็นคำแนะนำแบ่งเวลา ไม่ใช่การคาดการณ์ข้อสอบ ขอบเขตสอบจริงยังไม่ทราบ
+**เป้าหมายของบท (Class Objectives)**
+- อธิบายแนวคิดพื้นฐานของ JavaScript และบทบาทในเว็บแอปพลิเคชันได้
+- เขียน JavaScript พื้นฐาน (ตัวแปร, ชนิดข้อมูล, Built-in Objects, Operators) ได้
+- อธิบายและประยุกต์ใช้โครงสร้างควบคุมการทำงาน (`if-else`, `switch`, `while`, `do-while`, `for`, `label`) ได้
 
-## 1. Script, ตัวแปรและชนิดข้อมูล
+> 🔗 ภาพใหญ่: **HTML** = โครงสร้างเนื้อหา, **CSS** = หน้าตาและความสวยงาม, **JavaScript** = พฤติกรรมและการโต้ตอบแบบไดนามิก
 
-**ลำดับอ่าน: อ่านก่อน** · Web_Lec5.pdf · PDF หน้า 16–48
+---
 
-JavaScript เพิ่มพฤติกรรมให้ HTML และ CSS โดยเขียนใน &lt;script&gt; หรือโหลดไฟล์ .js ผ่าน src ตัวอย่างแยก var, let และ const ตามการประกาศ การเปลี่ยนค่า และขอบเขต และใช้ object รวมข้อมูลหลายค่าไว้ด้วยกัน
+## 1. ภาพรวมโปรเจกต์ Tic Tac Toe และ JavaScript คืออะไร?
 
-- let เปลี่ยนค่าได้และประกาศซ้ำชื่อเดิมใน block เดียวกันไม่ได้ ส่วน const ใช้กับการอ้างอิงที่ไม่รับการกำหนดค่าใหม่
-- สไลด์ยก Boolean, Number, String, null, undefined และ Object เป็นชนิดที่เรียนรอบนี้
-- ตัวอย่าง built-in ได้แก่ Number, Math, Date, Array และ String
+### 🔹 Web Application Components (4 องค์ประกอบ)
 
-> 📌 **let:** ตัวประกาศตัวแปรแบบ block scope ที่กำหนดค่าใหม่ได้
+1. **HTML** (1 ไฟล์) — อธิบายเนื้อหาและโครงสร้างของหน้าเว็บ
+2. **Media files** (0 หรือมากกว่า) — รูปภาพ เสียง วิดีโอ
+3. **CSS files** (0 หรือมากกว่า) — การจัดรูปแบบและหน้าตา
+4. **JavaScript files** (0 หรือมากกว่า) — พฤติกรรมแบบไดนามิกและการโต้ตอบ
 
-> ⭐ **จุดแยกให้ได้:** = คือการกำหนดค่า และ undefined ในตัวอย่างคือตัวแปรที่ยังไม่ได้รับค่า ส่วน null ใช้ระบุความว่างโดยตั้งใจ
+### 🔹 JavaScript คืออะไร และทำอะไรได้บ้าง?
 
-### ลองตอบด้วยตนเอง
+> 📌 **JavaScript:** เป็น **scripting language** (ภาษาโปรแกรมแบบน้ำหนักเบา) และเป็น **interpreted language** (รันได้ทันทีโดยไม่ต้อง compile ล่วงหน้า) ออกแบบมาเพื่อเพิ่ม **interactivity** ให้หน้า HTML พร้อมชุดไลบรารีมาตรฐานที่เรียกว่า **APIs**
 
-<details>
-<summary>โหลดสคริปต์จากไฟล์ภายนอกใช้ attribute ใด</summary>
-<p>src บน &lt;script&gt;</p>
-<p><small>อ้างอิง: Web_Lec5.pdf · PDF หน้า 16–48</small></p>
-</details>
+**JS ทำอะไรได้บ้าง?**
+- ใส่ข้อความแบบไดนามิกลงในหน้า HTML
+- ตอบสนองต่อเหตุการณ์ (Events) เช่น การคลิกเมาส์ การพิมพ์
+- อ่านและแก้ไข HTML elements (ผ่าน DOM)
+- ตรวจสอบความถูกต้องของข้อมูล (Validate data) ก่อนส่ง
+- ตรวจจับเบราว์เซอร์ของผู้ใช้ และสร้าง Cookies
 
-<details>
-<summary>ตัวแปรต้องเปลี่ยนค่าได้ใน block ใช้ let หรือ const</summary>
-<p>let</p>
-<p><small>อ้างอิง: Web_Lec5.pdf · PDF หน้า 16–48</small></p>
-</details>
+### 🔹 ตัวอย่างแนวคิดจากเกม Tic Tac Toe
 
-<details>
-<summary>null กับ undefined ในสไลด์ต่างกันอย่างไร</summary>
-<p>null ใช้ระบุความว่างโดยตั้งใจ ส่วน undefined เป็นค่าของตัวแปรที่ยังไม่ได้รับค่าในตัวอย่าง</p>
-<p><small>อ้างอิง: Web_Lec5.pdf · PDF หน้า 16–48</small></p>
-</details>
+ในเกม Tic Tac Toe สไลด์แสดงการผสาน HTML + CSS + JS เข้าด้วยกัน:
+- **HTML:** สร้างตาราง 3x3 ด้วย `<div data-cell-index="0" class="cell"></div>` ถึง `8`, ข้อความสถานะ `.game-status`, และปุ่ม `.game-restart`
+- **CSS:** ใช้ `display: grid; grid-template-columns: repeat(3, auto);` จัดตาราง 3 คอลัมน์
+- **JS:** ดักคลิกทุกช่องด้วย `addEventListener("click", handleCellClick)`, ตรวจสอบว่าช่องว่างหรือไม่และเกมยังเล่นอยู่ไหม (`if (gameState[clickedCellIndex] !== "" || !gameActive) return;`), อัปเดต `gameState` และสลับผู้เล่น `"X"` / `"O"`, ตรวจเงื่อนไขชนะจาก `winningConditions` 8 รูปแบบ และเช็กเสมอด้วย `!gameState.includes("")`
 
-## 2. Operators และลำดับคำนวณ
+---
 
-**ลำดับอ่าน: อ่านก่อน** · Web_Lec5.pdf · PDF หน้า 49–56
+## 2. วิธีใช้งาน JavaScript ใน HTML (How to use JS)
 
-กลุ่มตัวดำเนินการในบทนี้ได้แก่ arithmetic, assignment, comparison และ logical เครื่องหมาย === เปรียบเทียบทั้งชนิดและค่า ส่วน == อาจแปลงชนิดก่อนเปรียบเทียบ สำหรับนิพจน์หลายตัวให้ดูลำดับ precedence หรือใส่วงเล็บกำกับ
+เราสามารถใส่ JS ได้ 2 วิธีหลัก:
 
-- % คือเศษจากการหาร
-- &amp;&amp; คือ AND, || คือ OR, ! คือ NOT
-- วงเล็บมาก่อนคูณหาร และคูณหารมาก่อนบวก–ลบ ในกรณีพื้นฐาน
+| วิธี | ตำแหน่งที่ใส่ | หมายเหตุสำคัญ |
+|---|---|---|
+| **Internal JS** | ใส่โค้ดในแท็ก `<script> ... </script>` | วางใน `<head>`, `<body>` หรือทั้งคู่ก็ได้ |
+| **External JS** | แยกไฟล์ `.js` แล้วนำเข้าด้วย `<script src="myScript.js"></script>` | **ในไฟล์ `.js` ห้ามใส่แท็ก `<script>`** เขียนโค้ด JS ล้วน ๆ ได้เลย |
 
-> 📌 **Strict comparison:** เปรียบเทียบค่าและชนิดพร้อมกัน เช่น ===
+```html
+<!-- 1. Internal JS -->
+<script>
+  console.log("Hello World!!!");
+</script>
 
-> ⭐ **จุดแยกให้ได้:** สไลด์ใช้ตัวอย่าง "1" === 1 เป็น false และ "1" == 1 เป็น true
+<!-- 2. External JS -->
+<script src="myScript.js"></script>
+```
 
-### ลองตอบด้วยตนเอง
+**การแสดงผล (Displaying Output):**
+- แสดงบน **Console** (สำหรับนักพัฒนา debug): `console.log(value);` (เปิด Console: Windows กด `F12` / macOS กด `Option + Cmd + J`)
+- แสดงบน **Webpage**: แก้ไขเนื้อหาผ่าน DOM (เรียนละเอียดใน L6)
 
-<details>
-<summary>ค่า "1" === 1 เป็นอะไรและเพราะอะไร</summary>
-<p>false เพราะชนิดต่างกัน</p>
-<p><small>อ้างอิง: Web_Lec5.pdf · PDF หน้า 49–56</small></p>
-</details>
+---
 
-<details>
-<summary>ตัวดำเนินการใดให้เศษจากการหาร</summary>
-<p>%</p>
-<p><small>อ้างอิง: Web_Lec5.pdf · PDF หน้า 49–56</small></p>
-</details>
+## 3. ตัวแปรใน JavaScript (`var`, `let`, `const`)
 
-<details>
-<summary>2 + 3 * 4 ได้อะไรตามลำดับในสไลด์</summary>
-<p>14 เพราะคูณก่อนบวก</p>
-<p><small>อ้างอิง: Web_Lec5.pdf · PDF หน้า 49–56</small></p>
-</details>
+**คืออะไร?** ตัวแปรคือพื้นที่เก็บข้อมูลชั่วคราวโดยอ้างอิงผ่านชื่อ เครื่องหมาย `=` ใน JS คือ **assignment operator** (กำหนดค่าจากขวาไปซ้าย) ไม่ใช่เครื่องหมายเท่ากับทางคณิตศาสตร์
 
-## 3. Branch, Loop และการไล่ Flow
+**กฎการตั้งชื่อตัวแปร:**
+- ต้องขึ้นต้นด้วยตัวอักษร
+- ประกอบด้วยตัวอักษรและตัวเลขเท่านั้น ห้ามมีช่องว่าง
+- ห้ามใช้คำสงวน (Keyword) ของ JS เช่น `var`, `let`, `if`
 
-**ลำดับอ่าน: อ่านก่อน** · Web_Lec5.pdf · PDF หน้า 3–15, 57–77
+### 🔹 เปรียบเทียบ `var` vs `let` vs `const` (ES6)
 
-คำสั่งตัดสินใจใช้ if/else, ternary หรือ switch ส่วนการทำซ้ำใช้ while, do…while หรือ for เกมในสไลด์เชื่อม event เข้ากับขั้นตอนตรวจการเดิน อัปเดตสถานะ ตรวจชนะหรือเสมอ และสลับเทิร์นเมื่อยังเล่นต่อ
+| คำสั่ง | ขอบเขต (Scope) | เปลี่ยนค่าทีหลังได้ไหม | ประกาศชื่อซ้ำได้ไหม |
+|---|---|---|---|
+| `var` | Function / Global scope | ได้ | ได้ (มักเกิดปัญหาค่าถูกทับใน `{}`!) |
+| `let` | **Block scope** (`{ ... }`) | ได้ | ไม่ได้ใน block เดียวกัน |
+| `const` | **Block scope** (`{ ... }`) | **ไม่ได้** (ค่าคงที่) | ไม่ได้ |
 
-- while เช็กเงื่อนไขก่อนทำ ส่วน do…while ทำก่อนเช็กอย่างน้อยหนึ่งครั้ง
-- break ออกจาก loop ส่วน continue ข้ามไปการทำซ้ำรอบถัดไป
-- counter loop ใช้ตัวนับ sentinel loop หยุดเมื่อเจอค่าหรือสัญญาณจบ จึงอาจไม่รู้จำนวนรอบตั้งแต่ต้น
+```js
+var number = 1;
+{
+  var number = 4; // ทับตัวนอกเพราะ var ไม่สน block {}
+}
+console.log("number is " + number); // 4
 
-> 📌 **Sentinel-controlled loop:** ลูปที่จบเมื่อเจอค่าหรือสัญญาณที่กำหนด
+let num2 = 2;
+{
+  let num2 = 5; // อยู่แค่ใน block {} นี้
+}
+console.log("num2 is " + num2); // 2
+```
 
-> ⭐ **จุดแยกให้ได้:** เวลาไล่โค้ด ระบุค่าเริ่มต้น จุดตรวจ จุดเพิ่มหรือลดค่า และจุดออก
+> ⚠️ **มักสับสน:** ลูป `for (var i = 0; i < 10; i++)` จะทำให้ `i` หลุดออกมานอกลูปได้ แต่ถ้าใช้ `let` ตัวแปรจะอยู่เฉพาะในลูปเท่านั้น
 
-### ลองตอบด้วยตนเอง
+---
 
-<details>
-<summary>ลูปไหนทำอย่างน้อยหนึ่งครั้ง</summary>
-<p>do…while</p>
-<p><small>อ้างอิง: Web_Lec5.pdf · PDF หน้า 3–15, 57–77</small></p>
-</details>
+## 4. ชนิดข้อมูล (Data Types) และ Built-in Objects
 
-<details>
-<summary>continue ต่างจาก break อย่างไร</summary>
-<p>continue ข้ามส่วนที่เหลือของรอบปัจจุบัน ส่วน break ออกจากลูป</p>
-<p><small>อ้างอิง: Web_Lec5.pdf · PDF หน้า 3–15, 57–77</small></p>
-</details>
+JavaScript เป็นภาษาแบบ **Weakly Typed** (ตัวแปรเดียวสามารถเปลี่ยนไปเก็บค่าคนละชนิดข้อมูลได้ระหว่างรันโปรแกรม เช่น จากตัวเลขเป็นข้อความ) และเช็กชนิดข้อมูลได้ด้วย `typeof`
 
-<details>
-<summary>ในเกม เหตุใดต้องตรวจการเดินก่อนอัปเดตสถานะ</summary>
-<p>เพื่อให้เปลี่ยนกระดานเฉพาะการเดินที่ใช้ได้</p>
-<p><small>อ้างอิง: Web_Lec5.pdf · PDF หน้า 3–15, 57–77</small></p>
-</details>
+### 🔹 6 ชนิดข้อมูลหลักใน JavaScript
 
-## ทวนจบแล้วไปต่อ
+1. **Boolean** — ค่าตรรกะ มี 2 ค่าคือ `true` และ `false`
+2. **Number** — ตัวเลข มีค่าตั้งแต่ `-(2^53 - 1)` ถึง `2^53 - 1`
+3. **String** — ข้อความ (เชื่อมข้อความด้วย `+`)
+4. **Null** — ค่าว่างที่ตั้งใจกำหนดให้ไม่มี object ("Nothing")
+5. **Undefined** — ตัวแปรที่ประกาศไว้แล้วแต่ยังไม่ได้กำหนดค่า
+6. **Objects** — แบ่งเป็น **User-defined objects** และ **Built-in Standard objects**
 
-[กลับหน้าแผนอ่าน](#web-review) · [ทำแบบฝึกบทนี้](#web-05-quiz) · [ฝึกทฤษฎี 20/70 ข้อ](#exam:web-theory)
+---
+
+### 🔹 User-defined Object
+
+**คืออะไร?** ข้อมูลแบบกลุ่มก้อนที่ประกอบด้วยหลาย property (คู่ `key: value`)
+
+```js
+var wudhichart = {
+  firstName: "Wudhichart",
+  lastName: "Sawangphol",
+  age: 30,
+  feesPaid: true
+};
+
+// เข้าถึงได้ 2 แบบ: จุด (.) หรือ วงเล็บเหลี่ยม (["..."])
+wudhichart.age = 40;
+wudhichart["feesPaid"] = false;
+wudhichart["parking permit"] = "blue"; // ชื่อมีเว้นวรรคต้องใช้ [""]
+
+var prop = "age";
+console.log(wudhichart[prop]); // ใช้ตัวแปรเป็นชื่อ key ได้เมื่อใช้ []
+```
+
+> ⭐ **จำไว้:** Object ใช้การอ้างอิง (Reference) ถ้าเขียน `aCandidate = wudhichart;` แล้วแก้ `wudhichart.age = 40` ค่า `aCandidate.age` จะเปลี่ยนเป็น `40` ด้วยเพราะชี้ไปที่ก้อนเดียวกัน!
+
+---
+
+### 🔹 Built-in Standard Objects (5 ตัวสำคัญ)
+
+| Object | ตัวอย่างการสร้าง | Properties / Methods ที่ต้องรู้จัก |
+|---|---|---|
+| **Number** | `new Number("10")` | `Number.parseInt("10.569")` (`10`), `Number.parseFloat("10.569")` (`10.569`), `Number.isNaN()`, `Number.isInteger()`, `.toString()`, `.valueOf()`, `.toExponential()` |
+| **Math** | *(ไม่มี constructor เรียกตรง)* | `Math.PI`, `Math.SQRT2`, `Math.pow(x, y)`, `Math.round(x)`, `Math.abs(x)` |
+| **Date** | `new Date()` (ปัจจุบัน)<br>`new Date("2017-08-13T10:20:30")` (ISO 8601) | `Date.parse()`, `.getDate()`, `.getDay()`, `.getFullYear()` (นับจาก 1 Jan 1970 UTC เป็น ms) |
+| **Array** | `["Wudhichart", "Wud"]`<br>`new Array(5)` | `.length`, `Array.isArray()`, `.push()` (เพิ่มท้าย), `.pop()` (ลบและคืนตัวท้าย), `.indexOf()`, `.forEach()`, `.map()`, `.filter()`, `.reduce()`, `.every()`, `.some()` |
+| **String** | `"Hello World"`<br>`new String("Hello World")` | `.length`, `.charAt(1)` (`"e"`), `.split(" ")`, `.substring(3, 10)` |
+
+---
+
+## 5. ตัวดำเนินการ (JavaScript Operators)
+
+### 🔹 Arithmetic & Assignment Operators
+
+- **Arithmetic:** `+`, `-`, `*`, `/`, `%` (หารเอาเศษ เช่น `5 % 3` ได้ `2`), `**` (ยกกำลัง), `++` (เพิ่ม 1), `--` (ลด 1)
+- **Assignment:** `=`, `+=`, `-=`, `*=`, `/=`, `%=`, `**=` (เช่น `x += y` คือ `x = x + y`)
+
+### 🔹 Comparison Operators (`==` vs `===`)
+
+> 📌 **Strict vs Type-converting Comparison:**
+> - **Strict (`===`, `!==`):** ต้องมี**ทั้งค่าและชนิดข้อมูลเหมือนกัน**จึงจะเป็น `true` (เช่น `"1" === 1` ได้ `false`)
+> - **Abstract / Type-converting (`==`, `!=`):** แปลงชนิดข้อมูลให้ตรงกันก่อนแล้วค่อยเทียบ (เช่น `"1" == 1` ได้ `true`)
+
+เครื่องหมายเปรียบเทียบอื่น ๆ: `>`, `>=`, `<`, `<=`
+
+### 🔹 Logical Operators (`&&`, `||`, `!`)
+
+| Operator | ชื่อ | ตัวอย่าง | ความหมาย |
+|---|---|---|---|
+| `&&` | Logical AND | `expr1 && expr2` | จริงเมื่อ**ทั้งคู่**เป็นจริง |
+| `||` | Logical OR | `expr1 || expr2` | จริงเมื่อ**อย่างน้อยหนึ่งฝั่ง**เป็นจริง |
+| `!` | Logical NOT | `!expr` | กลับค่าความจริง (`true` ↔ `false`) |
+
+```js
+// ตัวอย่างการใช้ && และ ||
+if (mark >= 80 && mark <= 100) {
+  grade = "A";
+}
+if (a === "" || b === "" || c === "") {
+  console.log("ยังมีช่องว่าง");
+}
+```
+
+### 🔹 ลำดับความสำคัญของตัวดำเนินการ (Operator Precedence)
+
+เรียงจากทำก่อน → ทำทีหลัง:
+1. `()` วงเล็บ
+2. Postfix `x++`, `x--`
+3. `!`, Unary `+` / `-`, Prefix `++x`, `--x` *(ขวาไปซ้าย)*
+4. `**` ยกกำลัง
+5. `*`, `/`, `%` *(ซ้ายไปขวา)*
+6. `+`, `-` *(ซ้ายไปขวา)*
+7. `<`, `<=`, `>`, `>=`
+8. `==`, `!=`, `===`, `!==`
+9. `&&` (Logical AND)
+10. `||` (Logical OR)
+11. `=`, `+=`, `-=` Assignment
+
+---
+
+## 6. โครงสร้างควบคุมการทำงาน (Execution Control Structures)
+
+โดยปกติ JS จะรันคำสั่งจากบนลงล่างทีละบรรทัด แต่เราควบคุมทิศทางได้ 2 แบบ คือ **Decision (ตัดสินใจ)** และ **Repetition (ทำซ้ำ)**
+
+### 🔹 Decision Control Structures (เงื่อนไข)
+
+1. **`if` / `if-else` / `if-else-if`** — เลือกทำตามเงื่อนไขที่เป็น Boolean
+2. **Conditional (Ternary) Operator** — รูปย่อของ `if-else`: `condition ? expr1 : expr2`
+```js
+var biggerNumber = num1 > num2 ? num1 : num2;
+```
+3. **`switch` statement** — จับคู่ค่า `expression` กับ `case` ต่าง ๆ (อย่าลืม `break;` เพื่อไม่ให้ไหลไปทำ case ถัดไป และมี `default:` กรณีไม่ตรงเลย)
+```js
+var expr = "Soda";
+switch (expr) {
+  case "Coke":
+    console.log("Coke is 30 Baht.");
+    break;
+  case "Soda":
+  case "Sparking Water":
+    console.log("Soda or Sparking Water is 30 Baht.");
+    break;
+  default:
+    console.log("Sorry, we are out of " + expr + ".");
+}
+```
+
+---
+
+### 🔹 Repetition Control Structures (ลูป)
+
+| ชนิดลูป | ทำงานอย่างไร | เหมาะกับงานแบบไหน |
+|---|---|---|
+| `while (cond) { ... }` | เช็กเงื่อนไข**ก่อน**ทำ ถ้าเป็นเท็จตั้งแต่แรกจะไม่รันเลย | **Sentinel-controlled loop** (ไม่รู้จำนวนรอบล่วงหน้า รอจนกว่า flag/ค่าหยุดจะเกิด) |
+| `do { ... } while (cond);` | ทำ**ก่อนอย่างน้อย 1 รอบ** แล้วค่อยเช็กเงื่อนไข | งานที่ต้องรันอย่างน้อย 1 ครั้งเสมอ |
+| `for (init; cond; final) { ... }` | กำหนดค่าเริ่มต้น; เงื่อนไข; อัปเดตตัวนับ ในบรรทัดเดียว | **Counter-controlled loop** (รู้จำนวนรอบชัดเจน) |
+
+**`break`, `continue` และ `label`:**
+- `break [label];` — หยุดและออกจากลูป (หรือ `switch` / `label` ที่ระบุ) ทันที
+- `continue [label];` — ข้ามรอบปัจจุบันไปเริ่มรอบถัดไปของลูป (หรือ `label` ที่ระบุ)
+
+```js
+// ตัวอย่าง Label + Nested Loop
+myOuterLoop:
+for (let a = 0; a < 10; a++) {
+  for (let b = 0; b < 10; b++) {
+    if (a % 6 !== 0) {
+      continue myOuterLoop; // กระโดดข้ามไปรอบถัดไปของลูปนอกทันที
+    }
+    console.log("a=" + a + " b=" + b);
+  }
+}
+```
+
+### 🔹 การวนลูปกับ Array และ User-defined Object
+
+```js
+// วน Array ด้วย for ปกติ
+var instructors = ["Wudhichart", "Wuddy", "Wud"];
+for (var i = 0; i < instructors.length; i++) {
+  console.log("Instructor" + (i + 1) + ": " + instructors[i]);
+}
+
+// วนทุก property ของ Object ด้วย for...in
+var wudhichart = { firstName: "Wudhichart", age: 30 };
+for (var prop in wudhichart) {
+  console.log(prop + "=" + wudhichart[prop]);
+}
+```
+
+> ⚠️ **ระวัง Infinite Loop:** ต้องมั่นใจว่าโค้ดในลูปมีการเปลี่ยนแปลงค่าในเงื่อนไขเสมอ (เช่น `n++` หรือเปลี่ยน `flag = 1`) ไม่งั้นเบราว์เซอร์จะค้าง!

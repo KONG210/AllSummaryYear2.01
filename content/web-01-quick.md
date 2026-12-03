@@ -1,25 +1,67 @@
 # L1 · สรุปก่อนสอบ
 
-> 🧠 [เริ่มทบทวนทฤษฎี ITDS241](#web-review) · [สรุปก่อนสอบ](#web-01-quick) · [แบบฝึกบทนี้](#web-01-quiz)
+> 🧠 [เริ่มทบทวนทฤษฎี ITDS241](#web-review) · [แบบฝึกบทนี้](#web-01-quiz)
 
-## 1. Internet, WWW และทางเดินของ HTTP
+## 🧠 ต้องเข้าใจ
+- **Internet ≠ WWW**: Internet คือโครงข่ายคอมพิวเตอร์โลกที่ใช้ **TCP/IP** ส่วน **WWW** (Tim Berners-Lee, 1992) คือบริการเว็บที่วิ่งบน Internet ผ่าน **HTTP** และเชื่อมโยงด้วย **Hyperlinks**
+- **TCP** แบ่งข้อมูลเป็น **packet** แล้วประกอบกลับ · **IP** ส่ง packet (**routing**) ไปยังปลายทาง
+- **IPv4** = `###.###.###.###` (แต่ละช่อง 0–255) · **DNS** แปลง Domain Name ↔ IP Address
+- **IP Address = ที่อยู่ตึก · Port = หมายเลขห้อง** (ระบุ service บนเครื่อง)
+- **Browser** แปลคำสั่ง HTML/CSS เป็นหน้าเว็บ, **ข้าม unknown tags** โดยไม่ error, และ **ยุบเว้นวรรคหลายตัวเหลือ 1 ช่องว่าง**
 
-DNS กับ port ทำหน้าที่ต่างกัน ชื่อโดเมนช่วยหาปลายทาง ส่วน port ระบุบริการบนปลายทาง
+## 📌 Syntax ที่ต้องเขียนได้
 
-- **WWW:** บริการบน Internet ที่ใช้ HTTP และเชื่อมเอกสารหรือสื่อผ่าน hyperlink
-- Web_Lec1.pdf · PDF หน้า 5–19
+```html
+<!-- โครงสร้างมาตรฐาน HTML5 -->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Page Title</title>
+    </head>
+    <body>
+        <!-- คอมเมนต์: มี ! แค่ตอนเปิด -->
+        <h1>Heading 1</h1>
+        <p>ย่อหน้า <br> ขึ้นบรรทัดใหม่</p>
+        <a href="page2.html">Relative Link</a>
+        <a href="mailto:abc@example.com">Email</a>
+        <img src="img/pic.png" alt="คำอธิบายรูป">
+    </body>
+</html>
+```
 
-## 2. โครงสร้าง HTML และการซ้อนแท็ก
+```html
+<!-- Lists & Table with colspan / rowspan -->
+<ol><li>First</li></ol>
+<ul><li>Bullet</li></ul>
+<dl><dt>HTML</dt><dd>HyperText Markup Language</dd></dl>
 
-&lt;title&gt; และ &lt;h1&gt; อยู่คนละส่วน และ &lt;br&gt; เป็นแท็กที่ไม่ต้องมีแท็กปิด
+<table>
+    <tr>
+        <th colspan="2">Header 2 cols</th>
+    </tr>
+    <tr>
+        <td rowspan="2">Span 2 rows</td>
+        <td>Cell A</td>
+    </tr>
+    <tr>
+        <td>&nbsp;</td>
+    </tr>
+</table>
+```
 
-- **Markup validation:** ตรวจว่าเอกสารใช้ไวยากรณ์ HTML และซ้อนแท็กถูกต้อง
-- Web_Lec1.pdf · PDF หน้า 20–41
+## ⭐ ต้องจำ
+| หัวข้อ | รายละเอียดสำคัญ |
+|---|---|
+| **Port มาตรฐาน** | HTTP = `80` · FTP = `21` · Telnet = `23` · SMTP = `25` |
+| **องค์ประกอบ URL** | `protocol://user:pass@domain:port/path` |
+| **Tags ไม่มี Tag ปิด** | `<br>`, `<img>` (รวมถึง `<!DOCTYPE html>`) |
+| **Table Tags** | `<table>`, `<tr>` (แถว), `<th>` (หัวตาราง: **หนา + กลาง**), `<td>` (ข้อมูล: ปกติ + ซ้าย) |
+| **Character Entities** | `&lt;` (`<`), `&gt;` (`>`), `&amp;` (`&`), `&quot;` (`"`), `&apos;` (`'`), `&nbsp;` (เว้นวรรค), `&copy;` (`©`) |
+| **ไฟล์รูปบนเว็บ** | GIF, JPEG, PNG, SVG |
 
-## 3. ลิงก์ รูป รายการ และตาราง
-
-&amp;lt; แสดงเครื่องหมาย &lt; เป็นข้อความ และ &amp;nbsp; คือ non-breaking space
-
-- **Relative path:** ที่อยู่ที่ขึ้นกับตำแหน่งเอกสารอ้างอิง
-- Web_Lec1.pdf · PDF หน้า 42–66
-
+## ⚠️ มักสับสน
+- **HTML Tags เป็น case-insensitive** (นิยมพิมพ์เล็ก) แต่ **Character Entities เป็น case-sensitive**
+- **ห้ามซ้อน Tag แบบไขว้ (overlap)**: `<p><b>ok</b></p>` ถูก · `<p><b>no</p></b>` ผิด
+- คอมเมนต์ `<!-- ... -->` มี `!` **เฉพาะตอนเปิด** ไม่มีตอนปิด
+- **Relative path** (`"about.html"`) เทียบจากโฟลเดอร์ไฟล์ปัจจุบัน · **Absolute path** (`"https://..."`) ใส่ URL เต็ม
+- `<table>` โดย default **ไม่มีเส้นขอบ** และเซลล์ว่างควรใส่ `&nbsp;`
