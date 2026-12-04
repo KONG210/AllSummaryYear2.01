@@ -1462,5 +1462,252 @@
     "why": "header เสีย"
    }
   ]
+ },
+ "sys-cmds": {
+  "id": "sys-cmds",
+  "t": "Lab 9–15: ลากคำสั่ง/ไฟล์ไปหาบทที่ถูกต้อง",
+  "sub": "sys",
+  "back": "#sys",
+  "mode": "sort",
+  "per": 10,
+  "note": "จัดกลุ่มคำสั่งและไฟล์ระบบตาม Lab (Lab 9, 12, 13, 15)",
+  "targets": [
+   {
+    "id": "l9",
+    "l": "Lab 9 · Env & Process"
+   },
+   {
+    "id": "l12",
+    "l": "Lab 12 · LAMP & DB"
+   },
+   {
+    "id": "l13",
+    "l": "Lab 13 · Linux Admin"
+   },
+   {
+    "id": "l15",
+    "l": "Lab 15 · Nagios"
+   }
+  ],
+  "items": [
+   {
+    "x": "Shift+M / Shift+S / Shift+P ใน top และ htop",
+    "a": "l9",
+    "why": "Lab 9: คีย์ลัดเรียงลำดับตาม Memory / Time / CPU"
+   },
+   {
+    "x": "pgrep -c -u <user>",
+    "a": "l9",
+    "why": "Lab 9: นับจำนวน process ของ user ที่ระบุ"
+   },
+   {
+    "x": "printenv PATH และ /etc/environment",
+    "a": "l9",
+    "why": "Lab 9: อ่านค่า environment variable (ไม่มี $) และตั้งค่าระดับ system-wide"
+   },
+   {
+    "x": "export A=10 (Global) vs B=20 (Local)",
+    "a": "l9",
+    "why": "Lab 9: export ทำให้ child shell สืบทอดตัวแปรได้"
+   },
+   {
+    "x": "sudo a2enconf phpmyadmin && sudo systemctl reload apache2",
+    "a": "l12",
+    "why": "Lab 12: เปิดใช้งาน config ของ phpMyAdmin บน Apache"
+   },
+   {
+    "x": "/etc/apache2/apache2.conf และ /var/www/html/",
+    "a": "l12",
+    "why": "Lab 12: ไฟล์ global config และ document root ของ Apache2"
+   },
+   {
+    "x": "use student; → select * from stable;",
+    "a": "l12",
+    "why": "Lab 12: ฐานข้อมูล student และตาราง stable ใน MySQL CLI"
+   },
+   {
+    "x": "mysqli_connect() / mysqli_fetch_assoc()",
+    "a": "l12",
+    "why": "Lab 12: โค้ด PHP เชื่อมต่อ MySQL ใน testdb.php"
+   },
+   {
+    "x": "/etc/passwd, /etc/shadow, /etc/group",
+    "a": "l13",
+    "why": "Lab 13: ไฟล์เก็บข้อมูล user, hash รหัสผ่าน (root เท่านั้น) และกลุ่ม"
+   },
+   {
+    "x": "crontab -e (*/5 * * * *)",
+    "a": "l13",
+    "why": "Lab 13: ตั้งเวลารันงานอัตโนมัติทุก 5 นาที"
+   },
+   {
+    "x": "/var/log/wtmp, syslog, auth.log",
+    "a": "l13",
+    "why": "Lab 13: ไฟล์ log ประวัติ login, ระบบทั่วไป และ sudo/ssh"
+   },
+   {
+    "x": "PID = 1 (init / systemd)",
+    "a": "l13",
+    "why": "Lab 13: process แรกที่ kernel สร้างตอน boot"
+   },
+   {
+    "x": "sudo a2enmod rewrite && sudo a2enmod cgi",
+    "a": "l15",
+    "why": "Lab 15: เปิด Apache modules ที่จำเป็นสำหรับ Nagios Web UI"
+   },
+   {
+    "x": "sudo htpasswd -c /usr/local/nagios/etc/htpasswd.users nagiosadmin",
+    "a": "l15",
+    "why": "Lab 15: สร้างบัญชีและรหัสผ่าน nagiosadmin"
+   },
+   {
+    "x": "ติดตั้ง Nagios Plugins เพื่อแก้ error check_load",
+    "a": "l15",
+    "why": "Lab 15: ลงแค่ Core จะขาดไฟล์ใน /usr/local/nagios/libexec/"
+   },
+   {
+    "x": "Collect → Analyze → Implement → Optimize",
+    "a": "l15",
+    "why": "Lab 15: วงจร Closed Loop Monitoring Framework"
+   }
+  ]
+ },
+ "sys-win": {
+  "id": "sys-win",
+  "t": "Lab 14: ลากแนวคิด Windows Admin ไปวางให้ตรงหมวด",
+  "sub": "sys",
+  "back": "#sys-14",
+  "mode": "sort",
+  "per": 10,
+  "note": "ทบทวน Windows Boot, Architecture, FAT/NTFS, Registry และ Permissions",
+  "targets": [
+   {
+    "id": "boot",
+    "l": "Boot & NT Architecture"
+   },
+   {
+    "id": "fat",
+    "l": "FAT16 / FAT32 / exFAT"
+   },
+   {
+    "id": "ntfs",
+    "l": "NTFS (PBS / MFT)"
+   },
+   {
+    "id": "admin",
+    "l": "Registry & Permissions"
+   }
+  ],
+  "items": [
+   {
+    "x": "กด F8 เข้า Boot Manager · กด F12 ช่วง POST เลือกอุปกรณ์บูต",
+    "a": "boot",
+    "why": "สไลด์ 6: ปุ่มเข้า Boot Manager และ Boot Menu"
+   },
+   {
+    "x": "Layered: User mode (NTDLL) ↔ Kernel mode (HAL / Microkernel)",
+    "a": "boot",
+    "why": "สไลด์ 7, 15: สถาปัตยกรรม Windows NT"
+   },
+   {
+    "x": "FAT16 ใช้ 16-bit ระบุ cluster → มีได้ 65,536 clusters",
+    "a": "fat",
+    "why": "สไลด์ 13: โครงสร้าง FAT16"
+   },
+   {
+    "x": "FAT32: max volume 32 GB · max file 4 GB",
+    "a": "fat",
+    "why": "สไลด์ 12: ขีดจำกัดของ FAT32"
+   },
+   {
+    "x": "exFAT: max 128 PB · cluster 32 MB · PS4 & PS5",
+    "a": "fat",
+    "why": "สไลด์ 12: คุณสมบัติ exFAT"
+   },
+   {
+    "x": "PBS กัน 16 sectors แรก และมีสำเนาที่ logical center ของ disk",
+    "a": "ntfs",
+    "why": "สไลด์ 19–20: Partition Boot Sector ของ NTFS"
+   },
+   {
+    "x": "MFT Record 2 = MFT Mirror · Record 3 = Log file (กู้คืน)",
+    "a": "ntfs",
+    "why": "สไลด์ 20, 23: โครงสร้าง metadata ใน MFT"
+   },
+   {
+    "x": "ไฟล์ ≤ 1500 bytes เก็บทั้งไฟล์ลงใน MFT record ได้เลย",
+    "a": "ntfs",
+    "why": "สไลด์ 23: resident data ใน NTFS"
+   },
+   {
+    "x": "Auto repair + Compression · Mac OS X อ่านได้อย่างเดียว",
+    "a": "ntfs",
+    "why": "สไลด์ 12: คุณสมบัติเด่นของ NTFS"
+   },
+   {
+    "x": "5 Root Subtrees: HKEY_CLASSES_ROOT, CURRENT_USER, LOCAL_MACHINE...",
+    "a": "admin",
+    "why": "สไลด์ 27: โครงสร้างหลักของ Windows Registry"
+   },
+   {
+    "x": "Full Control: สิทธิ์เดียวที่ change permissions และ take ownership ได้",
+    "a": "admin",
+    "why": "สไลด์ 32: 6 Standard File/Folder Permissions"
+   },
+   {
+    "x": "Task Manager → คลิกขวาโปรเซส → End Task",
+    "a": "admin",
+    "why": "สไลด์ 37: การปิดโปรเซสใน Windows"
+   }
+  ]
+ },
+ "sys-nagios": {
+  "id": "sys-nagios",
+  "t": "Lab 15: เรียงลำดับ Closed Loop Monitoring (4 ขั้น)",
+  "sub": "sys",
+  "back": "#sys-15",
+  "mode": "order",
+  "per": 4,
+  "note": "เรียงลำดับวงจร Closed Loop Monitoring Framework ตามสไลด์หน้า 9",
+  "targets": [
+   {
+    "id": "o1",
+    "l": "ขั้นที่ 1"
+   },
+   {
+    "id": "o2",
+    "l": "ขั้นที่ 2"
+   },
+   {
+    "id": "o3",
+    "l": "ขั้นที่ 3"
+   },
+   {
+    "id": "o4",
+    "l": "ขั้นที่ 4"
+   }
+  ],
+  "items": [
+   {
+    "x": "Collect: กำหนด What / Where / When to monitor",
+    "a": "o1",
+    "why": "เก็บข้อมูลจากระบบก่อนเป็นขั้นแรก"
+   },
+   {
+    "x": "Analyze: ใช้ Metrics, Thresholds, Reasoning วิเคราะห์ data sources",
+    "a": "o2",
+    "why": "วิเคราะห์ความผิดปกติและสาเหตุ"
+   },
+   {
+    "x": "Implement: รันการตัดสินใจลงระบบจริงและส่ง Intelligent Alerts",
+    "a": "o3",
+    "why": "ดำเนินการแก้ไข/แจ้งเตือนตามผลวิเคราะห์"
+   },
+   {
+    "x": "Optimize: ปรับ Monitoring instances, Service assurance และ Trigger & Action",
+    "a": "o4",
+    "why": "ปรับจูนระบบ monitoring ให้ดีขึ้นแล้ววนกลับไป Collect"
+   }
+  ]
  }
 }

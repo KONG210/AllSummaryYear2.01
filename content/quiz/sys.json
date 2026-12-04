@@ -1,4 +1,102 @@
 {
+ "sys-9": [
+  {
+   "q": "หาก CPU ของระบบทำงานเกินกี่เปอร์เซ็นต์ต่อเนื่องตลอดเวลา จึงบ่งชี้ว่าอาจไม่พอหรือมีปัญหา/เหตุผิดปกติ",
+   "c": [
+    "เกิน 50%",
+    "เกิน 80%",
+    "เกิน 95%",
+    "ต้องถึง 100% เท่านั้น"
+   ],
+   "a": 1,
+   "why": [
+    "50% ยังถือว่ามี headroom เหลือครึ่งหนึ่ง",
+    "ถูกต้อง: สไลด์ระบุว่าหาก CPU ทำงานเกิน 80% ต่อเนื่องตลอดเวลา อาจแปลว่า CPU ไม่พอ มี security incident หรือ software error",
+    "สไลด์กำหนดเกณฑ์ไว้ที่ 80% ไม่ใช่ 95%",
+    "ไม่ต้องรอถึง 100% การเกิน 80% ต่อเนื่องก็เป็นสัญญาณเตือนแล้ว"
+   ]
+  },
+  {
+   "q": "ในคำสั่ง top หรือ htop ต้องการเรียงลำดับผลลัพธ์ตามการใช้ Memory ต้องกดปุ่มใด",
+   "c": [
+    "Shift + P",
+    "Shift + M",
+    "Shift + S",
+    "Shift + C"
+   ],
+   "a": 1,
+   "why": [
+    "Shift+P ใช้เรียงตาม CPU usage ซึ่งเป็นค่า default",
+    "ถูกต้อง: Shift+M ใช้เรียงตาม memory usage (ใช้ได้ทั้งใน top และ htop)",
+    "Shift+S ใช้เรียงตาม time (TIME+)",
+    "ไม่ใช่คีย์เรียงลำดับที่ระบุในสไลด์"
+   ]
+  },
+  {
+   "q": "คำสั่งใดแสดง PID ของ process ที่รันโดยผู้ใช้ korakoch และนับจำนวนออกมา",
+   "c": [
+    "ps -ux korakoch",
+    "pgrep -c -u korakoch",
+    "kill -c korakoch",
+    "printenv korakoch"
+   ],
+   "a": 1,
+   "why": [
+    "ps -ux ดู process ของบัญชีตัวเอง ไม่ใช่รับชื่อ user แบบนี้และไม่ได้นับจำนวน",
+    "ถูกต้อง: pgrep -u ระบุ user และ -c ใช้ count จำนวน process",
+    "kill ใช้ส่งสัญญาณไปหา PID ไม่ใช่นับ process",
+    "printenv ใช้แสดง environment variable"
+   ]
+  },
+  {
+   "q": "ความแตกต่างระหว่าง ps -ux กับ ps -aux คือข้อใด",
+   "c": [
+    "ps -ux แสดงเฉพาะของบัญชีตัวเอง · ps -aux แสดงของทุก user",
+    "ps -ux แสดงของ root เท่านั้น · ps -aux แสดงของ user ปกติ",
+    "ps -ux อัปเดต real-time · ps -aux แสดงครั้งเดียว",
+    "ทั้งสองคำสั่งแสดงผลเหมือนกันทุกประการ"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: ps -ux ดู process ที่ account ของเราเป็นเจ้าของ ส่วน ps -aux แสดง running process ของทุก user",
+    "ไม่ตรงตามสิทธิ์การกรองของ option -ux และ -aux",
+    "top/htop เป็น real-time ส่วน ps แสดง snapshot ณ ขณะนั้นทั้งคู่",
+    "-a ใน -aux เพิ่ม process ของ user อื่นทั้งหมดเข้ามาด้วย"
+   ]
+  },
+  {
+   "q": "คำสั่ง kill [PID] โดยไม่ระบุ option จะส่งสัญญาณ (signal) ใดเป็นค่าเริ่มต้น",
+   "c": [
+    "KILL (-9)",
+    "TERM (SIGTERM)",
+    "STOP",
+    "HUP"
+   ],
+   "a": 1,
+   "why": [
+    "SIGKILL (-9) ต้องระบุเอง ไม่ใช่ค่า default",
+    "ถูกต้อง: man page ของ kill ระบุว่า default signal คือ TERM",
+    "STOP ใช้หยุดชั่วคราว ต้องระบุเอง",
+    "HUP ใช้แจ้ง hangup/reload config ต้องระบุเอง"
+   ]
+  },
+  {
+   "q": "ข้อใดกล่าวถูกต้องเกี่ยวกับการอ่านและกำหนด Environment Variables",
+   "c": [
+    "ใช้ printenv ต้องใส่ $ นำหน้าชื่อตัวแปรเสมอ เช่น printenv $PATH",
+    "ใช้ echo PATH จะพิมพ์ค่าตัวแปร PATH ออกมาทันที",
+    "ตัวแปรที่กำหนดด้วย export A=10 จะสืบทอดไปยัง child shell แต่ B=20 ไม่สืบทอด",
+    "แก้ไข /etc/environment มีผลเฉพาะ terminal ปัจจุบันเท่านั้น"
+   ],
+   "a": 2,
+   "why": [
+    "ผิด: printenv ไม่ต้องใส่ $ ข้างหน้า (ใช้ printenv PATH)",
+    "ผิด: echo PATH พิมพ์คำว่า PATH ตรงๆ ต้องใช้ echo $PATH",
+    "ถูกต้อง: export สร้าง global environment variable ที่ child shell เห็น ส่วน NAME=Value เป็น local/shell variable",
+    "ผิด: /etc/environment ใช้กำหนด system-wide environment variables สำหรับทั้งระบบ"
+   ]
+  }
+ ],
  "sys-10": [
   {
    "q": "ใน bash ตัวแปรใดเก็บจำนวน argument ที่ส่งให้ script",
@@ -46,6 +144,22 @@
     "ถูกต้อง: -ge = greater than or equal",
     "-gt คือมากกว่าอย่างเดียว ไม่รวมเท่ากับ",
     "ไม่มีตัวดำเนินการนี้"
+   ]
+  },
+  {
+   "q": "หลังจากรันคำสั่งหรือ script เสร็จ ต้องการตรวจ exit status ว่าสำเร็จหรือไม่ (0 = สำเร็จ) ดูจากตัวแปรใด",
+   "c": [
+    "$$",
+    "$?",
+    "$1",
+    "$#"
+   ],
+   "a": 1,
+   "why": [
+    "$$ คือ PID ของ script ปัจจุบัน",
+    "ถูกต้อง: $? เก็บ exit status ของคำสั่งล่าสุด",
+    "$1 คือ argument ตัวแรก",
+    "$# คือจำนวน argument"
    ]
   }
  ],
@@ -97,6 +211,22 @@
     "-o ใช้ตั้งชื่อไฟล์ output",
     "ไม่ใช่ option ของ gcc สำหรับเรื่องนี้"
    ]
+  },
+  {
+   "q": "ข้อใดคือความต่างสำคัญระหว่าง Process ที่สร้างด้วย fork() กับ Thread ที่สร้างด้วย pthread_create()",
+   "c": [
+    "Process แชร์ตัวแปร global ร่วมกัน ส่วน Thread แยก memory",
+    "Thread แชร์หน่วยความจำภายใน process เดียวกัน จึงต้องระวัง race condition",
+    "Process ใช้ overhead น้อยกว่า Thread เสมอ",
+    "Thread ใช้ wait(NULL) ส่วน Process ใช้ pthread_join()"
+   ],
+   "a": 1,
+   "why": [
+    "สลับกัน: Process แยกหน่วยความจำ (copy) ส่วน Thread แชร์ global/heap ร่วมกัน",
+    "ถูกต้อง: Thread แชร์ address space เดียวกัน หากแก้ตัวแปรร่วมพร้อมกันต้องใช้ mutex",
+    "Process มี overhead สูงกว่า Thread",
+    "wait(NULL) ใช้กับ child process ของ fork() ส่วน pthread_join() ใช้กับ thread"
+   ]
   }
  ],
  "sys-12": [
@@ -147,6 +277,54 @@
     "ติดตั้งไปแล้วก่อนหน้านี้",
     "เป็นการ login MySQL"
    ]
+  },
+  {
+   "q": "ในการตั้งค่า VirtualBox และ WinSCP ของ Lab 12 ข้อใดถูกต้อง",
+   "c": [
+    "VirtualBox ใช้ NAT และ WinSCP เชื่อมผ่าน SFTP Port 22",
+    "VirtualBox ใช้ Bridged Adapter และ WinSCP เชื่อมผ่าน SFTP Port 22",
+    "VirtualBox ใช้ Host-only และ WinSCP เชื่อมผ่าน FTP Port 80",
+    "VirtualBox ใช้ Bridged Adapter และ WinSCP เชื่อมผ่าน HTTP Port 8080"
+   ],
+   "a": 1,
+   "why": [
+    "สไลด์สั่งเปลี่ยน Network เป็น Bridged Adapter เพื่อให้ Windows เข้าถึง IP ของ VM ได้โดยตรง",
+    "ถูกต้อง: VirtualBox ใช้ Bridged Adapter และ WinSCP ใช้ SFTP Port 22 (ต้องลง openssh-server)",
+    "Port 80 เป็น HTTP ไม่ใช่ FTP/SFTP",
+    "Port 8080 ในสไลด์คือ proxy ของมหิดล (proxy-sa.mahidol:8080)"
+   ]
+  },
+  {
+   "q": "ใน MySQL CLI หลังสร้างฐานข้อมูล student แล้ว ก่อนสั่ง create table stable ต้องใช้คำสั่งใดก่อนเสมอ",
+   "c": [
+    "show tables;",
+    "use student;",
+    "select * from student;",
+    "describe student;"
+   ],
+   "a": 1,
+   "why": [
+    "show tables ใช้แสดงรายชื่อตารางหลังเลือกฐานข้อมูลแล้ว",
+    "ถูกต้อง: สไลด์เน้นว่าก่อนใช้คำสั่งเกี่ยวกับ student database ต้องใช้ use student; ก่อนเสมอ",
+    "student เป็นชื่อ database ไม่ใช่ชื่อตาราง (ชื่อตารางในสไลด์คือ stable)",
+    "describe ใช้ดูโครงสร้าง table ไม่ใช่สลับ database"
+   ]
+  },
+  {
+   "q": "ในไฟล์ testdb.php ตามสไลด์ Lab 12 ลำดับฟังก์ชัน PHP ที่ใช้เชื่อม MySQL และอ่านผลลัพธ์ทีละแถวคือข้อใด",
+   "c": [
+    "mysqli_connect → mysqli_query → mysqli_fetch_assoc → mysqli_close",
+    "mysql_open → mysql_exec → mysql_read_row → mysql_exit",
+    "mysqli_login → mysqli_select → mysqli_next → mysqli_free",
+    "pdo_connect → pdo_query → pdo_fetch → pdo_close"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: สไลด์ใช้ procedural mysqli (mysqli_connect, mysqli_query, mysqli_num_rows, mysqli_fetch_assoc, mysqli_close)",
+    "ไม่มีฟังก์ชันชื่อเหล่านี้ใน PHP",
+    "ไม่มีฟังก์ชันชื่อเหล่านี้ในโค้ดสไลด์",
+    "สไลด์ไม่ได้ใช้ PDO"
+   ]
   }
  ],
  "sys-13": [
@@ -196,6 +374,266 @@
     "syslog เก็บ log ระบบทั่วไป",
     "ถูกต้อง: auth.log เก็บการยืนยันตัวตน เช่น sudo และ ssh",
     "bashrc เป็นไฟล์ตั้งค่า shell ไม่ใช่ log"
+   ]
+  },
+  {
+   "q": "ไฟล์ใดเก็บ hash รหัสผ่านของผู้ใช้ใน Linux และอ่านได้เฉพาะสิทธิ์ root",
+   "c": [
+    "/etc/passwd",
+    "/etc/shadow",
+    "/etc/group",
+    "~/.profile"
+   ],
+   "a": 1,
+   "why": [
+    "/etc/passwd เก็บข้อมูลพื้นฐาน user เช่น UID/GID/home/shell และผู้ใช้ทั่วไปอ่านได้",
+    "ถูกต้อง: /etc/shadow เก็บรหัสผ่านแบบ hash และจำกัดสิทธิ์ให้ root เท่านั้น",
+    "/etc/group เก็บข้อมูลกลุ่มผู้ใช้",
+    "~/.profile เป็นไฟล์ตั้งค่าสภาพแวดล้อมตอน login shell ของผู้ใช้"
+   ]
+  }
+ ],
+ "sys-14": [
+  {
+   "q": "การกดปุ่ม F8 และ F12 ตอนเปิดเครื่อง Windows แตกต่างกันอย่างไร",
+   "c": [
+    "F8 เข้า Windows Boot Manager · F12 ช่วง POST เปิด Boot Menu เลือกอุปกรณ์บูต",
+    "F8 เปิด Task Manager · F12 เปิด Registry Editor",
+    "F8 เปิด Disk Management · F12 เปิด File Explorer",
+    "F8 ใช้ลบ partition · F12 ใช้ฟอร์แมต NTFS"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: สไลด์ 6 ระบุว่า F8 เข้า Windows Boot Manager ส่วน F12 ช่วง POST เข้า Boot Menu เลือกอุปกรณ์ที่จะบูต",
+    "ไม่เกี่ยวกับ Task Manager หรือ Registry Editor",
+    "ไม่เกี่ยวกับ Disk Management",
+    "ไม่เกี่ยวกับการลบ/ฟอร์แมตพาร์ทิชัน"
+   ]
+  },
+  {
+   "q": "ใน Windows NT Architecture ส่วนใดทำหน้าที่กั้นกลางระหว่าง Kernel/Drivers กับฮาร์ดแวร์จริง",
+   "c": [
+    "NTDLL.DLL",
+    "Hardware Abstraction Layer (HAL)",
+    "CSRSS",
+    "Windows Registry"
+   ],
+   "a": 1,
+   "why": [
+    "NTDLL.DLL เป็น run-time library ใน User mode",
+    "ถูกต้อง: HAL (Hardware Abstraction Layer) อยู่ชั้นล่างสุดของ Kernel mode เหนือ Hardware",
+    "CSRSS เป็น Environment Subsystem ใน User mode",
+    "Registry เป็นฐานข้อมูลเก็บการตั้งค่าระดับล่าง"
+   ]
+  },
+  {
+   "q": "ข้อใดเปรียบเทียบ FAT32, NTFS และ exFAT ได้ถูกต้องตามตารางสไลด์",
+   "c": [
+    "FAT32 รับไฟล์สูงสุด 16 TB และมี compression",
+    "NTFS มี Auto repair, Compression, max file 16 TB และ Mac OS X อ่านได้อย่างเดียว",
+    "exFAT มี cluster size 4 KB และรองรับ volume สูงสุด 32 GB",
+    "NTFS รองรับการ Convert กลับเป็น FAT32 ได้ทันที"
+   ],
+   "a": 1,
+   "why": [
+    "ผิด: FAT32 รับไฟล์สูงสุดแค่ 4 GB (volume 32 GB) และไม่มี compression",
+    "ถูกต้อง: NTFS รับไฟล์/volume 16 TB, cluster 4 KB, มี Auto repair + Compression และ macOS เป็น read-only",
+    "ผิด: exFAT มี cluster size 32 MB และ max volume 128 PB (32 GB เป็นของ FAT32)",
+    "ผิด: ในตารางสไลด์ช่อง Conversion ของ NTFS ระบุว่า Not Allowed"
+   ]
+  },
+  {
+   "q": "ระบบไฟล์ FAT16 ใช้เลข 16-bit ระบุ cluster จึงรองรับทั้งหมดกี่ clusters",
+   "c": [
+    "4,096 clusters",
+    "32,768 clusters",
+    "65,536 clusters",
+    "16,777,216 clusters"
+   ],
+   "a": 2,
+   "why": [
+    "4,096 คือ 2¹² (ไม่ใช่ 16-bit)",
+    "32,768 คือ 2¹⁵",
+    "ถูกต้อง: 2¹⁶ = 65,536 clusters (ตามสไลด์ 13)",
+    "16,777,216 คือ 2²⁴"
+   ]
+  },
+  {
+   "q": "ใน NTFS หาก Record แรกของ MFT เสีย NTFS จะใช้ Record ที่ 2 และ Record ที่ 3 ทำหน้าที่อะไรตามลำดับ",
+   "c": [
+    "Boot Sector และ Root Directory",
+    "MFT Mirror และ Log file (ใช้กู้คืนไฟล์)",
+    "System Files และ Free Space Bitmap",
+    "Registry Hive และ Pagefile"
+   ],
+   "a": 1,
+   "why": [
+    "Boot Sector คือ PBS อยู่ก่อน MFT ไม่ใช่ Record 2",
+    "ถูกต้อง: Record 2 คือ MFT Mirror (สำเนาของ MFT record แรก) และ Record 3 คือ Log file สำหรับ file recovery",
+    "Bitmap แยกเป็นอีก metafile หนึ่งไม่ใช่คู่ Record 2–3 ที่สไลด์ระบุ",
+    "Registry และ Pagefile เป็นไฟล์ใน OS ไม่ใช่ meta-record 2–3 ของโครงสร้าง MFT"
+   ]
+  },
+  {
+   "q": "ใน NTFS ไฟล์หรือ directory ที่มีขนาดไม่เกินกี่ bytes จึงสามารถเก็บข้อมูลทั้งหมดไว้ภายใน MFT record ได้เลย",
+   "c": [
+    "512 bytes",
+    "1,500 bytes",
+    "4,096 bytes",
+    "32 MB"
+   ],
+   "a": 1,
+   "why": [
+    "512 bytes เป็นขนาด sector ทั่วไป ไม่ใช่เกณฑ์ MFT resident ในสไลด์",
+    "ถูกต้อง: สไลด์ 23 ระบุว่าไฟล์/directory ขนาด 1500 bytes หรือน้อยกว่า เก็บลงใน MFT record ได้ทั้งหมด",
+    "4 KB เป็นขนาด cluster ของ NTFS ไม่ใช่เกณฑ์ใน MFT record",
+    "32 MB เป็น cluster size ของ exFAT"
+   ]
+  },
+  {
+   "q": "ข้อใดไม่ใช่หนึ่งใน 5 Root Subtrees หลักของ Windows Registry",
+   "c": [
+    "HKEY_CLASSES_ROOT",
+    "HKEY_CURRENT_USER",
+    "HKEY_SYSTEM_BOOT",
+    "HKEY_LOCAL_MACHINE"
+   ],
+   "a": 2,
+   "why": [
+    "HKEY_CLASSES_ROOT เป็น 1 ใน 5 root subtrees",
+    "HKEY_CURRENT_USER เป็น 1 ใน 5 root subtrees",
+    "ถูกต้อง: ไม่มี HKEY_SYSTEM_BOOT (5 ตัวจริงคือ CLASSES_ROOT, CURRENT_USER, LOCAL_MACHINE, USERS, CURRENT_CONFIG)",
+    "HKEY_LOCAL_MACHINE เป็น 1 ใน 5 root subtrees"
+   ]
+  },
+  {
+   "q": "ในสิทธิ์ 6 แบบของ Windows (File/Folder Permissions) สิทธิ์ระดับใดอนุญาตให้ change permissions และ take ownership ได้",
+   "c": [
+    "Modify",
+    "Read & Execute",
+    "Full Control",
+    "Write"
+   ],
+   "a": 2,
+   "why": [
+    "Modify อ่าน/เขียน/แก้ไข/ลบได้ แต่เปลี่ยน permissions และ take ownership ไม่ได้",
+    "Read & Execute ใช้ดูและรันไฟล์เท่านั้น",
+    "ถูกต้อง: Full Control เท่านั้นที่อนุญาตให้ change permissions และ take ownership ได้",
+    "Write ใช้เขียน/เพิ่มไฟล์ใหม่ได้เท่านั้น"
+   ]
+  }
+ ],
+ "sys-15": [
+  {
+   "q": "องค์ประกอบหลัก (Main Components) ของ IT Architecture ในสไลด์ Lab 15 คืออะไร",
+   "c": [
+    "HTML, CSS, JavaScript",
+    "Servers, Networks, Databases",
+    "Kernel, Shell, Registry",
+    "FAT32, NTFS, exFAT"
+   ],
+   "a": 1,
+   "why": [
+    "เป็นเทคโนโลยีพัฒนาเว็บ (ITDS241)",
+    "ถูกต้อง: สไลด์ 5–8 ระบุ Main Components: Servers, Networks, Databases",
+    "เป็นส่วนประกอบของระบบปฏิบัติการ",
+    "เป็นระบบไฟล์ของ Windows"
+   ]
+  },
+  {
+   "q": "ลำดับขั้นตอนที่ถูกต้องของกรอบ Closed Loop Monitoring Framework คือข้อใด",
+   "c": [
+    "Collect → Analyze → Implement → Optimize",
+    "Analyze → Collect → Optimize → Implement",
+    "Implement → Collect → Analyze → Optimize",
+    "Optimize → Implement → Analyze → Collect"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: เก็บข้อมูล (Collect) → วิเคราะห์ด้วย metrics/thresholds (Analyze) → ลงมือปรับ/แจ้งเตือน (Implement) → ปรับปรุงระบบเฝ้าระวัง (Optimize)",
+    "ต้อง Collect ข้อมูลก่อนจึงจะ Analyze ได้",
+    "Implement เกิดหลังวิเคราะห์ (Analyze)",
+    "ลำดับย้อนกลับ"
+   ]
+  },
+  {
+   "q": "ความสามารถของ Nagios ในการกำหนด network host hierarchy ด้วย \"parent\" hosts มีประโยชน์หลักคืออะไร",
+   "c": [
+    "เข้ารหัสฐานข้อมูล MySQL อัตโนมัติ",
+    "แยกความแตกต่างระหว่าง host ที่ down กับ host ที่ unreachable ได้",
+    "เปลี่ยน Network ใน VirtualBox เป็น Bridged Adapter",
+    "เพิ่มความเร็ว CPU ของ server เกิน 80%"
+   ],
+   "a": 1,
+   "why": [
+    "Nagios ไม่ได้ทำหน้าที่เข้ารหัส MySQL",
+    "ถูกต้อง: feature ข้อ 4 ในสไลด์ 10 ระบุว่าใช้ parent hosts เพื่อแยก host ที่ down ออกจาก host ที่ unreachable",
+    "เป็นการตั้งค่า VirtualBox ใน Lab 12",
+    "Nagios ใช้ monitor ไม่ได้เพิ่ม clock speed CPU"
+   ]
+  },
+  {
+   "q": "ระหว่างติดตั้ง Nagios Core หลังรัน sudo make install-webconf ต้องเปิด Apache module ใดบ้าง",
+   "c": [
+    "ssl และ proxy",
+    "rewrite และ cgi",
+    "phpmyadmin และ mysql",
+    "ssh และ sftp"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่ใช่สองโมดูลที่สไลด์สั่งเปิด",
+    "ถูกต้อง: สไลด์ 18 สั่ง sudo a2enmod rewrite และ sudo a2enmod cgi",
+    "phpmyadmin ใช้ a2enconf ไม่ใช่ a2enmod และอยู่ใน Lab 12",
+    "ไม่ใช่ Apache modules ของ Nagios"
+   ]
+  },
+  {
+   "q": "คำสั่งใดใช้สร้างบัญชีและรหัสผ่านสำหรับ login หน้าเว็บ Nagios (nagiosadmin)",
+   "c": [
+    "sudo adduser nagiosadmin",
+    "sudo htpasswd -c /usr/local/nagios/etc/htpasswd.users nagiosadmin",
+    "sudo usermod -a -G nagios www-data",
+    "mysql -u nagiosadmin -p"
+   ],
+   "a": 1,
+   "why": [
+    "adduser สร้าง Linux system user ไม่ใช่ Apache Basic Auth user ของหน้าเว็บ Nagios",
+    "ถูกต้อง: สไลด์ 20 ใช้ htpasswd -c /usr/local/nagios/etc/htpasswd.users nagiosadmin",
+    "usermod นี้ใช้เพิ่ม Apache user (www-data) เข้ากลุ่ม nagios",
+    "Nagios หน้าเว็บไม่ได้ login ผ่าน mysql CLI"
+   ]
+  },
+  {
+   "q": "เมื่อเปิดหน้าเว็บ Nagios แล้วเจอ error \"execvp(/usr/local/nagios/libexec/check_load, ...) failed. errno is 2: No such file or directory\" เกิดจากสาเหตุใด",
+   "c": [
+    "ลืมปิด SELinux ด้วย dpkg",
+    "ติดตั้งแค่ Nagios Core engine แต่ยังไม่ได้ติดตั้ง Nagios Plugins",
+    "ลืมเปิด firewall UFW สำหรับ Apache",
+    "ยังไม่ได้ restart mysql.service"
+   ],
+   "a": 1,
+   "why": [
+    "SELinux ไม่ได้ติดตั้งบน Ubuntu และไม่เกี่ยวกับไฟล์ check_load หาย",
+    "ถูกต้อง: สไลด์ 24 อธิบายตรงตัวว่า error นี้เกิดเพราะมีแค่ Nagios Core engine ต้องติดตั้ง Nagios Plugins ต่อจึงจะหาย",
+    "ถ้าลืมเปิด UFW จะเข้าหน้าเว็บ Nagios ไม่ได้เลยตั้งแต่แรก",
+    "Nagios Core ไม่ได้พึ่ง mysql.service ในขั้น check_load"
+   ]
+  },
+  {
+   "q": "หลังติดตั้ง Nagios Plugins เสร็จแล้ว ในหน้าเว็บ Nagios ควรทำอะไรเพื่อให้อัปเดตผลตรวจทันทีและหายจาก error เดิม",
+   "c": [
+    "ลบไฟล์ htpasswd.users แล้วสร้างใหม่",
+    "ไปที่ host/service แล้วกด \"Re-schedule the next check\" ใต้เมนู Commands",
+    "รัน sudo make uninstall",
+    "เปลี่ยน Browser เป็น Firefox เท่านั้น"
+   ],
+   "a": 1,
+   "why": [
+    "การลบ htpasswd.users จะทำให้ login หน้าเว็บไม่ได้",
+    "ถูกต้อง: สไลด์ 28 ระบุให้กด \"Re-schedule the next check\" ใต้ Commands menu",
+    "make uninstall เป็นการถอนการติดตั้ง",
+    "ไม่เกี่ยวกับชนิดของ browser"
    ]
   }
  ]

@@ -1,10 +1,12 @@
-# Lab 10 · Shell cheat sheet
+# Lab 10 · สรุปก่อนสอบ
 
-> ไฟล์ test1–27.sh อยู่ในสไลด์เลคเชอร์ที่ยังไม่มี — ด้านล่างเป็นพื้นฐานทั่วไป
+> 🎯 **ฝึก:** [แบบฝึกหัด Lab 10](#sys-10-quiz) · [ข้อสอบจำลอง Lab 9–15](#exam:sys) · [สรุปละเอียด](#sys-10)
+
+> ใบสั่งงานระบุ `test1.sh–test27.sh` (โค้ดอยู่ในสไลด์เลคเชอร์) — ด้านล่างเป็นหลัก bash สำคัญ
 
 ```bash
 #!/bin/bash                 chmod +x s.sh ; ./s.sh
-x=5 (ห้ามเว้นวรรค)           echo "$x"     read -p "?" v
+x=5 (ห้ามเว้นวรรครอบ =)     echo "$x"     read -p "?" v
 $0 ชื่อ script  $1.. args  $# จำนวน  $@ ทั้งหมด  $? exit status  $$ PID
 $((a+b))   $(cmd)   expr $a \* $b
 if [ $a -gt $b ]; then ... elif ...; else ...; fi

@@ -399,6 +399,54 @@
    "ประวัติ login (last) / log ระบบทั่วไป / การยืนยันตัวตน sudo, ssh"
   ],
   [
+   "top/htop sort keys",
+   "Shift+P = CPU (default) · Shift+M = Memory · Shift+S = Time"
+  ],
+  [
+   "ps -ux vs ps -aux",
+   "ps -ux = process ของบัญชีตัวเอง · ps -aux = process ทั้งหมดของทุก user"
+  ],
+  [
+   "pgrep -u / -c & kill",
+   "pgrep -u user (PID ของ user) · -c นับจำนวน · kill [PID] default ส่ง TERM (-9 = SIGKILL)"
+  ],
+  [
+   "echo $VAR vs printenv VAR",
+   "echo ต้องมี $ นำหน้า (ไม่งั้นพิมพ์ชื่อตรงๆ) · printenv VAR ไม่ต้องมี $"
+  ],
+  [
+   "Scope ของ Env Variables",
+   "NAME=Value = Local (เฉพาะ shell นี้) · export NAME=Value = Global (สืบทอดให้ child) · /etc/environment = System-wide"
+  ],
+  [
+   "MySQL CLI → PHP (Lab 12)",
+   "create database student; → use student; → create table stable(...) · PHP: mysqli_connect → mysqli_query → mysqli_fetch_assoc"
+  ],
+  [
+   "Windows Boot (F8 vs F12)",
+   "F8 ตอนเริ่ม = Windows Boot Manager · F12 ช่วง POST = Boot Menu เลือกอุปกรณ์บูต"
+  ],
+  [
+   "FAT32 vs NTFS vs exFAT",
+   "FAT32 (32GB/4GB) · NTFS (16TB, 4KB cluster, Auto repair, Compression, Mac read-only) · exFAT (128PB, 32MB cluster)"
+  ],
+  [
+   "NTFS MFT & PBS",
+   "PBS กัน 16 sectors แรก (สำเนากลางดิสก์) · MFT Record 2 = MFT Mirror, Record 3 = Log file · ไฟล์ ≤ 1500B เก็บใน MFT"
+  ],
+  [
+   "Windows Registry (5 Subtrees)",
+   "CLASSES_ROOT · CURRENT_USER · LOCAL_MACHINE · USERS · CURRENT_CONFIG (HKEY_...)"
+  ],
+  [
+   "Closed Loop Monitoring (4)",
+   "Collect (What/Where/When) → Analyze (Metrics/Thresholds) → Implement (Alerts) → Optimize (Service assurance)"
+  ],
+  [
+   "Nagios Core vs Plugins",
+   "ลง Core ต้อง a2enmod rewrite cgi + htpasswd nagiosadmin · ขาด Plugins จะฟ้อง check_load No such file or directory"
+  ],
+  [
    "Roles of OS (3)",
    "Virtualization of physical resources · APIs (system calls/standard library) · Resource manager"
   ],

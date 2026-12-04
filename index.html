@@ -1049,7 +1049,7 @@ const EXAMS = [
   {date:"2026-12-08", dateLabel:"อังคาร 8 ธันวาคม 2026", code:"ITDS261", course:"Introduction to Software Engineering", time:"12:30–14:30", href:"#se", color:"--coral"},
   {date:"2026-12-09", dateLabel:"พุธ 9 ธันวาคม 2026", code:"ITDS231", course:"Computer Networks", time:"12:30–14:30", href:"#net", color:"--mint"}
 ];
-const QUIZ_IDS = new Set(["web-01","web-02","web-03","web-04","web-05","web-06","web-14","arch-8","os-1","os-2","os-3","os-4","os-5","net-4","net-5","net-6","net-final","net-q3","net-ais","net-rp","nlab-10","nlab-11","nlab-12","nlab-13","nlab-14","se-09","se-10","se-11","se-12","se-13","sel-8","sel-9","sel-10","sel-q2","sel-q2a","sel-q2b","sel-q2c","sel-q2d","sys-10","sys-11","sys-12","sys-13","web-09","web-10","web-11","web-12","web-13","web-ex","wlab-11","wlab-12"]);
+const QUIZ_IDS = new Set(["web-01","web-02","web-03","web-04","web-05","web-06","web-14","arch-8","os-1","os-2","os-3","os-4","os-5","net-4","net-5","net-6","net-final","net-q3","net-ais","net-rp","nlab-10","nlab-11","nlab-12","nlab-13","nlab-14","se-09","se-10","se-11","se-12","se-13","sel-8","sel-9","sel-10","sel-q2","sel-q2a","sel-q2b","sel-q2c","sel-q2d","sys-9","sys-10","sys-11","sys-12","sys-13","sys-14","sys-15","web-09","web-10","web-11","web-12","web-13","web-ex","wlab-11","wlab-12"]);
 const SUBJECTS = [
   {id:"web", code:"ITDS241", short:"WEB", name:"Web Technologies and Applications", c:["--sky","--grape"], kind:"ทฤษฎี · ฝึกอ่านโค้ด", chapters:[
     {id:"web-review", num:"เริ่มที่นี่", title:"ทบทวนทฤษฎี · แผนอ่าน + ฝึก 20/70 ข้อ", sub:"12 บท · 45 หัวข้อ · 135 คำถาม · ขอบเขตสอบจริงยังไม่ทราบ", st:"ready"},
@@ -1111,10 +1111,13 @@ const SUBJECTS = [
     {id:"os-6", num:"OS 6", title:"Disk and I/O Management", sub:"disk geometry, FIFO/SSF/Elevator scheduling, free space (bitmap/linked list), RAID, I/O", st:"ready", grp:"os"},
     {id:"os-7", num:"OS 7", title:"Synchronization and Deadlocks", sub:"race condition, critical section, mutex/semaphore, 4 Coffman conditions, deadlock handling", st:"ready", grp:"os"}]},
   {id:"sys", code:"ITDS212", short:"SYS", name:"Computer System Lab", c:["--pink","--grape"], kind:"Lab", chapters:[
-    {id:"sys-10", num:"Lab 10", title:"Shell scripts", sub:"bash basics (สไลด์ test1–27 ยังไม่มี)", st:"ready"},
-    {id:"sys-11", num:"Lab 11", title:"Process and Threads", sub:"fork(), pthread", st:"ready"},
-    {id:"sys-12", num:"Lab 12", title:"Apache, MySQL, PHP Installation", sub:"LAMP, systemctl, phpMyAdmin, MySQL CLI", st:"ready"},
-    {id:"sys-13", num:"Lab 13", title:"Linux System Admin", sub:"init, shutdown, users, cron, logs", st:"ready"}]},
+    {id:"sys-9", num:"Lab 9", title:"Environment Variables & Monitoring", sub:"Observability, CPU > 80%, top/htop (Shift+M/S/P), ps, pgrep, kill, env/printenv/export", st:"ready"},
+    {id:"sys-10", num:"Lab 10", title:"Shell scripts", sub:"test1–27 (คำสั่งงานในสไลด์) · bash variables, $#, $?, conditions, loops, functions", st:"ready"},
+    {id:"sys-11", num:"Lab 11", title:"Process and Threads", sub:"fork1–3.c, thread1–5.c · fork() return, 2ⁿ processes, pthread, -lpthread, mutex", st:"ready"},
+    {id:"sys-12", num:"Lab 12", title:"Apache, MySQL, PHP Installation", sub:"LAMP, systemctl, WinSCP SFTP, phpMyAdmin, student.stable, logindb/testdb (mysqli)", st:"ready"},
+    {id:"sys-13", num:"Lab 13", title:"Linux System Admin", sub:"init PID 1, shutdown, recovery, /etc/passwd|shadow|group, cron, .profile/.bashrc, logs", st:"ready"},
+    {id:"sys-14", num:"Lab 14", title:"Windows System Admin", sub:"Boot (F8/F12), NT Arch & HAL, FAT32/NTFS/exFAT, MFT & PBS, Registry 5 subtrees, Permissions", st:"ready"},
+    {id:"sys-15", num:"Lab 15", title:"System Monitoring & Nagios", sub:"IT Architecture, Closed Loop Monitoring, Nagios Core + Plugins, a2enmod, htpasswd, check_load", st:"ready"}]},
 ];
 const GROUPS = [["Web","--sky",["web","wlab"]],["Networks","--mint",["net","nlab"]],["Software Engineering","--coral",["se","sel"]],["Architecture & Systems","--grape",["arch","sys"]]];
 
@@ -1238,6 +1241,7 @@ function renderSubject(s){
       <div><div class="eyebrow">${s.code} · ${s.kind}</div><h1>${esc(s.name)}</h1>
       <p>${s.chapters.length} บท · อ่านแล้ว ${done} บท</p></div></section>
     ${s.id === "web" ? `<div class="panel"><h2>ทบทวนทฤษฎี ITDS241</h2><p>บท 1–6 และ 9–14 · บท 7–8 ไม่มีในชุดไฟล์ · ยังไม่ทราบขอบเขตสอบจริง</p><div class="fchips"><a class="btn pri" href="#web-review">เริ่มอ่านตามเวลาที่เหลือ</a><a class="btn" href="#exam:web-theory">ฝึก 20/70 ข้อ</a></div></div>` : ""}
+    ${s.id === "sys" ? `<div class="panel"><h2>ทบทวนก่อนสอบ ITDS212 (Lab 9–15)</h2><p>อัปเดตครบทั้ง 7 แล็บ (Lab 9–15) พร้อมสรุปย่อก่อนสอบ ข้อสอบจำลอง ลากจับคู่ และ Flashcard</p><div class="fchips"><a class="btn pri" href="#exam:sys" style="text-decoration:none">ฝึกข้อสอบจำลอง Lab 9–15</a><a class="btn" href="#match:sys-cmds" style="text-decoration:none;color:inherit">ลากจับคู่คำสั่ง &amp; ระบบไฟล์</a><a class="btn" href="#cards" style="text-decoration:none;color:inherit">Flashcard Arch &amp; Systems</a></div></div>` : ""}
     ${s.chapters.length ? `<div class="filterBar" style="${cv(s)}" role="group" aria-label="กรองบทเรียน">
       <button class="fchip" data-filter="all" aria-pressed="true">ทั้งหมด</button><button class="fchip" data-filter="no" aria-pressed="false">ยังไม่อ่าน</button><button class="fchip" data-filter="yes" aria-pressed="false">อ่านแล้ว</button><button class="fchip" data-filter="quiz" aria-pressed="false">มีแบบฝึก</button><span class="filterCount" id="filterCount"></span>
       </div>${rows ? `<div style="${cv(s)}">${rows}</div>` : `<div class="chapters" style="${cv(s)}">${s.chapters.map(tile).join("")}</div>`}` :
@@ -1672,7 +1676,8 @@ const EXAM_TOPICS = [
   {k:"net-rp", t:"Routing Protocols + OpenFlow", sub:"net", ch:["net-rp"]},
   {k:"net-rp5", t:"Routing Protocols + OpenFlow + Ch 5 (กว้าง)", sub:"net", ch:["net-rp","net-5"]},
   {k:"net-q3", t:"Network Quiz 3 (คำนวณ)", sub:"net", ch:["net-q3","net-4"]},
-  {k:"nlab", t:"Network Lab 10–14", sub:"nlab", ch:["nlab-10","nlab-11","nlab-12","nlab-13","nlab-14"]}
+  {k:"nlab", t:"Network Lab 10–14", sub:"nlab", ch:["nlab-10","nlab-11","nlab-12","nlab-13","nlab-14"]},
+  {k:"sys", t:"Computer System Lab 9–15", sub:"sys", ch:["sys-9","sys-10","sys-11","sys-12","sys-13","sys-14","sys-15"]}
 ];
 function filterExamTopic(pool, topic){
   return pool.filter(q => topic.ch.includes(q.cid) && (topic.theory241 ? q.theory241 : topic.k !== "web-q" || !q.theory241));
