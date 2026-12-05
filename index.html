@@ -1052,6 +1052,7 @@ a.step.next:hover{background:color-mix(in srgb,var(--ink) 88%,transparent);color
             <a class="sb-tool" href="#utest" data-t="utest"><span class="ic">✎</span><span class="sb-ttxt"><span>ฝึก Unit Test สุ่มโจทย์</span><span class="sb-tmeta">ITDS262 · Q2·4 Unit Test</span></span></a>
             <a class="sb-tool" href="#bvalearn:lab12" data-t="bvalearn"><span class="ic">◈</span><span class="sb-ttxt"><span>สอนทำ BVA ทีละขั้น</span><span class="sb-tmeta">ITDS262 · Q2·4 Unit Test</span></span></a>
             <a class="sb-tool" href="#wblab" data-t="wblab"><span class="ic">⑂</span><span class="sb-ttxt"><span>กรอก Path Analysis (Lab 10)</span><span class="sb-tmeta">ITDS262 Lab 10 / ITDS261 F·2.3</span></span></a>
+            <a class="sb-tool" href="#dfdlab" data-t="dfdlab"><span class="ic">◈</span><span class="sb-ttxt"><span>ฝึกทำ DFD: Zoo (L0/L1/L2)</span><span class="sb-tmeta">ITDS261 Ex3 / F·2.1 Detailed DFD</span></span></a>
             <a class="sb-tool" href="#dfderr" data-t="dfderr"><span class="ic">⚠</span><span class="sb-ttxt"><span>ฝึกจับผิด DFD</span><span class="sb-tmeta">ITDS262 Q2·2 / ITDS261 F·2.1</span></span></a>
             <a class="sb-tool" href="#exam:q2" data-t="exam:q2"><span class="ic">★</span><span class="sb-ttxt"><span>สอบจำลอง SE Lab Q2</span><span class="sb-tmeta">ITDS262 · Q2 รวม 4 เรื่อง</span></span></a>
           </div>
@@ -1260,6 +1261,11 @@ function renderHome(){
         <span class="qhub-badge">ITDS262 · Lab 10 / ITDS261 · F·2.3</span>
         <span class="qhub-top">⑂ กรอก Path Analysis (White-box)</span>
         <span class="qhub-sub">ฝึกนับ #Decision + 1 และกรอก Path–Edge Matrix</span>
+      </a>
+      <a class="qhub-card" href="#dfdlab" style="--c1:var(--sky)">
+        <span class="qhub-badge">ITDS261 · Ex3 / F·2.1 Detailed DFD</span>
+        <span class="qhub-top">◈ ฝึกทำ DFD: Zoo Ticketing (L0→L2)</span>
+        <span class="qhub-sub">โจทย์จริง + เช็กองค์ประกอบ + เฉลย Level 0, Level 1 และ Level 2</span>
       </a>
       <a class="qhub-card" href="#dfderr" style="--c1:var(--pink)">
         <span class="qhub-badge">ITDS262 · Q2·2 / ITDS261 · F·2.1</span>
@@ -3420,6 +3426,198 @@ function renderSeA4(){
   `;
 }
 
+function renderDfdLab(){
+  setCrumbs([{t:"ITDS261", href:"#se"}, {t:"F·2.1 DFD", href:"#se-f7"}, {t:"ฝึกทำ DFD (Zoo Ticketing)"}]);
+  scrollTo(0, 0);
+  const mmdL0 = `flowchart LR
+  E1["ผู้เยี่ยมชม (Visitor)"] -->|"ประเภทตั๋ว, จำนวน, วันที่เข้าชม"| P0(("0 ระบบจำหน่ายบัตรเข้าสวนสัตว์"))
+  P0 -->|"ราคาตั๋ว, สถานะตั๋ว"| E1
+  E1 -->|"ช่องทางชำระเงิน, ข้อมูลบัตร / คำขอยกเลิก"| P0
+  P0 -->|"Booking ID, QR Code, สถานะชำระเงิน"| E1
+
+  E2["เจ้าหน้าที่ขายตั๋ว (Staff)"] -->|"ประเภทตั๋ว, จำนวน, วันที่เข้าชม"| P0
+  E2 -->|"Booking ID, ข้อมูลแก้ไข/ขอยกเลิก"| P0
+  P0 -->|"ราคาตั๋ว, Booking ID, QR Code, สถานะตั๋ว"| E2
+
+  E3["ผู้ดูแลระบบ (Admin)"] -->|"รอบ/ช่วงเวลา, ประเภท/ราคาตั๋ว, ข้อมูลบัญชี/สิทธิ์, ประเภทรายงาน"| P0
+  P0 -->|"รายงานสรุปยอดขาย, สถิติผู้เข้าชม, สถานะบัญชี"| E3
+
+  P0 -->|"ข้อมูลบัตรเครดิต (เลขบัตร, ชื่อ, วันหมดอายุ, CVV)"| E4["Credit Card Payment Provider"]
+  E4 -->|"สถานะการชำระเงิน"| P0
+
+  P0 -->|"Payment Booking QR Code"| E5["QR Payment Provider"]
+  E5 -->|"สถานะการชำระเงิน"| P0`;
+
+  const mmdL1 = `flowchart LR
+  V["ผู้เยี่ยมชม"] -->|"1. ประเภทตั๋ว, จำนวน, วันที่"| P1(("1.0 ซื้อตั๋ว"))
+  S["เจ้าหน้าที่ขายตั๋ว"] -->|"ประเภทตั๋ว, จำนวน, วันที่"| P1
+  D1[("D1: บัตร / ราคา / รอบ")] -->|"ประเภทตั๋ว, ราคาตั๋ว, ช่วงเวลา"| P1
+  P1 -->|"ข้อมูลบัตรเครดิต"| CC["Credit Card Provider"]
+  CC -->|"สถานะการชำระ"| P1
+  P1 -->|"Payment QR"| QR["QR Payment Provider"]
+  QR -->|"สถานะการชำระ"| P1
+  P1 -->|"บันทึก Booking (ID, ประเภท, จำนวน, QR, สถานะ)"| D2[("D2: Booking")]
+  P1 -->|"Booking ID, QR Code, ราคาตั๋ว"| V
+  P1 -->|"Booking ID, QR Code, ราคาตั๋ว"| S
+
+  V -->|"Booking ID, คำขอยกเลิก"| P2(("2.0 จัดการตั๋วและราคา"))
+  S -->|"Booking ID, ข้อมูลแก้ไข/ยกเลิก"| P2
+  A["ผู้ดูแลระบบ"] -->|"รอบ/ช่วงเวลา, ประเภท/ราคาตั๋ว"| P2
+  P2 <-->|"อ่าน/อัปเดต Booking, สถานะตั๋ว"| D2
+  P2 -->|"อัปเดตประเภท, ราคา, ช่วงเวลา"| D1
+  P2 -->|"สถานะตั๋ว / ผลยกเลิกคืนเงิน"| V
+  P2 -->|"สถานะตั๋ว / ผลแก้ไขยกเลิก"| S
+
+  A -->|"คำสั่งสร้าง/แก้ไข/ลบ/ค้นหาบัญชี"| P3(("3.0 จัดการบัญชีและสิทธิ์"))
+  P3 <-->|"อ่าน/เขียน UserID, Username, Role"| D3[("D3: User")]
+  P3 -->|"UserID / ผลการจัดการบัญชี"| A
+
+  A -->|"ประเภทรายงานที่ต้องการ"| P4(("4.0 ดูรายงาน"))
+  D2 -->|"ข้อมูล Booking & ยอดขาย"| P4
+  P4 -->|"รายงานสรุปยอดขาย, สถิติผู้เข้าชม"| A`;
+
+  const mmdL2 = `flowchart LR
+  A["ผู้ดูแลระบบ (Admin)"] -->|"Username, Password, Email, Role"| P31(("3.1 สร้างบัญชี"))
+  P31 -->|"บันทึกบัญชีใหม่ (UserID, Username, Password, Email, Role)"| D3[("D3: User")]
+  P31 -->|"UserID, สถานะการสร้าง"| A
+
+  A -->|"UserID, ข้อมูลที่ต้องการแก้ไข / Role ใหม่"| P32(("3.2 แก้ไขบัญชีและสิทธิ์"))
+  D3 -->|"ข้อมูลบัญชีเดิม"| P32
+  P32 -->|"อัปเดตข้อมูลบัญชี / Role"| D3
+  P32 -->|"ผลการแก้ไข (Report_Change)"| A
+
+  A -->|"UserID / Username ที่ขอยกเลิก"| P33(("3.3 ยกเลิกบัญชี"))
+  D3 -->|"ตรวจสอบสถานะบัญชี"| P33
+  P33 -->|"เปลี่ยนสถานะ / ลบบัญชี"| D3
+  P33 -->|"ผลการยกเลิก (Report_Delete)"| A
+
+  A -->|"คำค้นหา (UserID / Username)"| P34(("3.4 ค้นหาบัญชี"))
+  D3 -->|"ข้อมูลบัญชีที่ตรงเงื่อนไข"| P34
+  P34 -->|"รายละเอียด User (Username, Role, Email)"| A`;
+
+  app.innerHTML = `
+    <div class="phead">
+      <div>
+        <h1>◈ ฝึกทำ DFD: Zoo Ticketing System (Level 0 → Level 1 → Level 2)</h1>
+        <p>อ้างอิง Exercise 3 · ITDS261 Software Engineering — อ่านโจทย์ ลองทำแบบฝึกแยกองค์ประกอบ แล้วกดเปิดดูเฉลยทีละระดับ</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn" href="#se-f7">← กลับบท F·2.1 DFD</a>
+        <a class="btn" href="#dfderr">ฝึกจับผิด DFD</a>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:16px">
+      <h2 style="margin:0 0 8px;font-size:17px">📋 โจทย์สถานการณ์: ระบบจำหน่ายบัตรเข้าสวนสัตว์ (Zoo Ticketing System)</h2>
+      <ul style="margin:0;padding-left:20px;line-height:1.7">
+        <li><b>ผู้เยี่ยมชม (Visitor):</b> เลือกประเภทบัตร (เด็ก/ผู้ใหญ่/ผู้สูงอายุ) และวันที่เข้าชม → ระบบแสดงราคา → ชำระเงินผ่าน <b>บัตรเครดิต</b> หรือ <b>QR Code</b> → รับ <b>Booking ID + QR Code</b> · สามารถตรวจสอบสถานะตั๋วและส่งคำขอยกเลิกก่อนวันเข้าชม (ระบบตรวจเงื่อนไขคืนเงิน)</li>
+        <li><b>เจ้าหน้าที่ขายตั๋ว (Staff):</b> ขายตั๋วหน้าเคาน์เตอร์ (เลือกประเภท จำนวน วันที่ รับชำระ ออกตั๋ว) และช่วยตรวจสอบ แก้ไข หรือยกเลิกตั๋วตามคำร้องขอของผู้เยี่ยมชม</li>
+        <li><b>ผู้ดูแลระบบ (Admin):</b> กำหนดรอบ/ช่วงเวลาเข้าชม, กำหนด/ปรับราคาบัตร, จัดการบัญชีและสิทธิ์การใช้งานของเจ้าหน้าที่ (สร้าง/แก้ไข/ยกเลิก/ค้นหา), และเรียกดูรายงานสรุปยอดขาย + สถิติผู้เข้าชม</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="margin-bottom:16px">
+      <h2 style="margin:0 0 10px;font-size:17px">✍️ แบบฝึกหัดที่ 1: เช็กองค์ประกอบ &amp; จุดหลอกก่อนดูเฉลย</h2>
+      <div id="dfdLabQuiz"></div>
+    </div>
+
+    <div class="panel">
+      <h2 style="margin:0 0 6px;font-size:17px">💡 เฉลยแบบซ่อน-เปิดทีละระดับ (Level 0 → Level 1 → Level 2)</h2>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px">แนะนำให้ลองวาดลงกระดาษก่อน แล้วค่อยกดเปิดดูเฉลยทีละขั้นเพื่อเช็ก Balancing ครับ</p>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <button type="button" class="btn pri" data-sol="l0">ดูเฉลย Level 0 (Context)</button>
+        <button type="button" class="btn" data-sol="l1">ดูเฉลย Level 1</button>
+        <button type="button" class="btn" data-sol="l2">ดูเฉลย Level 2 (Process 3.0)</button>
+      </div>
+
+      <div id="sol-l0" class="dfd-sol" hidden>
+        <h3 style="margin:4px 0 8px">เฉลย Level 0: Context Diagram (Process 0 + 5 External Entities)</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:0 0 8px">📌 <b>เช็กลิสต์:</b> มี Process <code>0</code> อันเดียว, <b>ห้ามมี Data Store</b>, External Entities ครบ 5 ตัว (ผู้เยี่ยมชม, เจ้าหน้าที่ขายตั๋ว, ผู้ดูแลระบบ, Credit Card Provider, QR Payment Provider)</p>
+        <div class="mmd-wrap"><div class="mmd-lbl">◈ Level 0: Context Diagram</div><div class="mermaid" data-src="${esc(mmdL0)}">${esc(mmdL0)}</div></div>
+      </div>
+
+      <div id="sol-l1" class="dfd-sol" hidden>
+        <h3 style="margin:4px 0 8px">เฉลย Level 1: Overview DFD (4 Processes + 3 Data Stores)</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:0 0 8px">📌 <b>Balancing Check:</b> เส้นเข้า-ออกจาก External Entities ทั้ง 5 ตัวใน Level 1 ตรงกับ Level 0 ครบถ้วน และเพิ่ม Data Store 3 ตัว: <code>D1: บัตร/ราคา/รอบ</code>, <code>D2: Booking</code>, <code>D3: User</code></p>
+        <div class="mmd-wrap"><div class="mmd-lbl">◈ Level 1: Zoo Ticketing System</div><div class="mermaid" data-src="${esc(mmdL1)}">${esc(mmdL1)}</div></div>
+      </div>
+
+      <div id="sol-l2" class="dfd-sol" hidden>
+        <h3 style="margin:4px 0 8px">เฉลย Level 2: แตก Process 3.0 (จัดการบัญชีและสิทธิ์) → 3.1 – 3.4</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:0 0 8px">📌 <b>ข้อควรระวังจากตัวอย่าง PDF:</b> อย่าตั้งเลข Process ซ้ำกัน (เช่น <code>3.1</code> สองรอบ) ต้องไล่เป็น <code>3.1 สร้างบัญชี</code>, <code>3.2 แก้ไขบัญชีและสิทธิ์</code>, <code>3.3 ยกเลิกบัญชี</code>, <code>3.4 ค้นหาบัญชี</code> และต้องเชื่อมกับ <code>ผู้ดูแลระบบ</code> + <code>D3: User</code> ให้ Balanced กับ Process 3.0 ใน Level 1</p>
+        <div class="mmd-wrap"><div class="mmd-lbl">◈ Level 2: Process 3.0 จัดการบัญชีและสิทธิ์</div><div class="mermaid" data-src="${esc(mmdL2)}">${esc(mmdL2)}</div></div>
+      </div>
+    </div>
+  `;
+
+  const qs = [
+    {
+      q: "1) จากโจทย์ Zoo Ticketing System มี External Entities ทั้งหมดกี่ตัว (รวมระบบชำระเงินภายนอก)?",
+      c: ["3 ตัว (ผู้เยี่ยมชม, เจ้าหน้าที่, ผู้ดูแลระบบ)", "4 ตัว (เพิ่ม Credit Card)", "5 ตัว (ผู้เยี่ยมชม, เจ้าหน้าที่ขายตั๋ว, ผู้ดูแลระบบ, Credit Card Provider, QR Payment Provider)", "6 ตัว (รวม Booking DB)"],
+      a: 2,
+      why: "มีผู้ใช้งาน 3 กลุ่ม + ผู้ให้บริการชำระเงินภายนอก 2 ระบบ = 5 External Entities (ส่วน Booking DB เป็น Data Store ไม่ใช่ External Entity)"
+    },
+    {
+      q: "2) ใน Context Diagram (Level 0) สามารถใส่ Data Store (เช่น D1 บัตร, D2 Booking) ลงไปได้หรือไม่?",
+      c: ["ใส่ได้ เพื่อความละเอียด", "ห้ามใส่เด็ดขาด Data Store จะเริ่มปรากฏใน Level 1 เป็นต้นไป", "ใส่เฉพาะ D2 Booking", "ใส่ได้ถ้ามี Process มากกว่า 1"],
+      a: 1,
+      why: "กฎของ Level 0 (Context Diagram) คือมี Process 0 เพียงอันเดียว + External Entities + Data Flows เท่านั้น ห้ามมี Data Store"
+    },
+    {
+      q: "3) หากแตก Process 3.0 (จัดการบัญชีและสิทธิ์) เป็น Level 2 ข้อใดเป็นการตั้งเลขและชื่อ Process ที่ถูกต้อง?",
+      c: ["3.1 สร้างบัญชี, 3.2 ยกเลิกบัญชี, 3.1 ค้นหาบัญชี", "3.1 สร้างบัญชี, 3.2 แก้ไขบัญชีและสิทธิ์, 3.3 ยกเลิกบัญชี, 3.4 ค้นหาบัญชี", "1.1 สร้างบัญชี, 1.2 แก้ไขบัญชี", "4.1 สร้างบัญชี, 4.2 ยกเลิกบัญชี"],
+      a: 1,
+      why: "เลข Process ใน Level 2 ของ Process 3.0 ต้องขึ้นต้นด้วย 3.x เรียงลำดับไม่ซ้ำกัน (3.1, 3.2, 3.3, 3.4)"
+    },
+    {
+      q: "4) Process 4.0 (ดูรายงาน) อ่านข้อมูลยอดขายและสถิติผู้เข้าชมมาจาก Data Store ใด และส่งออกให้ใคร?",
+      c: ["อ่านจาก D2 Booking → ส่งให้ ผู้ดูแลระบบ", "อ่านจาก D3 User → ส่งให้ ผู้เยี่ยมชม", "อ่านจาก D1 บัตร → ส่งให้ QR Payment Provider", "ไม่ต้องมี Input แค่ส่งรายงานออก (Miracle)"],
+      a: 0,
+      why: "ยอดขายและสถิติผู้เข้าชมถูกบันทึกอยู่ใน D2 Booking แล้ว Process 4.0 นำมาประมวลผลส่งรายงานให้ ผู้ดูแลระบบ (Admin)"
+    }
+  ];
+
+  const qBox = document.getElementById("dfdLabQuiz");
+  qBox.innerHTML = qs.map((item, idx) => `
+    <div style="padding:10px 0;${idx ? "border-top:1px solid var(--line)" : ""}">
+      <div style="font-weight:600;margin-bottom:6px">${esc(item.q)}</div>
+      <div style="display:flex;flex-direction:column;gap:5px" data-q="${idx}">
+        ${item.c.map((opt, oi) => `<button type="button" class="opt" data-oi="${oi}" style="text-align:left;padding:8px 12px">${esc(opt)}</button>`).join("")}
+      </div>
+      <div class="dfd-fb" id="dfb-${idx}" style="font-size:13px;margin-top:6px;display:none"></div>
+    </div>
+  `).join("");
+
+  qBox.querySelectorAll(".opt").forEach(btn => {
+    btn.onclick = () => {
+      const wrap = btn.closest("[data-q]"), qi = +wrap.dataset.q, oi = +btn.dataset.oi, item = qs[qi];
+      wrap.querySelectorAll(".opt").forEach(b => { b.disabled = true; });
+      const ok = oi === item.a;
+      btn.style.borderColor = ok ? "var(--good)" : "var(--coral)";
+      btn.style.background = ok ? "color-mix(in srgb,var(--good) 12%,transparent)" : "color-mix(in srgb,var(--coral) 12%,transparent)";
+      if (!ok){
+        const rightBtn = wrap.querySelector(`[data-oi="${item.a}"]`);
+        if (rightBtn) rightBtn.style.borderColor = "var(--good)";
+      }
+      const fb = document.getElementById("dfb-" + qi);
+      fb.style.display = "block";
+      fb.style.color = ok ? "var(--good)" : "var(--coral)";
+      fb.textContent = (ok ? "✓ ถูกต้อง: " : "✗ ยังไม่ตรง: ") + item.why;
+    };
+  });
+
+  app.querySelectorAll("[data-sol]").forEach(btn => {
+    btn.onclick = () => {
+      const key = btn.dataset.sol;
+      app.querySelectorAll("[data-sol]").forEach(b => b.classList.toggle("pri", b === btn));
+      app.querySelectorAll(".dfd-sol").forEach(el => { el.hidden = el.id !== "sol-" + key; });
+      const target = document.getElementById("sol-" + key);
+      if (target && typeof renderMermaidDiagrams === "function") renderMermaidDiagrams(target);
+    };
+  });
+}
+
 /* ---------- keyboard shortcuts ---------- */
 addEventListener("keydown", e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
@@ -3460,6 +3658,7 @@ function route(){
   renderSidebar();
   if (!h) return renderHome();
   if (h === "se-a4") return renderSeA4();
+  if (h === "dfdlab") return renderDfdLab();
   if (h === "schedule") return renderSchedule();
   if (h === "wrong") return renderWrong();
   if (h === "notes") return renderNotes();

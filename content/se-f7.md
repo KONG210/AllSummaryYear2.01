@@ -63,4 +63,4 @@ flowchart LR
 | **Flow ต้องห้าม (3 คู่)** | 1) **External ↔ External**<br/>2) **Data Store ↔ Data Store**<br/>3) **External ↔ Data Store** | **ต้องวิ่งผ่าน Process เสมอ!** ห้ามลากเชื่อมกันโดยตรงเด็ดขาด |
 | **Unbalanced DFD** | Level 1 มี flow ไปหา External Entity ที่ไม่มีใน Level 0 (หรือขาดหายไป) | ปรับ Level 0 และ Level 1 ให้ตรงกัน |
 
-> ⭐ **ฝึกทำเพิ่มจาก Lab Q2:** [DFD Understanding](#sel-q2a) · [DFD Error Detection](#sel-q2b)
+> ⭐ **ฝึกทำเพิ่มจากโจทย์จริง & Lab Q2:** [◈ ฝึกทำ DFD: Zoo Ticketing (Level 0 → 1 → 2) (#dfdlab)](#dfdlab) · [DFD Understanding (#sel-q2a)](#sel-q2a) · [DFD Error Detection (#sel-q2b)](#sel-q2b)
