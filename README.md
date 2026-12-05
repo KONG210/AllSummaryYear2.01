@@ -1,12 +1,29 @@
 # สมุดติว DST ปี 2
 
-Static study website served by GitHub Pages from `main` at the repository root. The app uses the existing `index.html` hash router, Markdown chapter files in `content/`, and per-subject quiz JSON in `content/quiz/`. There is no package installation or build step.
+Static study website served by GitHub Pages from `main` at the repository root. The app uses the `index.html` hash router, Markdown chapter files in `content/`, diagram assets in `assets/`, and per-subject quiz JSON in `content/quiz/`. There is no package installation or build step.
 
 ## Preview and checks
 
-Run `python -m http.server 8765 --bind 127.0.0.1`, then open `http://127.0.0.1:8765/#web-review`.
+- Run `python -m http.server 8765 --bind 127.0.0.1`, then open `http://127.0.0.1:8765/`.
+- Run `node --test tests/itds241.test.cjs` to check the supplied lecture catalog, theory question integrity, literal code text, and inline JavaScript syntax.
 
-Run `node --test tests/itds241.test.cjs` to check the supplied lecture catalog, theory question integrity, literal code text, and JavaScript syntax.
+## Key features in `index.html`
+
+- **Reader & Study UX:** Detailed/quick mode tabs, chapter progress tracking, distraction-free **Focus Mode (`🎯 โหมดโฟกัส`)**, and a **Click-to-Zoom Lightbox** on every image, Mermaid diagram, and SVG inside chapters.
+- **Home Quick-Access Hub & Collapsible Sidebar:** Direct shortcuts to interactive labs and exam prep tools, with subject/chapter labels and collapsible tool groups.
+
+## ITDS261 & ITDS262 Software Engineering Final (40%)
+
+- **9 Separate Final Chapters (`#se-f1` – `#se-f9`):**
+  - **Part 1 Theory (15 pts):** `se-f1` UI Design · `se-f2` Design Architecture & Principles · `se-f3` Implementation & Code Review · `se-f4` Version Control System · `se-f5` Testing & Usability · `se-f6` Agentic Software Engineering (each with Thai translations in parentheses for English technical terms).
+  - **Part 2 Written (25 pts):** `se-f7` Detailed DFD · `se-f8` ECP & BVA (7-Point BVA + 5-column Lab 12 table) · `se-f9` White-box Path Analysis.
+- **Practice Quizzes:** 10 questions per chapter (90 questions total) in `content/quiz/se.json`.
+- **Interactive Tools:**
+  - `#se-a4` — Printable 1-page **A4 Cheat Sheet** (`window.print()`).
+  - `#dfdlab` — **DFD Practice (Level 0 → Level 1 → Level 2)** with 3 scenarios (Zoo Ticketing, Online Food Ordering, Hospital Appointment), random switcher, hidden-by-default solutions, and zoom/pan viewer.
+  - `#utest` / `#utest:lab12` / `#bvalearn:lab12` — Interactive **BVA Table** fill-in & step-by-step guide.
+  - `#wblab` — Interactive **White-box Path Analysis** table.
+  - `#dfderr` — Random **DFD Error Detection** practice.
 
 ## ITDS241 theory review
 
