@@ -424,5 +424,295 @@
     "unit testing ไม่ใช่ usability method"
    ]
   }
+ ],
+ "se-f1": [
+  {
+   "q": "ข้อใดไม่ใช่ 3 Golden Rules for Interface Design ของ Theo Mandel",
+   "c": [
+    "Place the user in control",
+    "Reduce the user's memory load",
+    "Make the interface consistent",
+    "Maximize animation effects"
+   ],
+   "a": 3,
+   "why": [
+    "อยู่ใน 3 Golden Rules",
+    "อยู่ใน 3 Golden Rules",
+    "อยู่ใน 3 Golden Rules",
+    "ถูกต้อง: ไม่ใช่กฎของ Theo Mandel"
+   ]
+  },
+  {
+   "q": "หากต้องการเก็บ feedback ช่วงเริ่มต้นและระดมสมองโดยเน้นโครงสร้างพื้นฐาน ควรใช้ Prototype แบบใด",
+   "c": [
+    "Low-fidelity prototype",
+    "High-fidelity prototype",
+    "Coded production prototype",
+    "Regression prototype"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: Low-fidelity เรียบง่าย หยาบ เหมาะกับ early-stage feedback และ brainstorming",
+    "High-fidelity เน้นความสมจริงและ interaction เพื่อ validate ช่วงท้าย",
+    "Coded prototype เป็นแบบ High-fidelity",
+    "ไม่มีคำนี้ในประเภท UI prototype"
+   ]
+  }
+ ],
+ "se-f2": [
+  {
+   "q": "ใน Aesthetic Principles ข้อใดที่เน้นการหลีกเลี่ยง 'God classes' (คลาสเดียวทำทุกอย่าง)",
+   "c": [
+    "Beauty",
+    "Symmetry",
+    "Balance",
+    "Proportion"
+   ],
+   "a": 2,
+   "why": [
+    "Beauty คือดีไซน์เรียบง่ายไม่ซับซ้อน (ไม่ใช่เรื่อง UI)",
+    "Symmetry คือความสม่ำเสมอในส่วนประกอบที่คล้ายกัน",
+    "ถูกต้อง: Balance คือการกระจายหน้าที่อย่างสมดุล หลีกเลี่ยง God classes",
+    "Proportion คือขนาดโมดูลพอดี ไม่ใหญ่หรือเล็กเกินไป"
+   ]
+  },
+  {
+   "q": "การออกแบบโมดูลที่ดีตาม Modularity Principles ควรมี Cohesion และ Coupling อย่างไร",
+   "c": [
+    "Weak Cohesion, Tight Coupling",
+    "Strong Cohesion, Loose Coupling",
+    "Weak Cohesion, Loose Coupling",
+    "Strong Cohesion, Tight Coupling"
+   ],
+   "a": 1,
+   "why": [
+    "แย่ทั้งคู่",
+    "ถูกต้อง: Strong/High Cohesion และ Loose/Low Coupling",
+    "Cohesion ควร Strong ไม่ใช่ Weak",
+    "Coupling ควร Loose ไม่ใช่ Tight"
+   ]
+  }
+ ],
+ "se-f3": [
+  {
+   "q": "ใน Fagan Inspection 6 ขั้น ขั้นตอนใดที่ 'ห้ามถกเถียงหาวิธีแก้หรือดีไซน์ทางเลือก' ให้หาเฉพาะ defects",
+   "c": [
+    "PLANNING",
+    "OVERVIEW",
+    "PREPARATION",
+    "INSPECTION"
+   ],
+   "a": 3,
+   "why": [
+    "Planning คือเตรียมเอกสารและนัดหมาย",
+    "Overview คืออธิบายภาพรวมและแบ่ง role",
+    "Preparation คือศึกษาล่วงหน้าตาม role",
+    "ถูกต้อง: ขั้น Inspection เน้นหา defects เท่านั้น ห้าม solution hunting"
+   ]
+  },
+  {
+   "q": "ลำดับ 4 เฟสของการ Debugging ที่ถูกต้องคือข้อใด",
+   "c": [
+    "Localization -> Stabilization -> Correction -> Verification",
+    "Stabilization -> Localization -> Correction -> Verification",
+    "Correction -> Verification -> Stabilization -> Localization",
+    "Stabilization -> Correction -> Localization -> Verification"
+   ],
+   "a": 1,
+   "why": [
+    "ต้อง reproduce ให้ได้ก่อน (Stabilization) แล้วค่อยหาตำแหน่ง",
+    "ถูกต้อง: Stabilization (reproduction) -> Localization -> Correction -> Verification",
+    "ต้องหาสาเหตุก่อนแก้",
+    "ต้อง Localization ก่อน Correction"
+   ]
+  }
+ ],
+ "se-f4": [
+  {
+   "q": "ใน File Status Lifecycle ของ Git ไฟล์ที่เพิ่งถูก edit หลัง commit แล้วจะเปลี่ยนจาก unmodified เป็นสถานะใด",
+   "c": [
+    "untracked",
+    "staged",
+    "modified",
+    "committed"
+   ],
+   "a": 2,
+   "why": [
+    "untracked คือไฟล์ใหม่ที่ยังไม่เคย track",
+    "staged ต้องผ่านคำสั่ง add ก่อน",
+    "ถูกต้อง: unmodified --(edit)--> modified",
+    "ไม่มีสถานะชื่อ committed ในแผนภาพ 4 สถานะ"
+   ]
+  },
+  {
+   "q": "ใน Git Flow หากเกิด severe bug บน production ต้องแตก branch ใดจาก master และต้อง merge กลับไปที่ใด",
+   "c": [
+    "feature branch -> merge กลับ develop เท่านั้น",
+    "hotfix branch -> merge กลับทั้ง master และ develop",
+    "release branch -> merge กลับ feature",
+    "hotfix branch -> merge กลับ master เท่านั้น"
+   ],
+   "a": 1,
+   "why": [
+    "feature แตกจาก develop",
+    "ถูกต้อง: hotfix แตกจาก master แล้วต้อง merge กลับทั้ง master และ develop",
+    "release แตกจาก develop",
+    "ต้อง merge กลับ develop ด้วยเพื่อไม่ให้บั๊กกลับมาใน release ถัดไป"
+   ]
+  }
+ ],
+ "se-f5": [
+  {
+   "q": "คำถาม 'Are we building the right software?' ตรงกับแนวคิดใด",
+   "c": [
+    "Verification",
+    "Validation",
+    "Quality Control",
+    "Regression Testing"
+   ],
+   "a": 1,
+   "why": [
+    "Verification คือ Are we building the software right?",
+    "ถูกต้อง: Validation คือการประเมินว่าตรงตาม intended usage ของผู้ใช้จริงหรือไม่",
+    "QC คือตรวจ product เพื่อหา fault",
+    "Regression คือทดสอบซ้ำหลังแก้โค้ด"
+   ]
+  },
+  {
+   "q": "ข้อใดเรียงลำดับจาก 'ข้อบกพร่องนิ่งในโค้ด -> สถานะภายในผิด -> พฤติกรรมภายนอกผิด' ได้ถูกต้อง",
+   "c": [
+    "Error -> Fault -> Failure",
+    "Fault -> Failure -> Error",
+    "Fault -> Error -> Failure",
+    "Failure -> Error -> Fault"
+   ],
+   "a": 2,
+   "why": [
+    "Fault เกิดก่อน Error",
+    "Error เกิดก่อน Failure",
+    "ถูกต้อง: Fault (static defect) -> Error (incorrect internal state) -> Failure (external incorrect behavior)",
+    "ลำดับย้อนกลับ"
+   ]
+  }
+ ],
+ "se-f6": [
+  {
+   "q": "องค์ประกอบใดของ AI Coding Agent ที่หมายถึง 'reusable capabilities ที่ประกอบขึ้นจากหลาย tool calls'",
+   "c": [
+    "Tools",
+    "Skills",
+    "Connectors",
+    "Memory"
+   ],
+   "a": 1,
+   "why": [
+    "Tools คือ primitive actions เดี่ยวๆ",
+    "ถูกต้อง: Skills คือ reusable capabilities ที่รวมหลาย tool calls",
+    "Connectors คือการเชื่อมระบบภายนอก เช่น DB/APIs",
+    "Memory คือข้อมูลที่คงอยู่ข้าม steps/sessions/agents"
+   ]
+  },
+  {
+   "q": "วงจร Agentic SDLC (4 กระบวนการวนซ้ำ) เรียงลำดับอย่างไร",
+   "c": [
+    "Generate -> Spec -> Verify -> Refine",
+    "Spec -> Generate -> Verify -> Refine",
+    "Spec -> Verify -> Generate -> Refine",
+    "Plan -> Code -> Test -> Deploy"
+   ],
+   "a": 1,
+   "why": [
+    "ต้อง Spec ก่อน Generate",
+    "ถูกต้อง: Spec -> Generate -> Verify -> Refine",
+    "ต้อง Generate ก่อน Verify",
+    "นี่คือคำศัพท์ของ Traditional SDLC"
+   ]
+  }
+ ],
+ "se-f7": [
+  {
+   "q": "Process ใน DFD ที่มีแต่ Data Flow ไหลเข้าอย่างเดียว ไม่มีไหลออกเลย เรียกว่าข้อผิดพลาดใด",
+   "c": [
+    "Miracle",
+    "Gray Hole",
+    "Black Hole",
+    "Unbalanced Flow"
+   ],
+   "a": 2,
+   "why": [
+    "Miracle คือออกอย่างเดียว ไม่มีเข้า",
+    "Gray Hole คือ input ไม่พอสร้าง output",
+    "ถูกต้อง: Black Hole = เข้าอย่างเดียว ไม่ออก",
+    "Unbalanced คือ Level 0 กับ Level 1 ไม่ตรงกัน"
+   ]
+  },
+  {
+   "q": "เส้น Data Flow คู่ใดที่ 'ห้าม' ลากเชื่อมถึงกันโดยตรงใน DFD (ต้องผ่าน Process เสมอ)",
+   "c": [
+    "External Entity <-> Process",
+    "Process <-> Data Store",
+    "External Entity <-> Data Store",
+    "Process <-> Process"
+   ],
+   "a": 2,
+   "why": [
+    "เชื่อมได้ปกติ",
+    "เชื่อมได้ปกติ",
+    "ถูกต้อง: External Entity <-> Data Store ห้ามเชื่อมตรง (รวมถึง External<->External และ Data Store<->Data Store)",
+    "เชื่อมได้ปกติ"
+   ]
+  }
+ ],
+ "se-f8": [
+  {
+   "q": "สำหรับตัวแปรรับจำนวนเต็มช่วง [1, 100] ค่าชุดใดคือ 7-Point BVA ที่ครบถ้วนและถูกต้อง",
+   "c": [
+    "0, 1, 2, 50, 99, 100, 101",
+    "1, 2, 50, 99, 100",
+    "-1, 0, 1, 50, 100, 101, 102",
+    "0, 1, 50, 100, 101"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: min-1(0), min(1), min+1(2), nom(50), max-1(99), max(100), max+1(101)",
+    "ขาด min-1 และ max+1 (เป็น 5-point standard BVA)",
+    "ขอบล่างคือ 1 ดังนั้น min-1 ต้องเป็น 0 ไม่ใช่ -1",
+    "ขาด min+1 และ max-1"
+   ]
+  }
+ ],
+ "se-f9": [
+  {
+   "q": "กราฟ Control Flow Graph มี Decision nodes 3 จุด จะต้องหา Linearly Independent Paths อย่างน้อยกี่เส้นทาง",
+   "c": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "a": 1,
+   "why": [
+    "ลืม +1",
+    "ถูกต้อง: #Decision nodes + 1 = 3 + 1 = 4",
+    "เกินมา 1",
+    "ไม่ตรงสูตร #Decision + 1"
+   ]
+  },
+  {
+   "q": "เงื่อนไขที่ทำให้ชุดของ paths เป็น 'Linearly Independent' คือข้อใด",
+   "c": [
+    "ทุก path ต้องมีความยาวเท่ากัน",
+    "ทุก path ใหม่ต้องแนะนำ edge ใหม่อย่างน้อย 1 เส้นที่ยังไม่เคยอยู่ใน path ก่อนหน้า",
+    "ทุก path ต้องไม่ซ้ำ node กันเลย",
+    "ต้องเริ่มและจบที่ decision node เท่านั้น"
+   ],
+   "a": 1,
+   "why": [
+    "ความยาวไม่จำเป็นต้องเท่ากัน",
+    "ถูกต้อง: ต้องมีอย่างน้อย 1 new edge ที่ไม่เคยอยู่ใน previous paths",
+    "ซ้ำ node ได้ ขอแค่มี edge ใหม่อย่างน้อย 1 เส้น",
+    "เริ่มจากจุดเข้าและจบที่จุดออกของโมดูล"
+   ]
+  }
  ]
 }

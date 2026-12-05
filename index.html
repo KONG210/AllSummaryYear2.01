@@ -1040,7 +1040,7 @@ a.step.next:hover{background:color-mix(in srgb,var(--ink) 88%,transparent);color
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>
-const CHAP_GROUPS = {ca:{t:"Computer Architecture", s:""}, os:{t:"OS System · Lecture 1–7", s:"ส่วน Operating Systems ของ ITDS211 · Final 30% (รวมคะแนนกับส่วน Computer Architecture)"}, q2:{t:"Quiz 2 · DFD + Git + Unit Test", s:"สอบ อ. 10 พ.ย. 10.45 (Sec 2) · พ. 11 พ.ย. 11.15 (Sec 1) · closed-book"}};
+const CHAP_GROUPS = {ca:{t:"Computer Architecture", s:""}, os:{t:"OS System · Lecture 1–7", s:"ส่วน Operating Systems ของ ITDS211 · Final 30% (รวมคะแนนกับส่วน Computer Architecture)"}, q2:{t:"Quiz 2 · DFD + Git + Unit Test", s:"สอบ อ. 10 พ.ย. 10.45 (Sec 2) · พ. 11 พ.ย. 11.15 (Sec 1) · closed-book"}, se_p1:{t:"เตรียมสอบ Final · Part 1 ทฤษฎี (15 คะแนน)", s:"บทแยกมองเห็นองค์ประกอบครบ 6 หัวข้อ (อนุญาตนำ A4 1 แผ่นเข้าห้องสอบ)"}, se_p2:{t:"เตรียมสอบ Final · Part 2 ข้อเขียน (25 คะแนน)", s:"บทแยกอธิบายทีละขั้นตอน + ภาพประกอบ + ตัวอย่างทำจริง: DFD · ECP/BVA · Path Analysis"}};
 const EXAMS = [
   {date:"2026-11-30", dateLabel:"จันทร์ 30 พฤศจิกายน 2026", code:"ITDS232", course:"Computer Network Lab", time:"17:30–18:30", href:"#nlab-10", color:"--sky", topics:["Lab 10 · Basic Router Configuration","Lab 11 · Troubleshoot Default Gateway Issues","Lab 12 · Ping and Traceroute","Lab 13 · TCP and UDP Communications","Lab 14 · Configure Secure Passwords and SSH","Lab 15 · Secure Network Devices"]},
   {date:"2026-12-02", dateLabel:"พุธ 2 ธันวาคม 2026", code:"ITDS211", course:"Computer Architecture and Operating Systems", time:"12:30–14:00", href:"#arch", color:"--grape"},
@@ -1091,7 +1091,16 @@ const SUBJECTS = [
     {id:"se-12", num:"L12", title:"Testing", sub:"QA/QC, V&V, ECP, BVA, path analysis", st:"ready"},
     {id:"se-13", num:"L13", title:"Unit, Integration and System Testing", sub:"JUnit, regression, usability, exercises", st:"ready"},
     {id:"se-14", num:"L14", title:"Agentic Software Engineering", sub:"LLM vs Agent, Tools/Skills/Connectors/Memory, Spec–Generate–Verify–Refine, Practices vs Failure Modes", st:"ready"},
-    {id:"se-final", num:"Final", title:"แนวข้อสอบ Final (40%)", sub:"A4 1 แผ่น · Part 1 (15 คะแนน): UI Design, Design, Code Review, VCS, Testing, ASE · Part 2 (25 คะแนน): DFD, ECP/BVA, Path", st:"ready"}]},
+    {id:"se-final", num:"Final", title:"แนวข้อสอบ Final (40%)", sub:"A4 1 แผ่น · Part 1 (15 คะแนน): UI Design, Design, Code Review, VCS, Testing, ASE · Part 2 (25 คะแนน): DFD, ECP/BVA, Path", st:"ready"},
+    {id:"se-f1", grp:"se_p1", num:"F · 1.1", title:"UI Design", sub:"Spiral 4 Phases, Theo Mandel 3 Golden Rules, Low-Fi vs High-Fi Prototype", st:"ready"},
+    {id:"se-f2", grp:"se_p1", num:"F · 1.2", title:"Design Architecture & Principles", sub:"Styles, Transform/Transaction Flow, Structure Chart, Basic & Constructive Principles", st:"ready"},
+    {id:"se-f3", grp:"se_p1", num:"F · 1.3", title:"Implementation & Code Review", sub:"Style Guide, 9 Comment Rules, Debugging, Code Smells, Fagan 6-Step Inspection", st:"ready"},
+    {id:"se-f4", grp:"se_p1", num:"F · 1.4", title:"Version Control System (VCS)", sub:"CM Process, CVS/SVN/Git, File Status Lifecycle, Decentralized-but-Centralized, Git Flow", st:"ready"},
+    {id:"se-f5", grp:"se_p1", num:"F · 1.5", title:"Testing & Usability", sub:"QA/QC, V&V, Fault-Error-Failure, Test Phases, Regression, RTM, Usability 5 ด้าน", st:"ready"},
+    {id:"se-f6", grp:"se_p1", num:"F · 1.6", title:"Agentic Software Engineering", sub:"Traditional AI vs Agentic, Tools/Skills/Connectors/Memory, Spec–Generate–Verify–Refine", st:"ready"},
+    {id:"se-f7", grp:"se_p2", num:"F · 2.1", title:"Detailed DFD (ขั้นตอน + จับผิด)", sub:"4 สัญลักษณ์, Level 0 → Level 1 Balancing, Black/Miracle/Gray Hole + ภาพประกอบ", st:"ready"},
+    {id:"se-f8", grp:"se_p2", num:"F · 2.2", title:"ECP & BVA (ขั้นตอน + สูตร 7 จุด)", sub:"แบ่ง Valid/Invalid Class, 7-Point BVA (min-1..max+1) + ภาพประกอบ", st:"ready"},
+    {id:"se-f9", grp:"se_p2", num:"F · 2.3", title:"Path Analysis (ขั้นตอน + Matrix)", sub:"CFG, #Decision + 1, Path-Edge Matrix, Linearly Independent Set + ภาพประกอบ", st:"ready"}]},
   {id:"sel", code:"ITDS262", short:"SL", name:"Software Engineering Lab", c:["--sun","--coral"], kind:"Lab", chapters:[
     {id:"sel-8", num:"Lab 8", title:"AI-assisted Programming Workshop", sub:"vibe coding, prompt design, reflection", st:"ready"},
     {id:"sel-9", num:"Lab 9", title:"Git and Code Review", sub:"git commands, branching, pull request review", st:"ready"},

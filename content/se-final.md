@@ -1,6 +1,9 @@
 # แนวข้อสอบ Final · ITDS261 Software Engineering
 
-> 🎯 **ลิงก์ทบทวน:** [สรุปก่อนสอบ](#se-final-quick) · [L9 Design](#se-09) · [L10 Code Review](#se-10) · [L11 VCS](#se-11) · [L12 Testing](#se-12) · [L13 Unit/Sys Test](#se-13) · [L14 Agentic SE](#se-14)
+> 🎯 **บทแยกเตรียมสอบ Final (แนะนำ):**
+> - **Part 1 ทฤษฎี (15 คะแนน — มองเห็นองค์ประกอบ):** [1.1 UI Design](#se-f1) · [1.2 Design & Architecture](#se-f2) · [1.3 Implementation & Code Review](#se-f3) · [1.4 VCS](#se-f4) · [1.5 Testing & Usability](#se-f5) · [1.6 Agentic SE](#se-f6)
+> - **Part 2 ข้อเขียน (25 คะแนน — ขั้นตอน + รูปประกอบ):** [2.1 Detailed DFD](#se-f7) · [2.2 ECP & BVA](#se-f8) · [2.3 Path Analysis](#se-f9)
+> - **บทเลกเชอร์เต็ม:** [L9 Design](#se-09) · [L10 Code Review](#se-10) · [L11 VCS](#se-11) · [L12 Testing](#se-12) · [L13 Unit/Sys Test](#se-13) · [L14 Agentic SE](#se-14)
 
 > ⚡ **สรุป 10 วิ:** สอบ Final เก็บ **40%** (เข้าห้องสอบพร้อม **A4 1 แผ่น**) แบ่งเป็น **Part 1 (15 คะแนน)** ทฤษฎี 6 หัวข้อ (UI Design, L9 Architecture, L10 Code Review/Fagan, L11 VCS, L12–L13 Testing, L14 Agentic SE) และ **Part 2 (25 คะแนน — ตัวชี้วัดเกรด!)** ลงมือวาดและคำนวณ 3 เรื่องใหญ่: **Detailed DFD (Level 0 → Level 1 + Balancing/Error)** · **Black-box ECP & 7-Point BVA** · **White-box Path Analysis (`#Decision + 1` + Path–Edge Matrix)**
 

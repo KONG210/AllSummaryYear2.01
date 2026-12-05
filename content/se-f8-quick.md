@@ -1,0 +1,11 @@
+# Final · Part 2.2 สรุปก่อนสอบ: ECP & BVA
+
+## 📌 ขั้นตอนทำข้อสอบ ECP & BVA
+1. **ECP (Equivalence Class Partitioning):**
+   - แบ่งช่วง **Valid** กับ **Invalid** (`< min`, `> max`, หรือผิดชนิดข้อมูล)
+   - เลือก **ตัวแทน 1 ค่า** ต่อ 1 class แล้วเขียน Expected Output
+2. **BVA (7-Point Boundary Value Analysis):**
+   - ใช้สูตร 7 จุด: **`min-1`, `min`, `min+1`, `nom`, `max-1`, `max`, `max+1`**
+   - **`min-1`** และ **`max+1`** → **Invalid** (Error)
+   - **`min`, `min+1`, `nom`, `max-1`, `max`** → **Valid**
+   - ถ้ามี $n$ ตัวแปร: Robust = $6n + 1$ เคส · Standard = $4n + 1$ เคส (เปลี่ยนทีละตัว อีกตัวใช้ `nom`)
