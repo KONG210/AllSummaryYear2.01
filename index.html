@@ -748,7 +748,7 @@ a.chap:hover .num{background:var(--c1)}
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   --shadow:0 1px 2px rgb(0 0 0 / .04);
   --shadow-lg:0 8px 24px -10px rgb(0 0 0 / .12);
-  --sb-w:272px; --hdr:52px; --reader-fs:16px;
+  --sb-w:292px; --hdr:52px; --reader-fs:16px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0e0f12; --sidebar:#13151a; --surface:#171920; --sunk:#1f222b;
@@ -814,13 +814,24 @@ body.sb-collapsed .sidebar{margin-left:calc(var(--sb-w) * -1)}
 .sb-chap .cn{font-family:var(--mono);font-size:11px;opacity:.85;flex:none}
 .sb-chap .ct{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 .sb-chap .ck{font-size:11px;color:var(--good);flex:none}
-.sb-tools{display:flex;flex-direction:column;gap:1px}
-.sb-tool{display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:7px;text-decoration:none;color:var(--muted);font-size:13.5px;font-weight:500;transition:background .12s,color .12s}
+.sb-tools{display:flex;flex-direction:column;gap:2px}
+.sb-tgrp{font-size:10.5px;font-weight:700;letter-spacing:.03em;color:var(--muted);padding:10px 10px 3px;margin-top:4px;border-top:1px solid var(--line);opacity:.9}
+.sb-tgrp:first-child{margin-top:0;padding-top:2px;border-top:0}
+.sb-tool{display:flex;align-items:flex-start;gap:9px;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:13px;font-weight:500;transition:background .12s,color .12s;line-height:1.35}
 .sb-tool:hover{background:var(--sunk);color:var(--ink)}
-.sb-tool.on{background:var(--sunk);color:var(--ink);font-weight:600}
-.sb-tool .ic{width:18px;text-align:center;font-size:14px;opacity:.85}
-.sb-tool .cnt{margin-left:auto;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--coral);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.sb-tool.on{background:color-mix(in srgb,var(--grape) 11%,var(--sunk));color:var(--ink);font-weight:600}
+.sb-tool .ic{width:18px;text-align:center;font-size:14px;opacity:.9;flex:none;margin-top:1px}
+.sb-tool .sb-ttxt{display:flex;flex-direction:column;min-width:0;flex:1}
+.sb-tool .sb-tmeta{font-size:11px;font-weight:500;color:var(--muted);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.sb-tool.on .sb-tmeta{color:var(--grape);opacity:.95}
+.sb-tool .cnt{margin-left:auto;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--coral);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;align-self:center}
 .sb-tool .cnt:empty{display:none}
+.quick-hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:0 0 26px}
+.qhub-card{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);text-decoration:none;color:var(--ink);transition:border-color .15s,background .15s}
+.qhub-card:hover{border-color:var(--grape);background:var(--sunk)}
+.qhub-top{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.qhub-badge{font-family:var(--mono);font-size:11px;font-weight:600;padding:2px 6px;border-radius:6px;background:color-mix(in srgb,var(--c1,var(--grape)) 12%,transparent);color:var(--c1,var(--grape));width:fit-content}
+.qhub-sub{font-size:12px;color:var(--muted);line-height:1.4}
 .sb-backdrop{display:none;position:fixed;inset:0;background:rgb(0 0 0 / .42);backdrop-filter:blur(2px);z-index:35}
 
 @media (max-width:1023px){
@@ -997,16 +1008,27 @@ a.step.next:hover{background:color-mix(in srgb,var(--ink) 88%,transparent);color
     <div class="sb-body">
       <div class="sb-sec">รายวิชา</div>
       <div id="sbSubjects"></div>
-      <div class="sb-sec">เครื่องมือฝึก</div>
+      <div class="sb-sec">เครื่องมือฝึก & แบบฝึกหัด</div>
       <nav class="sb-tools" aria-label="เครื่องมือฝึก">
-        <a class="sb-tool" href="#schedule" data-t="schedule"><span class="ic">▦</span><span>ตารางสอบ</span></a>
-        <a class="sb-tool" href="#exam" data-t="exam"><span class="ic">⏱</span><span>ข้อสอบจำลอง</span></a>
-        <a class="sb-tool" href="#cards" data-t="cards"><span class="ic">▤</span><span>Flashcard</span></a>
-        <a class="sb-tool" href="#code" data-t="code"><span class="ic">{}</span><span>ฝึกเขียนโค้ด Web</span></a>
-        <a class="sb-tool" href="#calc" data-t="calc"><span class="ic">#</span><span>ฝึกคำนวณ Network</span></a>
-        <a class="sb-tool" href="#match" data-t="match"><span class="ic">⇄</span><span>จับคู่ / แผนภาพ</span></a>
-        <a class="sb-tool" href="#wrong" data-t="wrong"><span class="ic">✎</span><span>สมุดข้อที่ผิด</span><span class="cnt" id="wcnt"></span></a>
-        <a class="sb-tool" href="#notes" data-t="notes"><span class="ic">✐</span><span>สมุดโน้ตส่วนตัว</span></a>
+        <div class="sb-tgrp">ทั่วไป · ทุกวิชา</div>
+        <a class="sb-tool" href="#schedule" data-t="schedule"><span class="ic">▦</span><span class="sb-ttxt"><span>ตารางสอบ</span><span class="sb-tmeta">ทุกวิชา · วัน-เวลาสอบปลายภาค</span></span></a>
+        <a class="sb-tool" href="#exam" data-t="exam"><span class="ic">⏱</span><span class="sb-ttxt"><span>ข้อสอบจำลอง (จับเวลา)</span><span class="sb-tmeta">ทุกวิชา · เลือกชุดข้อสอบ</span></span></a>
+        <a class="sb-tool" href="#cards" data-t="cards"><span class="ic">▤</span><span class="sb-ttxt"><span>Flashcard ทบทวนศัพท์</span><span class="sb-tmeta">ทุกวิชา · เปิดการ์ดจำ</span></span></a>
+        <a class="sb-tool" href="#match" data-t="match"><span class="ic">⇄</span><span class="sb-ttxt"><span>จับคู่ / แผนภาพ</span><span class="sb-tmeta">ทุกวิชา · เกมจับคู่แนวคิด</span></span></a>
+        <a class="sb-tool" href="#wrong" data-t="wrong"><span class="ic">✎</span><span class="sb-ttxt"><span>สมุดข้อที่ผิด</span><span class="sb-tmeta">ทุกวิชา · ทวนข้อที่เคยพลาด</span></span><span class="cnt" id="wcnt"></span></a>
+        <a class="sb-tool" href="#notes" data-t="notes"><span class="ic">✐</span><span class="sb-ttxt"><span>สมุดโน้ตส่วนตัว</span><span class="sb-tmeta">จดบันทึกส่วนตัวในเครื่อง</span></span></a>
+
+        <div class="sb-tgrp">SE &amp; SE Lab · กรอกตาราง / จับผิด</div>
+        <a class="sb-tool" href="#utest:lab12" data-t="utest:lab12"><span class="ic">⊞</span><span class="sb-ttxt"><span>กรอกตาราง BVA (Lab 12)</span><span class="sb-tmeta">ITDS262 Q2·4 / ITDS261 F·2.2</span></span></a>
+        <a class="sb-tool" href="#utest" data-t="utest"><span class="ic">✎</span><span class="sb-ttxt"><span>ฝึก Unit Test สุ่มโจทย์</span><span class="sb-tmeta">ITDS262 · Q2·4 Unit Test</span></span></a>
+        <a class="sb-tool" href="#bvalearn:lab12" data-t="bvalearn"><span class="ic">◈</span><span class="sb-ttxt"><span>สอนทำ BVA ทีละขั้น</span><span class="sb-tmeta">ITDS262 · Q2·4 Unit Test</span></span></a>
+        <a class="sb-tool" href="#wblab" data-t="wblab"><span class="ic">⑂</span><span class="sb-ttxt"><span>กรอก Path Analysis (Lab 10)</span><span class="sb-tmeta">ITDS262 Lab 10 / ITDS261 F·2.3</span></span></a>
+        <a class="sb-tool" href="#dfderr" data-t="dfderr"><span class="ic">⚠</span><span class="sb-ttxt"><span>ฝึกจับผิด DFD</span><span class="sb-tmeta">ITDS262 Q2·2 / ITDS261 F·2.1</span></span></a>
+        <a class="sb-tool" href="#exam:q2" data-t="exam:q2"><span class="ic">★</span><span class="sb-ttxt"><span>สอบจำลอง SE Lab Q2</span><span class="sb-tmeta">ITDS262 · Q2 รวม 4 เรื่อง</span></span></a>
+
+        <div class="sb-tgrp">เฉพาะวิชาอื่น</div>
+        <a class="sb-tool" href="#code" data-t="code"><span class="ic">{}</span><span class="sb-ttxt"><span>ฝึกเขียนโค้ด Web</span><span class="sb-tmeta">ITDS241 · Web Development</span></span></a>
+        <a class="sb-tool" href="#calc" data-t="calc"><span class="ic">#</span><span class="sb-ttxt"><span>ฝึกคำนวณ Network</span><span class="sb-tmeta">ITDS231 · Subnetting / IPv4</span></span></a>
       </nav>
     </div>
   </aside>
@@ -1192,6 +1214,29 @@ function renderHome(){
         </a>` : ""}
       </div>
     </section>
+    <div class="shelfHead"><h2>ทางลัดแบบฝึกหัด &amp; เตรียมสอบ SE Final</h2><span>กดเข้าฝึกกรอกตารางหรืออ่านบทแยกได้ทันที</span></div>
+    <div class="quick-hub">
+      <a class="qhub-card" href="#utest:lab12" style="--c1:var(--sun)">
+        <span class="qhub-badge">ITDS262 · Q2·4 / ITDS261 · F·2.2</span>
+        <span class="qhub-top">⊞ กรอกตาราง BVA (Lab 12)</span>
+        <span class="qhub-sub">ตาราง All / Belonging / Reduced / Expected แบบกรอกตรวจทันที</span>
+      </a>
+      <a class="qhub-card" href="#wblab" style="--c1:var(--coral)">
+        <span class="qhub-badge">ITDS262 · Lab 10 / ITDS261 · F·2.3</span>
+        <span class="qhub-top">⑂ กรอก Path Analysis (White-box)</span>
+        <span class="qhub-sub">ฝึกนับ #Decision + 1 และกรอก Path–Edge Matrix</span>
+      </a>
+      <a class="qhub-card" href="#dfderr" style="--c1:var(--pink)">
+        <span class="qhub-badge">ITDS262 · Q2·2 / ITDS261 · F·2.1</span>
+        <span class="qhub-top">⚠ ฝึกจับผิด DFD</span>
+        <span class="qhub-sub">หา Black Hole, Miracle, Gray Hole และ Balancing</span>
+      </a>
+      <a class="qhub-card" href="#se-f1" style="--c1:var(--grape)">
+        <span class="qhub-badge">ITDS261 · Final (40%)</span>
+        <span class="qhub-top">★ บทแยกเตรียมสอบ Final (9 บท)</span>
+        <span class="qhub-sub">Part 1 ทฤษฎี 6 บท + Part 2 ข้อเขียน 3 บทพร้อมภาพ</span>
+      </a>
+    </div>
     <div class="shelfHead"><h2>ทุกวิชา</h2><span>${SUBJECTS.length} วิชา · ${all.length} บทพร้อมอ่าน</span></div>
     <div class="shelf">${GROUPS.flatMap(([lbl, col, ids]) => ids.map(id => card(id, i++, ({"Software Engineering":"SE","Architecture & Systems":"Systems"})[lbl] || lbl))).join("")}</div>`;
   app.querySelectorAll("[data-count]").forEach(el => countUp(el, +el.dataset.count));
@@ -3259,7 +3304,18 @@ fab.onclick = () => scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
 function route(){
   const h = location.hash.slice(1);
   readbar.style.width = "0";
-  document.querySelectorAll(".sb-tool[data-t]").forEach(a => a.classList.toggle("on", a.dataset.t === h || (a.dataset.t === "code" && h.startsWith("code-")) || (a.dataset.t === "exam" && h.startsWith("exam:")) || (a.dataset.t === "match" && h.startsWith("match:"))));
+  document.querySelectorAll(".sb-tool[data-t]").forEach(a => {
+    const t = a.dataset.t;
+    const on = t === h
+      || (t === "code" && h.startsWith("code-"))
+      || (t === "exam" && (h === "exam" || (h.startsWith("exam:") && h !== "exam:q2")))
+      || (t === "match" && h.startsWith("match:"))
+      || (t === "bvalearn" && h.startsWith("bvalearn"))
+      || (t === "wblab" && h.startsWith("wblab"))
+      || (t === "utest" && h === "utest")
+      || (t === "utest:lab12" && h.startsWith("utest:") && h !== "utest");
+    a.classList.toggle("on", on);
+  });
   renderSidebar();
   if (!h) return renderHome();
   if (h === "schedule") return renderSchedule();
