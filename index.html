@@ -1017,6 +1017,16 @@ a.step.next:hover{background:color-mix(in srgb,var(--ink) 88%,transparent);color
 .a4-box li{margin:1.5px 0}
 .a4-full{grid-column:1 / -1}
 @media (max-width:720px){.a4-grid{grid-template-columns:1fr}}
+.dfd-zoom-box{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden;margin-top:8px}
+.dfd-zoom-box.fs{position:fixed;inset:12px;z-index:90;margin:0;display:flex;flex-direction:column;box-shadow:0 24px 64px rgb(0 0 0 / .45)}
+.dfd-zoom-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--sunk);font-size:12.5px}
+.dfd-zoom-ctrls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dfd-zoom-ctrls .btn{height:30px;padding:0 10px;font-size:12px;border-radius:7px}
+.dfd-zoom-stage{overflow:auto;max-height:74vh;min-height:380px;padding:18px;background:var(--bg);cursor:grab;user-select:none}
+.dfd-zoom-box.fs .dfd-zoom-stage{flex:1;max-height:none}
+.dfd-zoom-stage:active{cursor:grabbing}
+.dfd-zoom-inner{transform-origin:top left;display:inline-block;min-width:920px;transition:transform .12s ease}
+.dfd-zoom-inner .mermaid svg{max-width:none!important;height:auto!important;min-width:900px}
 </style>
 
 <div class="sb-backdrop" id="sbBackdrop"></div>
@@ -1052,7 +1062,7 @@ a.step.next:hover{background:color-mix(in srgb,var(--ink) 88%,transparent);color
             <a class="sb-tool" href="#utest" data-t="utest"><span class="ic">✎</span><span class="sb-ttxt"><span>ฝึก Unit Test สุ่มโจทย์</span><span class="sb-tmeta">ITDS262 · Q2·4 Unit Test</span></span></a>
             <a class="sb-tool" href="#bvalearn:lab12" data-t="bvalearn"><span class="ic">◈</span><span class="sb-ttxt"><span>สอนทำ BVA ทีละขั้น</span><span class="sb-tmeta">ITDS262 · Q2·4 Unit Test</span></span></a>
             <a class="sb-tool" href="#wblab" data-t="wblab"><span class="ic">⑂</span><span class="sb-ttxt"><span>กรอก Path Analysis (Lab 10)</span><span class="sb-tmeta">ITDS262 Lab 10 / ITDS261 F·2.3</span></span></a>
-            <a class="sb-tool" href="#dfdlab" data-t="dfdlab"><span class="ic">◈</span><span class="sb-ttxt"><span>ฝึกทำ DFD: Zoo (L0/L1/L2)</span><span class="sb-tmeta">ITDS261 Ex3 / F·2.1 Detailed DFD</span></span></a>
+            <a class="sb-tool" href="#dfdlab" data-t="dfdlab"><span class="ic">◈</span><span class="sb-ttxt"><span>ฝึกทำ DFD (สุ่มโจทย์ L0/1/2)</span><span class="sb-tmeta">ITDS261 Ex3 / F·2.1 · ซูมดูเฉลยได้</span></span></a>
             <a class="sb-tool" href="#dfderr" data-t="dfderr"><span class="ic">⚠</span><span class="sb-ttxt"><span>ฝึกจับผิด DFD</span><span class="sb-tmeta">ITDS262 Q2·2 / ITDS261 F·2.1</span></span></a>
             <a class="sb-tool" href="#exam:q2" data-t="exam:q2"><span class="ic">★</span><span class="sb-ttxt"><span>สอบจำลอง SE Lab Q2</span><span class="sb-tmeta">ITDS262 · Q2 รวม 4 เรื่อง</span></span></a>
           </div>
@@ -1263,9 +1273,9 @@ function renderHome(){
         <span class="qhub-sub">ฝึกนับ #Decision + 1 และกรอก Path–Edge Matrix</span>
       </a>
       <a class="qhub-card" href="#dfdlab" style="--c1:var(--sky)">
-        <span class="qhub-badge">ITDS261 · Ex3 / F·2.1 Detailed DFD</span>
-        <span class="qhub-top">◈ ฝึกทำ DFD: Zoo Ticketing (L0→L2)</span>
-        <span class="qhub-sub">โจทย์จริง + เช็กองค์ประกอบ + เฉลย Level 0, Level 1 และ Level 2</span>
+        <span class="qhub-badge">ITDS261 · F·2.1 (สุ่มโจทย์ได้)</span>
+        <span class="qhub-top">◈ ฝึกทำ DFD (L0 → L1 → L2)</span>
+        <span class="qhub-sub">มี 3 โจทย์ + ปุ่มสุ่ม + ซูมขยายรูปเฉลย Level 0, 1, 2 ชัดๆ</span>
       </a>
       <a class="qhub-card" href="#dfderr" style="--c1:var(--pink)">
         <span class="qhub-badge">ITDS262 · Q2·2 / ITDS261 · F·2.1</span>
@@ -3427,195 +3437,335 @@ function renderSeA4(){
 }
 
 function renderDfdLab(){
-  setCrumbs([{t:"ITDS261", href:"#se"}, {t:"F·2.1 DFD", href:"#se-f7"}, {t:"ฝึกทำ DFD (Zoo Ticketing)"}]);
+  setCrumbs([{t:"ITDS261", href:"#se"}, {t:"F·2.1 DFD", href:"#se-f7"}, {t:"ฝึกทำ DFD (L0/L1/L2)"}]);
   scrollTo(0, 0);
-  const mmdL0 = `flowchart LR
-  E1["ผู้เยี่ยมชม (Visitor)"] -->|"ประเภทตั๋ว, จำนวน, วันที่เข้าชม"| P0(("0 ระบบจำหน่ายบัตรเข้าสวนสัตว์"))
-  P0 -->|"ราคาตั๋ว, สถานะตั๋ว"| E1
-  E1 -->|"ช่องทางชำระเงิน, ข้อมูลบัตร / คำขอยกเลิก"| P0
-  P0 -->|"Booking ID, QR Code, สถานะชำระเงิน"| E1
 
-  E2["เจ้าหน้าที่ขายตั๋ว (Staff)"] -->|"ประเภทตั๋ว, จำนวน, วันที่เข้าชม"| P0
-  E2 -->|"Booking ID, ข้อมูลแก้ไข/ขอยกเลิก"| P0
-  P0 -->|"ราคาตั๋ว, Booking ID, QR Code, สถานะตั๋ว"| E2
+  const CASES = [
+    {
+      id: "zoo",
+      title: "1) Zoo Ticketing System (ระบบจำหน่ายบัตรเข้าสวนสัตว์)",
+      sub: "อ้างอิง Exercise 3 · ITDS261 (ปรับ Balancing Level 0 ↔ 1 ↔ 2 ให้ตรง 100%)",
+      reqs: [
+        "<b>ผู้เยี่ยมชม (Visitor):</b> เลือกประเภทบัตร/จำนวน/วันที่เข้าชม → รับราคาตั๋ว → ส่งข้อมูลชำระเงิน (บัตรเครดิต/QR) → รับ Booking ID และ QR Code · ตรวจสอบสถานะตั๋ว และส่งคำขอยกเลิกตั๋วได้",
+        "<b>เจ้าหน้าที่ขายตั๋ว (Staff):</b> ขายตั๋วหน้าเคาน์เตอร์ (เลือกประเภท/จำนวน/วันที่, รับ Booking ID + QR Code) และช่วยตรวจสอบ/แก้ไข/ยกเลิกตั๋วตามคำร้องขอ",
+        "<b>ผู้ดูแลระบบ (Admin):</b> กำหนดรอบ/ช่วงเวลา/ราคาบัตร, จัดการบัญชีและสิทธิ์เจ้าหน้าที่ (สร้าง/แก้ไข/ยกเลิก/ค้นหา), และขอรับรายงานสรุปยอดขายและสถิติผู้เข้าชม",
+        "<b>ระบบภายนอก:</b> <b>Credit Card Provider</b> และ <b>QR Payment Provider</b> รับข้อมูลชำระเงินและส่งสถานะการชำระกลับ"
+      ],
+      l0Note: "Process 0 อันเดียว + 5 External Entities (ห้ามมี Data Store) — แยกเส้นเข้า-ออกชัดเจนเพื่อให้ Balance 1-ต่อ-1 กับ Level 1",
+      l1Note: "4 Processes (1.0–4.0) + 3 Data Stores (D1: บัตร/ราคา/รอบ, D2: Booking, D3: User) — เส้น External Entities ทุกเส้นชื่อตรงกับ Level 0 เป๊ะ",
+      l2Note: "แตก Process 3.0 (จัดการบัญชีและสิทธิ์) → 3.1 สร้างบัญชี, 3.2 แก้ไขบัญชีและสิทธิ์, 3.3 ยกเลิกบัญชี, 3.4 ค้นหาบัญชี (Balance กับ 3.0 ใน Level 1)",
+      l0: `flowchart LR
+  V["ผู้เยี่ยมชม (Visitor)"] -->|"ประเภทตั๋ว, จำนวน, วันที่เข้าชม"| P0(("0 ระบบจำหน่ายบัตรเข้าสวนสัตว์"))
+  V -->|"ข้อมูลชำระเงิน (ช่องทาง, บัตร)"| P0
+  V -->|"Booking ID, คำขอยกเลิก"| P0
+  P0 -->|"ราคาตั๋ว"| V
+  P0 -->|"Booking ID, QR Code, สถานะชำระเงิน"| V
+  P0 -->|"สถานะตั๋ว / ผลยกเลิก"| V
 
-  E3["ผู้ดูแลระบบ (Admin)"] -->|"รอบ/ช่วงเวลา, ประเภท/ราคาตั๋ว, ข้อมูลบัญชี/สิทธิ์, ประเภทรายงาน"| P0
-  P0 -->|"รายงานสรุปยอดขาย, สถิติผู้เข้าชม, สถานะบัญชี"| E3
+  S["เจ้าหน้าที่ขายตั๋ว (Staff)"] -->|"ประเภทตั๋ว, จำนวน, วันที่เข้าชม"| P0
+  S -->|"Booking ID, ข้อมูลแก้ไข/ยกเลิก"| P0
+  P0 -->|"ราคาตั๋ว, Booking ID, QR Code"| S
+  P0 -->|"สถานะตั๋ว / ผลแก้ไขยกเลิก"| S
 
-  P0 -->|"ข้อมูลบัตรเครดิต (เลขบัตร, ชื่อ, วันหมดอายุ, CVV)"| E4["Credit Card Payment Provider"]
-  E4 -->|"สถานะการชำระเงิน"| P0
+  A["ผู้ดูแลระบบ (Admin)"] -->|"รอบ, ช่วงเวลา, ประเภท/ราคาตั๋ว"| P0
+  A -->|"คำสั่งจัดการบัญชี (สร้าง/แก้ไข/ลบ/ค้นหา)"| P0
+  A -->|"ประเภทรายงาน"| P0
+  P0 -->|"ผลการจัดการบัญชี (UserID, Report)"| A
+  P0 -->|"รายงานสรุปยอดขาย, สถิติผู้เข้าชม"| A
 
-  P0 -->|"Payment Booking QR Code"| E5["QR Payment Provider"]
-  E5 -->|"สถานะการชำระเงิน"| P0`;
-
-  const mmdL1 = `flowchart LR
-  V["ผู้เยี่ยมชม"] -->|"1. ประเภทตั๋ว, จำนวน, วันที่"| P1(("1.0 ซื้อตั๋ว"))
-  S["เจ้าหน้าที่ขายตั๋ว"] -->|"ประเภทตั๋ว, จำนวน, วันที่"| P1
-  D1[("D1: บัตร / ราคา / รอบ")] -->|"ประเภทตั๋ว, ราคาตั๋ว, ช่วงเวลา"| P1
-  P1 -->|"ข้อมูลบัตรเครดิต"| CC["Credit Card Provider"]
-  CC -->|"สถานะการชำระ"| P1
-  P1 -->|"Payment QR"| QR["QR Payment Provider"]
-  QR -->|"สถานะการชำระ"| P1
-  P1 -->|"บันทึก Booking (ID, ประเภท, จำนวน, QR, สถานะ)"| D2[("D2: Booking")]
-  P1 -->|"Booking ID, QR Code, ราคาตั๋ว"| V
-  P1 -->|"Booking ID, QR Code, ราคาตั๋ว"| S
+  P0 -->|"ข้อมูลบัตรเครดิต (เลขบัตร, ชื่อ, วันหมดอายุ, CVV)"| CC["Credit Card Provider"]
+  CC -->|"สถานะการชำระบัตร"| P0
+  P0 -->|"Payment QR Code"| QR["QR Payment Provider"]
+  QR -->|"สถานะการชำระ QR"| P0`,
+      l1: `flowchart LR
+  V["ผู้เยี่ยมชม (Visitor)"] -->|"ประเภทตั๋ว, จำนวน, วันที่เข้าชม"| P1(("1.0 ซื้อตั๋ว"))
+  V -->|"ข้อมูลชำระเงิน (ช่องทาง, บัตร)"| P1
+  S["เจ้าหน้าที่ขายตั๋ว (Staff)"] -->|"ประเภทตั๋ว, จำนวน, วันที่เข้าชม"| P1
+  D1[("D1: บัตร/ราคา/รอบ")] -->|"ข้อมูลประเภท, ราคา, ช่วงเวลา"| P1
+  P1 -->|"ข้อมูลบัตรเครดิต (เลขบัตร, ชื่อ, วันหมดอายุ, CVV)"| CC["Credit Card Provider"]
+  CC -->|"สถานะการชำระบัตร"| P1
+  P1 -->|"Payment QR Code"| QR["QR Payment Provider"]
+  QR -->|"สถานะการชำระ QR"| P1
+  P1 -->|"บันทึก Booking ใหม่"| D2[("D2: Booking")]
+  P1 -->|"ราคาตั๋ว"| V
+  P1 -->|"Booking ID, QR Code, สถานะชำระเงิน"| V
+  P1 -->|"ราคาตั๋ว, Booking ID, QR Code"| S
 
   V -->|"Booking ID, คำขอยกเลิก"| P2(("2.0 จัดการตั๋วและราคา"))
   S -->|"Booking ID, ข้อมูลแก้ไข/ยกเลิก"| P2
-  A["ผู้ดูแลระบบ"] -->|"รอบ/ช่วงเวลา, ประเภท/ราคาตั๋ว"| P2
-  P2 <-->|"อ่าน/อัปเดต Booking, สถานะตั๋ว"| D2
+  A["ผู้ดูแลระบบ (Admin)"] -->|"รอบ, ช่วงเวลา, ประเภท/ราคาตั๋ว"| P2
   P2 -->|"อัปเดตประเภท, ราคา, ช่วงเวลา"| D1
-  P2 -->|"สถานะตั๋ว / ผลยกเลิกคืนเงิน"| V
+  D2 -->|"ข้อมูล Booking เดิม"| P2
+  P2 -->|"อัปเดตสถานะ/ข้อมูล Booking"| D2
+  P2 -->|"สถานะตั๋ว / ผลยกเลิก"| V
   P2 -->|"สถานะตั๋ว / ผลแก้ไขยกเลิก"| S
 
-  A -->|"คำสั่งสร้าง/แก้ไข/ลบ/ค้นหาบัญชี"| P3(("3.0 จัดการบัญชีและสิทธิ์"))
-  P3 <-->|"อ่าน/เขียน UserID, Username, Role"| D3[("D3: User")]
-  P3 -->|"UserID / ผลการจัดการบัญชี"| A
+  A -->|"คำสั่งจัดการบัญชี (สร้าง/แก้ไข/ลบ/ค้นหา)"| P3(("3.0 จัดการบัญชีและสิทธิ์"))
+  D3[("D3: User")] -->|"ข้อมูลบัญชี User"| P3
+  P3 -->|"บันทึก/อัปเดต/ลบบัญชี User"| D3
+  P3 -->|"ผลการจัดการบัญชี (UserID, Report)"| A
 
-  A -->|"ประเภทรายงานที่ต้องการ"| P4(("4.0 ดูรายงาน"))
-  D2 -->|"ข้อมูล Booking & ยอดขาย"| P4
-  P4 -->|"รายงานสรุปยอดขาย, สถิติผู้เข้าชม"| A`;
+  A -->|"ประเภทรายงาน"| P4(("4.0 ดูรายงาน"))
+  D2 -->|"ข้อมูลยอดขายและสถิติเข้าชม"| P4
+  P4 -->|"รายงานสรุปยอดขาย, สถิติผู้เข้าชม"| A`,
+      l2: `flowchart LR
+  A["ผู้ดูแลระบบ (Admin)"] -->|"คำสั่งสร้างบัญชี (Username, Password, Email, Role)"| P31(("3.1 สร้างบัญชี"))
+  P31 -->|"บันทึกบัญชีใหม่"| D3[("D3: User")]
+  P31 -->|"ผลการสร้าง (UserID)"| A
 
-  const mmdL2 = `flowchart LR
-  A["ผู้ดูแลระบบ (Admin)"] -->|"Username, Password, Email, Role"| P31(("3.1 สร้างบัญชี"))
-  P31 -->|"บันทึกบัญชีใหม่ (UserID, Username, Password, Email, Role)"| D3[("D3: User")]
-  P31 -->|"UserID, สถานะการสร้าง"| A
-
-  A -->|"UserID, ข้อมูลที่ต้องการแก้ไข / Role ใหม่"| P32(("3.2 แก้ไขบัญชีและสิทธิ์"))
+  A -->|"คำสั่งแก้ไข (UserID, ข้อมูล/Role ใหม่)"| P32(("3.2 แก้ไขบัญชีและสิทธิ์"))
   D3 -->|"ข้อมูลบัญชีเดิม"| P32
-  P32 -->|"อัปเดตข้อมูลบัญชี / Role"| D3
+  P32 -->|"อัปเดตข้อมูล/Role"| D3
   P32 -->|"ผลการแก้ไข (Report_Change)"| A
 
-  A -->|"UserID / Username ที่ขอยกเลิก"| P33(("3.3 ยกเลิกบัญชี"))
-  D3 -->|"ตรวจสอบสถานะบัญชี"| P33
-  P33 -->|"เปลี่ยนสถานะ / ลบบัญชี"| D3
-  P33 -->|"ผลการยกเลิก (Report_Delete)"| A
+  A -->|"คำสั่งลบ (UserID / Username)"| P33(("3.3 ยกเลิกบัญชี"))
+  D3 -->|"สถานะบัญชีปัจจุบัน"| P33
+  P33 -->|"เปลี่ยนสถานะ/ลบบัญชี"| D3
+  P33 -->|"ผลการลบ (Report_Delete)"| A
 
-  A -->|"คำค้นหา (UserID / Username)"| P34(("3.4 ค้นหาบัญชี"))
+  A -->|"คำสั่งค้นหา (UserID / Username)"| P34(("3.4 ค้นหาบัญชี"))
   D3 -->|"ข้อมูลบัญชีที่ตรงเงื่อนไข"| P34
-  P34 -->|"รายละเอียด User (Username, Role, Email)"| A`;
-
-  app.innerHTML = `
-    <div class="phead">
-      <div>
-        <h1>◈ ฝึกทำ DFD: Zoo Ticketing System (Level 0 → Level 1 → Level 2)</h1>
-        <p>อ้างอิง Exercise 3 · ITDS261 Software Engineering — อ่านโจทย์ ลองทำแบบฝึกแยกองค์ประกอบ แล้วกดเปิดดูเฉลยทีละระดับ</p>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <a class="btn" href="#se-f7">← กลับบท F·2.1 DFD</a>
-        <a class="btn" href="#dfderr">ฝึกจับผิด DFD</a>
-      </div>
-    </div>
-
-    <div class="panel" style="margin-bottom:16px">
-      <h2 style="margin:0 0 8px;font-size:17px">📋 โจทย์สถานการณ์: ระบบจำหน่ายบัตรเข้าสวนสัตว์ (Zoo Ticketing System)</h2>
-      <ul style="margin:0;padding-left:20px;line-height:1.7">
-        <li><b>ผู้เยี่ยมชม (Visitor):</b> เลือกประเภทบัตร (เด็ก/ผู้ใหญ่/ผู้สูงอายุ) และวันที่เข้าชม → ระบบแสดงราคา → ชำระเงินผ่าน <b>บัตรเครดิต</b> หรือ <b>QR Code</b> → รับ <b>Booking ID + QR Code</b> · สามารถตรวจสอบสถานะตั๋วและส่งคำขอยกเลิกก่อนวันเข้าชม (ระบบตรวจเงื่อนไขคืนเงิน)</li>
-        <li><b>เจ้าหน้าที่ขายตั๋ว (Staff):</b> ขายตั๋วหน้าเคาน์เตอร์ (เลือกประเภท จำนวน วันที่ รับชำระ ออกตั๋ว) และช่วยตรวจสอบ แก้ไข หรือยกเลิกตั๋วตามคำร้องขอของผู้เยี่ยมชม</li>
-        <li><b>ผู้ดูแลระบบ (Admin):</b> กำหนดรอบ/ช่วงเวลาเข้าชม, กำหนด/ปรับราคาบัตร, จัดการบัญชีและสิทธิ์การใช้งานของเจ้าหน้าที่ (สร้าง/แก้ไข/ยกเลิก/ค้นหา), และเรียกดูรายงานสรุปยอดขาย + สถิติผู้เข้าชม</li>
-      </ul>
-    </div>
-
-    <div class="panel" style="margin-bottom:16px">
-      <h2 style="margin:0 0 10px;font-size:17px">✍️ แบบฝึกหัดที่ 1: เช็กองค์ประกอบ &amp; จุดหลอกก่อนดูเฉลย</h2>
-      <div id="dfdLabQuiz"></div>
-    </div>
-
-    <div class="panel">
-      <h2 style="margin:0 0 6px;font-size:17px">💡 เฉลยแบบซ่อน-เปิดทีละระดับ (Level 0 → Level 1 → Level 2)</h2>
-      <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px">แนะนำให้ลองวาดลงกระดาษก่อน แล้วค่อยกดเปิดดูเฉลยทีละขั้นเพื่อเช็ก Balancing ครับ</p>
-
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-        <button type="button" class="btn pri" data-sol="l0">ดูเฉลย Level 0 (Context)</button>
-        <button type="button" class="btn" data-sol="l1">ดูเฉลย Level 1</button>
-        <button type="button" class="btn" data-sol="l2">ดูเฉลย Level 2 (Process 3.0)</button>
-      </div>
-
-      <div id="sol-l0" class="dfd-sol" hidden>
-        <h3 style="margin:4px 0 8px">เฉลย Level 0: Context Diagram (Process 0 + 5 External Entities)</h3>
-        <p style="font-size:13.5px;color:var(--muted);margin:0 0 8px">📌 <b>เช็กลิสต์:</b> มี Process <code>0</code> อันเดียว, <b>ห้ามมี Data Store</b>, External Entities ครบ 5 ตัว (ผู้เยี่ยมชม, เจ้าหน้าที่ขายตั๋ว, ผู้ดูแลระบบ, Credit Card Provider, QR Payment Provider)</p>
-        <div class="mmd-wrap"><div class="mmd-lbl">◈ Level 0: Context Diagram</div><div class="mermaid" data-src="${esc(mmdL0)}">${esc(mmdL0)}</div></div>
-      </div>
-
-      <div id="sol-l1" class="dfd-sol" hidden>
-        <h3 style="margin:4px 0 8px">เฉลย Level 1: Overview DFD (4 Processes + 3 Data Stores)</h3>
-        <p style="font-size:13.5px;color:var(--muted);margin:0 0 8px">📌 <b>Balancing Check:</b> เส้นเข้า-ออกจาก External Entities ทั้ง 5 ตัวใน Level 1 ตรงกับ Level 0 ครบถ้วน และเพิ่ม Data Store 3 ตัว: <code>D1: บัตร/ราคา/รอบ</code>, <code>D2: Booking</code>, <code>D3: User</code></p>
-        <div class="mmd-wrap"><div class="mmd-lbl">◈ Level 1: Zoo Ticketing System</div><div class="mermaid" data-src="${esc(mmdL1)}">${esc(mmdL1)}</div></div>
-      </div>
-
-      <div id="sol-l2" class="dfd-sol" hidden>
-        <h3 style="margin:4px 0 8px">เฉลย Level 2: แตก Process 3.0 (จัดการบัญชีและสิทธิ์) → 3.1 – 3.4</h3>
-        <p style="font-size:13.5px;color:var(--muted);margin:0 0 8px">📌 <b>ข้อควรระวังจากตัวอย่าง PDF:</b> อย่าตั้งเลข Process ซ้ำกัน (เช่น <code>3.1</code> สองรอบ) ต้องไล่เป็น <code>3.1 สร้างบัญชี</code>, <code>3.2 แก้ไขบัญชีและสิทธิ์</code>, <code>3.3 ยกเลิกบัญชี</code>, <code>3.4 ค้นหาบัญชี</code> และต้องเชื่อมกับ <code>ผู้ดูแลระบบ</code> + <code>D3: User</code> ให้ Balanced กับ Process 3.0 ใน Level 1</p>
-        <div class="mmd-wrap"><div class="mmd-lbl">◈ Level 2: Process 3.0 จัดการบัญชีและสิทธิ์</div><div class="mermaid" data-src="${esc(mmdL2)}">${esc(mmdL2)}</div></div>
-      </div>
-    </div>
-  `;
-
-  const qs = [
-    {
-      q: "1) จากโจทย์ Zoo Ticketing System มี External Entities ทั้งหมดกี่ตัว (รวมระบบชำระเงินภายนอก)?",
-      c: ["3 ตัว (ผู้เยี่ยมชม, เจ้าหน้าที่, ผู้ดูแลระบบ)", "4 ตัว (เพิ่ม Credit Card)", "5 ตัว (ผู้เยี่ยมชม, เจ้าหน้าที่ขายตั๋ว, ผู้ดูแลระบบ, Credit Card Provider, QR Payment Provider)", "6 ตัว (รวม Booking DB)"],
-      a: 2,
-      why: "มีผู้ใช้งาน 3 กลุ่ม + ผู้ให้บริการชำระเงินภายนอก 2 ระบบ = 5 External Entities (ส่วน Booking DB เป็น Data Store ไม่ใช่ External Entity)"
+  P34 -->|"ผลลัพธ์ข้อมูล User"| A`
     },
     {
-      q: "2) ใน Context Diagram (Level 0) สามารถใส่ Data Store (เช่น D1 บัตร, D2 Booking) ลงไปได้หรือไม่?",
-      c: ["ใส่ได้ เพื่อความละเอียด", "ห้ามใส่เด็ดขาด Data Store จะเริ่มปรากฏใน Level 1 เป็นต้นไป", "ใส่เฉพาะ D2 Booking", "ใส่ได้ถ้ามี Process มากกว่า 1"],
-      a: 1,
-      why: "กฎของ Level 0 (Context Diagram) คือมี Process 0 เพียงอันเดียว + External Entities + Data Flows เท่านั้น ห้ามมี Data Store"
+      id: "food",
+      title: "2) Online Food Ordering System (ระบบสั่งอาหารออนไลน์)",
+      sub: "โจทย์ฝึกทำเพิ่ม · ครบทั้ง Level 0, Level 1 และ Level 2 (แตก Process 1.0)",
+      reqs: [
+        "<b>ลูกค้า (Customer):</b> ค้นหา/เลือกเมนูอาหารและสั่งซื้อ → ชำระเงิน → รับใบเสร็จและสถานะการจัดส่ง",
+        "<b>ร้านอาหาร (Restaurant):</b> จัดการเมนู/ราคาอาหาร, รับคำสั่งซื้อใหม่จากระบบ และอัปเดตสถานะการปรุงอาหาร",
+        "<b>ไรเดอร์ (Rider):</b> รับงานจัดส่งอาหารและอัปเดตสถานะเมื่อส่งถึงลูกค้าสำเร็จ",
+        "<b>Payment Gateway:</b> ตรวจสอบการตัดเงินและส่งผลการชำระเงินกลับเข้าสู่ระบบ"
+      ],
+      l0Note: "Process 0 อันเดียว + 4 External Entities (ลูกค้า, ร้านอาหาร, ไรเดอร์, Payment Gateway) — ห้ามมี Data Store",
+      l1Note: "4 Processes (1.0 สั่งอาหารและชำระเงิน, 2.0 จัดการเมนูและส่งออเดอร์ให้ร้าน, 3.0 จัดส่งอาหาร, 4.0 ดูรายงานยอดขาย) + 3 Data Stores (D1: Menu, D2: Order, D3: Payment)",
+      l2Note: "แตก Process 1.0 (สั่งอาหารและชำระเงิน) → 1.1 เลือกเมนูและคำนวณราคา, 1.2 สร้างคำสั่งซื้อ, 1.3 ดำเนินการชำระเงิน (Balance กับ 1.0 เป๊ะ)",
+      l0: `flowchart LR
+  C["ลูกค้า (Customer)"] -->|"รายการอาหารที่เลือก, ที่อยู่จัดส่ง"| P0(("0 ระบบสั่งอาหารออนไลน์"))
+  C -->|"ข้อมูลชำระเงิน"| P0
+  P0 -->|"รายการเมนูและราคา"| C
+  P0 -->|"ใบเสร็จ, หมายเลข Order, สถานะจัดส่ง"| C
+
+  R["ร้านอาหาร (Restaurant)"] -->|"ข้อมูลเมนูและราคา"| P0
+  R -->|"สถานะการปรุงอาหาร"| P0
+  P0 -->|"คำสั่งซื้อใหม่ (Order)"| R
+  P0 -->|"รายงานยอดขายร้าน"| R
+
+  D["ไรเดอร์ (Rider)"] -->|"สถานะรับงาน/ส่งสำเร็จ"| P0
+  P0 -->|"รายละเอียดงานจัดส่งและที่อยู่"| D
+
+  P0 -->|"คำขอตัดเงินและยอดรวม"| PG["Payment Gateway"]
+  PG -->|"ผลการชำระเงิน"| P0`,
+      l1: `flowchart LR
+  C["ลูกค้า (Customer)"] -->|"รายการอาหารที่เลือก, ที่อยู่จัดส่ง"| P1(("1.0 สั่งอาหารและชำระเงิน"))
+  C -->|"ข้อมูลชำระเงิน"| P1
+  D1[("D1: Menu")] -->|"ข้อมูลเมนูและราคา"| P1
+  P1 -->|"คำขอตัดเงินและยอดรวม"| PG["Payment Gateway"]
+  PG -->|"ผลการชำระเงิน"| P1
+  P1 -->|"บันทึก Order ใหม่"| D2[("D2: Order")]
+  P1 -->|"บันทึกประวัติชำระเงิน"| D3[("D3: Payment")]
+  P1 -->|"รายการเมนูและราคา"| C
+  P1 -->|"ใบเสร็จ, หมายเลข Order"| C
+
+  R["ร้านอาหาร (Restaurant)"] -->|"ข้อมูลเมนูและราคา"| P2(("2.0 จัดการเมนูและรับออเดอร์"))
+  R -->|"สถานะการปรุงอาหาร"| P2
+  P2 -->|"อัปเดตเมนูและราคา"| D1
+  D2 -->|"ข้อมูล Order ใหม่"| P2
+  P2 -->|"อัปเดตสถานะกำลังปรุง/พร้อมส่ง"| D2
+  P2 -->|"คำสั่งซื้อใหม่ (Order)"| R
+
+  D2 -->|"ข้อมูล Order พร้อมส่ง"| P3(("3.0 จัดส่งอาหาร"))
+  P3 -->|"รายละเอียดงานจัดส่งและที่อยู่"| D["ไรเดอร์ (Rider)"]
+  D -->|"สถานะรับงาน/ส่งสำเร็จ"| P3
+  P3 -->|"อัปเดตสถานะจัดส่ง"| D2
+  P3 -->|"สถานะจัดส่ง"| C
+
+  D2 -->|"ข้อมูล Order สำเร็จ"| P4(("4.0 สรุปรายงานยอดขาย"))
+  D3 -->|"ข้อมูลยอดชำระ"| P4
+  P4 -->|"รายงานยอดขายร้าน"| R`,
+      l2: `flowchart LR
+  C["ลูกค้า (Customer)"] -->|"รายการอาหารที่เลือก"| P11(("1.1 เลือกเมนูและคำนวณราคา"))
+  D1[("D1: Menu")] -->|"ข้อมูลเมนูและราคา"| P11
+  P11 -->|"รายการเมนูและราคา"| C
+  P11 -->|"รายการอาหารพร้อมยอดรวม"| P12(("1.2 สร้างคำสั่งซื้อ"))
+
+  C -->|"ที่อยู่จัดส่ง"| P12
+  P12 -->|"บันทึก Order ใหม่ (รอชำระ)"| D2[("D2: Order")]
+  P12 -->|"หมายเลข Order, ยอดรวม"| P13(("1.3 ดำเนินการชำระเงิน"))
+
+  C -->|"ข้อมูลชำระเงิน"| P13
+  P13 -->|"คำขอตัดเงินและยอดรวม"| PG["Payment Gateway"]
+  PG -->|"ผลการชำระเงิน"| P13
+  P13 -->|"อัปเดตสถานะชำระแล้ว"| D2
+  P13 -->|"บันทึกประวัติชำระเงิน"| D3[("D3: Payment")]
+  P13 -->|"ใบเสร็จ, หมายเลข Order"| C`
     },
     {
-      q: "3) หากแตก Process 3.0 (จัดการบัญชีและสิทธิ์) เป็น Level 2 ข้อใดเป็นการตั้งเลขและชื่อ Process ที่ถูกต้อง?",
-      c: ["3.1 สร้างบัญชี, 3.2 ยกเลิกบัญชี, 3.1 ค้นหาบัญชี", "3.1 สร้างบัญชี, 3.2 แก้ไขบัญชีและสิทธิ์, 3.3 ยกเลิกบัญชี, 3.4 ค้นหาบัญชี", "1.1 สร้างบัญชี, 1.2 แก้ไขบัญชี", "4.1 สร้างบัญชี, 4.2 ยกเลิกบัญชี"],
-      a: 1,
-      why: "เลข Process ใน Level 2 ของ Process 3.0 ต้องขึ้นต้นด้วย 3.x เรียงลำดับไม่ซ้ำกัน (3.1, 3.2, 3.3, 3.4)"
-    },
-    {
-      q: "4) Process 4.0 (ดูรายงาน) อ่านข้อมูลยอดขายและสถิติผู้เข้าชมมาจาก Data Store ใด และส่งออกให้ใคร?",
-      c: ["อ่านจาก D2 Booking → ส่งให้ ผู้ดูแลระบบ", "อ่านจาก D3 User → ส่งให้ ผู้เยี่ยมชม", "อ่านจาก D1 บัตร → ส่งให้ QR Payment Provider", "ไม่ต้องมี Input แค่ส่งรายงานออก (Miracle)"],
-      a: 0,
-      why: "ยอดขายและสถิติผู้เข้าชมถูกบันทึกอยู่ใน D2 Booking แล้ว Process 4.0 นำมาประมวลผลส่งรายงานให้ ผู้ดูแลระบบ (Admin)"
+      id: "hospital",
+      title: "3) Hospital Appointment System (ระบบนัดหมายแพทย์)",
+      sub: "โจทย์ฝึกทำเพิ่ม · ครบทั้ง Level 0, Level 1 และ Level 2 (แตก Process 1.0)",
+      reqs: [
+        "<b>ผู้ป่วย (Patient):</b> ขอจองคิวนัดหมาย, ขอยกเลิก/เลื่อนนัด → รับใบนัดหมายและผลยืนยัน",
+        "<b>แพทย์ (Doctor):</b> ส่งตารางเวลาออกตรวจ, บันทึกผลการตรวจรักษา → รับรายชื่อผู้ป่วยที่นัดหมายในแต่ละวัน",
+        "<b>เจ้าหน้าที่เวชระเบียน (Staff):</b> ขอเรียกดูรายงานสถิติการนัดหมายประจำวัน และช่วยจัดการคิวผู้ป่วย"
+      ],
+      l0Note: "Process 0 อันเดียว + 3 External Entities (ผู้ป่วย, แพทย์, เจ้าหน้าที่เวชระเบียน)",
+      l1Note: "4 Processes (1.0 จอง/จัดการคิวนัดหมาย, 2.0 จัดการตารางออกตรวจ, 3.0 บันทึกผลตรวจรักษา, 4.0 สรุปรายงานนัดหมาย) + 3 Data Stores (D1: Schedule, D2: Appointment, D3: Patient Record)",
+      l2Note: "แตก Process 1.0 (จอง/จัดการคิวนัดหมาย) → 1.1 ตรวจสอบตารางว่าง, 1.2 บันทึกการจองคิว, 1.3 ยกเลิก/เลื่อนนัด",
+      l0: `flowchart LR
+  P["ผู้ป่วย (Patient)"] -->|"คำขอจองนัด (วัน/เวลา/แผนก)"| P0(("0 ระบบนัดหมายแพทย์"))
+  P -->|"รหัสนัด, คำขอยกเลิก/เลื่อนนัด"| P0
+  P0 -->|"ใบนัดหมาย, ช่วงเวลาว่าง"| P
+  P0 -->|"ผลยืนยันยกเลิก/เลื่อนนัด"| P
+
+  D["แพทย์ (Doctor)"] -->|"ตารางเวลาออกตรวจ"| P0
+  D -->|"ผลการตรวจและคำสั่งยา"| P0
+  P0 -->|"รายชื่อผู้ป่วยนัดหมายประจำวัน"| D
+
+  S["เจ้าหน้าที่เวชระเบียน (Staff)"] -->|"คำขอรายงานประจำวัน"| P0
+  P0 -->|"รายงานสถิติการนัดหมาย"| S`,
+      l1: `flowchart LR
+  P["ผู้ป่วย (Patient)"] -->|"คำขอจองนัด (วัน/เวลา/แผนก)"| P1(("1.0 จอง/จัดการคิวนัดหมาย"))
+  P -->|"รหัสนัด, คำขอยกเลิก/เลื่อนนัด"| P1
+  D1[("D1: Doctor Schedule")] -->|"ตารางเวลาว่างของแพทย์"| P1
+  P1 -->|"บันทึก/แก้ไข/ยกเลิกนัด"| D2[("D2: Appointment")]
+  P1 -->|"ใบนัดหมาย, ช่วงเวลาว่าง"| P
+  P1 -->|"ผลยืนยันยกเลิก/เลื่อนนัด"| P
+
+  D["แพทย์ (Doctor)"] -->|"ตารางเวลาออกตรวจ"| P2(("2.0 จัดการตารางออกตรวจ"))
+  P2 -->|"บันทึก/อัปเดตตารางออกตรวจ"| D1
+  D2 -->|"ข้อมูลนัดหมายรายวัน"| P2
+  P2 -->|"รายชื่อผู้ป่วยนัดหมายประจำวัน"| D
+
+  D["แพทย์ (Doctor)"] -->|"ผลการตรวจและคำสั่งยา"| P3(("3.0 บันทึกผลตรวจรักษา"))
+  D2 -->|"ข้อมูลคิวที่เข้าตรวจ"| P3
+  P3 -->|"บันทึกประวัติการรักษา"| D3[("D3: Patient Record")]
+
+  S["เจ้าหน้าที่เวชระเบียน (Staff)"] -->|"คำขอรายงานประจำวัน"| P4(("4.0 สรุปรายงานนัดหมาย"))
+  D2 -->|"สถิติการนัดหมายและยกเลิก"| P4
+  P4 -->|"รายงานสถิติการนัดหมาย"| S`,
+      l2: `flowchart LR
+  P["ผู้ป่วย (Patient)"] -->|"คำขอจองนัด (วัน/เวลา/แผนก)"| P11(("1.1 ตรวจสอบตารางว่าง"))
+  D1[("D1: Doctor Schedule")] -->|"ตารางเวลาว่างของแพทย์"| P11
+  P11 -->|"ช่วงเวลาว่าง"| P
+  P11 -->|"เวลาที่เลือกได้"| P12(("1.2 บันทึกการจองคิว"))
+  P12 -->|"บันทึกการจองนัดใหม่"| D2[("D2: Appointment")]
+  P12 -->|"ใบนัดหมาย"| P
+
+  P -->|"รหัสนัด, คำขอยกเลิก/เลื่อนนัด"| P13(("1.3 ยกเลิก/เลื่อนนัด"))
+  D2 -->|"ข้อมูลนัดเดิม"| P13
+  D1 -->|"ตารางว่าง (กรณีเลื่อนนัด)"| P13
+  P13 -->|"อัปเดตสถานะ/เวลาใหม่"| D2
+  P13 -->|"ผลยืนยันยกเลิก/เลื่อนนัด"| P`
     }
   ];
 
-  const qBox = document.getElementById("dfdLabQuiz");
-  qBox.innerHTML = qs.map((item, idx) => `
-    <div style="padding:10px 0;${idx ? "border-top:1px solid var(--line)" : ""}">
-      <div style="font-weight:600;margin-bottom:6px">${esc(item.q)}</div>
-      <div style="display:flex;flex-direction:column;gap:5px" data-q="${idx}">
-        ${item.c.map((opt, oi) => `<button type="button" class="opt" data-oi="${oi}" style="text-align:left;padding:8px 12px">${esc(opt)}</button>`).join("")}
+  let curIdx = 0;
+  let curSol = "l0";
+  let zoom = 1.25;
+
+  function drawLab(){
+    const c = CASES[curIdx];
+    const src = c[curSol];
+    const note = curSol === "l0" ? c.l0Note : curSol === "l1" ? c.l1Note : c.l2Note;
+    const lvlTitle = curSol === "l0" ? "Level 0: Context Diagram" : curSol === "l1" ? "Level 1: Overview DFD" : "Level 2: Detailed Sub-process";
+
+    app.innerHTML = `
+      <div class="phead">
+        <div>
+          <h1>◈ ฝึกทำ DFD (Level 0 → Level 1 → Level 2)</h1>
+          <p>อ่านโจทย์สถานการณ์ ลองวาดลงกระดาษก่อน แล้วกดเปิดดูและซูมรูปเฉลยทีละระดับ (Balanced 100%)</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn pri" id="dfdRand">🎲 สุ่มโจทย์</button>
+          <a class="btn" href="#se-f7">← กลับบท F·2.1 DFD</a>
+        </div>
       </div>
-      <div class="dfd-fb" id="dfb-${idx}" style="font-size:13px;margin-top:6px;display:none"></div>
-    </div>
-  `).join("");
 
-  qBox.querySelectorAll(".opt").forEach(btn => {
-    btn.onclick = () => {
-      const wrap = btn.closest("[data-q]"), qi = +wrap.dataset.q, oi = +btn.dataset.oi, item = qs[qi];
-      wrap.querySelectorAll(".opt").forEach(b => { b.disabled = true; });
-      const ok = oi === item.a;
-      btn.style.borderColor = ok ? "var(--good)" : "var(--coral)";
-      btn.style.background = ok ? "color-mix(in srgb,var(--good) 12%,transparent)" : "color-mix(in srgb,var(--coral) 12%,transparent)";
-      if (!ok){
-        const rightBtn = wrap.querySelector(`[data-oi="${item.a}"]`);
-        if (rightBtn) rightBtn.style.borderColor = "var(--good)";
-      }
-      const fb = document.getElementById("dfb-" + qi);
-      fb.style.display = "block";
-      fb.style.color = ok ? "var(--good)" : "var(--coral)";
-      fb.textContent = (ok ? "✓ ถูกต้อง: " : "✗ ยังไม่ตรง: ") + item.why;
-    };
-  });
+      <div class="fchips" style="margin:0 0 14px">
+        ${CASES.map((item, i) => `<button type="button" class="fchip" data-cidx="${i}" aria-pressed="${i === curIdx}">${esc(item.title)}</button>`).join("")}
+      </div>
 
-  app.querySelectorAll("[data-sol]").forEach(btn => {
-    btn.onclick = () => {
-      const key = btn.dataset.sol;
-      app.querySelectorAll("[data-sol]").forEach(b => b.classList.toggle("pri", b === btn));
-      app.querySelectorAll(".dfd-sol").forEach(el => { el.hidden = el.id !== "sol-" + key; });
-      const target = document.getElementById("sol-" + key);
-      if (target && typeof renderMermaidDiagrams === "function") renderMermaidDiagrams(target);
+      <div class="panel" style="margin-bottom:14px">
+        <h2 style="margin:0 0 4px;font-size:17px">📋 โจทย์: ${esc(c.title)}</h2>
+        <p style="margin:0 0 10px;color:var(--muted);font-size:13px">${esc(c.sub)}</p>
+        <ul style="margin:0;padding-left:20px;line-height:1.7">
+          ${c.reqs.map(r => `<li>${r}</li>`).join("")}
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <div>
+            <h2 style="margin:0;font-size:17px">💡 เฉลย: ${lvlTitle}</h2>
+            <p style="margin:2px 0 0;color:var(--muted);font-size:13px">📌 ${esc(note)}</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn ${curSol === "l0" ? "pri" : ""}" data-sol="l0">Level 0</button>
+            <button type="button" class="btn ${curSol === "l1" ? "pri" : ""}" data-sol="l1">Level 1</button>
+            <button type="button" class="btn ${curSol === "l2" ? "pri" : ""}" data-sol="l2">Level 2</button>
+          </div>
+        </div>
+
+        <div class="dfd-zoom-box" id="dfdZoomBox">
+          <div class="dfd-zoom-bar">
+            <span>🔍 ลากเพื่อเลื่อนดูรูป · กดปุ่มซูมเพื่อขยายอ่านป้ายลูกศรให้ชัด</span>
+            <div class="dfd-zoom-ctrls">
+              <button type="button" class="btn" id="zOut">− ซูมออก</button>
+              <button type="button" class="btn" id="z100">100%</button>
+              <button type="button" class="btn" id="zIn">+ ซูมเข้า</button>
+              <button type="button" class="btn" id="z180">180%</button>
+              <button type="button" class="btn" id="zFs">⛶ เต็มจอ</button>
+              <span id="zPct" style="font-family:var(--mono);min-width:44px;text-align:center">${Math.round(zoom * 100)}%</span>
+            </div>
+          </div>
+          <div class="dfd-zoom-stage" id="dfdStage">
+            <div class="dfd-zoom-inner" id="dfdInner" style="transform:scale(${zoom})">
+              <div class="mermaid" data-src="${esc(src)}">${esc(src)}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    app.querySelectorAll("[data-cidx]").forEach(b => b.onclick = () => {
+      curIdx = +b.dataset.cidx; curSol = "l0"; zoom = 1.25; drawLab();
+    });
+    document.getElementById("dfdRand").onclick = () => {
+      curIdx = (curIdx + 1 + Math.floor(Math.random() * (CASES.length - 1))) % CASES.length;
+      curSol = "l0"; zoom = 1.25; drawLab();
     };
-  });
+    app.querySelectorAll("[data-sol]").forEach(b => b.onclick = () => {
+      curSol = b.dataset.sol; drawLab();
+    });
+
+    const box = document.getElementById("dfdZoomBox");
+    const stage = document.getElementById("dfdStage");
+    const inner = document.getElementById("dfdInner");
+    const pct = document.getElementById("zPct");
+    const setZoom = z => {
+      zoom = Math.max(0.6, Math.min(3.0, z));
+      inner.style.transform = `scale(${zoom})`;
+      pct.textContent = Math.round(zoom * 100) + "%";
+    };
+    document.getElementById("zOut").onclick = () => setZoom(zoom - 0.25);
+    document.getElementById("zIn").onclick = () => setZoom(zoom + 0.25);
+    document.getElementById("z100").onclick = () => setZoom(1.0);
+    document.getElementById("z180").onclick = () => setZoom(1.8);
+    document.getElementById("zFs").onclick = () => {
+      const fs = box.classList.toggle("fs");
+      document.getElementById("zFs").textContent = fs ? "✕ ออกจากเต็มจอ" : "⛶ เต็มจอ";
+    };
+
+    let drag = false, sx = 0, sy = 0, sl = 0, st = 0;
+    stage.onmousedown = e => { drag = true; sx = e.clientX; sy = e.clientY; sl = stage.scrollLeft; st = stage.scrollTop; };
+    addEventListener("mouseup", () => { drag = false; });
+    stage.onmousemove = e => { if (!drag) return; stage.scrollLeft = sl - (e.clientX - sx); stage.scrollTop = st - (e.clientY - sy); };
+
+    if (typeof renderMermaidDiagrams === "function") renderMermaidDiagrams(app);
+  }
+
+  drawLab();
 }
 
 /* ---------- keyboard shortcuts ---------- */
