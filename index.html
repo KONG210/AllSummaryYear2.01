@@ -817,7 +817,7 @@ body.sb-collapsed .sidebar{margin-left:calc(var(--sb-w) * -1)}
 .sb-tools{display:flex;flex-direction:column;gap:2px}
 .sb-tgrp{font-size:10.5px;font-weight:700;letter-spacing:.03em;color:var(--muted);padding:10px 10px 3px;margin-top:4px;border-top:1px solid var(--line);opacity:.9}
 .sb-tgrp:first-child{margin-top:0;padding-top:2px;border-top:0}
-.sb-tool{display:flex;align-items:flex-start;gap:9px;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:13px;font-weight:500;transition:background .12s,color .12s;line-height:1.35}
+.sb-tool{display:flex;align-items:flex-start;gap:9px;min-height:38px;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:13px;font-weight:500;transition:background .12s,color .12s;line-height:1.35}
 .sb-tool:hover{background:var(--sunk);color:var(--ink)}
 .sb-tool.on{background:color-mix(in srgb,var(--grape) 11%,var(--sunk));color:var(--ink);font-weight:600}
 .sb-tool .ic{width:18px;text-align:center;font-size:14px;opacity:.9;flex:none;margin-top:1px}
@@ -826,9 +826,9 @@ body.sb-collapsed .sidebar{margin-left:calc(var(--sb-w) * -1)}
 .sb-tool.on .sb-tmeta{color:var(--grape);opacity:.95}
 .sb-tool .cnt{margin-left:auto;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--coral);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;align-self:center}
 .sb-tool .cnt:empty{display:none}
-.quick-hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:0 0 26px}
-.qhub-card{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);text-decoration:none;color:var(--ink);transition:border-color .15s,background .15s}
-.qhub-card:hover{border-color:var(--grape);background:var(--sunk)}
+.quick-hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin:0 0 26px}
+.qhub-card{display:flex;flex-direction:column;gap:4px;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);text-decoration:none;color:var(--ink);transition:border-color .15s,background .15s,box-shadow .15s}
+.qhub-card:hover,.qhub-card:focus-visible{border-color:var(--c1,var(--grape));background:var(--sunk);outline:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--c1,var(--grape)) 22%,transparent)}
 .qhub-top{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
 .qhub-badge{font-family:var(--mono);font-size:11px;font-weight:600;padding:2px 6px;border-radius:6px;background:color-mix(in srgb,var(--c1,var(--grape)) 12%,transparent);color:var(--c1,var(--grape));width:fit-content}
 .qhub-sub{font-size:12px;color:var(--muted);line-height:1.4}
@@ -850,11 +850,11 @@ header.top .wrap{max-width:1200px;height:100%;min-height:0;display:flex;align-it
 .crumbs .sep{opacity:.45;font-size:12px}
 .crumbs span.cur{background:transparent;color:var(--ink);font-weight:600;padding:3px 4px;overflow:hidden;text-overflow:ellipsis}
 .top-right{display:flex;align-items:center;gap:6px;margin-left:auto;flex:none}
-.fs-pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden;height:32px}
-.fs-pill button{border:0;background:transparent;padding:0 9px;height:100%;font-size:12.5px;font-weight:600;color:var(--muted);transition:background .12s,color .12s}
+.fs-pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden;height:38px}
+.fs-pill button{border:0;background:transparent;padding:0 10px;height:100%;font-size:12.5px;font-weight:600;color:var(--muted);transition:background .12s,color .12s}
 .fs-pill button:hover{background:var(--sunk);color:var(--ink)}
 .fs-pill button[aria-pressed="true"]{background:var(--sunk);color:var(--ink)}
-.tool{height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:500;box-shadow:none;transition:background .12s,border-color .12s}
+.tool{height:38px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:500;box-shadow:none;transition:background .12s,border-color .12s}
 .tool:hover{background:var(--sunk);border-color:var(--line-strong);transform:none}
 .readbar{height:2px;background:var(--grape);border-radius:0}
 main.wrap{max-width:1120px;width:100%;padding-block:28px 88px}
@@ -865,7 +865,7 @@ main.wrap{max-width:1120px;width:100%;padding-block:28px 88px}
 .hero-min h1{margin:10px 0 4px;font-size:clamp(24px,3.2vw,32px);font-weight:700;color:var(--ink)}
 .hero-min p{margin:0;color:var(--muted);font-size:15px}
 .hero-metrics{display:flex;gap:10px;flex-wrap:wrap}
-.metric{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);min-width:150px}
+.metric{display:flex;align-items:center;gap:10px;flex:1 1 150px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);min-width:150px}
 .metric b{font-family:var(--mono);font-size:20px;font-weight:700;line-height:1;color:var(--ink)}
 .metric small{display:block;font-size:12px;color:var(--muted);line-height:1.35}
 
@@ -910,9 +910,9 @@ a.step.next:hover{background:color-mix(in srgb,var(--ink) 88%,transparent);color
 .markRead .box{width:16px;height:16px;border-radius:4px;font-size:11px;border-width:1.5px}
 
 .reader{grid-template-columns:minmax(0,1fr) 232px;gap:36px}
-.doc{background:transparent;border:0;border-radius:0;padding:4px 0 36px;box-shadow:none;font-size:var(--reader-fs);line-height:1.82}
+.doc{background:transparent;border:0;border-radius:0;padding:4px 0 36px;box-shadow:none;font-size:var(--reader-fs);line-height:1.75}
 .doc > h1:first-child{font-size:clamp(24px,3vw,30px);margin:4px 0 14px;font-weight:700;letter-spacing:-.02em}
-.doc h2{font-size:1.3em;margin:38px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);gap:10px}
+.doc h2{font-size:1.3em;margin:40px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);gap:10px}
 .doc h2::before{width:26px;height:26px;border-radius:7px;font-size:12.5px;font-family:var(--mono)}
 .doc h3{font-size:1.08em;margin:24px 0 8px;color:var(--ink);font-weight:600}
 .doc p,.doc li{max-width:72ch}
@@ -921,7 +921,7 @@ a.step.next:hover{background:color-mix(in srgb,var(--ink) 88%,transparent);color
 
 /* Callout Cards (Notion Style) */
 .doc blockquote{
-  margin:16px 0;padding:12px 16px 12px 44px;border-radius:10px;max-width:72ch;
+  margin:20px 0;padding:12px 16px 12px 44px;border-radius:10px;max-width:72ch;
   border:1px solid var(--line);border-left:3px solid var(--sky);
   background:color-mix(in srgb,var(--sky) 6%,var(--surface));box-shadow:none;transition:none
 }
@@ -968,7 +968,7 @@ a.step.next:hover{background:color-mix(in srgb,var(--ink) 88%,transparent);color
 .doc details[open] summary{padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
 
 /* Tables & Right TOC */
-.tbl{border-radius:10px;border:1px solid var(--line);margin:16px 0}
+.tbl{border-radius:10px;border:1px solid var(--line);margin:20px 0}
 .doc table{font-size:14px}
 .doc th{background:var(--sunk);color:var(--ink);font-weight:600;font-size:13px}
 .doc th,.doc td{padding:9px 12px}
@@ -988,25 +988,33 @@ a.step.next:hover{background:color-mix(in srgb,var(--ink) 88%,transparent);color
 .btn:hover{transform:none;background:var(--sunk)}
 .btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn.pri:hover{background:color-mix(in srgb,var(--ink) 88%,transparent)}
-.fchip{height:34px;border-radius:8px;border-width:1px;font-size:13px}
+.fchip{min-height:38px;height:auto;padding:6px 12px;border-radius:8px;border-width:1px;font-size:13px}
 .fchip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+body.focus-mode .sidebar{margin-left:calc(var(--sb-w) * -1)}
+body.focus-mode .reader{grid-template-columns:minmax(0,1fr)}
+body.focus-mode .toc{display:none}
+body.focus-mode .doc{max-width:72ch;margin-inline:auto;width:100%}
+.focusBtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (max-width:700px){.focusBtn{grid-column:1/-1}}
 .opt{border-radius:10px;border-width:1px}
 .opt:hover:not([disabled]){transform:none;background:var(--sunk)}
 @media (max-width:1180px){.reader{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
-@media (max-width:600px){.fs-pill{display:none}}
-@media print{.sidebar,.sb-backdrop,.top,.fab,.a4-bar{display:none!important}.workspace{width:100%!important;padding:0!important}.wrap{max-width:none!important;padding:0!important}body{background:#fff!important;color:#000!important}.a4-sheet{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;font-size:10.5px!important;line-height:1.35!important}}
+@media (max-width:600px){.fs-pill{display:none}.crumbs{order:0;flex-basis:auto}}
+@media print{.sidebar,.sb-backdrop,.top,.fab,.a4-bar{display:none!important}.workspace{width:100%!important;padding:0!important}.wrap{max-width:none!important;padding:0!important}body{background:#fff!important;color:#000!important}.a4-sheet{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;max-width:none!important;width:100%!important;font-size:10.5px!important;line-height:1.35!important}.a4-grid{grid-template-columns:1fr 1fr!important}.a4-box{break-inside:avoid;page-break-inside:avoid}}
 @page{size:A4 portrait;margin:8mm}
 .sb-tgrp-wrap{margin-top:4px;border-top:1px solid var(--line);padding-top:4px}
 .sb-tgrp-wrap:first-child{margin-top:0;border-top:0;padding-top:0}
-.sb-tgrp{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:transparent;cursor:pointer;font-family:inherit;font-size:10.5px;font-weight:700;letter-spacing:.03em;color:var(--muted);padding:6px 10px 4px;border-radius:6px;text-align:left;transition:background .12s,color .12s}
-.sb-tgrp:hover{background:var(--sunk);color:var(--ink)}
+.sb-tgrp{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:38px;border:0;background:transparent;cursor:pointer;font-family:inherit;font-size:10.5px;font-weight:700;letter-spacing:.03em;color:var(--muted);padding:6px 10px;border-radius:6px;text-align:left;transition:background .12s,color .12s}
+.sb-tgrp:hover,.sb-tgrp:focus-visible{background:var(--sunk);color:var(--ink);outline:none}
+.sb-tool:focus-visible,.sb-chap:focus-visible{background:var(--sunk);color:var(--ink);outline:2px solid var(--grape);outline-offset:-2px}
 .sb-tgrp .tg-chv{font-size:10px;transition:transform .16s}
 .sb-tgrp-wrap.closed .sb-tgrp .tg-chv{transform:rotate(-90deg)}
 .sb-tlist{display:flex;flex-direction:column;gap:2px}
 .sb-tgrp-wrap.closed .sb-tlist{display:none}
 .a4-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
 .a4-sheet{background:#fff;color:#111827;border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:12px;line-height:1.42;max-width:860px;margin:0 auto}
-.a4-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:2px solid #111827;padding-bottom:6px;margin-bottom:10px}
+.a4-sheet code{font-family:var(--mono);font-size:.9em;background:#f3f4f6;color:#111827;padding:0 4px;border-radius:4px}
+.a4-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:6px 12px;border-bottom:2px solid #111827;padding-bottom:6px;margin-bottom:10px}
 .a4-head h1{font-size:16px;margin:0;color:#111827}
 .a4-id{font-size:11.5px;color:#374151;white-space:nowrap}
 .a4-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
@@ -1016,17 +1024,32 @@ a.step.next:hover{background:color-mix(in srgb,var(--ink) 88%,transparent);color
 .a4-box ul{margin:0;padding-left:14px}
 .a4-box li{margin:1.5px 0}
 .a4-full{grid-column:1 / -1}
-@media (max-width:720px){.a4-grid{grid-template-columns:1fr}}
+@media (max-width:720px){.a4-sheet{padding:14px 12px}.a4-id{white-space:normal}.a4-grid{grid-template-columns:1fr}}
 .dfd-zoom-box{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden;margin-top:8px}
 .dfd-zoom-box.fs{position:fixed;inset:12px;z-index:90;margin:0;display:flex;flex-direction:column;box-shadow:0 24px 64px rgb(0 0 0 / .45)}
 .dfd-zoom-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--sunk);font-size:12.5px}
 .dfd-zoom-ctrls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .dfd-zoom-ctrls .btn{height:30px;padding:0 10px;font-size:12px;border-radius:7px}
-.dfd-zoom-stage{overflow:auto;max-height:74vh;min-height:380px;padding:18px;background:var(--bg);cursor:grab;user-select:none}
+.dfd-zoom-stage{overflow:auto;max-height:74vh;min-height:380px;padding:18px;background:var(--bg);cursor:grab;user-select:none;touch-action:pan-x pan-y}
 .dfd-zoom-box.fs .dfd-zoom-stage{flex:1;max-height:none}
 .dfd-zoom-stage:active{cursor:grabbing}
 .dfd-zoom-inner{transform-origin:top left;display:inline-block;min-width:920px;transition:transform .12s ease}
 .dfd-zoom-inner .mermaid svg{max-width:none!important;height:auto!important;min-width:900px}
+@media (max-width:640px){.dfd-zoom-stage{min-height:280px;max-height:62vh;padding:10px}.dfd-zoom-box.fs{inset:6px}}
+.doc img,.doc .mmd-wrap,.doc .dfdwrap{position:relative;cursor:zoom-in;transition:border-color .15s,box-shadow .15s}
+.doc img:hover,.doc .mmd-wrap:hover,.doc .dfdwrap:hover{box-shadow:0 0 0 2px color-mix(in srgb,var(--grape) 28%,transparent)}
+.doc .mmd-wrap::after,.doc .dfdwrap::after{content:"🔍 คลิกเพื่อซูม";position:absolute;top:8px;right:10px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--sunk);border:1px solid var(--line);color:var(--muted);opacity:0;pointer-events:none;transition:opacity .15s}
+.doc .mmd-wrap:hover::after,.doc .dfdwrap:hover::after{opacity:1}
+.zoom-lb{position:fixed;inset:0;z-index:120;background:rgb(0 0 0 / .72);backdrop-filter:blur(4px);display:none;flex-direction:column;padding:14px}
+.zoom-lb.open{display:flex}
+.zoom-lb-box{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;box-shadow:0 24px 64px rgb(0 0 0 / .5)}
+.zoom-lb-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--sunk);font-size:13px}
+.zoom-lb-stage{flex:1;min-height:0;overflow:auto;padding:24px;background:var(--bg);cursor:grab;user-select:none;touch-action:pan-x pan-y;display:flex;align-items:flex-start;justify-content:flex-start}
+.zoom-lb-stage:active{cursor:grabbing}
+.zoom-lb-inner{transform-origin:top left;display:inline-block;transition:transform .12s ease}
+.zoom-lb-inner img{max-width:none;height:auto;display:block;border-radius:8px}
+.zoom-lb-inner svg{max-width:none!important;height:auto!important;min-width:680px;display:block}
+@media (max-width:640px){.zoom-lb{padding:6px}.zoom-lb-stage{padding:12px}.zoom-lb-inner svg{min-width:480px}}
 </style>
 
 <div class="sb-backdrop" id="sbBackdrop"></div>
@@ -1102,6 +1125,23 @@ a.step.next:hover{background:color-mix(in srgb,var(--ink) 88%,transparent);color
   <div class="modes"><button data-m="25" aria-pressed="true">อ่าน 25 นาที</button><button data-m="5" aria-pressed="false">พัก 5 นาที</button></div>
   <div class="clock" id="clock">25:00</div>
   <div class="row"><button class="btn pri" id="tgo">เริ่ม</button><button class="btn" id="treset">รีเซ็ต</button></div>
+</div>
+<div class="zoom-lb" id="zoomLb" role="dialog" aria-modal="true" aria-label="ดูภาพขนาดขยาย">
+  <div class="zoom-lb-box">
+    <div class="zoom-lb-bar">
+      <span>🔍 ลากเพื่อเลื่อนดู · Ctrl+Scroll เพื่อซูม</span>
+      <div class="dfd-zoom-ctrls">
+        <button type="button" class="btn" id="lbOut">− ซูมออก</button>
+        <button type="button" class="btn" id="lb100">100%</button>
+        <button type="button" class="btn" id="lbIn">+ ซูมเข้า</button>
+        <span id="lbPct" style="font-family:var(--mono);min-width:44px;text-align:center">100%</span>
+        <button type="button" class="btn pri" id="lbClose">✕ ปิด (Esc)</button>
+      </div>
+    </div>
+    <div class="zoom-lb-stage" id="lbStage">
+      <div class="zoom-lb-inner" id="lbInner"></div>
+    </div>
+  </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
@@ -1410,6 +1450,7 @@ async function renderChapter(hit, mode){
         <button role="tab" aria-selected="${mode === "quiz"}" data-go="${c.id === "web-review" ? "#exam:web-theory" : "#" + c.id + "-quiz"}">แบบฝึกหัด</button>
       </div>
       <div class="topActs">
+        ${quiz ? "" : `<button type="button" class="step focusBtn" id="focusBtn" aria-pressed="${document.body.classList.contains("focus-mode")}" title="สลับโหมดอ่านแบบโฟกัส (ซ่อนแถบข้างและสารบัญ)"><span>🎯 โหมดโฟกัส</span></button>`}
         <button class="markRead" id="markRead" aria-pressed="${isRead(c.id)}"><span class="box">${isRead(c.id) ? "✓" : ""}</span><span class="lbl">${isRead(c.id) ? "อ่านแล้ว" : "ทำเครื่องหมายว่าอ่านแล้ว"}</span></button>
         <div class="stepNav">
           ${prev ? `<a class="step" href="#${prev.id}${q}" title="บทก่อนหน้า: ${esc(prev.num + " " + prev.title)}"><span class="arr">←</span><span>${prev.num}</span></a>` : `<span class="step off" aria-hidden="true"><span class="arr">←</span></span>`}
@@ -1434,9 +1475,19 @@ async function renderChapter(hit, mode){
     mr.querySelector(".box").textContent = v ? "✓" : ""; mr.querySelector(".lbl").textContent = v ? "อ่านแล้ว" : "ทำเครื่องหมายว่าอ่านแล้ว";
     if (typeof renderSidebar === "function") renderSidebar();
   };
+  const fb = document.getElementById("focusBtn");
+  if (fb){
+    fb.onclick = () => {
+      const on = document.body.classList.toggle("focus-mode");
+      fb.setAttribute("aria-pressed", String(on));
+      store.set("dst-focus", on);
+      if (on && typeof closeMobileSidebar === "function") closeMobileSidebar();
+    };
+  }
   if (quiz){ renderQuiz(quiz, c, s); window.scrollTo(0, 0); return; }
   const doc = document.getElementById("doc");
   doc.querySelectorAll("table").forEach(t => { const w = document.createElement("div"); w.className = "tbl"; t.replaceWith(w); w.appendChild(t); });
+  doc.querySelectorAll("img, .dfdwrap").forEach(el => { if (!el.title) el.title = "🔍 คลิกเพื่อซูม"; });
   doc.querySelectorAll("a[href^='http']").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
   doc.querySelectorAll("blockquote").forEach(b => {
     const t = b.textContent.trim();
@@ -3278,15 +3329,20 @@ document.querySelectorAll("#fsCtrl button").forEach(b => b.onclick = () => { rea
 /* ---------- left sidebar navigation ---------- */
 let sbOpenSubjs = new Set(store.get("dst-sb-open", []));
 function saveSbOpen(){ store.set("dst-sb-open", [...sbOpenSubjs]); }
-function closeMobileSidebar(){ document.body.classList.remove("sb-mobile-open"); }
+function closeMobileSidebar(){ document.body.classList.remove("sb-mobile-open"); if (innerWidth < 1024) document.getElementById("sbToggle")?.setAttribute("aria-expanded", "false"); }
 function toggleSidebar(){
-  if (innerWidth < 1024) document.body.classList.toggle("sb-mobile-open");
-  else {
+  const btn = document.getElementById("sbToggle");
+  if (innerWidth < 1024){
+    const open = document.body.classList.toggle("sb-mobile-open");
+    btn?.setAttribute("aria-expanded", String(open));
+  } else {
     const col = document.body.classList.toggle("sb-collapsed");
     store.set("dst-sb-col", col);
+    btn?.setAttribute("aria-expanded", String(!col));
   }
 }
 if (innerWidth >= 1024 && store.get("dst-sb-col", false)) document.body.classList.add("sb-collapsed");
+document.getElementById("sbToggle")?.setAttribute("aria-expanded", innerWidth < 1024 ? "false" : String(!document.body.classList.contains("sb-collapsed")));
 document.getElementById("sbToggle").onclick = toggleSidebar;
 document.getElementById("sbClose").onclick = () => {
   if (innerWidth < 1024) closeMobileSidebar();
@@ -3335,7 +3391,8 @@ function renderSidebar(){
   box.querySelectorAll("a").forEach(a => a.onclick = () => closeMobileSidebar());
 }
 document.querySelectorAll(".sidebar .sb-tool, .sidebar .sb-search, .sidebar .sb-brand").forEach(a => a.addEventListener("click", closeMobileSidebar));
-const sbToolClosed = new Set(store.get("dst-sb-tgrps", []));
+if (store.get("dst-focus", false)) document.body.classList.add("focus-mode");
+const sbToolClosed = new Set(store.get("dst-sb-tgrps", ["gen", "other"]));
 document.querySelectorAll(".sb-tgrp-wrap").forEach(w => {
   const g = w.dataset.tgrp, btn = w.querySelector(".sb-tgrp");
   if (sbToolClosed.has(g)){ w.classList.add("closed"); btn.setAttribute("aria-expanded", "false"); }
@@ -3411,6 +3468,7 @@ function renderSeA4(){
             <li><b>V&amp;V:</b> <b>Verification</b> = <i>software right?</i> (spec) · <b>Validation</b> = <i>right software?</i> (intended usage)</li>
             <li><b>Fault → Error → Failure:</b> Static defect → Internal state → External behavior (<i>Software does not degrade</i>)</li>
             <li><b>Phases:</b> Unit (เร็ว/ถูก/บ่อย) → Integration → System (แพง/ทั้งระบบ) · <b>Regression (4):</b> Bug fix, New feature, Perf, Maintenance</li>
+            <li><b>Test Design &amp; Traceability:</b> <b>Black-box</b> (ECP/BVA) vs <b>White-box</b> (Path) · <b>RTM:</b> <code>BRD ↔ FSD ↔ TC#</code></li>
             <li><b>Usability 5:</b> Learnability, Efficiency, Memorability, Errors, Satisfaction · <b>Methods (3):</b> Task-based, A/B, Surveys</li>
           </ul>
         </div>
@@ -3421,13 +3479,14 @@ function renderSeA4(){
             <li><b>Agentic Dev:</b> Dev specifies → Agent plans &amp; implements → Agent tests &amp; iterates → Dev reviews &amp; verifies</li>
             <li><b>4 Components:</b> (1) <b>Tools</b> (primitive I/O) · (2) <b>Skills</b> (reusable multi-tool) · (3) <b>Connectors</b> (external DB/APIs) · (4) <b>Memory</b> (persists across steps/sessions/agents)</li>
             <li><b>Agentic SDLC (Iterative):</b> <b>Spec → Generate → Verify → Refine</b></li>
+            <li><b>5 Practices vs Failure Modes:</b> Spec-first↔Prompt-and-pray · Verification-driven↔Plausibility · Context File↔Starvation · Incremental↔Overlong · Commit Granularity↔Ownership Transfer</li>
           </ul>
         </div>
         <div class="a4-box p2 a4-full">
           <h2>Part 2 (25 คะแนน): Detailed DFD · ECP &amp; BVA · Path Analysis</h2>
           <ul>
             <li><b>Detailed DFD:</b> 4 สัญลักษณ์ (External Entity, Process <code>0/1.0</code>, Data Store <code>D1</code>, Data Flow คำนาม) · <b>Level 0</b> ห้ามมี Data Store · <b>Balancing:</b> External flows ของ L1 ต้องตรงกับ L0 ทุกเส้น · <b>ห้ามเชื่อมตรง:</b> Ext↔Ext, Store↔Store, Ext↔Store (ต้องผ่าน Process!) · <b>Errors:</b> <b>Black Hole</b> (เข้าอย่างเดียว), <b>Miracle</b> (ออกอย่างเดียว), <b>Gray Hole</b> (input ไม่พอสร้าง output)</li>
-            <li><b>ECP &amp; BVA:</b> <i>ECP</i> แบ่ง Valid/Invalid แล้วเลือกตัวแทน · <i>7-Point BVA:</i> <code>min-1, min, min+1, nom, max-1, max, max+1</code> · <i>ตาราง Lab 12 (5 คอลัมน์):</i> Class (รวม Low/High) → All Cases (ขอบ-1, ขอบ, ขอบ+1) → Belonging → <b>Reduced (ขอบล่าง, ขอบบน)</b> → Expected</li>
+            <li><b>ECP &amp; BVA:</b> <i>ECP</i> แบ่ง Valid/Invalid แล้วเลือกตัวแทน · <i>7-Point BVA:</i> <code>min-1, min, min+1, nom, max-1, max, max+1</code> · <b>6n+1 (Robust)</b> vs <b>4n+1 (Standard)</b> · <i>ตาราง Lab 12 (5 คอลัมน์):</i> Class (รวม Low/High) → All Cases (ขอบ-1, ขอบ, ขอบ+1) → Belonging → <b>Reduced (ขอบล่าง, ขอบบน)</b> → Expected</li>
             <li><b>Path Analysis:</b> (1) จำนวน Independent Paths = <b>#Decision nodes + 1</b> · (2) ลิสต์ path เป็นหมายเลข edges · (3) สร้าง Path–Edge Matrix เลือก <b>Linearly Independent Set</b> (ทุก path ใหม่ต้องมี <b>อย่างน้อย 1 edge ใหม่</b> ที่ยังไม่เคยเดินใน path ก่อนหน้า)</li>
           </ul>
         </div>
@@ -3486,7 +3545,7 @@ function renderDfdLab(){
   CC -->|"สถานะการชำระบัตร"| P1
   P1 -->|"Payment QR Code"| QR["QR Payment Provider"]
   QR -->|"สถานะการชำระ QR"| P1
-  P1 -->|"บันทึก Booking ใหม่"| D2[("D2: Booking")]
+  P1 -->|"ข้อมูล Booking ใหม่"| D2[("D2: Booking")]
   P1 -->|"ราคาตั๋ว"| V
   P1 -->|"Booking ID, QR Code, สถานะชำระเงิน"| V
   P1 -->|"ราคาตั๋ว, Booking ID, QR Code"| S
@@ -3494,15 +3553,15 @@ function renderDfdLab(){
   V -->|"Booking ID, คำขอยกเลิก"| P2(("2.0 จัดการตั๋วและราคา"))
   S -->|"Booking ID, ข้อมูลแก้ไข/ยกเลิก"| P2
   A["ผู้ดูแลระบบ (Admin)"] -->|"รอบ, ช่วงเวลา, ประเภท/ราคาตั๋ว"| P2
-  P2 -->|"อัปเดตประเภท, ราคา, ช่วงเวลา"| D1
+  P2 -->|"ข้อมูลอัปเดตประเภท, ราคา, ช่วงเวลา"| D1
   D2 -->|"ข้อมูล Booking เดิม"| P2
-  P2 -->|"อัปเดตสถานะ/ข้อมูล Booking"| D2
+  P2 -->|"ข้อมูลอัปเดตสถานะ/ข้อมูล Booking"| D2
   P2 -->|"สถานะตั๋ว / ผลยกเลิก"| V
   P2 -->|"สถานะตั๋ว / ผลแก้ไขยกเลิก"| S
 
   A -->|"คำสั่งจัดการบัญชี (สร้าง/แก้ไข/ลบ/ค้นหา)"| P3(("3.0 จัดการบัญชีและสิทธิ์"))
   D3[("D3: User")] -->|"ข้อมูลบัญชี User"| P3
-  P3 -->|"บันทึก/อัปเดต/ลบบัญชี User"| D3
+  P3 -->|"ข้อมูลจัดการบัญชี User"| D3
   P3 -->|"ผลการจัดการบัญชี (UserID, Report)"| A
 
   A -->|"ประเภทรายงาน"| P4(("4.0 ดูรายงาน"))
@@ -3510,17 +3569,17 @@ function renderDfdLab(){
   P4 -->|"รายงานสรุปยอดขาย, สถิติผู้เข้าชม"| A`,
       l2: `flowchart LR
   A["ผู้ดูแลระบบ (Admin)"] -->|"คำสั่งสร้างบัญชี (Username, Password, Email, Role)"| P31(("3.1 สร้างบัญชี"))
-  P31 -->|"บันทึกบัญชีใหม่"| D3[("D3: User")]
+  P31 -->|"ข้อมูลบัญชีใหม่"| D3[("D3: User")]
   P31 -->|"ผลการสร้าง (UserID)"| A
 
   A -->|"คำสั่งแก้ไข (UserID, ข้อมูล/Role ใหม่)"| P32(("3.2 แก้ไขบัญชีและสิทธิ์"))
   D3 -->|"ข้อมูลบัญชีเดิม"| P32
-  P32 -->|"อัปเดตข้อมูล/Role"| D3
+  P32 -->|"ข้อมูลอัปเดต Role/บัญชี"| D3
   P32 -->|"ผลการแก้ไข (Report_Change)"| A
 
   A -->|"คำสั่งลบ (UserID / Username)"| P33(("3.3 ยกเลิกบัญชี"))
   D3 -->|"สถานะบัญชีปัจจุบัน"| P33
-  P33 -->|"เปลี่ยนสถานะ/ลบบัญชี"| D3
+  P33 -->|"ข้อมูลสถานะ/การลบบัญชี"| D3
   P33 -->|"ผลการลบ (Report_Delete)"| A
 
   A -->|"คำสั่งค้นหา (UserID / Username)"| P34(("3.4 ค้นหาบัญชี"))
@@ -3562,22 +3621,22 @@ function renderDfdLab(){
   D1[("D1: Menu")] -->|"ข้อมูลเมนูและราคา"| P1
   P1 -->|"คำขอตัดเงินและยอดรวม"| PG["Payment Gateway"]
   PG -->|"ผลการชำระเงิน"| P1
-  P1 -->|"บันทึก Order ใหม่"| D2[("D2: Order")]
-  P1 -->|"บันทึกประวัติชำระเงิน"| D3[("D3: Payment")]
+  P1 -->|"ข้อมูล Order ใหม่"| D2[("D2: Order")]
+  P1 -->|"ข้อมูลประวัติชำระเงิน"| D3[("D3: Payment")]
   P1 -->|"รายการเมนูและราคา"| C
   P1 -->|"ใบเสร็จ, หมายเลข Order"| C
 
   R["ร้านอาหาร (Restaurant)"] -->|"ข้อมูลเมนูและราคา"| P2(("2.0 จัดการเมนูและรับออเดอร์"))
   R -->|"สถานะการปรุงอาหาร"| P2
-  P2 -->|"อัปเดตเมนูและราคา"| D1
+  P2 -->|"ข้อมูลอัปเดตเมนูและราคา"| D1
   D2 -->|"ข้อมูล Order ใหม่"| P2
-  P2 -->|"อัปเดตสถานะกำลังปรุง/พร้อมส่ง"| D2
+  P2 -->|"ข้อมูลสถานะกำลังปรุง/พร้อมส่ง"| D2
   P2 -->|"คำสั่งซื้อใหม่ (Order)"| R
 
   D2 -->|"ข้อมูล Order พร้อมส่ง"| P3(("3.0 จัดส่งอาหาร"))
   P3 -->|"รายละเอียดงานจัดส่งและที่อยู่"| D["ไรเดอร์ (Rider)"]
   D -->|"สถานะรับงาน/ส่งสำเร็จ"| P3
-  P3 -->|"อัปเดตสถานะจัดส่ง"| D2
+  P3 -->|"ข้อมูลสถานะจัดส่ง"| D2
   P3 -->|"สถานะจัดส่ง"| C
 
   D2 -->|"ข้อมูล Order สำเร็จ"| P4(("4.0 สรุปรายงานยอดขาย"))
@@ -3590,14 +3649,14 @@ function renderDfdLab(){
   P11 -->|"รายการอาหารพร้อมยอดรวม"| P12(("1.2 สร้างคำสั่งซื้อ"))
 
   C -->|"ที่อยู่จัดส่ง"| P12
-  P12 -->|"บันทึก Order ใหม่ (รอชำระ)"| D2[("D2: Order")]
+  P12 -->|"ข้อมูล Order ใหม่ (รอชำระ)"| D2[("D2: Order")]
   P12 -->|"หมายเลข Order, ยอดรวม"| P13(("1.3 ดำเนินการชำระเงิน"))
 
   C -->|"ข้อมูลชำระเงิน"| P13
   P13 -->|"คำขอตัดเงินและยอดรวม"| PG["Payment Gateway"]
   PG -->|"ผลการชำระเงิน"| P13
-  P13 -->|"อัปเดตสถานะชำระแล้ว"| D2
-  P13 -->|"บันทึกประวัติชำระเงิน"| D3[("D3: Payment")]
+  P13 -->|"ข้อมูลสถานะชำระแล้ว"| D2
+  P13 -->|"ข้อมูลประวัติชำระเงิน"| D3[("D3: Payment")]
   P13 -->|"ใบเสร็จ, หมายเลข Order"| C`
     },
     {
@@ -3607,7 +3666,7 @@ function renderDfdLab(){
       reqs: [
         "<b>ผู้ป่วย (Patient):</b> ขอจองคิวนัดหมาย, ขอยกเลิก/เลื่อนนัด → รับใบนัดหมายและผลยืนยัน",
         "<b>แพทย์ (Doctor):</b> ส่งตารางเวลาออกตรวจ, บันทึกผลการตรวจรักษา → รับรายชื่อผู้ป่วยที่นัดหมายในแต่ละวัน",
-        "<b>เจ้าหน้าที่เวชระเบียน (Staff):</b> ขอเรียกดูรายงานสถิติการนัดหมายประจำวัน และช่วยจัดการคิวผู้ป่วย"
+        "<b>เจ้าหน้าที่เวชระเบียน (Staff):</b> ขอเรียกดูรายงานสถิติการนัดหมายประจำวัน"
       ],
       l0Note: "Process 0 อันเดียว + 3 External Entities (ผู้ป่วย, แพทย์, เจ้าหน้าที่เวชระเบียน)",
       l1Note: "4 Processes (1.0 จอง/จัดการคิวนัดหมาย, 2.0 จัดการตารางออกตรวจ, 3.0 บันทึกผลตรวจรักษา, 4.0 สรุปรายงานนัดหมาย) + 3 Data Stores (D1: Schedule, D2: Appointment, D3: Patient Record)",
@@ -3628,18 +3687,19 @@ function renderDfdLab(){
   P["ผู้ป่วย (Patient)"] -->|"คำขอจองนัด (วัน/เวลา/แผนก)"| P1(("1.0 จอง/จัดการคิวนัดหมาย"))
   P -->|"รหัสนัด, คำขอยกเลิก/เลื่อนนัด"| P1
   D1[("D1: Doctor Schedule")] -->|"ตารางเวลาว่างของแพทย์"| P1
-  P1 -->|"บันทึก/แก้ไข/ยกเลิกนัด"| D2[("D2: Appointment")]
+  D2[("D2: Appointment")] -->|"ข้อมูลนัดเดิม"| P1
+  P1 -->|"ข้อมูลจัดการนัดหมาย"| D2
   P1 -->|"ใบนัดหมาย, ช่วงเวลาว่าง"| P
   P1 -->|"ผลยืนยันยกเลิก/เลื่อนนัด"| P
 
   D["แพทย์ (Doctor)"] -->|"ตารางเวลาออกตรวจ"| P2(("2.0 จัดการตารางออกตรวจ"))
-  P2 -->|"บันทึก/อัปเดตตารางออกตรวจ"| D1
+  P2 -->|"ข้อมูลตารางออกตรวจ"| D1
   D2 -->|"ข้อมูลนัดหมายรายวัน"| P2
   P2 -->|"รายชื่อผู้ป่วยนัดหมายประจำวัน"| D
 
   D["แพทย์ (Doctor)"] -->|"ผลการตรวจและคำสั่งยา"| P3(("3.0 บันทึกผลตรวจรักษา"))
   D2 -->|"ข้อมูลคิวที่เข้าตรวจ"| P3
-  P3 -->|"บันทึกประวัติการรักษา"| D3[("D3: Patient Record")]
+  P3 -->|"ข้อมูลประวัติการรักษา"| D3[("D3: Patient Record")]
 
   S["เจ้าหน้าที่เวชระเบียน (Staff)"] -->|"คำขอรายงานประจำวัน"| P4(("4.0 สรุปรายงานนัดหมาย"))
   D2 -->|"สถิติการนัดหมายและยกเลิก"| P4
@@ -3649,20 +3709,22 @@ function renderDfdLab(){
   D1[("D1: Doctor Schedule")] -->|"ตารางเวลาว่างของแพทย์"| P11
   P11 -->|"ช่วงเวลาว่าง"| P
   P11 -->|"เวลาที่เลือกได้"| P12(("1.2 บันทึกการจองคิว"))
-  P12 -->|"บันทึกการจองนัดใหม่"| D2[("D2: Appointment")]
+  P12 -->|"ข้อมูลการจองนัดใหม่"| D2[("D2: Appointment")]
   P12 -->|"ใบนัดหมาย"| P
 
   P -->|"รหัสนัด, คำขอยกเลิก/เลื่อนนัด"| P13(("1.3 ยกเลิก/เลื่อนนัด"))
   D2 -->|"ข้อมูลนัดเดิม"| P13
   D1 -->|"ตารางว่าง (กรณีเลื่อนนัด)"| P13
-  P13 -->|"อัปเดตสถานะ/เวลาใหม่"| D2
+  P13 -->|"ข้อมูลสถานะ/เวลานัดใหม่"| D2
   P13 -->|"ผลยืนยันยกเลิก/เลื่อนนัด"| P`
     }
   ];
 
   let curIdx = 0;
   let curSol = "l0";
-  let zoom = 1.25;
+  let showSol = false;
+  const defZoom = () => (innerWidth < 640 ? 0.85 : 1.15);
+  let zoom = defZoom();
 
   function drawLab(){
     const c = CASES[curIdx];
@@ -3694,7 +3756,14 @@ function renderDfdLab(){
         </ul>
       </div>
 
-      <div class="panel">
+      <div style="margin-bottom:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn ${showSol ? "" : "pri"}" id="dfdToggleSol" aria-expanded="${showSol}">
+          ${showSol ? "🙈 ซ่อนเฉลย" : "👁️ แสดง/ซ่อนเฉลย"}
+        </button>
+        ${showSol ? "" : `<span style="font-size:13px;color:var(--muted)">ซ่อนเฉลยไว้ก่อน เพื่อให้ลองวาด L0 → L1 → L2 ลงกระดาษด้วยตัวเองก่อนตรวจ</span>`}
+      </div>
+
+      ${showSol ? `<div class="panel">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
           <div>
             <h2 style="margin:0;font-size:17px">💡 เฉลย: ${lvlTitle}</h2>
@@ -3725,16 +3794,20 @@ function renderDfdLab(){
             </div>
           </div>
         </div>
-      </div>
+      </div>` : ""}
     `;
 
     app.querySelectorAll("[data-cidx]").forEach(b => b.onclick = () => {
-      curIdx = +b.dataset.cidx; curSol = "l0"; zoom = 1.25; drawLab();
+      curIdx = +b.dataset.cidx; curSol = "l0"; showSol = false; zoom = defZoom(); drawLab();
     });
     document.getElementById("dfdRand").onclick = () => {
       curIdx = (curIdx + 1 + Math.floor(Math.random() * (CASES.length - 1))) % CASES.length;
-      curSol = "l0"; zoom = 1.25; drawLab();
+      curSol = "l0"; showSol = false; zoom = defZoom(); drawLab();
     };
+    document.getElementById("dfdToggleSol").onclick = () => {
+      showSol = !showSol; drawLab();
+    };
+    if (!showSol) return;
     app.querySelectorAll("[data-sol]").forEach(b => b.onclick = () => {
       curSol = b.dataset.sol; drawLab();
     });
@@ -3743,10 +3816,18 @@ function renderDfdLab(){
     const stage = document.getElementById("dfdStage");
     const inner = document.getElementById("dfdInner");
     const pct = document.getElementById("zPct");
+    const syncZoomBox = () => {
+      const w = inner.offsetWidth, h = inner.offsetHeight;
+      if (w && h){
+        inner.style.marginRight = Math.round(w * (zoom - 1)) + "px";
+        inner.style.marginBottom = Math.round(h * (zoom - 1)) + "px";
+      }
+    };
     const setZoom = z => {
-      zoom = Math.max(0.6, Math.min(3.0, z));
+      zoom = Math.max(0.6, Math.min(3.0, Math.round(z * 100) / 100));
       inner.style.transform = `scale(${zoom})`;
       pct.textContent = Math.round(zoom * 100) + "%";
+      syncZoomBox();
     };
     document.getElementById("zOut").onclick = () => setZoom(zoom - 0.25);
     document.getElementById("zIn").onclick = () => setZoom(zoom + 0.25);
@@ -3757,16 +3838,102 @@ function renderDfdLab(){
       document.getElementById("zFs").textContent = fs ? "✕ ออกจากเต็มจอ" : "⛶ เต็มจอ";
     };
 
+    stage.addEventListener("wheel", e => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      setZoom(zoom + (e.deltaY < 0 ? 0.15 : -0.15));
+    }, {passive:false});
+
     let drag = false, sx = 0, sy = 0, sl = 0, st = 0;
-    stage.onmousedown = e => { drag = true; sx = e.clientX; sy = e.clientY; sl = stage.scrollLeft; st = stage.scrollTop; };
-    addEventListener("mouseup", () => { drag = false; });
-    stage.onmousemove = e => { if (!drag) return; stage.scrollLeft = sl - (e.clientX - sx); stage.scrollTop = st - (e.clientY - sy); };
+    stage.onpointerdown = e => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      drag = true; sx = e.clientX; sy = e.clientY; sl = stage.scrollLeft; st = stage.scrollTop;
+      stage.setPointerCapture?.(e.pointerId);
+    };
+    stage.onpointermove = e => {
+      if (!drag) return;
+      stage.scrollLeft = sl - (e.clientX - sx);
+      stage.scrollTop = st - (e.clientY - sy);
+    };
+    const stopDrag = e => { if (drag){ drag = false; stage.releasePointerCapture?.(e.pointerId); } };
+    stage.onpointerup = stopDrag;
+    stage.onpointercancel = stopDrag;
+
+    if (typeof ResizeObserver === "function") new ResizeObserver(syncZoomBox).observe(inner);
+    syncZoomBox();
 
     if (typeof renderMermaidDiagrams === "function") renderMermaidDiagrams(app);
   }
 
   drawLab();
 }
+
+/* ---------- chapter image & diagram zoom lightbox ---------- */
+(function initZoomLightbox(){
+  const lb = document.getElementById("zoomLb"), stage = document.getElementById("lbStage"), inner = document.getElementById("lbInner"), pct = document.getElementById("lbPct");
+  if (!lb) return;
+  let lbZoom = 1.0;
+  const syncLb = () => {
+    const w = inner.offsetWidth, h = inner.offsetHeight;
+    if (w && h){
+      inner.style.marginRight = Math.round(w * (lbZoom - 1)) + "px";
+      inner.style.marginBottom = Math.round(h * (lbZoom - 1)) + "px";
+    }
+  };
+  const setLbZoom = z => {
+    lbZoom = Math.max(0.5, Math.min(3.5, Math.round(z * 100) / 100));
+    inner.style.transform = `scale(${lbZoom})`;
+    pct.textContent = Math.round(lbZoom * 100) + "%";
+    syncLb();
+  };
+  const closeLb = () => { lb.classList.remove("open"); inner.innerHTML = ""; };
+  window.openZoomLightbox = node => {
+    if (!node) return;
+    inner.innerHTML = "";
+    const clone = node.cloneNode(true);
+    clone.removeAttribute("title");
+    inner.appendChild(clone);
+    lb.classList.add("open");
+    stage.scrollLeft = 0; stage.scrollTop = 0;
+    setLbZoom(innerWidth < 640 ? 0.9 : 1.2);
+    requestAnimationFrame(syncLb);
+  };
+  document.getElementById("lbOut").onclick = () => setLbZoom(lbZoom - 0.25);
+  document.getElementById("lbIn").onclick = () => setLbZoom(lbZoom + 0.25);
+  document.getElementById("lb100").onclick = () => setLbZoom(1.0);
+  document.getElementById("lbClose").onclick = closeLb;
+  lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+  stage.addEventListener("wheel", e => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    e.preventDefault();
+    setLbZoom(lbZoom + (e.deltaY < 0 ? 0.15 : -0.15));
+  }, {passive:false});
+  let drag = false, sx = 0, sy = 0, sl = 0, st = 0;
+  stage.onpointerdown = e => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    drag = true; sx = e.clientX; sy = e.clientY; sl = stage.scrollLeft; st = stage.scrollTop;
+    stage.setPointerCapture?.(e.pointerId);
+  };
+  stage.onpointermove = e => {
+    if (!drag) return;
+    stage.scrollLeft = sl - (e.clientX - sx);
+    stage.scrollTop = st - (e.clientY - sy);
+  };
+  const stopDrag = e => { if (drag){ drag = false; stage.releasePointerCapture?.(e.pointerId); } };
+  stage.onpointerup = stopDrag;
+  stage.onpointercancel = stopDrag;
+  app.addEventListener("click", e => {
+    if (e.target.closest("a, button")) return;
+    const wrap = e.target.closest(".doc .mmd-wrap, .doc .dfdwrap");
+    if (wrap){
+      const svg = wrap.querySelector("svg");
+      if (svg) openZoomLightbox(svg);
+      return;
+    }
+    const img = e.target.closest(".doc img");
+    if (img) openZoomLightbox(img);
+  });
+})();
 
 /* ---------- keyboard shortcuts ---------- */
 addEventListener("keydown", e => {
@@ -3777,6 +3944,17 @@ addEventListener("keydown", e => {
     e.preventDefault(); location.hash = "#search";
     setTimeout(() => document.getElementById("q")?.focus(), 40);
   } else if (e.key === "Escape"){
+    const lb = document.getElementById("zoomLb");
+    if (lb && lb.classList.contains("open")){
+      lb.classList.remove("open");
+      document.getElementById("lbInner").innerHTML = "";
+    }
+    const fsBox = document.querySelector(".dfd-zoom-box.fs");
+    if (fsBox){
+      fsBox.classList.remove("fs");
+      const zFs = document.getElementById("zFs");
+      if (zFs) zFs.textContent = "⛶ เต็มจอ";
+    }
     closeMobileSidebar();
   }
 });

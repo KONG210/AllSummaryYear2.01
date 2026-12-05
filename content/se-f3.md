@@ -1,10 +1,10 @@
-# Final · Part 1.3: Implementation & Code Review
+# Final · Part 1.3: Implementation & Code Review (การลงมือพัฒนาโค้ดและการตรวจทานโค้ด)
 
-> ⚡ **สรุป 10 วิ:** บทนี้ตรงกับสไลด์ Final Recap หน้า 19–26 ครอบคลุมวงจรการพัฒนาโค้ดให้มีคุณภาพ: **Implementation 4 ขั้น → Good Implementations 6 ด้าน → Style Guide 3 กฎ → Comment Best Practices 9 ข้อ → Debugging 4 เฟส → Refactoring (Code Smells & Actions) → Fagan Inspection 6 ขั้น vs Modern Code Review**
+> ⚡ **สรุป 10 วิ:** บทนี้ตรงกับสไลด์ Final Recap (ทบทวนก่อนสอบปลายภาค) หน้า 19–26 ครอบคลุมวงจรการพัฒนาโค้ดให้มีคุณภาพ: **Implementation (การลงมือเขียนโค้ด) 4 ขั้น → Good Implementations (โค้ดที่ดี) 6 ด้าน → Style Guide (คู่มือมาตรฐานโค้ด) 3 กฎ → Comment Best Practices (แนวปฏิบัติคอมเมนต์) 9 ข้อ → Debugging (การแก้จุดบกพร่อง) 4 เฟส → Refactoring (การปรับโครงสร้างโค้ด): Code Smells (กลิ่นไม่ดีในโค้ด) & Actions (วิธีแก้) → Fagan Inspection (การตรวจทานแบบเฟแกน) 6 ขั้น vs Modern Code Review (การตรวจทานโค้ดสมัยใหม่)**
 
-## 1. Implementation & Good Implementations
+## 1. Implementation (การลงมือเขียนโค้ด) & Good Implementations (ลักษณะของโค้ดที่ดี)
 
-**Implementation** คือการแปลง *Detailed Design* ให้เป็นโปรแกรมที่ทำงานได้จริง ผ่าน 4 ขั้นตอนต่อเนื่อง:
+**Implementation (การลงมือสร้าง/เขียนโค้ด)** คือการแปลง *Detailed Design (การออกแบบเชิงรายละเอียด)* ให้เป็นโปรแกรมที่ทำงานได้จริง ผ่าน 4 ขั้นตอนต่อเนื่อง:
 
 ```mermaid
 flowchart LR
@@ -13,39 +13,44 @@ flowchart LR
     S3 --> S4["4. Configuration management"]
 ```
 
-**Good Implementations 6 องค์ประกอบ (สไลด์หน้า 20):**
-1. **Readability** (อ่านเข้าใจง่าย)
-2. **Maintainability** (ดูแล/แก้ไขต่อได้ง่าย)
-3. **Performance** (ประสิทธิภาพดี)
-4. **Traceability** (เชื่อมโยงกลับไปหา design/requirements ได้)
-5. **Correctness** (ทำงานถูกต้อง)
-6. **Completeness** (ครบถ้วนตามสเปก)
+1. **Writing code (การเขียนโค้ด)**
+2. **Unit testing (การทดสอบระดับหน่วย)**
+3. **Debugging (การค้นหาและแก้ไขข้อบกพร่อง)**
+4. **Configuration management (การจัดการโครงแบบและการเปลี่ยนแปลง)**
+
+**Good Implementations (ลักษณะของโค้ดที่ดี) 6 องค์ประกอบ (สไลด์หน้า 20):**
+1. **Readability (ความอ่านง่าย)**
+2. **Maintainability (ความง่ายในการดูแลและแก้ไขต่อ)**
+3. **Performance (ประสิทธิภาพการทำงานที่ดี)**
+4. **Traceability (ความสามารถในการติดตามเชื่อมโยงกลับไปหา Design และ Requirements)**
+5. **Correctness (ความถูกต้องตามการทำงาน)**
+6. **Completeness (ความครบถ้วนสมบูรณ์ตามสเปก)**
 
 ---
 
-## 2. Style Guide & Best Practices for Code Comments
+## 2. Style Guide (คู่มือมาตรฐานการเขียนโค้ด) & Best Practices for Code Comments (แนวปฏิบัติที่ดีในการเขียนคอมเมนต์)
 
-### 2.1 The Style Guide (3 กลุ่มกฎ)
-1. **Rules to avoid dangers** — กฎเพื่อหลีกเลี่ยงอันตราย/บั๊กที่เกิดบ่อย
-2. **Rules to enforce best practices** — กฎเพื่อบังคับใช้แนวปฏิบัติที่ดี
-3. **Rules to ensure consistency** — กฎเพื่อความสม่ำเสมอของทีม
+### 2.1 The Style Guide (คู่มือมาตรฐานโค้ด 3 กลุ่มกฎ)
+1. **Rules to avoid dangers (กฎเพื่อหลีกเลี่ยงอันตราย)** — กฎป้องกันบั๊กหรือจุดเสี่ยงที่เกิดบ่อย
+2. **Rules to enforce best practices (กฎเพื่อบังคับใช้แนวปฏิบัติที่ดี)** — กฎส่งเสริมการเขียนโค้ดที่มีคุณภาพ
+3. **Rules to ensure consistency (กฎเพื่อความสม่ำเสมอ)** — กฎให้ทีมเขียนโค้ดไปในแนวทางเดียวกัน
 
 ### 2.2 Best Practices for Writing Code Comments (9 กฎของ Ellen Spertus)
 | กฎข้อที่ | หลักการ | ความหมายที่ออกสอบ |
 |---|---|---|
-| **Rule 1** | Comments should not duplicate the code | อย่าเขียนคอมเมนต์ซ้ำสิ่งที่โค้ดบอกตรงๆ อยู่แล้ว (เช่น `i++; // increment i`) |
-| **Rule 2** | Good comments do not excuse unclear code | คอมเมนต์ดีแค่ไหนก็ไม่ใช่ข้ออ้างให้เขียนโค้ดอ่านยาก |
-| **Rule 3** | If you can't write a clear comment, there may be a problem with the code | ถ้าอธิบายเป็นคอมเมนต์ให้ชัดไม่ได้ แปลว่าโค้ดอาจมีปัญหา ควรแก้โค้ด |
-| **Rule 4** | Comments should dispel confusion, not cause it | คอมเมนต์ต้องช่วยคลายความสับสน ไม่ใช่ทำให้งงกว่าเดิม |
-| **Rule 5** | Explain unidiomatic code in comments | ถ้าจำเป็นต้องเขียนโค้ดแบบไม่ปกติ/ไม่เป็นไปตามสำนวนภาษา ต้องอธิบายเหตุผลไว้ |
-| **Rule 6** | Provide links to the original source of copied code | แปะลิงก์ต้นทางเสมอเมื่อนำโค้ดมาจากที่อื่น |
-| **Rule 7** | Include links to external references where they will be most helpful | ใส่ลิงก์เอกสารอ้างอิงภายนอกตรงจุดที่ช่วยอธิบายได้ดีที่สุด |
-| **Rule 8** | Add comments when fixing bugs | เพิ่มคอมเมนต์อธิบายเมื่อแก้บั๊ก (กันคนอื่นแก้กลับเป็นแบบเดิม) |
-| **Rule 9** | Use comments to mark incomplete implementations | ใช้คอมเมนต์ (เช่น `TODO`) ทำเครื่องหมายส่วนที่ยังทำไม่เสร็จ |
+| **Rule 1** | **Comments should not duplicate the code (คอมเมนต์ไม่ควรเขียนซ้ำกับสิ่งที่โค้ดบอกอยู่แล้ว)** | อย่าเขียนคอมเมนต์ซ้ำสิ่งที่โค้ดบอกตรงๆ อยู่แล้ว (เช่น `i++; // increment i`) |
+| **Rule 2** | **Good comments do not excuse unclear code (คอมเมนต์ดีไม่ได้เป็นข้ออ้างให้เขียนโค้ดไม่ชัดเจน)** | คอมเมนต์ดีแค่ไหนก็ไม่ใช่ข้ออ้างให้เขียนโค้ดอ่านยาก |
+| **Rule 3** | **If you can't write a clear comment, there may be a problem with the code (ถ้าเขียนคอมเมนต์ให้ชัดไม่ได้ แปลว่าโค้ดอาจมีปัญหา)** | ถ้าอธิบายเป็นคอมเมนต์ให้ชัดไม่ได้ แปลว่าโค้ดอาจมีปัญหา ควรแก้โค้ด |
+| **Rule 4** | **Comments should dispel confusion, not cause it (คอมเมนต์ต้องช่วยคลายความสับสน ไม่ใช่สร้างความสับสน)** | คอมเมนต์ต้องช่วยคลายความงง ไม่ใช่ทำให้งงกว่าเดิม |
+| **Rule 5** | **Explain unidiomatic code in comments (อธิบายโค้ดที่ไม่เป็นไปตามสำนวนมาตรฐานของภาษาไว้ในคอมเมนต์)** | ถ้าจำเป็นต้องเขียน **Unidiomatic code (โค้ดแบบไม่เป็นไปตามสำนวนปกติของภาษา)** ต้องอธิบายเหตุผลไว้ |
+| **Rule 6** | **Provide links to the original source of copied code (แนบลิงก์แหล่งต้นทางของโค้ดที่คัดลอกมา)** | แปะลิงก์ต้นทางเสมอเมื่อนำโค้ดมาจากที่อื่น |
+| **Rule 7** | **Include links to external references where they will be most helpful (ใส่ลิงก์เอกสารอ้างอิงภายนอกตรงจุดที่ช่วยได้มากที่สุด)** | ใส่ลิงก์เอกสารอ้างอิงภายนอกตรงจุดที่ช่วยอธิบายได้ดีที่สุด |
+| **Rule 8** | **Add comments when fixing bugs (เพิ่มคอมเมนต์เมื่อแก้ไขบั๊ก)** | เพิ่มคอมเมนต์อธิบายเมื่อแก้บั๊ก (กันคนอื่นแก้กลับเป็นแบบเดิม) |
+| **Rule 9** | **Use comments to mark incomplete implementations (ใช้คอมเมนต์ระบุส่วนที่ยังพัฒนาไม่เสร็จ)** | ใช้คอมเมนต์ (เช่น `TODO`) ทำเครื่องหมายส่วนที่ยังทำไม่เสร็จ |
 
 ---
 
-## 3. Debugging (4 เฟส)
+## 3. Debugging (การค้นหาและแก้ไขข้อบกพร่อง 4 เฟส)
 
 การหาและแก้ข้อผิดพลาดที่พบจากการทดสอบ การตรวจโค้ด หรือการใช้งานจริง มี **4 เฟสเรียงตามลำดับ**:
 
@@ -56,36 +61,45 @@ flowchart LR
     D3 --> D4["4. Verification<br/>ตรวจซ้ำว่าหายและไม่พังจุดอื่น"]
 ```
 
+1. **Stabilization / Reproduction (การทำซ้ำให้เกิดปัญหาเดิมอย่างคงที่)** — ทำให้เกิดข้อผิดพลาดซ้ำได้แน่นอนก่อน
+2. **Localization (การระบุตำแหน่งที่ผิดในโค้ด)** — ไล่หาว่าโค้ดบรรทัด/โมดูลไหนเป็นต้นเหตุ
+3. **Correction (การแก้ไขโค้ด)** — ลงมือแก้ไขจุดบกพร่อง
+4. **Verification (การตรวจสอบยืนยันหลังแก้ไข)** — ทดสอบซ้ำว่าบั๊กหายและไม่กระทบจุดอื่น
+
 ---
 
-## 4. Refactoring: Code Smells → Refactoring Actions
+## 4. Refactoring (การปรับโครงสร้างโค้ด): Code Smells (กลิ่นไม่ดีในโค้ด) → Refactoring Actions (วิธีปรับปรุงโค้ด)
 
-การปรับปรุงโครงสร้างภายในของโค้ดให้ดีขึ้น **โดยไม่เปลี่ยนพฤติกรรมภายนอก**:
+**Refactoring (การปรับโครงสร้างภายในโค้ดโดยไม่เปลี่ยนพฤติกรรมภายนอก)** เพื่อกำจัด **Code Smells (สัญญาณเตือนความผิดปกติในโค้ด)**:
 
-| Code Smells (กลิ่นไม่ดีในโค้ด) | Refactoring Actions (วิธีแก้) |
+| Code Smells (กลิ่นไม่ดีในโค้ด) | Refactoring Actions (วิธีปรับโครงสร้างโค้ดที่ตรงกัน) |
 |---|---|
-| Duplicated code (โค้ดซ้ำ) | **Extract method** (ดึงเป็นเมธอด) |
-| Long method (เมธอดยาวเกิน) | **Substitute algorithm** (เปลี่ยนอัลกอริทึมให้กระชับ) |
-| Large class (คลาสใหญ่เกิน) | **Move method** (ย้ายเมธอดไปคลาสที่เหมาะสม) |
-| Switch statement (เงื่อนไข switch ยาว) | **Extract class** (แยกเป็นคลาสย่อย) |
-| Feature envy (ใช้ข้อมูลคลาสอื่นมากกว่าตัวเอง) | *(และ actions อื่นๆ ใน refactoring.com/catalog)* |
-| Intimacy (คลาสผูกพันล้วงข้อมูลกันลึกเกิน) | |
+| **Duplicated code (โค้ดซ้ำซ้อนหลายที่)** | **Extract method (แยกส่วนที่ซ้ำออกมาเป็นเมธอดใหม่)** |
+| **Long method (เมธอดยาวเกินไป)** | **Extract method (แยกเป็นเมธอดย่อย)** / **Substitute algorithm (เปลี่ยนอัลกอริทึมให้กระชับ)** |
+| **Large class (คลาสใหญ่เกินไปทำหลายหน้าที่)** | **Extract class (แยกความรับผิดชอบออกเป็นคลาสย่อย)** |
+| **Switch statement (เงื่อนไข switch ยาวหรือซับซ้อน)** | **Replace conditional with polymorphism (ใช้ Polymorphism แทนเงื่อนไข)** / **Extract method (แยกเมธอด)** |
+| **Feature envy (เมธอดใช้ข้อมูลของคลาสอื่นมากกว่าคลาสตัวเอง)** | **Move method (ย้ายเมธอดไปอยู่กับคลาสเจ้าของข้อมูล)** |
+| **Inappropriate Intimacy (คลาสผูกพันล้วงข้อมูลภายในกันลึกเกินไป)** | **Move method (ย้ายเมธอด)** / **Extract class (แยกคลาสกลางเพื่อลดการพึ่งพา)** |
+
+*(ดูรายการเพิ่มเติมได้ใน `refactoring.com/catalog`)*
 
 ---
 
-## 5. Inspection Process (Fagan 6 ขั้น) vs Modern Code Review
+## 5. Inspection Process (กระบวนการตรวจทานแบบ Fagan 6 ขั้น) vs Modern Code Review (การตรวจทานโค้ดสมัยใหม่)
 
-### 5.1 Fagan Inspection Process (6 ขั้นตอน — ออกสอบบ่อยมาก!)
+### 5.1 Fagan Inspection Process (กระบวนการตรวจทานแบบเฟแกน 6 ขั้นตอน — ออกสอบบ่อยมาก!)
+
+**บทบาทหลักในทีมตรวจ (Roles — บทบาทหน้าที่):** **Moderator (ผู้ดำเนินการประชุม)**, **Author (ผู้เขียนโค้ด/เอกสาร)**, **Reader (ผู้อ่านอธิบายทีละส่วน)**, **Inspector (ผู้ตรวจสอบหาข้อบกพร่อง)**
 
 | ขั้นตอน | หน้าที่ / จุดสำคัญ |
 |---|---|
-| **1. PLANNING** | ตรวจว่าเอกสารผ่าน entry criteria, จัดหาผู้เข้าร่วมให้เหมาะสม, นัดวันเวลาและสถานที่ |
-| **2. OVERVIEW** | อธิบายภาพรวมสิ่งที่จะตรวจให้กลุ่มเข้าใจ และ **มอบหมายบทบาท (roles)** ให้ผู้เข้าร่วม |
-| **3. PREPARATION** | ผู้เข้าร่วมแต่ละคนศึกษาเอกสารล่วงหน้าเพื่อเตรียมทำหน้าที่ตามบทบาทของตน |
-| **4. INSPECTION** | ประชุมเพื่อ **หา defects เท่านั้น** ⚠️ **(ห้ามถกเถียงหาวิธีแก้หรือดีไซน์ทางเลือกในขั้นนี้!)** |
-| **5. REWORK** | ผู้เขียน (Author) นำ defects ทั้งหมดกลับไปแก้ไข |
-| **6. FOLLOW-UP** | Moderator หรือทีมตรวจซ้ำเพื่อยืนยันว่าการแก้ได้ผลและ **ไม่เกิด secondary defects** |
+| **1. PLANNING (การวางแผน)** | ตรวจว่าเอกสารผ่าน **Entry criteria (เกณฑ์เริ่มต้นก่อนเข้าตรวจ)**, จัดหาผู้เข้าร่วมให้เหมาะสม, นัดวันเวลาและสถานที่ |
+| **2. OVERVIEW (การอธิบายภาพรวม)** | อธิบายภาพรวมสิ่งที่จะตรวจให้กลุ่มเข้าใจ และ **มอบหมายบทบาท (Roles — บทบาทหน้าที่)** ให้ผู้เข้าร่วม |
+| **3. PREPARATION (การเตรียมตัวล่วงหน้า)** | ผู้เข้าร่วมแต่ละคนศึกษาเอกสารล่วงหน้าเพื่อเตรียมทำหน้าที่ตามบทบาทของตน |
+| **4. INSPECTION (การประชุมตรวจหาข้อบกพร่อง)** | ประชุมเพื่อ **หา Defects (ข้อบกพร่อง) เท่านั้น** ⚠️ **(ห้ามถกเถียงหาวิธีแก้หรือดีไซน์ทางเลือกในขั้นนี้!)** |
+| **5. REWORK (การนำกลับไปแก้ไข)** | ผู้เขียน (**Author — ผู้เขียน**) นำ **Defects (ข้อบกพร่อง)** ทั้งหมดกลับไปแก้ไข |
+| **6. FOLLOW-UP (การติดตามตรวจซ้ำ)** | **Moderator (ผู้ดำเนินการประชุม)** หรือทีมตรวจซ้ำเพื่อยืนยันว่าการแก้ได้ผลและ **ไม่เกิด Secondary defects (ข้อบกพร่องใหม่ที่เกิดจากการแก้ไข)** |
 
-### 5.2 Modern Code Review
-- แตกต่างจาก Fagan Inspection ตรงที่ **ทำผ่านเครื่องมือ Code Review สมัยใหม่** (เช่น **GitHub**, **Gerrit Code Review**, **Phabricator**)
-- วงจร: `Initial code` → `Reviewers` → (ถ้าผ่าน = `Accepted code changes` / ถ้ามีแก้ = `Reviewed code changes` → `Author` → `Reworked code changes` → ส่งให้ `Reviewers` ตรวจอีกรอบ)
+### 5.2 Modern Code Review (การตรวจทานโค้ดสมัยใหม่)
+- แตกต่างจาก **Fagan Inspection (การตรวจทานแบบเฟแกน)** ตรงที่ **ทำแบบไม่เป็นทางการและผ่านเครื่องมือ Code Review สมัยใหม่** (เช่น **GitHub**, **Gerrit Code Review**, **Phabricator**)
+- วงจร: `Initial code (โค้ดเริ่มต้น)` → `Reviewers (ผู้ตรวจทาน)` → (ถ้าผ่าน = `Accepted code changes — การแก้โค้ดที่ผ่านการอนุมัติ` / ถ้ามีแก้ = `Reviewed code changes — การแก้โค้ดที่ถูกตรวจแล้ว` → `Author — ผู้เขียน` → `Reworked code changes — การแก้โค้ดที่ปรับปรุงซ้ำ` → ส่งให้ `Reviewers` ตรวจอีกรอบ)

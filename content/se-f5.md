@@ -1,24 +1,24 @@
-# Final · Part 1.5: Testing & Usability
+# Final · Part 1.5: Testing & Usability (การทดสอบซอฟต์แวร์และความใช้งานง่าย)
 
-> ⚡ **สรุป 10 วิ:** บทนี้ตรงกับสไลด์ Final Recap หน้า 36–54 ครอบคลุมโครงสร้างการทดสอบซอฟต์แวร์ทั้งหมด: **QA vs QC**, **Verification vs Validation (V-Model)**, **Fault → Error → Failure**, **Progression & Test Phases (Unit → Integration → System → Regression)**, **Black-box vs White-box**, **Test Report & Traceability Matrix**, และ **Usability (5 องค์ประกอบ + Methods + Performance Measurement)**
+> ⚡ **สรุป 10 วิ:** บทนี้ตรงกับสไลด์ Final Recap (ทบทวนก่อนสอบปลายภาค) หน้า 36–54 ครอบคลุมโครงสร้างการทดสอบซอฟต์แวร์ทั้งหมด: **QA (การประกันคุณภาพ) vs QC (การควบคุมคุณภาพ)**, **Verification (การทวนสอบ) vs Validation (การตรวจยืนยัน) บน V-Model (แบบจำลองตัววี)**, **Fault (ข้อบกพร่อง) → Error (สถานะผิดพลาด) → Failure (ความล้มเหลว)**, **Test Phases (ระยะการทดสอบ: Unit → Integration → System → Regression)**, **Black-box (กล่องดำ) vs White-box (กล่องขาว)**, **Test Report (รายงานผลเทสต์) & Traceability Matrix (ตารางติดตามความต้องการ — RTM)**, และ **Usability (ความใช้งานง่าย: 5 องค์ประกอบ + Methods + Performance Measurement)**
 
-## 1. Quality Assurance (QA) vs Quality Control (QC)
+## 1. Quality Assurance (การประกันคุณภาพ — QA) vs Quality Control (การควบคุมคุณภาพ — QC)
 
-| หัวข้อ | Quality Assurance (QA) | Quality Control (QC) |
+| หัวข้อ | Quality Assurance (การประกันคุณภาพ — QA) | Quality Control (การควบคุมคุณภาพ — QC) |
 |---|---|---|
-| **ความหมาย** | กิจกรรมทั้งหมดที่ออกแบบมาเพื่อ **วัดและปรับปรุงคุณภาพทั้งในตัว Product และ Process** | กิจกรรมที่ออกแบบมาเพื่อ **ตรวจสอบคุณภาพของ Product และตรวจจับ Faults** |
-| **จุดเน้น** | เน้น **กระบวนการ (Process)** + Product (ป้องกันปัญหา) | เน้น **ตัวผลิตภัณฑ์ (Product)** (ตรวจจับข้อผิดพลาด) |
-| **สิ่งที่ต้องมีร่วมกัน** | ทั้ง QA และ QC ต่างต้องการ **Good process, Tools, และ Team** | |
+| **ความหมาย** | กิจกรรมทั้งหมดที่ออกแบบมาเพื่อ **วัดและปรับปรุงคุณภาพทั้งในตัว Product (ผลิตภัณฑ์) และ Process (กระบวนการ)** | กิจกรรมที่ออกแบบมาเพื่อ **ตรวจสอบคุณภาพของ Product (ผลิตภัณฑ์) และตรวจจับ Faults (ข้อบกพร่อง)** |
+| **จุดเน้น** | เน้น **กระบวนการ (Process)** + Product (ผลิตภัณฑ์) เพื่อป้องกันปัญหา | เน้น **ตัวผลิตภัณฑ์ (Product)** เพื่อตรวจจับข้อผิดพลาด |
+| **สิ่งที่ต้องมีร่วมกัน** | ทั้ง QA และ QC ต่างต้องการ **Good process (กระบวนการที่ดี), Tools (เครื่องมือ), และ Team (ทีมงาน)** | |
 
 ---
 
-## 2. Verification vs Validation (V&V) และ V-Model
+## 2. Verification (การทวนสอบ) vs Validation (การตรวจยืนยัน) และ V-Model (แบบจำลองตัววี)
 
-| หัวข้อ | Verification | Validation |
+| หัวข้อ | Verification (การทวนสอบ) | Validation (การตรวจยืนยัน) |
 |---|---|---|
-| **คำถามจำสอบ** | **"Are we building the software right?"** (สร้างซอฟต์แวร์ได้ถูกต้องตามสเปกไหม?) | **"Are we building the right software?"** (สร้างซอฟต์แวร์ได้ตรงใจ/ตรงการใช้งานจริงของลูกค้าไหม?) |
-| **ความหมาย** | ตรวจว่าผลลัพธ์ของ phase หนึ่งเป็นไปตาม requirements ที่กำหนดไว้ใน phase ก่อนหน้าหรือไม่ | ประเมินซอฟต์แวร์ในตอนท้ายของการพัฒนาว่าตรงตาม **intended usage** หรือไม่ |
-| **ตำแหน่งบน V-Model** | เทียบข้ามฝั่งในแต่ละขั้น: Unit ↔ Coding, Integration ↔ Detailed Design, System ↔ High-Level Design | Acceptance Testing ↔ Requirements (และเทียบกับ Requirements ตลอดแนว) |
+| **คำถามจำสอบ** | **"Are we building the software right?" (เรากำลังสร้างซอฟต์แวร์ได้ถูกต้องตามสเปกไหม?)** | **"Are we building the right software?" (เรากำลังสร้างซอฟต์แวร์ที่ถูกต้องตรงใจลูกค้าไหม?)** |
+| **ความหมาย** | ตรวจว่าผลลัพธ์ของ **Phase (ระยะ)** หนึ่งเป็นไปตาม **Requirements (ข้อกำหนด)** ที่กำหนดไว้ใน phase ก่อนหน้าหรือไม่ | ประเมินซอฟต์แวร์ในตอนท้ายของการพัฒนาว่าตรงตาม **Intended usage (การใช้งานตามเจตนารมณ์จริง)** หรือไม่ |
+| **ตำแหน่งบน V-Model (แบบจำลองตัววี)** | เทียบข้ามฝั่งในแต่ละขั้น: **Unit (ทดสอบหน่วย) ↔ Coding (เขียนโค้ด)**, **Integration (ทดสอบรวม) ↔ Detailed Design (ออกแบบเชิงรายละเอียด)**, **System (ทดสอบระบบ) ↔ High-Level Design (ออกแบบระดับสูง)** | **Acceptance Testing (ทดสอบการยอมรับ) ↔ Requirements (ความต้องการ)** (และเทียบกับ Requirements ตลอดแนว) |
 
 ```mermaid
 flowchart LR
@@ -36,7 +36,7 @@ flowchart LR
 
 ---
 
-## 3. Software Faults, Errors & Failures
+## 3. Software Faults (ข้อบกพร่อง), Errors (สถานะผิดพลาด) & Failures (ความล้มเหลว)
 
 ```mermaid
 flowchart LR
@@ -44,67 +44,75 @@ flowchart LR
     E -->|"ส่งผลออกภายนอก"| FAIL["Software Failure<br/>(พฤติกรรมภายนอกผิดจากที่คาดหวัง)"]
 ```
 
-- **Software Fault:** ข้อบกพร่องที่อยู่นิ่งๆ ในโค้ด (A static defect in the software)
-- **Software Error:** สถานะภายในที่ไม่ถูกต้อง อันเป็นผลมาจาก fault (An incorrect internal state)
-- **Software Failure:** พฤติกรรมภายนอกที่ไม่ถูกต้องเมื่อเทียบกับ requirements (External, incorrect behavior)
-- 📌 **หมายเหตุในสไลด์:** *"Faults in software are equivalent to design mistakes in hardware. Software does not degrade."* (ซอฟต์แวร์ไม่เสื่อมสภาพตามเวลาเหมือนฮาร์ดแวร์)
+- **Software Fault (ข้อบกพร่องในซอฟต์แวร์):** ข้อบกพร่องที่อยู่นิ่งๆ ในโค้ด (**Static defect — ข้อบกพร่องเชิงสถิตที่ยังไม่ถูกรัน**)
+- **Software Error (ข้อผิดพลาดภายใน):** สถานะภายในที่ไม่ถูกต้อง อันเป็นผลมาจาก fault (**Incorrect internal state — สถานะภายในที่ไม่ถูกต้อง**)
+- **Software Failure (ความล้มเหลวของซอฟต์แวร์):** พฤติกรรมภายนอกที่ไม่ถูกต้องเมื่อเทียบกับ requirements (**External, incorrect behavior — พฤติกรรมภายนอกที่ผิดพลาด**)
+- 📌 **หมายเหตุในสไลด์:** *"Faults in software are equivalent to design mistakes in hardware. Software does not degrade."* (ข้อบกพร่องในซอฟต์แวร์เทียบเท่าความผิดพลาดในการออกแบบฮาร์ดแวร์ — **ซอฟต์แวร์ไม่เสื่อมสภาพตามเวลา**)
+
+> ⚠️ **ระวังข้อสอบหลอก:** **Fault (ข้อบกพร่อง)** สามารถอยู่ในโค้ดได้โดย **ไม่ทำให้เกิด Failure (ความล้มเหลว)** หากโค้ดบรรทัดที่มี fault นั้น **ไม่เคยถูก execute (ประมวลผล)** หรือสถานะภายในที่ผิดไม่ส่งผลออกภายนอก!
 
 ---
 
-## 4. Progression of Testing, Test Phases & Regression Testing
+## 4. Progression of Testing (ลำดับขั้นการทดสอบ), Test Phases (ระยะการทดสอบ) & Regression Testing (การทดสอบซ้ำหลังแก้ไข)
 
 ### 4.1 ระดับการทดสอบ (Progression & Test Phases)
-`Unit Test` → `Functional Test` → `Component Test` → `System / Regression Test`
+`Unit Test (ทดสอบหน่วย)` → `Functional Test (ทดสอบฟังก์ชัน)` → `Component Test (ทดสอบคอมโพเนนต์)` → `System / Regression Test (ทดสอบทั้งระบบ / ทดสอบซ้ำหลังแก้ไข)`
 
-| Phase | ทดสอบอะไร | ลักษณะเด่น (ความเร็ว / ต้นทุน / ความถี่) |
+| Phase (ระยะ) | ทดสอบอะไร | ลักษณะเด่น (ความเร็ว / ต้นทุน / ความถี่) |
 |---|---|---|
-| **Unit testing** | หน่วยย่อยที่สุดของ source code ที่ทดสอบได้ | **เล็กที่สุด, รันเร็วที่สุด, ต้นทุนต่ำสุด, ทำบ่อยที่สุด** |
-| **Integration testing** | กลุ่มของโมดูลที่นำมารวมกัน | ทดสอบการทำงานร่วมกัน, **ต้นทุนปานกลาง, รันบ่อยน้อยกว่า unit** |
-| **System testing** | ระบบสมบูรณ์ทั้งระบบ (เทียบกับ requirements) | **ทดสอบเต็มระบบ, ต้นทุนสูงสุด, รันไม่บ่อย** |
+| **Unit testing (การทดสอบระดับหน่วย)** | หน่วยย่อยที่สุดของ **Source code (ซอร์สโค้ด)** ที่ทดสอบได้ | **เล็กที่สุด, รันเร็วที่สุด, ต้นทุนต่ำสุด, ทำบ่อยที่สุด** |
+| **Integration testing (การทดสอบการรวมโมดูล)** | กลุ่มของ **Modules (โมดูล)** ที่นำมารวมกัน | ทดสอบการทำงานร่วมกัน, **ต้นทุนปานกลาง, รันบ่อยน้อยกว่า unit** |
+| **System testing (การทดสอบทั้งระบบ)** | ระบบสมบูรณ์ทั้งระบบ (เทียบกับ **Requirements — ความต้องการ**) | **ทดสอบเต็มระบบ, ต้นทุนสูงสุด, รันไม่บ่อย** |
 
-### 4.2 Black-box vs White-box Testing
-- **Black-box Testing (Behavioral / Functional):** เน้น functional requirements ทดสอบที่ software interface เพื่อหา *missing functions, interface errors, data structure/DB access errors, behavior/performance errors, initialization/termination errors* → เทคนิคหลัก: **ECP** และ **BVA**
-- **White-box Testing (Glass-box / Structural):** ตรวจโครงสร้างควบคุมภายใน (control structure, logical paths) เพื่อทดสอบทุก independent path อย่างน้อย 1 ครั้ง, ตรวจ true/false ของ decision, ตรวจขอบเขต loop, และตรวจ internal data structure → เทคนิคหลัก: **Path Analysis**
+### 4.2 Black-box Testing (การทดสอบกล่องดำ) vs White-box Testing (การทดสอบกล่องขาว)
+- **Black-box Testing (การทดสอบกล่องดำ — Behavioral / Functional):** เน้น **Functional requirements (ความต้องการเชิงฟังก์ชัน)** ทดสอบที่ **Software interface (ส่วนติดต่อซอฟต์แวร์)** เพื่อหา *Missing functions (ฟังก์ชันขาดหาย), Interface errors (ข้อผิดพลาดส่วนติดต่อ), Data structure/DB access errors (ข้อผิดพลาดโครงสร้างข้อมูล/ฐานข้อมูล), Behavior/performance errors (ข้อผิดพลาดพฤติกรรม/ประสิทธิภาพ), Initialization/termination errors (ข้อผิดพลาดการเริ่มต้น/สิ้นสุด)* → เทคนิคหลัก: **ECP (การแบ่งกลุ่มสมมูล)** และ **BVA (การวิเคราะห์ค่าขอบเขต)**
+- **White-box Testing (การทดสอบกล่องขาว — Glass-box / Structural):** ตรวจโครงสร้างควบคุมภายใน (**Control structure — โครงสร้างควบคุม**, **Logical paths — เส้นทางตรรกะ**) เพื่อทดสอบทุก **Independent path (เส้นทางอิสระ)** อย่างน้อย 1 ครั้ง, ตรวจ True/False ของ **Decision (จุดตัดสินใจ)**, ตรวจขอบเขต **Loop (วงรอบ)**, และตรวจ **Internal data structure (โครงสร้างข้อมูลภายใน)** → เทคนิคหลัก: **Path Analysis (การวิเคราะห์เส้นทาง)**
 
 ### 4.3 Regression Testing (การทดสอบซ้ำหลังแก้ไข)
 - **ความหมาย:** ทดสอบเพื่อให้แน่ใจว่าการแก้โค้ดล่าสุด **ไม่ได้สร้างบั๊กใหม่** หรือทำให้ฟังก์ชันเดิมที่เคยใช้ได้พังลง
-- **When to Use Regression Testing? (4 สถานการณ์ในสไลด์หน้า 48):**
-  1. **After Bug Fixes** (หลังแก้บั๊ก)
-  2. **After New Features or Enhancement** (หลังเพิ่มฟีเจอร์หรือปรับปรุงระบบ)
-  3. **After Performance Improvements** (หลังปรับจูนประสิทธิภาพ)
-  4. **During Routine Maintenance** (ระหว่างบำรุงรักษาตามรอบ)
+- **When to Use Regression Testing? (เมื่อไรต้องทำ Regression Testing — 4 สถานการณ์ในสไลด์หน้า 48):**
+  1. **After Bug Fixes (หลังแก้ไขบั๊ก)**
+  2. **After New Features or Enhancement (หลังเพิ่มฟีเจอร์หรือปรับปรุงระบบ)**
+  3. **After Performance Improvements (หลังปรับปรุงประสิทธิภาพ)**
+  4. **During Routine Maintenance (ระหว่างบำรุงรักษาตามรอบปกติ)**
 
 ---
 
-## 5. Test Report & Traceability Record (RTM)
+## 5. Test Report (รายงานผลการทดสอบ) & Traceability Record (ตารางติดตามความต้องการ — RTM)
 
-- **Test Report:** ตารางสรุปผลการรันเทสต์ในรอบนั้นๆ (เช่น Passed, Failed, Pending, In Progress, Blocked, % TCs Executed, % TCs Passed, Priority)
-- **Requirements Traceability Matrix (RTM):** ตารางเชื่อมโยงความสัมพันธ์แบบย้อนกลับได้ระหว่าง **BRD (Business Requirement ID)** ↔ **FSD (Functional Requirement ID)** ↔ **Test Case ID (TC#...)** เพื่อยืนยันว่าทุก requirement มี test case รองรับครบ
+- **Test Report (รายงานผลการทดสอบ):** ตารางสรุปผลการรันเทสต์ในรอบนั้นๆ (เช่น **Passed (ผ่าน), Failed (ไม่ผ่าน), Pending (รอดำเนินการ), In Progress (กำลังทำ), Blocked (ติดขัด), % TCs Executed (ร้อยละที่รันแล้ว), % TCs Passed (ร้อยละที่ผ่าน), Priority (ลำดับความสำคัญ)**)
+- **Requirements Traceability Matrix / RTM (ตารางติดตามย้อนกลับความต้องการ):** ตารางเชื่อมโยงความสัมพันธ์แบบย้อนกลับได้ระหว่าง **BRD (Business Requirement ID — รหัสความต้องการทางธุรกิจ)** ↔ **FSD (Functional Requirement ID — รหัสข้อกำหนดเชิงฟังก์ชัน)** ↔ **Test Case ID (รหัสกรณีทดสอบ `TC#...`)** เพื่อยืนยันว่าทุก requirement มี test case รองรับครบ
+
+**ตัวอย่างตาราง RTM (Requirements Traceability Matrix):**
+| BRD ID (ความต้องการธุรกิจ) | FSD ID (ข้อกำหนดฟังก์ชัน) | Test Case ID (รหัสกรณีทดสอบ) | สถานะ |
+|---|---|---|---|
+| `BRD-01` (ระบบสมัครสมาชิก) | `FSD-1.1` (ตรวจรูปแบบอีเมล) | `TC-001`, `TC-002` | Covered (ครอบคลุม) |
+| `BRD-02` (ระบบชำระเงิน) | `FSD-2.1` (คำนวณยอดสุทธิ) | `TC-010`, `TC-011` | Covered (ครอบคลุม) |
 
 ---
 
-## 6. Usability in Software & Usability Testing
+## 6. Usability in Software (ความใช้งานง่ายในซอฟต์แวร์) & Usability Testing (การทดสอบความใช้งานง่าย)
 
-### 6.1 องค์ประกอบของ Usability 5 ด้าน (สไลด์หน้า 51)
-1. **Learnability:** ผู้ใช้เรียนรู้และทำงานสำเร็จได้ง่ายแค่ไหน
-2. **Efficiency:** เมื่อเรียนรู้แล้ว ทำงานได้เร็วแค่ไหน
-3. **Memorability:** เมื่อไม่ได้ใช้นานๆ กลับมาใช้ใหม่แล้วจำได้ง่ายแค่ไหน
-4. **Errors:** ผู้ใช้ทำผิดพลาดมากน้อยแค่ไหน
-5. **Satisfaction:** ผู้ใช้พึงพอใจและรู้สึกดีในการใช้งานดีไซน์นี้แค่ไหน
+### 6.1 องค์ประกอบของ Usability (ความใช้งานง่าย) 5 ด้าน (สไลด์หน้า 51)
+1. **Learnability (ความง่ายในการเรียนรู้):** ผู้ใช้เรียนรู้และทำงานสำเร็จได้ง่ายแค่ไหน
+2. **Efficiency (ประสิทธิภาพการใช้งาน):** เมื่อเรียนรู้แล้ว ทำงานได้เร็วแค่ไหน
+3. **Memorability (ความจำได้ง่ายเมื่อกลับมาใช้):** เมื่อไม่ได้ใช้นานๆ กลับมาใช้ใหม่แล้วจำได้ง่ายแค่ไหน
+4. **Errors (ข้อผิดพลาดของผู้ใช้):** ผู้ใช้ทำผิดพลาดมากน้อยแค่ไหน
+5. **Satisfaction (ความพึงพอใจ):** ผู้ใช้พึงพอใจและรู้สึกดีในการใช้งานดีไซน์นี้แค่ไหน
 
-### 6.2 Usability Testing & Common Methods (3 วิธี)
-- ประเมินผลิตภัณฑ์โดยให้ **future users (ผู้ใช้จริงในอนาคต)** มาทดลองใช้ (มี Participant, Task Sheets, Facilitator, External Monitor)
-- **Common Methods (3 วิธี):**
-  1. **Task-Based Testing:** ให้ผู้ใช้ทำภารกิจที่กำหนด แล้วผู้สังเกตการณ์จดจุดที่ติดขัด (pain points)
-  2. **A/B Testing:** เทียบ UI 2 แบบ (A vs B) เพื่อดูว่าแบบไหนทำผลงานได้ดีกว่า
-  3. **Surveys and Questionnaires:** เก็บความเห็นเรื่องความพึงพอใจและความง่ายในการใช้งาน
+### 6.2 Usability Testing (การทดสอบความใช้งานง่าย) & Common Methods (วิธีทดสอบทั่วไป 3 วิธี)
+- ประเมินผลิตภัณฑ์โดยให้ **Future users (ผู้ใช้จริงในอนาคต)** มาทดลองใช้ (มี **Participant — ผู้เข้าร่วมทดสอบ**, **Task Sheets — ใบงานภารกิจ**, **Facilitator — ผู้ดำเนินการทดสอบ**, **External Monitor — ผู้สังเกตการณ์ภายนอก**)
+- **Common Methods (วิธีทดสอบทั่วไป 3 วิธี):**
+  1. **Task-Based Testing (การทดสอบตามภารกิจที่กำหนด):** ให้ผู้ใช้ทำภารกิจที่กำหนด แล้วผู้สังเกตการณ์จดจุดที่ติดขัด (**Pain points — จุดที่ผู้ใช้ติดขัด**)
+  2. **A/B Testing (การทดสอบเปรียบเทียบสองแบบ):** เทียบ UI (ส่วนติดต่อผู้ใช้) 2 แบบ (A vs B) เพื่อดูว่าแบบไหนทำผลงานได้ดีกว่า
+  3. **Surveys and Questionnaires (แบบสำรวจและแบบสอบถาม):** เก็บความเห็นเรื่องความพึงพอใจและความง่ายในการใช้งาน
 
-### 6.3 Performance Measurement (ข้อมูลเชิงปริมาณ Quantitative Data)
+### 6.3 Performance Measurement (การวัดประสิทธิภาพเชิงปริมาณ — Quantitative Data)
 ตัวอย่างตัวชี้วัดในสไลด์หน้า 54:
-- เวลาที่ใช้ในการทำ task ให้เสร็จ
+- เวลาที่ใช้ในการทำ **Task (ภารกิจ)** ให้เสร็จ
 - จำนวน task ที่ทำเสร็จภายในเวลาที่จำกัด
-- อัตราส่วนระหว่างการทำงานสำเร็จกับข้อผิดพลาด (success : error ratio)
+- อัตราส่วนระหว่างการทำงานสำเร็จกับข้อผิดพลาด (**Success : error ratio — อัตราส่วนความสำเร็จต่อข้อผิดพลาด**)
 - เวลาที่ใช้ในการแก้ไข/ฟื้นตัวจาก error
-- จำนวน user errors
+- จำนวน **User errors (ข้อผิดพลาดของผู้ใช้)**
 - จำนวนคำสั่งหรือฟีเจอร์ที่ไม่เคยถูกผู้ใช้เรียกใช้เลย
-- ความถี่และเวลาที่ใช้ในการเปิดดูคู่มือ (manuals / help system)
+- ความถี่และเวลาที่ใช้ในการเปิดดูคู่มือ (**Manuals / Help system — คู่มือหรือระบบช่วยเหลือ**)

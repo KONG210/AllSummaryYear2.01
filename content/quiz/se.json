@@ -457,6 +457,134 @@
     "Coded prototype เป็นแบบ High-fidelity",
     "ไม่มีคำนี้ในประเภท UI prototype"
    ]
+  },
+  {
+   "q": "ใน User Interface Design Process (Spiral 4 Phases) เฟสที่ 1 คือข้อใด",
+   "c": [
+    "Interface Design",
+    "User, task, environmental analysis",
+    "Implementation",
+    "Interface Validation"
+   ],
+   "a": 1,
+   "why": [
+    "เป็นเฟสที่ 2",
+    "ถูกต้อง: เฟสที่ 1 คือ User, task, environmental analysis",
+    "เป็นเฟสที่ 3",
+    "เป็นเฟสที่ 4"
+   ]
+  },
+  {
+   "q": "เฟสสุดท้าย (Phase 4) ของ UI Design Process แบบ Spiral คืออะไร",
+   "c": [
+    "Interface Validation",
+    "Unit Testing",
+    "User analysis",
+    "Deployment"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: Phase 4 คือ Interface Validation แล้ววนกลับไปปรับปรุงซ้ำ",
+    "Unit testing อยู่ฝั่ง implementation",
+    "User analysis คือ Phase 1",
+    "Deployment ไม่ใช่ชื่อเฟสในสไลด์"
+   ]
+  },
+  {
+   "q": "ระบบบังคับให้ผู้ใช้กรอกฟอร์ม 5 ขั้นตอนโดยไม่มีปุ่ม Back หรือ Cancel เป็นการละเมิด Golden Rule ข้อใดของ Theo Mandel",
+   "c": [
+    "Reduce the user's memory load",
+    "Make the interface consistent",
+    "Place the user in control",
+    "Aesthetic Beauty"
+   ],
+   "a": 2,
+   "why": [
+    "ไม่ใช่เรื่องความจำ",
+    "ไม่ใช่เรื่องความสม่ำเสมอ",
+    "ถูกต้อง: ละเมิด Place the user in control เพราะผู้ใช้ควบคุมหรือยกเลิกไม่ได้",
+    "ไม่ใช่กฎของ Theo Mandel"
+   ]
+  },
+  {
+   "q": "การให้ผู้ใช้ต้องจำรหัสสินค้าจากหน้าแรกเพื่อมาพิมพ์เองในหน้าชำระเงิน เป็นการละเมิดกฎข้อใด",
+   "c": [
+    "Place the user in control",
+    "Reduce the user's memory load",
+    "Make the interface consistent",
+    "Symmetry"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่ใช่เรื่องการควบคุม",
+    "ถูกต้อง: ละเมิด Reduce the user's memory load",
+    "ไม่ใช่เรื่องความสม่ำเสมอ",
+    "Symmetry เป็นหลัก Aesthetic"
+   ]
+  },
+  {
+   "q": "ปุ่ม 'บันทึก' ในหน้าหนึ่งอยู่ซ้ายล่างสีเขียว แต่อีกหน้าอยู่ขวาบนสีเทา เป็นการละเมิดกฎข้อใด",
+   "c": [
+    "Make the interface consistent",
+    "Place the user in control",
+    "Reduce the user's memory load",
+    "Low-fidelity prototyping"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: ละเมิด Make the interface consistent (ความสม่ำเสมอ)",
+    "ไม่ใช่เรื่องการควบคุม",
+    "ไม่ใช่เรื่องภาระความจำ",
+    "ไม่ใช่เรื่อง prototype"
+   ]
+  },
+  {
+   "q": "ข้อใดเป็นตัวอย่างของ Low-fidelity prototype",
+   "c": [
+    "Coded prototypes",
+    "Digital interactive prototypes with animations",
+    "Paper prototypes และ click-through prototypes อย่างง่าย",
+    "Production web app"
+   ],
+   "a": 2,
+   "why": [
+    "เป็น High-fidelity",
+    "เป็น High-fidelity",
+    "ถูกต้อง: Paper prototypes และ click-through prototypes เป็น Low-fidelity",
+    "เป็นระบบจริง"
+   ]
+  },
+  {
+   "q": "หากต้องการทำ accurate user testing และสาธิต animation/transition ใกล้เคียงผลิตภัณฑ์จริงก่อนเขียนโค้ด ควรใช้ Prototype แบบใด",
+   "c": [
+    "Low-fidelity prototype",
+    "High-fidelity prototype",
+    "Paper sketch",
+    "Transform flow"
+   ],
+   "a": 1,
+   "why": [
+    "Low-fidelity ไม่เน้น animation/ดีเทล",
+    "ถูกต้อง: High-fidelity มีรายละเอียด UI, content, interaction และ animations",
+    "Paper sketch เป็น Low-fidelity",
+    "Transform flow เป็นเรื่องสถาปัตยกรรม"
+   ]
+  },
+  {
+   "q": "เหตุใด UI Design Process จึงใช้โมเดลแบบ Spiral (เกลียววนซ้ำ)",
+   "c": [
+    "เพราะทำครั้งเดียวเสร็จสมบูรณ์ได้เลย",
+    "เพราะต้องวนกลับมาวิเคราะห์ ออกแบบ สร้าง และตรวจสอบซ้ำเพื่อปรับปรุง",
+    "เพราะไม่ต้องทำ Phase 1",
+    "เพราะใช้ได้เฉพาะ High-fidelity"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่ใช่ทำครั้งเดียวจบ",
+    "ถูกต้อง: เป็น iterative spiral เพื่อปรับปรุงซ้ำตามผล validation",
+    "Phase 1 จำเป็นเสมอ",
+    "ใช้ได้ทั้ง Lo-Fi และ Hi-Fi"
+   ]
   }
  ],
  "se-f2": [
@@ -490,6 +618,134 @@
     "ถูกต้อง: Strong/High Cohesion และ Loose/Low Coupling",
     "Cohesion ควร Strong ไม่ใช่ Weak",
     "Coupling ควร Loose ไม่ใช่ Tight"
+   ]
+  },
+  {
+   "q": "Detailed Design มีที่มาจากการผสมผสานสิ่งใด (ตามสไลด์หน้า 7)",
+   "c": [
+    "Requirements และ Architecture",
+    "Testing และ Deployment",
+    "Coding และ Debugging",
+    "UI Prototype อย่างเดียว"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: Detailed design comes from requirements & architecture",
+    "เป็นขั้นหลัง",
+    "เป็นขั้น implementation",
+    "ไม่ครบถ้วน"
+   ]
+  },
+  {
+   "q": "Architectural Style ใดที่เหมาะกับการส่งข้อมูลผ่านขั้นประมวลผลเป็นทอดๆ ต่อเนื่องกัน",
+   "c": [
+    "Client-Server architecture",
+    "Batch sequential and Pipe and filter",
+    "Data-centered architecture",
+    "Microservice architecture"
+   ],
+   "a": 1,
+   "why": [
+    "Client-Server แยกผู้ขอ-ผู้ให้บริการ",
+    "ถูกต้อง: Batch sequential and Pipe and filter",
+    "Data-centered เน้นศูนย์กลางข้อมูล",
+    "Microservice แยกบริการอิสระ"
+   ]
+  },
+  {
+   "q": "Flow Characteristics 2 แบบที่ใช้แปลงเป็น Program Architecture (Structure Chart) คือข้อใด",
+   "c": [
+    "Unit flow และ System flow",
+    "Transform flow และ Transaction flow",
+    "Static flow และ Dynamic flow",
+    "Push flow และ Pull flow"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่ใช่คำศัพท์ Flow Characteristics",
+    "ถูกต้อง: Transform flow และ Transaction flow",
+    "ไม่ใช่",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "ข้อใดอยู่ในกลุ่ม Basic Principles (4 ข้อ) ของ Engineering Design Principles",
+   "c": [
+    "Modularity, Implementability, Aesthetic",
+    "Feasibility, Adequacy, Changeability, Economy",
+    "Beauty, Symmetry, Balance, Proportion",
+    "Simplicity, Design with reuse, Design for reuse"
+   ],
+   "a": 1,
+   "why": [
+    "เป็น Constructive Principles",
+    "ถูกต้อง: Feasibility, Adequacy, Changeability, Economy คือ Basic Principles",
+    "เป็น Aesthetic Principles",
+    "เป็น Implementability Principles"
+   ]
+  },
+  {
+   "q": "ลำดับชั้นของ Software Modularity จากเล็กไปใหญ่ (สไลด์หน้า 14) คือข้อใด",
+   "c": [
+    "Services -> Components -> Objects -> Modules",
+    "Modules -> Objects -> Components -> Services",
+    "Objects -> Modules -> Services -> Components",
+    "Components -> Modules -> Objects -> Services"
+   ],
+   "a": 1,
+   "why": [
+    "เรียงกลับจากใหญ่ไปเล็ก",
+    "ถูกต้อง: Modules -> Objects -> Components -> Services",
+    "เรียงผิดลำดับ",
+    "เรียงผิดลำดับ"
+   ]
+  },
+  {
+   "q": "ใน Implementability Principles 'Design with reuse' ต่างจาก 'Design for reuse' อย่างไร",
+   "c": [
+    "เหมือนกันทุกประการ",
+    "Design with reuse คือนำของที่มีอยู่มาใช้ซ้ำ, Design for reuse คือออกแบบให้คนอื่นเอาไปใช้ซ้ำต่อได้",
+    "Design with reuse คือไม่ใช้ของเก่าเลย",
+    "Design for reuse ใช้เฉพาะใน UI"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่เหมือนกัน",
+    "ถูกต้อง: with reuse = ใช้ของที่มีอยู่, for reuse = สร้างของที่เอาไปใช้ซ้ำได้",
+    "ตรงข้ามกัน",
+    "ไม่จำกัดเฉพาะ UI"
+   ]
+  },
+  {
+   "q": "ใน Aesthetic Principles คำว่า 'Beauty' หมายถึงอะไร",
+   "c": [
+    "ความสวยงามของสีสันบนหน้าจอ UI",
+    "ดีไซน์ที่เรียบง่าย ชัดเจน ปราศจากความซับซ้อนที่ไม่จำเป็น (Not about UI)",
+    "การมีจำนวนคลาสมากที่สุด",
+    "การใส่ animation เยอะๆ"
+   ],
+   "a": 1,
+   "why": [
+    "สไลด์เน้นย้ำว่า Not about the user interface!",
+    "ถูกต้อง: เรียบง่าย ชัดเจน ไม่ซ้ำซ้อนและไม่ซับซ้อนเกินจำเป็น",
+    "จำนวนมากไปอาจขัด Proportion",
+    "ไม่เกี่ยวกับ animation"
+   ]
+  },
+  {
+   "q": "หลักการ Modularity ที่ให้สิทธิ์โมดูลเข้าถึงเฉพาะทรัพยากรที่จำเป็นต่อการทำงานเท่านั้น คือข้อใด",
+   "c": [
+    "Information hiding",
+    "Least privilege",
+    "Small modules",
+    "Symmetry"
+   ],
+   "a": 1,
+   "why": [
+    "Information hiding คือซ่อนรายละเอียดภายใน",
+    "ถูกต้อง: Least privilege",
+    "Small modules คือขนาดเล็ก",
+    "Symmetry เป็น Aesthetic Principle"
    ]
   }
  ],
@@ -525,6 +781,134 @@
     "ต้องหาสาเหตุก่อนแก้",
     "ต้อง Localization ก่อน Correction"
    ]
+  },
+  {
+   "q": "4 ขั้นตอนของ Implementation (สไลด์หน้า 19) เรียงลำดับอย่างไร",
+   "c": [
+    "Writing code -> Unit testing -> Debugging -> Configuration management",
+    "Design -> Coding -> Release -> Maintenance",
+    "Planning -> Overview -> Preparation -> Inspection",
+    "Stabilization -> Localization -> Correction -> Verification"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: Writing code -> Unit testing -> Debugging -> Configuration management",
+    "เป็นภาพรวม SDLC",
+    "เป็น Fagan Inspection",
+    "เป็น Debugging"
+   ]
+  },
+  {
+   "q": "ข้อใดไม่อยู่ใน 6 องค์ประกอบของ Good Implementations (สไลด์หน้า 20)",
+   "c": [
+    "Readability และ Maintainability",
+    "Performance และ Traceability",
+    "Correctness และ Completeness",
+    "Profitability และ Marketing"
+   ],
+   "a": 3,
+   "why": [
+    "อยู่ใน 6 ด้าน",
+    "อยู่ใน 6 ด้าน",
+    "อยู่ใน 6 ด้าน",
+    "ถูกต้อง: ไม่อยู่ใน 6 องค์ประกอบของ Good Implementations"
+   ]
+  },
+  {
+   "q": "กฎ 3 กลุ่มของ The Style Guide คือข้อใด",
+   "c": [
+    "Avoid dangers, Enforce best practices, Ensure consistency",
+    "Speed, Security, Scalability",
+    "Beauty, Symmetry, Balance",
+    "Tools, Skills, Connectors"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: Rules to avoid dangers, enforce best practices, ensure consistency",
+    "ไม่ใช่ 3 กลุ่มในสไลด์",
+    "เป็น Aesthetic",
+    "เป็น Agentic SE"
+   ]
+  },
+  {
+   "q": "ข้อใดตรงกับ Rule 1 และ Rule 2 ของ Best Practices for Writing Code Comments",
+   "c": [
+    "คอมเมนต์ควรซ้ำโค้ดทุกบรรทัด",
+    "Comments should not duplicate the code และ Good comments do not excuse unclear code",
+    "ห้ามใส่ลิงก์อ้างอิงในคอมเมนต์",
+    "ห้ามใส่คอมเมนต์เมื่อแก้บั๊ก"
+   ],
+   "a": 1,
+   "why": [
+    "ขัดกับ Rule 1",
+    "ถูกต้อง: ไม่เขียนซ้ำโค้ด และคอมเมนต์ไม่ใช่ข้ออ้างของโค้ดอ่านยาก",
+    "ขัดกับ Rule 6/7",
+    "ขัดกับ Rule 8 (ให้ใส่เมื่อแก้บั๊ก)"
+   ]
+  },
+  {
+   "q": "Code Smell ใดที่หมายถึง 'เมธอดหนึ่งเรียกใช้ข้อมูล/เมธอดของคลาสอื่นมากกว่าของตัวเอง'",
+   "c": [
+    "Long method",
+    "Feature envy",
+    "Duplicated code",
+    "Switch statement"
+   ],
+   "a": 1,
+   "why": [
+    "Long method คือเมธอดยาวเกิน",
+    "ถูกต้อง: Feature envy",
+    "Duplicated code คือโค้ดซ้ำ",
+    "Switch statement คือเงื่อนไข switch ยาว"
+   ]
+  },
+  {
+   "q": "ใน Fagan Inspection ขั้นตอนใดที่ 'Author' นำข้อบกพร่องทั้งหมดกลับไปแก้ไข",
+   "c": [
+    "PREPARATION",
+    "INSPECTION",
+    "REWORK",
+    "FOLLOW-UP"
+   ],
+   "a": 2,
+   "why": [
+    "Preparation คือเตรียมตัว",
+    "Inspection คือหา defects",
+    "ถูกต้อง: REWORK = The author reworks all defects",
+    "Follow-up คือตรวจยืนยันหลังแก้"
+   ]
+  },
+  {
+   "q": "จุดประสงค์หลักของขั้น FOLLOW-UP ใน Fagan Inspection คืออะไร",
+   "c": [
+    "แบ่งหน้าที่ participants",
+    "ยืนยันว่าการแก้ไขได้ผลและไม่เกิด secondary defects",
+    "ถกเถียงหาดีไซน์ใหม่",
+    "เขียนโค้ดฟีเจอร์ใหม่"
+   ],
+   "a": 1,
+   "why": [
+    "เป็นขั้น Overview",
+    "ถูกต้อง: Assure fixes are effective and no secondary defects introduced",
+    "ห้ามทำใน Inspection",
+    "ไม่เกี่ยว"
+   ]
+  },
+  {
+   "q": "เครื่องมือใดถูกยกตัวอย่างเป็น Modern Code Review Tools ในสไลด์หน้า 26",
+   "c": [
+    "GitHub, Gerrit Code Review, Phabricator",
+    "Figma, Canva, Photoshop",
+    "JUnit, Selenium, Postman",
+    "CVS, SVN, Zip"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: GitHub, Gerrit Code Review, Phabricator",
+    "เป็นเครื่องมือออกแบบ",
+    "เป็นเครื่องมือทดสอบ",
+    "เป็น VCS เก่า/บีบอัดไฟล์"
+   ]
   }
  ],
  "se-f4": [
@@ -558,6 +942,134 @@
     "ถูกต้อง: hotfix แตกจาก master แล้วต้อง merge กลับทั้ง master และ develop",
     "release แตกจาก develop",
     "ต้อง merge กลับ develop ด้วยเพื่อไม่ให้บั๊กกลับมาใน release ถัดไป"
+   ]
+  },
+  {
+   "q": "ข้อใดไม่ใช่ 1 ใน 3 วัตถุประสงค์ (Purposes) ของ Version Control System",
+   "c": [
+    "Restoring previous configurations",
+    "Coordinating changes",
+    "Identifying versions and components",
+    "Generating UI prototypes automatically"
+   ],
+   "a": 3,
+   "why": [
+    "อยู่ใน 3 ข้อ",
+    "อยู่ใน 3 ข้อ",
+    "อยู่ใน 3 ข้อ",
+    "ถูกต้อง: ไม่ใช่วัตถุประสงค์ของ VCS"
+   ]
+  },
+  {
+   "q": "คำสั่งหลักที่ใช้ดึงและส่งโค้ดของ CVS คือคู่ใด",
+   "c": [
+    "checkout / checkin",
+    "update / commit",
+    "pull / push",
+    "add / stage"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: CVS ใช้ checkout และ checkin",
+    "SVN ใช้ update และ commit",
+    "Git ใช้ pull และ push",
+    "Git ใช้ add เพื่อ stage"
+   ]
+  },
+  {
+   "q": "ข้อใดคือความแตกต่างสำคัญของ Git เทียบกับ CVS และ SVN",
+   "c": [
+    "Git ไม่มี Repository",
+    "Git เป็น Distributed VCS ที่ทุกคนมี Repository เต็มรูปแบบและมี Staging Area ในเครื่องตัวเอง",
+    "Git ต้องต่ออินเทอร์เน็ตตลอดเวลาถึงจะ commit ได้",
+    "Git ไม่รองรับ branching"
+   ],
+   "a": 1,
+   "why": [
+    "Git มี local repo",
+    "ถูกต้อง: Git เป็น Distributed มี local repository + staging area",
+    "Git commit ลง local repo แบบ offline ได้",
+    "Git เด่นเรื่อง branching"
+   ]
+  },
+  {
+   "q": "ใน File Status Lifecycle ของ Git หากไฟล์อยู่ในสถานะ untracked ต้องใช้คำสั่งใดเพื่อย้ายไป staged",
+   "c": [
+    "commit",
+    "edit",
+    "add",
+    "remove"
+   ],
+   "a": 2,
+   "why": [
+    "commit ใช้จาก staged -> unmodified",
+    "edit ใช้จาก unmodified -> modified",
+    "ถูกต้อง: untracked --(add)--> staged",
+    "remove ใช้จาก staged -> untracked"
+   ]
+  },
+  {
+   "q": "ใน File Status Lifecycle ของ Git เมื่อสั่ง commit ไฟล์ที่อยู่ในสถานะ staged จะเปลี่ยนเป็นสถานะใด",
+   "c": [
+    "untracked",
+    "modified",
+    "unmodified",
+    "deleted"
+   ],
+   "a": 2,
+   "why": [
+    "ไม่ใช",
+    "modified เกิดจากการ edit",
+    "ถูกต้อง: staged --(commit)--> unmodified",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "แนวคิด 'Decentralized but Centralized' ใน Git หมายถึงอะไร",
+   "c": [
+    "มีแค่เซิร์ฟเวอร์กลาง เครื่องลูกไม่มี repo",
+    "ทุกคนมี local repo และ fetch กันในทีมย่อยได้ แต่ตกลงใช้ central repo ชื่อ origin เป็นจุดศูนย์รวม push/pull",
+    "ห้ามใช้ branch ในทีม",
+    "ใช้ SVN ผสม CVS"
+   ],
+   "a": 1,
+   "why": [
+    "นั่นคือ Centralized แท้ๆ",
+    "ถูกต้อง: ผสมความยืดหยุ่นแบบ distributed กับจุดศูนย์รวม origin",
+    "ไม่เกี่ยว",
+    "ไม่เกี่ยว"
+   ]
+  },
+  {
+   "q": "ข้อใดอยู่ในรายการ 'When to Create a New Branch?' (4 กรณีในสไลด์หน้า 34)",
+   "c": [
+    "Adding a new feature, New release, Experimenting, Fixing a bug",
+    "Writing comments only",
+    "Deleting the repository",
+    "Running unit tests"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: ทั้ง 4 กรณีตรงตามสไลด์หน้า 34",
+    "ไม่จำเป็นต้องแตก branch",
+    "ไม่ใช่",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "ใน Git Flow (nvie) branch ใดที่ใช้เก็บโค้ด Production พร้อมติด Tag เวอร์ชัน (เช่น 0.1, 0.2, 1.0)",
+   "c": [
+    "develop",
+    "feature",
+    "release",
+    "master"
+   ],
+   "a": 3,
+   "why": [
+    "develop เป็นสายหลักของการพัฒนา",
+    "feature ใช้พัฒนาฟีเจอร์",
+    "release ใช้เตรียมปล่อยเวอร์ชัน",
+    "ถูกต้อง: master เก็บ production พร้อม tag"
    ]
   }
  ],
@@ -593,6 +1105,134 @@
     "ถูกต้อง: Fault (static defect) -> Error (incorrect internal state) -> Failure (external incorrect behavior)",
     "ลำดับย้อนกลับ"
    ]
+  },
+  {
+   "q": "ความแตกต่างระหว่าง Quality Assurance (QA) และ Quality Control (QC) คือข้อใด",
+   "c": [
+    "QA เน้นตรวจ product อย่างเดียว, QC เน้น process",
+    "QA วัดและปรับปรุงทั้ง product และ process, ส่วน QC ตรวจ product เพื่อหา faults",
+    "QA และ QC คือสิ่งเดียวกันทุกประการ",
+    "QC ไม่ต้องใช้ tools หรือ team"
+   ],
+   "a": 1,
+   "why": [
+    "สลับกัน",
+    "ถูกต้อง: QA = product & process, QC = verify product & detect faults",
+    "ไม่เหมือนกัน",
+    "สไลด์ระบุว่า Both need a good process, tools and team"
+   ]
+  },
+  {
+   "q": "คำถาม 'Are we building the software right?' ตรงกับข้อใด",
+   "c": [
+    "Validation",
+    "Verification",
+    "Usability testing",
+    "A/B testing"
+   ],
+   "a": 1,
+   "why": [
+    "Validation คือ right software?",
+    "ถูกต้อง: Verification = ตรวจว่าทำตามสเปกของเฟสก่อนหน้าถูกต้องไหม",
+    "ไม่เกี่ยว",
+    "ไม่เกี่ยว"
+   ]
+  },
+  {
+   "q": "ข้อใดกล่าวถูกต้องเกี่ยวกับ Software Fault ตามสไลด์หน้า 39",
+   "c": [
+    "ซอฟต์แวร์เสื่อมสภาพตามอายุการใช้งานเหมือนฮาร์ดแวร์",
+    "Fault ในซอฟต์แวร์เทียบเท่ากับ design mistakes ในฮาร์ดแวร์ และซอฟต์แวร์ไม่เสื่อมสภาพ (does not degrade)",
+    "Fault คือพฤติกรรมภายนอกที่ผิดพลาดเสมอ",
+    "Error เกิดก่อน Fault"
+   ],
+   "a": 1,
+   "why": [
+    "Software does not degrade",
+    "ถูกต้อง: ตรงตามกรอบข้อความในสไลด์หน้า 39",
+    "พฤติกรรมภายนอกที่ผิดคือ Failure",
+    "Fault เกิดก่อน Error"
+   ]
+  },
+  {
+   "q": "Test phase ใดที่ 'รันเร็วที่สุด ต้นทุนต่ำสุด และทำบ่อยที่สุด'",
+   "c": [
+    "Unit testing",
+    "Integration testing",
+    "System testing",
+    "Acceptance testing"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: Unit testing เล็กสุด เร็วสุด ถูกสุด ทำบ่อยสุด",
+    "Integration ต้นทุนปานกลาง",
+    "System ต้นทุนสูงสุด รันไม่บ่อย",
+    "Acceptance ทำช่วงท้าย"
+   ]
+  },
+  {
+   "q": "ข้อใดไม่ใช่สถานการณ์ใน 'When to Use Regression Testing?' (สไลด์หน้า 48)",
+   "c": [
+    "After Bug Fixes",
+    "After New Features or Enhancement",
+    "After Performance Improvements",
+    "Before Writing Requirements"
+   ],
+   "a": 3,
+   "why": [
+    "อยู่ในสไลด์",
+    "อยู่ในสไลด์",
+    "อยู่ในสไลด์",
+    "ถูกต้อง: Regression รันหลังแก้โค้ด ไม่ใช่ก่อนเขียน requirements"
+   ]
+  },
+  {
+   "q": "Requirements Traceability Matrix (RTM) ใช้เชื่อมโยงเอกสารใดเข้าด้วยกัน",
+   "c": [
+    "BRD <-> FSD <-> Test Case ID",
+    "Git <-> SVN <-> CVS",
+    "Low-fi <-> High-fi <-> CSS",
+    "CPU <-> RAM <-> Disk"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: Business Req (BRD) <-> Functional Req (FSD) <-> Test Case ID",
+    "ไม่เกี่ยว",
+    "ไม่เกี่ยว",
+    "ไม่เกี่ยว"
+   ]
+  },
+  {
+   "q": "5 องค์ประกอบของ Usability ในซอฟต์แวร์ (สไลด์หน้า 51) คือข้อใด",
+   "c": [
+    "Learnability, Efficiency, Memorability, Errors, Satisfaction",
+    "Feasibility, Adequacy, Changeability, Economy, Beauty",
+    "Tools, Skills, Connectors, Memory, Spec",
+    "Unit, Integration, System, Regression, Acceptance"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: ทั้ง 5 องค์ประกอบตรงตามสไลด์หน้า 51",
+    "เป็น Design Principles",
+    "เป็น Agentic SE",
+    "เป็น Test phases"
+   ]
+  },
+  {
+   "q": "ตัวชี้วัดใดต่อไปนี้เป็น Performance Measurement (ข้อมูลเชิงปริมาณ) ใน Usability Testing",
+   "c": [
+    "สีปุ่มสวยหรือไม่",
+    "เวลาที่ใช้ทำ task เสร็จ, อัตราส่วนสำเร็จต่อ error, จำนวน user errors",
+    "ความเห็นส่วนตัวของผู้พัฒนา",
+    "จำนวนบรรทัดโค้ด"
+   ],
+   "a": 1,
+   "why": [
+    "เป็นความเห็นเชิงคุณภาพ",
+    "ถูกต้อง: เป็น quantitative data ตามสไลด์หน้า 54",
+    "ไม่ใช่ข้อมูลจากผู้ใช้",
+    "ไม่ใช่ตัวชี้วัด usability"
+   ]
   }
  ],
  "se-f6": [
@@ -626,6 +1266,134 @@
     "ถูกต้อง: Spec -> Generate -> Verify -> Refine",
     "ต้อง Generate ก่อน Verify",
     "นี่คือคำศัพท์ของ Traditional SDLC"
+   ]
+  },
+  {
+   "q": "ใน Traditional AI-assisted Coding (3 ขั้น) บทบาทของ AI คืออะไร",
+   "c": [
+    "วางแผน เขียนโค้ด รันเทสต์ และวนแก้เอง",
+    "AI suggests code (แนะนำโค้ด) แล้วให้ Developer ตัดสินใจ accept/reject",
+    "กำหนด requirements แทนลูกค้า",
+    "ทำการ deploy อัตโนมัติ"
+   ],
+   "a": 1,
+   "why": [
+    "นั่นคือ Agentic development",
+    "ถูกต้อง: Developer makes decisions -> AI suggests code -> Developer accepts/rejects",
+    "ไม่ใช่",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "4 ขั้นตอนของ Agentic Development (สไลด์หน้า 55) เรียงลำดับอย่างไร",
+   "c": [
+    "Dev specifies task -> AI agent plans & implements -> Agent runs tests & iterates -> Dev reviews & verifies",
+    "Dev writes code -> AI deletes code -> Deploy",
+    "AI specifies task -> Dev codes -> AI reviews",
+    "Spec -> Code -> Forget"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: ตรงตามแผนภาพสีเขียวในสไลด์หน้า 55",
+    "ไม่ใช่",
+    "สลับบทบาท",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "องค์ประกอบใดของ AI Coding Agent ที่เป็น 'primitive actions ที่มี input และ output กำหนดชัดเจน'",
+   "c": [
+    "Tools",
+    "Skills",
+    "Connectors",
+    "Memory"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: Tools = primitive actions an agent can execute with defined I/O",
+    "Skills = reusable capabilities จากหลาย tool calls",
+    "Connectors = เชื่อมระบบภายนอก",
+    "Memory = ข้อมูลข้ามขั้นตอน/session"
+   ]
+  },
+  {
+   "q": "องค์ประกอบใดช่วยให้ Agent เข้าถึงระบบภายนอกที่อยู่นอกเหนือ file system เช่น Databases หรือ APIs",
+   "c": [
+    "Tools",
+    "Skills",
+    "Connectors",
+    "Memory"
+   ],
+   "a": 2,
+   "why": [
+    "Tools คือ action พื้นฐาน",
+    "Skills คือความสามารถที่รวมหลาย tool",
+    "ถูกต้อง: Connectors = integrations to external systems beyond file system",
+    "Memory คือความจำข้าม session"
+   ]
+  },
+  {
+   "q": "องค์ประกอบใดของ AI Coding Agent ที่ทำให้ข้อมูลคงอยู่ข้าม steps, sessions และ agents",
+   "c": [
+    "Tools",
+    "Skills",
+    "Connectors",
+    "Memory"
+   ],
+   "a": 3,
+   "why": [
+    "ไม่ใช่",
+    "ไม่ใช่",
+    "ไม่ใช่",
+    "ถูกต้อง: Memory = information persists across steps, sessions, and agents"
+   ]
+  },
+  {
+   "q": "ลักษณะการทำงานของ Agentic SDLC เป็นแบบใด",
+   "c": [
+    "ทำครั้งเดียวจบแบบ Waterfall",
+    "Iterative (วนซ้ำ) ประกอบด้วย 4 กระบวนการ: Spec, Generate, Verify, Refine",
+    "ข้ามขั้นตอน Verify ไปเลย",
+    "ไม่มีขั้นตอน Spec"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่ใช่ Waterfall",
+    "ถูกต้อง: Iterative 4 กระบวนการ Spec -> Generate -> Verify -> Refine",
+    "Verify สำคัญมากใน Agentic SDLC",
+    "ต้องมี Spec ก่อน"
+   ]
+  },
+  {
+   "q": "ใน Agentic SDLC ขั้นตอนใดที่ตรวจสอบผลลัพธ์ (เช่น รันเทสต์) ก่อนนำไปปรับปรุงในขั้น Refine",
+   "c": [
+    "Spec",
+    "Generate",
+    "Verify",
+    "Memory"
+   ],
+   "a": 2,
+   "why": [
+    "Spec คือกำหนดสเปก",
+    "Generate คือสร้างโค้ด",
+    "ถูกต้อง: Verify -> Refine",
+    "Memory เป็นองค์ประกอบของ agent"
+   ]
+  },
+  {
+   "q": "ความแตกต่างระหว่าง 'Skills' กับ 'Tools' ใน AI Coding Agent คือข้อใด",
+   "c": [
+    "Tools ซับซ้อนกว่า Skills",
+    "Skills คือ reusable capabilities ที่ประกอบขึ้นจากการเรียกใช้หลาย Tools ร่วมกัน",
+    "Skills ใช้เชื่อม Database เท่านั้น",
+    "ไม่มีความแตกต่าง"
+   ],
+   "a": 1,
+   "why": [
+    "Tools เป็น primitive actions",
+    "ถูกต้อง: Skills composed from multiple tool calls",
+    "นั่นคือ Connectors",
+    "ต่างกันชัดเจนตามสไลด์หน้า 56"
    ]
   }
  ],
@@ -661,6 +1429,134 @@
     "ถูกต้อง: External Entity <-> Data Store ห้ามเชื่อมตรง (รวมถึง External<->External และ Data Store<->Data Store)",
     "เชื่อมได้ปกติ"
    ]
+  },
+  {
+   "q": "ใน DFD Level 0 (Context Diagram) ข้อใดกล่าวถูกต้องที่สุด",
+   "c": [
+    "ต้องมี Process 0 เพียงอันเดียว และห้ามมี Data Store",
+    "ต้องใส่ Data Store D1, D2 ให้ครบ",
+    "ต้องแตก Process เป็น 1.0, 2.0",
+    "เชื่อม External Entity หากันได้โดยตรง"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: Level 0 มี Process 0 อันเดียว + External Entities และห้ามมี Data Store",
+    "Data Store เริ่มมีใน Level 1",
+    "นั่นคือ Level 1",
+    "ห้าม Ext <-> Ext"
+   ]
+  },
+  {
+   "q": "Process ใน DFD ที่มีแต่ Data Flow ไหลออกอย่างเดียว โดยไม่มี Data Flow ไหลเข้าเลย เรียกว่าอะไร",
+   "c": [
+    "Black Hole",
+    "Miracle",
+    "Gray Hole",
+    "Balancing"
+   ],
+   "a": 1,
+   "why": [
+    "Black Hole = เข้าอย่างเดียว ไม่ออก",
+    "ถูกต้อง: Miracle = ออกอย่างเดียว ไม่มีเข้า",
+    "Gray Hole = input ไม่พอสร้าง output",
+    "Balancing = ความสอดคล้องข้ามระดับ"
+   ]
+  },
+  {
+   "q": "Process ที่รับแค่ 'รหัสลูกค้า' เข้าไป แต่สามารถส่ง 'ใบเสร็จที่มีรายการสินค้าและยอดเงินรวม' ออกมาได้โดยไม่อ่าน Data Store เรียกว่าข้อผิดพลาดใด",
+   "c": [
+    "Black Hole",
+    "Miracle",
+    "Gray Hole",
+    "Entity -> Entity"
+   ],
+   "a": 2,
+   "why": [
+    "มีทั้งเข้าและออก จึงไม่ใช่ Black Hole",
+    "มี input อยู่ จึงไม่ใช่ Miracle",
+    "ถูกต้อง: Gray Hole (input ที่มีไม่เพียงพอสร้าง output)",
+    "ไม่ใช่เส้นระหว่าง External"
+   ]
+  },
+  {
+   "q": "ข้อใดเป็นการตั้งชื่อ Data Flow ที่ถูกต้องตามกฎ DFD",
+   "c": [
+    "Save Booking",
+    "Calculate Price",
+    "Booking Details",
+    "Validate User"
+   ],
+   "a": 2,
+   "why": [
+    "เป็นคำกริยา (ผิดกฎ Data Flow)",
+    "เป็นคำกริยา (เหมาะกับ Process)",
+    "ถูกต้อง: Data Flow ต้องเป็นคำนาม/นามวลี",
+    "เป็นคำกริยา"
+   ]
+  },
+  {
+   "q": "ข้อใดเป็นการตั้งชื่อ Process ที่ถูกต้องตามกฎ DFD",
+   "c": [
+    "Payment",
+    "Customer",
+    "Process Payment",
+    "Order Database"
+   ],
+   "a": 2,
+   "why": [
+    "คำนามล้วน (ควรมีกริยา)",
+    "ชื่อ External Entity",
+    "ถูกต้อง: กริยา + กรรม",
+    "ชื่อ Data Store"
+   ]
+  },
+  {
+   "q": "กฎ Balancing ระหว่าง Level 0 และ Level 1 หมายถึงข้อใด",
+   "c": [
+    "จำนวน Process ต้องเท่ากัน",
+    "Data Flow ที่เข้า-ออกจาก External Entities ใน Level 1 ต้องตรงกับ Level 0 ทั้งชื่อและทิศทาง",
+    "Data Store ใน Level 1 ต้องโผล่ใน Level 0 ด้วย",
+    "Level 1 ห้ามมีลูกศรเชื่อมระหว่าง Process"
+   ],
+   "a": 1,
+   "why": [
+    "Level 1 แตก Process เยอะขึ้น",
+    "ถูกต้อง: External flows ต้อง balance กัน 100%",
+    "Level 0 ห้ามมี Data Store",
+    "Level 1 เชื่อมระหว่าง Process ได้"
+   ]
+  },
+  {
+   "q": "คู่ใดต่อไปนี้สามารถลาก Data Flow เชื่อมกันได้โดยตรงใน DFD",
+   "c": [
+    "External Entity <-> External Entity",
+    "Data Store <-> Data Store",
+    "External Entity <-> Data Store",
+    "Process <-> Data Store"
+   ],
+   "a": 3,
+   "why": [
+    "ห้ามเชื่อมตรง",
+    "ห้ามเชื่อมตรง",
+    "ห้ามเชื่อมตรง",
+    "ถูกต้อง: ทุก Data Flow ต้องมี Process อยู่ปลายด้านใดด้านหนึ่งเสมอ"
+   ]
+  },
+  {
+   "q": "หากแตก Process 3.0 ใน Level 1 ออกเป็น Level 2 ตัวเลข Process ใน Level 2 ควรเป็นอย่างไร",
+   "c": [
+    "0.1, 0.2, 0.3",
+    "3.1, 3.2, 3.3 (ไม่ซ้ำเลขกัน) และ Balance กับ Process 3.0",
+    "1.0, 2.0, 3.0",
+    "3.1, 3.1, 3.2"
+   ],
+   "a": 1,
+   "why": [
+    "ต้องขึ้นต้นด้วยเลข Process แม่ (3.)",
+    "ถูกต้อง: 3.1, 3.2, 3.3 และ balance กับ 3.0",
+    "นั่นคือ Level 1",
+    "ห้ามตั้งเลขซ้ำ"
+   ]
   }
  ],
  "se-f8": [
@@ -678,6 +1574,150 @@
     "ขาด min-1 และ max+1 (เป็น 5-point standard BVA)",
     "ขอบล่างคือ 1 ดังนั้น min-1 ต้องเป็น 0 ไม่ใช่ -1",
     "ขาด min+1 และ max-1"
+   ]
+  },
+  {
+   "q": "ข้อใดคือเป้าหมายหลักของ Equivalence Class Partitioning (ECP)",
+   "c": [
+    "ทดสอบทุกค่าที่เป็นไปได้ทั้งหมด 100%",
+    "แบ่งช่วง Input ที่พฤติกรรมเหมือนกันออกเป็น Valid/Invalid classes แล้วเลือกตัวแทนจากแต่ละ class",
+    "ทดสอบเฉพาะเส้นทางในโค้ด",
+    "วาดแผนภาพไหลของข้อมูล"
+   ],
+   "a": 1,
+   "why": [
+    "ทำจริงไม่ได้ถ้าช่วงกว้าง",
+    "ถูกต้อง: แบ่งช่วง Valid/Invalid แล้วเลือกตัวแทน",
+    "นั่นคือ White-box Path Analysis",
+    "นั่นคือ DFD"
+   ]
+  },
+  {
+   "q": "ระบบรับอายุผู้สมัครงานตั้งแต่ 18 ถึง 60 ปี การแบ่ง Equivalence Classes ข้อใดครบถ้วน",
+   "c": [
+    "Valid: [18..60] เท่านั้น",
+    "Valid: [18..60], Invalid: (< 18) และ (> 60)",
+    "Valid: (0..18), Invalid: [18..60]",
+    "Valid: [1..100]"
+   ],
+   "a": 1,
+   "why": [
+    "ขาด Invalid classes",
+    "ถูกต้อง: มีทั้ง Valid 1 ช่วง และ Invalid ทั้งฝั่งต่ำกว่าและสูงกว่าขอบ",
+    "สลับ Valid/Invalid",
+    "ไม่ตรงสเปก"
+   ]
+  },
+  {
+   "q": "ใน 7-Point BVA สำหรับช่วง [10, 50] ค่า 'nom' และ 'max - 1' คือค่าใดตามลำดับ",
+   "c": [
+    "30 และ 49",
+    "10 และ 50",
+    "9 และ 51",
+    "11 และ 49"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: nom = ค่ากลางช่วง (30), max-1 = 49",
+    "เป็น min และ max",
+    "เป็น min-1 และ max+1",
+    "เป็น min+1 และ max-1"
+   ]
+  },
+  {
+   "q": "ในตาราง BVA แบบ Lab 12 คอลัมน์ 'All Cases' ที่ขอบหนึ่งของ class ปกติ จะเขียนกี่ค่า",
+   "c": [
+    "1 ค่า (ขอบ)",
+    "2 ค่า (ขอบ-1, ขอบ)",
+    "3 ค่า (ขอบ-1, ขอบ, ขอบ+1)",
+    "7 ค่า"
+   ],
+   "a": 2,
+   "why": [
+    "น้อยไป",
+    "2 ค่าใช้กับ Low/High ที่เป็น invalid ด้านเดียว",
+    "ถูกต้อง: ขอบ-1, ขอบ, ขอบ+1 (ทั้งขอบล่างและขอบบนของ class ปกติ)",
+    "นั่นคือ 7-point BVA รวมทั้งช่วง"
+   ]
+  },
+  {
+   "q": "ในตาราง BVA แบบ Lab 12 คอลัมน์ 'Reduced Class' ของช่วงปกติ [12 - 17] คือค่าใด",
+   "c": [
+    "11, 12, 13, 16, 17, 18",
+    "12, 13, 16, 17",
+    "12, 17",
+    "11, 18"
+   ],
+   "a": 2,
+   "why": [
+    "นั่นคือ All Cases",
+    "นั่นคือ Belonging Cases",
+    "ถูกต้อง: Reduced Class เหลือเฉพาะขอบล่างและขอบบน (12, 17)",
+    "นั่นคือค่าที่อยู่นอกช่วง"
+   ]
+  },
+  {
+   "q": "ในตาราง BVA แบบ Lab 12 สำหรับ Invalid class ด้านต่ำ 'Low (< 0)' ค่าใน Reduced Class คือข้อใด",
+   "c": [
+    "-1, 0",
+    "-1",
+    "0",
+    "-1, 0, 1"
+   ],
+   "a": 1,
+   "why": [
+    "นั่นคือ All Cases ของ Low",
+    "ถูกต้อง: เหลือเฉพาะค่าขอบที่อยู่ใน class Low คือ -1",
+    "0 อยู่ใน class 0-11",
+    "เกินมา"
+   ]
+  },
+  {
+   "q": "หากมี Input 2 ตัวแปร และใช้หลัก Single Fault Assumption ใน Robust BVA (7-point) จะได้ Test Cases ทั้งหมดกี่เคส",
+   "c": [
+    "7 เคส",
+    "9 เคส",
+    "13 เคส (6n + 1)",
+    "49 เคส"
+   ],
+   "a": 2,
+   "why": [
+    "สำหรับ 1 ตัวแปร",
+    "9 เคส = 4n+1 (Standard BVA)",
+    "ถูกต้อง: 6(2) + 1 = 13 เคส (ไม่นับ (nom, nom) ซ้ำ)",
+    "นั่นคือ Cartesian product"
+   ]
+  },
+  {
+   "q": "หากมี Input 2 ตัวแปร และใช้ Standard BVA (ไม่รวมนอกขอบ: min, min+1, nom, max-1, max) จะได้กี่เคส",
+   "c": [
+    "9 เคส (4n + 1)",
+    "13 เคส (6n + 1)",
+    "5 เคส",
+    "10 เคส"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: 4(2) + 1 = 9 เคส",
+    "นั่นคือ Robust BVA",
+    "สำหรับ 1 ตัวแปร",
+    "นับ (nom, nom) ซ้ำ"
+   ]
+  },
+  {
+   "q": "เมื่อเขียน Test Case สำหรับ Invalid Equivalence Class ในฟอร์มที่มีหลายช่อง ควรออกแบบอย่างไร",
+   "c": [
+    "ใส่ค่าผิดทุกช่องพร้อมกันใน 1 test case",
+    "ทดสอบค่าผิดทีละ 1 ตัวแปร (ช่องอื่นใส่ค่า valid) เพื่อไม่ให้ error หนึ่งไปบังอีก error หนึ่ง",
+    "ไม่ต้องทดสอบ Invalid class",
+    "ใส่เฉพาะค่า null"
+   ],
+   "a": 1,
+   "why": [
+    "error แรกอาจบัง error อื่นทำให้ไม่รู้ว่าช่องอื่นตรวจจับได้ไหม",
+    "ถูกต้อง: single invalid input per test case",
+    "ต้องทดสอบ Invalid เสมอ",
+    "ต้องทดสอบทั้งขอบและชนิดข้อมูล"
    ]
   }
  ],
@@ -712,6 +1752,134 @@
     "ถูกต้อง: ต้องมีอย่างน้อย 1 new edge ที่ไม่เคยอยู่ใน previous paths",
     "ซ้ำ node ได้ ขอแค่มี edge ใหม่อย่างน้อย 1 เส้น",
     "เริ่มจากจุดเข้าและจบที่จุดออกของโมดูล"
+   ]
+  },
+  {
+   "q": "Path Analysis จัดอยู่ในการทดสอบประเภทใด",
+   "c": [
+    "Black-box Testing",
+    "White-box (Glass-box / Structural) Testing",
+    "Usability Testing",
+    "A/B Testing"
+   ],
+   "a": 1,
+   "why": [
+    "Black-box ไม่ดูโค้ดภายใน",
+    "ถูกต้อง: White-box Testing ดู control structure และ logical paths",
+    "Usability ทดสอบความง่ายในการใช้",
+    "A/B เทียบ UI"
+   ]
+  },
+  {
+   "q": "สูตรคำนวณจำนวน Linearly Independent Paths จาก Control Flow Graph คือข้อใด",
+   "c": [
+    "#Statement nodes + 1",
+    "#Decision nodes + 1",
+    "#Edges + 1",
+    "#Decision nodes - 1"
+   ],
+   "a": 1,
+   "why": [
+    "นับรูปสี่เหลี่ยมไม่ได้",
+    "ถูกต้อง: #Decision nodes + 1 (รูปข้าวหลามตัด + 1)",
+    "ไม่ใช่จำนวน edges + 1",
+    "ต้อง +1 ไม่ใช่ -1"
+   ]
+  },
+  {
+   "q": "หากโปรแกรมมี if-else 1 จุด และ while loop 1 จุด ใน CFG จะมี Decision nodes กี่จุด และต้องหา Independent Paths กี่เส้นทาง",
+   "c": [
+    "1 จุด -> 2 เส้นทาง",
+    "2 จุด -> 3 เส้นทาง",
+    "3 จุด -> 4 เส้นทาง",
+    "2 จุด -> 2 เส้นทาง"
+   ],
+   "a": 1,
+   "why": [
+    "ลืมนับ while loop เป็น decision node",
+    "ถูกต้อง: 2 decision nodes (if + while) -> 2 + 1 = 3 paths",
+    "มีแค่ 2 จุด",
+    "ลืม +1"
+   ]
+  },
+  {
+   "q": "ในการทำ Path Analysis ขั้นตอนที่ 2 หลังคำนวณจำนวน Independent Paths แล้วคืออะไร",
+   "c": [
+    "เขียน Test Report ทันที",
+    "List all possible paths (ลิสต์เส้นทางที่เป็นไปได้ทั้งหมดเป็นลำดับ edges)",
+    "ลบ Decision nodes ออก",
+    "เปลี่ยนไปทำ BVA"
+   ],
+   "a": 1,
+   "why": [
+    "ยังไม่ได้เลือก paths",
+    "ถูกต้อง: ตามสไลด์หน้า 45 (1) คำนวณ -> (2) List all possible paths -> (3) Select linearly independent set",
+    "ไม่ได้",
+    "คนละเทคนิค"
+   ]
+  },
+  {
+   "q": "ในตาราง Path-Edge Matrix ตามตัวอย่างสไลด์หน้า 45 (edges 1-6) หากเลือก path1=(1,5,6), path2=(1,4), path3=(2,3,4) แล้ว เหตุใดจึง 'ไม่ต้องเลือก' path4=(2,3,5,6)",
+   "c": [
+    "เพราะ path4 ยาวเกินไป",
+    "เพราะทุก edge ของ path4 (2,3,5,6) ถูกเดินครบแล้วใน path1-3 จึงไม่มี edge ใหม่",
+    "เพราะ path4 มี edge 1",
+    "เพราะเลือกได้สูงสุดแค่ 2 paths"
+   ],
+   "a": 1,
+   "why": [
+    "ความยาวไม่ใช่เกณฑ์",
+    "ถูกต้อง: path4 ไม่ได้แนะนำ edge ใหม่เลย จึงไม่ linearly independent กับชุดที่เลือกแล้ว",
+    "path4 ไม่มี edge 1",
+    "เลือกได้ 3 paths (#Decision 2 + 1)"
+   ]
+  },
+  {
+   "q": "จุดประสงค์หลักของการทำ White-box Path Analysis คือข้อใด",
+   "c": [
+    "รับประกันว่าทุก independent path ภายในโมดูลถูกทดสอบอย่างน้อย 1 ครั้ง",
+    "ทดสอบสีและฟอนต์ของปุ่ม",
+    "ตรวจ Balancing ของ DFD",
+    "วัดความพึงพอใจของผู้ใช้"
+   ],
+   "a": 0,
+   "why": [
+    "ถูกต้อง: ตรงตามสไลด์หน้า 43",
+    "เป็น UI/Usability",
+    "เป็น DFD",
+    "เป็น Usability"
+   ]
+  },
+  {
+   "q": "ใน Control Flow Graph สัญลักษณ์ใดแทน Decision node และสัญลักษณ์ใดแทน Statement",
+   "c": [
+    "วงกลม = Decision, ลูกศร = Statement",
+    "ข้าวหลามตัด (Diamond) = Decision, สี่เหลี่ยม (Rectangle) = Statement",
+    "สี่เหลี่ยม = Decision, ข้าวหลามตัด = Statement",
+    "สามเหลี่ยม = Decision"
+   ],
+   "a": 1,
+   "why": [
+    "ไม่ใช่",
+    "ถูกต้อง: ตรงตามแผนภาพสไลด์หน้า 44-45",
+    "สลับกัน",
+    "ไม่ใช่"
+   ]
+  },
+  {
+   "q": "ข้อใดกล่าวถูกต้องเกี่ยวกับการเขียนลำดับ path ในข้อสอบ",
+   "c": [
+    "เขียนแค่ node กลางก็พอ",
+    "ต้องเริ่มจากจุดเริ่มต้นไปจนจบ (เช่น edges 1,5,6 หรือ S1-C1-S2-S3) และต้องเป็นเส้นทางที่เดินได้จริงตามทิศทางลูกศร",
+    "เดินย้อนศรได้เพื่อเก็บ edge ให้ครบ",
+    "ไม่ต้องคำนึงถึงค่าเงื่อนไข True/False"
+   ],
+   "a": 1,
+   "why": [
+    "ต้องครบ Start -> End",
+    "ถูกต้อง: ต้องเดินตามทิศทางลูกศรจริงตั้งแต่ต้นจนจบ",
+    "ห้ามเดินย้อนศร",
+    "ตอนสร้าง test case ต้องหา input ที่ทำให้เงื่อนไขตรงกับ path"
    ]
   }
  ]
