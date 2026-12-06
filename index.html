@@ -1148,7 +1148,7 @@ body.focus-mode .doc{max-width:72ch;margin-inline:auto;width:100%}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>
-const CHAP_GROUPS = {ca:{t:"Computer Architecture", s:""}, os:{t:"OS System · Lecture 1–7", s:"ส่วน Operating Systems ของ ITDS211 · Final 30% (รวมคะแนนกับส่วน Computer Architecture)"}, q2:{t:"Quiz 2 · DFD + Git + Unit Test", s:"สอบ อ. 10 พ.ย. 10.45 (Sec 2) · พ. 11 พ.ย. 11.15 (Sec 1) · closed-book"}, se_p1:{t:"เตรียมสอบ Final · Part 1 ทฤษฎี (15 คะแนน)", s:"บทแยกมองเห็นองค์ประกอบครบ 6 หัวข้อ (อนุญาตนำ A4 1 แผ่นเข้าห้องสอบ)"}, se_p2:{t:"เตรียมสอบ Final · Part 2 ข้อเขียน (25 คะแนน)", s:"บทแยกอธิบายทีละขั้นตอน + ภาพประกอบ + ตัวอย่างทำจริง: DFD · ECP/BVA · Path Analysis"}};
+const CHAP_GROUPS = {ca:{t:"Computer Architecture", s:""}, os:{t:"OS System · Lecture 1–7", s:"ส่วน Operating Systems ของ ITDS211 · Final 30% (รวมคะแนนกับส่วน Computer Architecture)"}, q2:{t:"Quiz 2 · DFD + Git + Unit Test", s:"สอบ อ. 10 พ.ย. 10.45 (Sec 2) · พ. 11 พ.ย. 11.15 (Sec 1) · closed-book"}, se_p1:{t:"เตรียมสอบ Final · Part 1 ทฤษฎี (15 คะแนน)", s:"บทแยกมองเห็นองค์ประกอบครบ 6 หัวข้อ (อนุญาตนำ A4 1 แผ่นเข้าห้องสอบ)"}, se_p2:{t:"เตรียมสอบ Final · Part 2 ข้อเขียน (25 คะแนน)", s:"บทแยกอธิบายทีละขั้นตอน + ภาพประกอบ + ตัวอย่างทำจริง: DFD · ECP/BVA · Path Analysis"}, net_main:{t:"เนื้อหาหลักสำหรับสอบ Final (จากสไลด์ทั้ง 3 ชุด)", s:"อ่านเรียงตามนี้: Network Layer (Data + Control Plane), Transport Layer และ 5G AIS"}, net_calc:{t:"Part คำนวณ + เตรียมสอบ Final", s:"รวมสูตรคำนวณครบทุกเรื่องจากสไลด์ + แนวข้อสอบและข้อเขียน"}, net_mid:{t:"สรุปย่อย Quiz ระหว่างเทอม (อ่านเสริม)", s:"เนื้อหาหลักรวมอยู่ในบทด้านบนแล้ว · ใช้ฝึกทำโจทย์เสริม"}};
 const EXAMS = [
   {date:"2026-11-30", dateLabel:"จันทร์ 30 พฤศจิกายน 2026", code:"ITDS232", course:"Computer Network Lab", time:"17:30–18:30", href:"#nlab-10", color:"--sky", topics:["Lab 10 · Basic Router Configuration","Lab 11 · Troubleshoot Default Gateway Issues","Lab 12 · Ping and Traceroute","Lab 13 · TCP and UDP Communications","Lab 14 · Configure Secure Passwords and SSH","Lab 15 · Secure Network Devices"]},
   {date:"2026-12-02", dateLabel:"พุธ 2 ธันวาคม 2026", code:"ITDS211", course:"Computer Architecture and Operating Systems", time:"12:30–14:00", href:"#arch", color:"--grape"},
@@ -1178,14 +1178,14 @@ const SUBJECTS = [
     {id:"wlab-11", num:"Lab 11", title:"Express + MySQL ค้นหาอาจารย์", sub:"form POST, mysql2, found/notfound", st:"ready"},
     {id:"wlab-12", num:"Lab 12", title:"เรียก spoonacular ด้วย fetch", sub:"Web Service สาธารณะ", st:"ready"}]},
   {id:"net", code:"ITDS231", short:"NET", name:"Computer Networks", c:["--mint","--sky"], kind:"ทฤษฎี + คำนวณ", chapters:[
-    {id:"net-4", num:"Ch 4", title:"Network Layer: Data Plane", sub:"IPv4, fragmentation, subnet/CIDR/VLSM, DHCP, NAT, IPv6, OpenFlow", st:"ready"},
-    {id:"net-5", num:"Ch 5", title:"Network Layer: Control Plane", sub:"AS, OSPF, BGP, SDN, ICMP, SNMP", st:"ready"},
-    {id:"net-6", num:"Ch 6", title:"Transport Layer", sub:"UDP, checksum, TCP, RTT, handshake, congestion control, QUIC", st:"ready"},
-    {id:"net-calc", num:"คำนวณ", title:"Part คำนวณครบทุกสูตรจากสไลด์", sub:"Fragmentation, VLSM/CIDR, Checksum, TCP RTT/Timeout, Throughput/BDP, 5G C(6,4)", st:"ready"},
-    {id:"net-q3", num:"Quiz 3", title:"Quiz 3 · เน้นคำนวณ (ศุกร์ 6 พ.ย.)", sub:"Fragmentation, prefix/mask, block, แบ่ง subnet, VLSM + หน้าฝึกคำนวณ", st:"ready"},
-    {id:"net-ais", num:"AIS", title:"5G Introduction (บรรยายพิเศษ AIS)", sub:"1G→6G, NTN/ดาวเทียม, NSA/SA, NEA/NIA, stegano/crypto, quantum, QKD, PQC", st:"ready"},
-    {id:"net-rp", num:"RP", title:"Routing Protocols + OpenFlow (สอบ 20 พ.ย.)", sub:"OSPF, RIP, EIGRP, BGP, SNMP + OpenFlow · มีแบบฝึกลากจับคู่", st:"ready"},
-    {id:"net-final", num:"Final", title:"แนวข้อสอบ + ข้อเขียน", sub:"รูปแบบข้อสอบ, ออกแบบ white-box / IPv6 / Routing Protocol", st:"ready"}]},
+    {id:"net-4", grp:"net_main", num:"Ch 4", title:"Network Layer: Data Plane", sub:"IPv4, fragmentation, subnet/CIDR/VLSM, DHCP, NAT, IPv6, OpenFlow", st:"ready"},
+    {id:"net-5", grp:"net_main", num:"Ch 5", title:"Network Layer: Control Plane", sub:"AS, OSPF, BGP, SDN, ICMP, SNMP", st:"ready"},
+    {id:"net-6", grp:"net_main", num:"Ch 6", title:"Transport Layer", sub:"UDP, checksum, TCP, RTT, handshake, congestion control, QUIC", st:"ready"},
+    {id:"net-ais", grp:"net_main", num:"AIS", title:"5G Introduction (บรรยายพิเศษ AIS)", sub:"1G→6G, NTN/ดาวเทียม, NSA/SA, NEA/NIA, stegano/crypto, quantum, QKD, PQC", st:"ready"},
+    {id:"net-calc", grp:"net_calc", num:"คำนวณ", title:"Part คำนวณครบทุกสูตรจากสไลด์", sub:"Fragmentation, VLSM/CIDR, Checksum, TCP RTT/Timeout, Throughput/BDP, 5G C(6,4)", st:"ready"},
+    {id:"net-final", grp:"net_calc", num:"Final", title:"แนวข้อสอบ + ข้อเขียน", sub:"รูปแบบข้อสอบ, ออกแบบ white-box / IPv6 / Routing Protocol", st:"ready"},
+    {id:"net-q3", grp:"net_mid", num:"Quiz 3", title:"Quiz 3 · เน้นคำนวณ (ศุกร์ 6 พ.ย.)", sub:"Fragmentation, prefix/mask, block, แบ่ง subnet, VLSM + หน้าฝึกคำนวณ", st:"ready"},
+    {id:"net-rp", grp:"net_mid", num:"RP", title:"Routing Protocols + OpenFlow (สอบ 20 พ.ย.)", sub:"OSPF, RIP, EIGRP, BGP, SNMP + OpenFlow · มีแบบฝึกลากจับคู่", st:"ready"}]},
   {id:"nlab", code:"ITDS232", short:"NL", name:"Computer Network Lab", c:["--sky","--mint"], kind:"Lab", chapters:[
     {id:"nlab-10", num:"Lab 10", title:"Basic Router Configuration", sub:"PT 10.4.3: hostname, passwords, banner, IPv4/IPv6, switch gateway, verify", st:"ready"},
     {id:"nlab-11", num:"Lab 11", title:"Troubleshoot Default Gateway Issues", sub:"PT 10.3.5: 4 faults, IP ผิดวง, gateway ผิด/ไม่มี, switch SVI", st:"ready"},
