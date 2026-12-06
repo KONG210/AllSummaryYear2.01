@@ -1157,7 +1157,7 @@ const EXAMS = [
   {date:"2026-12-08", dateLabel:"อังคาร 8 ธันวาคม 2026", code:"ITDS261", course:"Introduction to Software Engineering", time:"12:30–14:30", href:"#se", color:"--coral"},
   {date:"2026-12-09", dateLabel:"พุธ 9 ธันวาคม 2026", code:"ITDS231", course:"Computer Networks", time:"12:30–14:30", href:"#net", color:"--mint"}
 ];
-const QUIZ_IDS = new Set(["web-01","web-02","web-03","web-04","web-05","web-06","web-14","arch-8","os-1","os-2","os-3","os-4","os-5","net-4","net-5","net-6","net-final","net-q3","net-ais","net-rp","nlab-10","nlab-11","nlab-12","nlab-13","nlab-14","se-09","se-10","se-11","se-12","se-13","sel-8","sel-9","sel-10","sel-q2","sel-q2a","sel-q2b","sel-q2c","sel-q2d","sys-9","sys-10","sys-11","sys-12","sys-13","sys-14","sys-15","web-09","web-10","web-11","web-12","web-13","web-ex","wlab-11","wlab-12"]);
+const QUIZ_IDS = new Set(["web-01","web-02","web-03","web-04","web-05","web-06","web-14","arch-8","os-1","os-2","os-3","os-4","os-5","net-4","net-5","net-6","net-calc","net-final","net-q3","net-ais","net-rp","nlab-10","nlab-11","nlab-12","nlab-13","nlab-14","se-09","se-10","se-11","se-12","se-13","sel-8","sel-9","sel-10","sel-q2","sel-q2a","sel-q2b","sel-q2c","sel-q2d","sys-9","sys-10","sys-11","sys-12","sys-13","sys-14","sys-15","web-09","web-10","web-11","web-12","web-13","web-ex","wlab-11","wlab-12"]);
 const SUBJECTS = [
   {id:"web", code:"ITDS241", short:"WEB", name:"Web Technologies and Applications", c:["--sky","--grape"], kind:"ทฤษฎี · ฝึกอ่านโค้ด", chapters:[
     {id:"web-review", num:"เริ่มที่นี่", title:"ทบทวนทฤษฎี · แผนอ่าน + ฝึก 20/70 ข้อ", sub:"12 บท · 45 หัวข้อ · 135 คำถาม · ขอบเขตสอบจริงยังไม่ทราบ", st:"ready"},
@@ -1181,6 +1181,7 @@ const SUBJECTS = [
     {id:"net-4", num:"Ch 4", title:"Network Layer: Data Plane", sub:"IPv4, fragmentation, subnet/CIDR/VLSM, DHCP, NAT, IPv6, OpenFlow", st:"ready"},
     {id:"net-5", num:"Ch 5", title:"Network Layer: Control Plane", sub:"AS, OSPF, BGP, SDN, ICMP, SNMP", st:"ready"},
     {id:"net-6", num:"Ch 6", title:"Transport Layer", sub:"UDP, checksum, TCP, RTT, handshake, congestion control, QUIC", st:"ready"},
+    {id:"net-calc", num:"คำนวณ", title:"Part คำนวณครบทุกสูตรจากสไลด์", sub:"Fragmentation, VLSM/CIDR, Checksum, TCP RTT/Timeout, Throughput/BDP, 5G C(6,4)", st:"ready"},
     {id:"net-q3", num:"Quiz 3", title:"Quiz 3 · เน้นคำนวณ (ศุกร์ 6 พ.ย.)", sub:"Fragmentation, prefix/mask, block, แบ่ง subnet, VLSM + หน้าฝึกคำนวณ", st:"ready"},
     {id:"net-ais", num:"AIS", title:"5G Introduction (บรรยายพิเศษ AIS)", sub:"1G→6G, NTN/ดาวเทียม, NSA/SA, NEA/NIA, stegano/crypto, quantum, QKD, PQC", st:"ready"},
     {id:"net-rp", num:"RP", title:"Routing Protocols + OpenFlow (สอบ 20 พ.ย.)", sub:"OSPF, RIP, EIGRP, BGP, SNMP + OpenFlow · มีแบบฝึกลากจับคู่", st:"ready"},
