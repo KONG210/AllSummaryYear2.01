@@ -1050,6 +1050,27 @@ body.focus-mode .doc{max-width:72ch;margin-inline:auto;width:100%}
 .zoom-lb-inner img{max-width:none;height:auto;display:block;border-radius:8px}
 .zoom-lb-inner svg{max-width:none!important;height:auto!important;min-width:680px;display:block}
 @media (max-width:640px){.zoom-lb{padding:6px}.zoom-lb-stage{padding:12px}.zoom-lb-inner svg{min-width:480px}}
+.ctab .cin.rng{min-width:136px}
+.fragSub{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.fragOv{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;margin:0 0 14px;border-radius:12px;background:var(--sunk);border:1px solid var(--line);font-size:13.5px}
+.fragPkt{display:inline-flex;align-items:stretch;border-radius:8px;overflow:hidden;border:1px solid var(--line-strong);font-family:var(--mono);font-size:12px;font-weight:600}
+.fragPkt .hdr{background:color-mix(in srgb,var(--coral) 18%,var(--surface));color:var(--coral);padding:4px 8px;border-right:1px solid var(--line-strong)}
+.fragPkt .pay{background:color-mix(in srgb,var(--sky) 15%,var(--surface));color:var(--sky);padding:4px 12px}
+.fragMtu{margin-left:auto;font-family:var(--mono);font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:8px;background:color-mix(in srgb,var(--mint) 14%,var(--surface));color:var(--mint);border:1px solid color-mix(in srgb,var(--mint) 32%,transparent)}
+.fragRowCtrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:13px;color:var(--muted)}
+.fragRowCtrl .btn{height:34px;padding:0 12px;font-size:13px}
+.fragDiag{display:grid;gap:10px;margin-top:12px}
+.fragCard{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 12px}
+.fragCardHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.fragBadge{font-family:var(--mono);font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:6px;background:var(--sunk);color:var(--muted)}
+.fragTot{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--ink)}
+.fragBar{display:flex;align-items:stretch;gap:2px;margin-bottom:8px}
+.fragHdr{flex:none;padding:5px 8px;border-radius:7px 0 0 7px;background:color-mix(in srgb,var(--coral) 16%,var(--sunk));border:1px solid color-mix(in srgb,var(--coral) 35%,var(--line));font-family:var(--mono);font-size:12px;font-weight:600;color:var(--coral);white-space:nowrap}
+.fragPay{min-width:90px;padding:5px 10px;border-radius:0 7px 7px 0;background:color-mix(in srgb,var(--mint) 15%,var(--sunk));border:1px solid color-mix(in srgb,var(--mint) 35%,var(--line));font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;gap:8px;align-items:center;overflow:hidden;white-space:nowrap}
+.fragMeta{display:flex;gap:6px;flex-wrap:wrap;font-size:12.5px}
+.fragTag{font-family:var(--mono);padding:2px 8px;border-radius:6px;background:var(--sunk);border:1px solid var(--line);color:var(--ink)}
+.fragTag.last{background:color-mix(in srgb,var(--sun) 16%,var(--surface));border-color:color-mix(in srgb,var(--sun) 42%,transparent);font-weight:700}
+.fragNote{margin-top:8px;padding:8px 11px;border-radius:10px;background:color-mix(in srgb,var(--sun) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--sun) 35%,transparent);font-size:13.5px;line-height:1.6}
 </style>
 
 <div class="sb-backdrop" id="sbBackdrop"></div>
@@ -1095,7 +1116,9 @@ body.focus-mode .doc{max-width:72ch;margin-inline:auto;width:100%}
           <button type="button" class="sb-tgrp" aria-expanded="true"><span>เฉพาะวิชาอื่น</span><span class="tg-chv">▾</span></button>
           <div class="sb-tlist">
             <a class="sb-tool" href="#code" data-t="code"><span class="ic">{}</span><span class="sb-ttxt"><span>ฝึกเขียนโค้ด Web</span><span class="sb-tmeta">ITDS241 · Web Development</span></span></a>
-            <a class="sb-tool" href="#calc" data-t="calc"><span class="ic">#</span><span class="sb-ttxt"><span>ฝึกคำนวณ Network</span><span class="sb-tmeta">ITDS231 · Subnetting / IPv4</span></span></a>
+            <a class="sb-tool" href="#frag" data-t="frag"><span class="ic">✂</span><span class="sb-ttxt"><span>ฝึก IP Fragmentation</span><span class="sb-tmeta">ITDS231 · Quiz 4-20 / 3,200B / Offset</span></span></a>
+            <a class="sb-tool" href="#fraglearn" data-t="fraglearn"><span class="ic">◈</span><span class="sb-ttxt"><span>สอน Fragmentation ทีละขั้น</span><span class="sb-tmeta">ITDS231 · Step-by-Step 4,000B / 3,200B</span></span></a>
+            <a class="sb-tool" href="#calc" data-t="calc"><span class="ic">#</span><span class="sb-ttxt"><span>ฝึกคำนวณ Network</span><span class="sb-tmeta">ITDS231 · Fragmentation / Subnet / VLSM</span></span></a>
           </div>
         </div>
       </nav>
@@ -1301,6 +1324,29 @@ function renderHome(){
         </a>` : ""}
       </div>
     </section>
+    <div class="shelfHead"><h2>ทางลัดแบบฝึกหัด &amp; เตรียมสอบ ITDS231 (Network)</h2><span>ฝึกกรอกคำนวณ IP Fragmentation, Subnetting และอ่านสูตร</span></div>
+    <div class="quick-hub">
+      <a class="qhub-card" href="#frag" style="--c1:var(--mint)">
+        <span class="qhub-badge">ITDS231 · Quiz 4-20 &amp; ID 8888</span>
+        <span class="qhub-top">✂ ฝึก IP Fragmentation</span>
+        <span class="qhub-sub">โจทย์สไลด์ 4,000B / 3,200B + สุ่มโจทย์ ตรวจ Data, ช่วง Byte, Total, MF, Offset</span>
+      </a>
+      <a class="qhub-card" href="#fraglearn" style="--c1:var(--sky)">
+        <span class="qhub-badge">ITDS231 · Step-by-Step</span>
+        <span class="qhub-top">◈ สอน Fragmentation ทีละขั้น</span>
+        <span class="qhub-sub">พาทำทีละขั้นตั้งแต่ ÷ 8 ปัดลง จนครบทุกชิ้นพร้อมแผนภาพ</span>
+      </a>
+      <a class="qhub-card" href="#calc" style="--c1:var(--grape)">
+        <span class="qhub-badge">ITDS231 · รวมทุกเรื่อง</span>
+        <span class="qhub-top"># ฝึกคำนวณ Network</span>
+        <span class="qhub-sub">Fragmentation, IP อยู่วงไหน, แบ่ง Subnet และ VLSM + VLAN</span>
+      </a>
+      <a class="qhub-card" href="#net-calc" style="--c1:var(--coral)">
+        <span class="qhub-badge">ITDS231 · Final</span>
+        <span class="qhub-top">🧮 Part คำนวณครบ 6 เรื่อง</span>
+        <span class="qhub-sub">รวมสูตร Fragment, VLSM, Checksum, RTT, Throughput และ 5G</span>
+      </a>
+    </div>
     <div class="shelfHead"><h2>ทางลัดแบบฝึกหัด &amp; เตรียมสอบ SE Final</h2><span>กดเข้าฝึกกรอกตารางหรืออ่านบทแยกได้ทันที</span></div>
     <div class="quick-hub">
       <a class="qhub-card" href="#utest:lab12" style="--c1:var(--sun)">
@@ -1392,6 +1438,7 @@ function renderSubject(s){
       <div><div class="eyebrow">${s.code} · ${s.kind}</div><h1>${esc(s.name)}</h1>
       <p>${s.chapters.length} บท · อ่านแล้ว ${done} บท</p></div></section>
     ${s.id === "web" ? `<div class="panel"><h2>ทบทวนทฤษฎี ITDS241</h2><p>บท 1–6 และ 9–14 · บท 7–8 ไม่มีในชุดไฟล์ · ยังไม่ทราบขอบเขตสอบจริง</p><div class="fchips"><a class="btn pri" href="#web-review">เริ่มอ่านตามเวลาที่เหลือ</a><a class="btn" href="#exam:web-theory">ฝึก 20/70 ข้อ</a></div></div>` : ""}
+    ${s.id === "net" ? `<div class="panel"><h2>ฝึกคำนวณเตรียมสอบ ITDS231 (Computer Networks)</h2><p>ฝึกทำโจทย์คำนวณพร้อมตรวจคำตอบทีละช่อง: IP Fragmentation (แนวสไลด์ 4,000B &amp; 3,200B · IP ID 8888), Subnetting และ VLSM</p><div class="fchips"><a class="btn pri" href="#frag" style="text-decoration:none">✂ ฝึก IP Fragmentation</a><a class="btn" href="#fraglearn" style="text-decoration:none;color:inherit">◈ สอน Fragmentation ทีละขั้น</a><a class="btn" href="#calc" style="text-decoration:none;color:inherit"># ฝึกคำนวณ Network ทั้งหมด</a><a class="btn" href="#net-calc" style="text-decoration:none;color:inherit">🧮 สรุปสูตรคำนวณ 6 เรื่อง</a></div></div>` : ""}
     ${s.id === "sys" ? `<div class="panel"><h2>ทบทวนก่อนสอบ ITDS212 (Lab 9–15)</h2><p>อัปเดตครบทั้ง 7 แล็บ (Lab 9–15) พร้อมสรุปย่อก่อนสอบ ข้อสอบจำลอง ลากจับคู่ และ Flashcard</p><div class="fchips"><a class="btn pri" href="#exam:sys" style="text-decoration:none">ฝึกข้อสอบจำลอง Lab 9–15</a><a class="btn" href="#match:sys-cmds" style="text-decoration:none;color:inherit">ลากจับคู่คำสั่ง &amp; ระบบไฟล์</a><a class="btn" href="#cards" style="text-decoration:none;color:inherit">Flashcard Arch &amp; Systems</a></div></div>` : ""}
     ${s.chapters.length ? `<div class="filterBar" style="${cv(s)}" role="group" aria-label="กรองบทเรียน">
       <button class="fchip" data-filter="all" aria-pressed="true">ทั้งหมด</button><button class="fchip" data-filter="no" aria-pressed="false">ยังไม่อ่าน</button><button class="fchip" data-filter="yes" aria-pressed="false">อ่านแล้ว</button><button class="fchip" data-filter="quiz" aria-pressed="false">มีแบบฝึก</button><span class="filterCount" id="filterCount"></span>
@@ -2033,22 +2080,85 @@ const ipS = n => [24, 16, 8, 0].map(b => Math.floor(n / 2 ** b) % 256).join(".")
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const maskOf = pf => ipS(2 ** 32 - 2 ** (32 - pf));
-function genFrag(){
-  const mtu = pick([1500, 1000, 1200, 820, 620, 576, 1400, 1100]);
-  const raw = mtu - 20, max = Math.floor(raw / 8) * 8;
-  let data = rnd(max + 50, max * 4 - 30); if (data % max === 0) data += 24;
-  const total = Math.random() < .4;
-  const n = Math.ceil(data / max), rows = [];
-  for (let i = 0, st = 0; i < n; i++, st += max){ const d = Math.min(max, data - st); rows.push({name:`ชิ้น ${i + 1}`, cells:[d, d + 20, i < n - 1 ? 1 : 0, st / 8], st, d}); }
-  const text = total ? `IP datagram ขนาด <b>${data + 20} bytes</b> (รวม IP header 20 bytes) ต้องส่งผ่าน link ที่มี <b>MTU = ${mtu} bytes</b>` : `ต้องส่ง <b>Data payload ${data} bytes</b> ผ่าน link ที่มี <b>MTU = ${mtu} bytes</b> (IP header 20 bytes)`;
-  return {text: text + " จงหาค่าต่อไปนี้",
-    singles:[{label:"Max data ต่อ 1 fragment (bytes)", ans:max}, {label:"จำนวน fragment", ans:n}],
-    table:{cols:["Data (bytes)", "Total Length", "MF", "Offset"], rows},
-    steps:[ total ? `data จริง = ${data + 20} − 20 = <b>${data}</b> bytes` : `data ทั้งหมด = <b>${data}</b> bytes`,
-      `Max data = ${mtu} − 20 = ${raw} → ${raw} / 8 = ${+(raw / 8).toFixed(3)}${raw % 8 ? ` ไม่ลงตัว → ปัดลง ${Math.floor(raw / 8)} × 8 = <b>${max}</b>` : ` ลงตัว → <b>${max}</b>`}`,
-      `จำนวน fragment = ceil(${data} / ${max}) = <b>${n}</b>`,
-      ...rows.map((r, i) => `${r.name}: byte ${r.st}–${r.st + r.d - 1} · data ${r.d} · total ${r.d} + 20 = ${r.d + 20} · MF ${r.cells[2]} · offset ${r.st}/8 = <b>${r.st / 8}</b>`)]};
+const normCalc = v => String(v).trim().toLowerCase().replace(/,/g, "").replace(/bytes?/g, "").replace(/\.{2,}|[–—~]|ถึง/g, "-").replace(/\s+/g, "").replace(/^\//, "").replace(/^vlan/, "");
+const fmtN = n => Number(n).toLocaleString("en-US");
+const FRAG_PRESETS = {
+  q1: {data:4000, mtu:1500, hdr:20, totalMode:false, id:null, preset:"q1"},
+  q2: {data:3200, mtu:1000, hdr:20, totalMode:false, id:8888, preset:"q2"}
+};
+let lastFragSpec = null;
+function genFragSpec(preset){
+  if (preset === "q1") return {...FRAG_PRESETS.q1};
+  if (preset === "q2") return {...FRAG_PRESETS.q2};
+  const mtu = pick([1500, 1000, 1200, 820, 620, 576, 1400, 1100, 1300, 900, 740]);
+  const hdr = 20, raw = mtu - hdr, max = Math.floor(raw / 8) * 8;
+  let data = rnd(max + 60, max * 4 - 40);
+  if (data % max === 0) data += 24;
+  return {data, mtu, hdr, totalMode:Math.random() < .35, id:rnd(1000, 9999), preset:"rand"};
 }
+function fragOverviewHTML(P){
+  const pktLabel = P.totalMode ? `IP Datagram ${fmtN(P.totalSize)} B (รวม Header ${P.hdr} B)` : `Data Payload ${fmtN(P.data)} B`;
+  return `<div class="fragOv"><span class="fragPkt"><span class="hdr">IP Header ${P.hdr} B</span><span class="pay">${pktLabel}</span></span><span>──▶</span><span class="fragMtu">MTU = ${fmtN(P.mtu)} B</span>${P.id !== null ? `<span class="fragBadge">IP ID = ${P.id}</span>` : ""}</div>`;
+}
+function fragDiagramHTML(P){
+  const cards = P.rows.map(r => {
+    const w = Math.max(22, Math.round(r.d / P.max * 100));
+    const isLast = r.idx === P.n - 1;
+    return `<div class="fragCard">
+      <div class="fragCardHead"><span>${esc(r.name)}${isLast ? " (ชิ้นสุดท้าย)" : ""}</span>${P.id !== null ? `<span class="fragBadge">IP ID = ${P.id}</span>` : ""}<span class="fragTot">Total = ${fmtN(r.total)} Bytes</span></div>
+      <div class="fragBar"><span class="fragHdr">Header ${P.hdr} B</span><span class="fragPay" style="width:${w}%"><span>Data ${fmtN(r.d)} Bytes</span></span></div>
+      <div class="fragMeta">
+        <span class="fragTag">ช่วงข้อมูล: Byte ${fmtN(r.st)} – ${fmtN(r.end)}</span>
+        <span class="fragTag">จุดเริ่มต้น: Byte ${fmtN(r.st)}</span>
+        <span class="fragTag">Offset: ${fmtN(r.st)} / 8 = <b>${r.offset}</b></span>
+        <span class="fragTag${isLast ? " last" : ""}">MF = ${r.mf}${isLast ? " (หมดแล้ว!)" : " (ยังมีต่อ)"}</span>
+      </div>
+    </div>`;
+  }).join("");
+  const note = P.preset === "q1" ? `<div class="fragNote">💡 <b>ข้อสังเกตสไลด์ 4-20:</b> ชิ้นที่ 3 มี Data ${fmtN(1040)} + Header ${P.hdr} = Total Length <b>${fmtN(1060)} Bytes</b> (ตัวเลข 1,000 ที่เขียนคร่าวๆ ข้างวงเล็บในสไลด์เป็นการกะประมาณ ไม่ได้บวก Header แยกชิ้น)</div>` : "";
+  return `<div class="fragDiag">${cards}${note}</div>`;
+}
+function buildFragProblem(spec){
+  const s = spec || genFragSpec("rand");
+  lastFragSpec = {...s};
+  const hdr = s.hdr || 20, raw = s.mtu - hdr, max = Math.floor(raw / 8) * 8, divisible = raw % 8 === 0;
+  const data = s.data, totalSize = data + hdr, n = Math.ceil(data / max), rows = [];
+  for (let i = 0, st = 0; i < n; i++, st += max){
+    const d = Math.min(max, data - st), end = st + d - 1, mf = i < n - 1 ? 1 : 0, offset = st / 8;
+    rows.push({idx:i, name:`ชิ้นที่ ${i + 1}`, st, end, range:`${st} - ${end}`, d, total:d + hdr, mf, offset, remBefore:data - st, remAfter:data - st - d, cells:[d, `${st} - ${end}`, d + hdr, mf, offset]});
+  }
+  let text = "";
+  if (s.preset === "q1"){
+    text = `<b>[ตัวอย่าง Quiz 1 · สไลด์ 4-20]</b> ต้องการส่งข้อมูลขนาดใหญ่ โดยส่วนของ <b>Data Payload</b> มีขนาด <b>4,000 Bytes</b> วิ่งผ่านเครือข่ายที่มี <b>MTU = 1,500 Bytes</b> (ใช้ IP Header ขนาดมาตรฐาน 20 Bytes)`;
+  } else if (s.preset === "q2"){
+    text = `<b>[ตัวอย่าง Quiz 2 · IP ID 8888]</b> เครื่องคอมพิวเตอร์ต้องการส่งแพ็กเก็ตข้อมูล IP โดยมีส่วนของ <b>Data Payload</b> ขนาด <b>3,200 Bytes</b> วิ่งผ่าน Router ที่มีค่า <b>MTU = 1,000 Bytes</b> (กำหนดให้ IP Header ขนาดมาตรฐาน = <b>20 Bytes</b> และแพ็กเก็ตนี้มีหมายเลข <b>IP ID = 8888</b>)`;
+  } else if (s.totalMode){
+    text = `เครื่องคอมพิวเตอร์ต้องการส่ง <b>IP Datagram ขนาดรวม ${fmtN(totalSize)} Bytes</b> (รวม IP Header ${hdr} Bytes แล้ว) ผ่าน Router ที่มีค่า <b>MTU = ${fmtN(s.mtu)} Bytes</b> (<b>IP ID = ${s.id}</b>)`;
+  } else {
+    text = `เครื่องคอมพิวเตอร์ต้องการส่งแพ็กเก็ตข้อมูล IP โดยมีส่วนของ <b>Data Payload</b> ขนาด <b>${fmtN(data)} Bytes</b> วิ่งผ่าน Router ที่มีค่า <b>MTU = ${fmtN(s.mtu)} Bytes</b> (IP Header = ${hdr} Bytes, <b>IP ID = ${s.id}</b>)`;
+  }
+  const singles = [];
+  if (s.totalMode) singles.push({label:"Data Payload จริง (หัก Header 20B)", ans:data});
+  singles.push({label:"Max Data ต่อ 1 Fragment (bytes)", ans:max});
+  singles.push({label:"จำนวน Fragments ทั้งหมด (ชิ้น)", ans:n});
+  if (s.id !== null) singles.push({label:"IP ID ของทุก Fragment", ans:s.id});
+  const P = {
+    ...s, hdr, raw, max, divisible, totalSize, n, rows,
+    text: text + ` จงหาค่าต่อไปนี้<br><span style="color:var(--muted);font-size:13.5px">ช่วง Byte พิมพ์แบบ <code>0 - 975</code> (หรือ <code>0-975</code>) · ใส่ลูกน้ำหรือไม่ใส่ก็ได้</span>`,
+    singles,
+    table:{cols:["Data Payload (bytes)", "ช่วง Byte (เริ่ม - จบ)", "Total Length (bytes)", "MF Flag", "Fragment Offset"], colCls:["", " rng", "", "", ""], colHints:["", "เริ่ม - จบ", "", "1 หรือ 0", ""], rows},
+    steps:[
+      ...(s.totalMode ? [`<b>แปลง Datagram เป็น Data Payload:</b> ${fmtN(totalSize)} − ${hdr} = <b>${fmtN(data)} Bytes</b>`] : [`<b>Data Payload ทั้งหมด:</b> <b>${fmtN(data)} Bytes</b>`]),
+      `<b>ขั้นที่ 1 · หา Max Data ต่อ 1 Fragment:</b> ${fmtN(s.mtu)} − ${hdr} = ${fmtN(raw)} Bytes → ${fmtN(raw)} / 8 = ${+(raw / 8).toFixed(3)}${divisible ? ` (หาร 8 ลงตัว ✓) → <b>${fmtN(max)} Bytes</b>` : ` (ไม่ลงตัว!) ปัดลงเหลือ ${Math.floor(raw / 8)} × 8 = <b>${fmtN(max)} Bytes</b>`}`,
+      `<b>ขั้นที่ 2 · จำนวน Fragments:</b> ceil(${fmtN(data)} / ${fmtN(max)}) = <b>${n} ชิ้น</b>${s.id !== null ? ` · ทุกชิ้นใช้ <b>IP ID = ${s.id}</b> เหมือนกัน` : ""}`,
+      ...rows.map(r => `${r.name}${r.idx === n - 1 ? " (ชิ้นสุดท้าย)" : ""}: ${r.idx ? `เหลือข้อมูล ${fmtN(r.remBefore)} B → ` : ""}Data <b>${fmtN(r.d)} B</b> (ช่วง Byte ${fmtN(r.st)} ถึง ${fmtN(r.end)} เพราะ ${r.st} + ${r.d} − 1 = ${r.end}) · Total = ${r.d} + ${hdr} = <b>${fmtN(r.total)} B</b> · MF = <b>${r.mf}</b> · Offset = ${r.st} / 8 = <b>${r.offset}</b>`)
+    ]
+  };
+  P.overview = fragOverviewHTML(P);
+  P.diagram = fragDiagramHTML(P);
+  return P;
+}
+function genFrag(preset){ return buildFragProblem(genFragSpec(preset || store.get("dst-frag-preset", "q1"))); }
 function genSubnet(){
   const pf = pick([24, 25, 26, 26, 27, 27, 28, 28, 29, 30]);
   const base = pick([[192, 168, rnd(0, 50)], [10, rnd(0, 30), rnd(0, 255)], [172, 16, rnd(0, 31)]]);
@@ -2092,41 +2202,230 @@ function genVlsm(){
       cur < 256 ? `ใช้ไปถึง .${cur - 1} → ที่ว่าง <b>${free}</b> (${256 - cur} เบอร์)` : `ใช้ครบทั้ง /24 ไม่เหลือที่ว่าง`]};
 }
 const CALC = [["frag", "Fragmentation", genFrag], ["subnet", "IP อยู่วงไหน", genSubnet], ["divide", "แบ่ง Subnet", genDivide], ["vlsm", "VLSM + VLAN (แนวข้อสอบ)", genVlsm]];
-function renderCalc(){
-  setCrumbs([{t:"Computer Networks", href:"#net"}, {t:"ฝึกคำนวณ"}]);
+function mountCalcView(opts){
   const st = store.get("dst-calc", {});
-  let type = store.get("dst-calc-type", "frag"); if (!CALC.some(c => c[0] === type)) type = "frag";
-  const norm = v => String(v).trim().toLowerCase().replace(/[–—~]|ถึง/g, "-").replace(/\s+/g, "").replace(/^\//, "").replace(/^vlan/, "").replace(/bytes?$/, "");
+  let type = opts.type || store.get("dst-calc-type", "frag");
+  if (!CALC.some(c => c[0] === type)) type = "frag";
+  let fragPreset = opts.preset || store.get("dst-frag-preset", "q1");
+  if (!["q1", "q2", "rand"].includes(fragPreset)) fragPreset = "q1";
+  let hideCount = store.get("dst-frag-hide", false);
   const draw = () => {
-    const [, title, gen] = CALC.find(c => c[0] === type), P = gen();
+    const [, title, gen] = CALC.find(c => c[0] === type), P = type === "frag" ? genFrag(fragPreset) : gen();
     const sc = st[type] || {ok:0, n:0};
-    const fld = (label, i) => `<label class="fld"><span>${label}</span><input class="cin" data-i="${i}" autocomplete="off" inputmode="decimal" spellcheck="false"><span class="fix"></span></label>`;
-    const answers = [];
-    let html = "";
-    if (P.singles){ html += `<div class="fgrid">${P.singles.map(f => { answers.push(f.ans); return fld(f.label, answers.length - 1); }).join("")}</div>`; }
-    if (P.table){ html += `<div class="ctabWrap" style="margin-top:${P.singles ? 16 : 6}px"><table class="ctab"><thead><tr><th></th>${P.table.cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${P.table.rows.map(r => `<tr><td>${esc(r.name)}</td>${r.cells.map(a => { answers.push(a); return `<td><input class="cin${String(a).includes(" - ") ? " wide" : ""}" data-i="${answers.length - 1}" autocomplete="off" spellcheck="false"><div class="fix"></div></td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`; }
-    if (P.after){ html += `<div class="fgrid" style="margin-top:16px">${P.after.map(f => { answers.push(f.ans); return fld(f.label, answers.length - 1); }).join("")}</div>`; }
-    app.innerHTML = `<div class="phead" style="--c1:var(--mint);--c2:var(--sky)"><div><h1>ฝึกคำนวณ Network</h1><p>โจทย์สุ่มใหม่ทุกครั้ง แนวเดียวกับ Quiz 3 · กรอกแล้วกดตรวจ ช่องไหนผิดจะบอกค่าที่ถูก</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#learn" style="text-decoration:none;color:inherit">สอนทำทีละขั้น</a><a class="btn" href="#paper" style="text-decoration:none;color:inherit">ข้อสอบเสมือนจริง</a><a class="btn" href="#net-q3" style="text-decoration:none;color:inherit">อ่านวิธีคิด</a></div></div>
-      <div class="calcTop">${`<div class="fchips">${CALC.map(([k, n]) => `<button class="fchip" style="--c1:var(--mint);--c2:var(--sky)" data-k="${k}" aria-pressed="${k === type}">${n}</button>`).join("")}</div>`}<span class="calcStat">${title}: ถูกครบ ${sc.ok}/${sc.n} ข้อ</span></div>
-      <div class="panel" style="--c1:var(--mint);--c2:var(--sky)"><p class="prob">${P.text}</p>${html}
-        <div class="calcBtns"><button class="btn pri" id="cchk">ตรวจคำตอบ</button><button class="btn" id="cstep">ดูวิธีทำ</button><button class="btn" id="cnew">โจทย์ใหม่</button></div>
-        <div class="calcRes" id="cres"></div><div id="csteps"></div></div>
-      <p style="color:var(--muted);font-size:13.5px">พิมพ์ตัวเลขหรือ IP ตรงๆ เช่น <code>976</code>, <code>255.255.255.192</code>, <code>/26</code> หรือ <code>26</code> ก็ได้</p>`;
-    const ins = [...app.querySelectorAll(".cin")];
-    ins.forEach((x, k) => x.onkeydown = e => { if (e.key === "Enter"){ e.preventDefault(); (ins[k + 1] || document.getElementById("cchk")).focus(); } });
-    let counted = false;
-    document.getElementById("cchk").onclick = () => {
-      let ok = 0;
-      ins.forEach(x => { const a = answers[+x.dataset.i], good = norm(x.value) === norm(a) && x.value.trim() !== "";
-        x.classList.toggle("ok", good); x.classList.toggle("no", !good); if (good) ok++;
-        x.parentElement.querySelector(".fix").textContent = good ? "" : "✓ " + a; });
-      const all = ok === ins.length;
-      document.getElementById("cres").innerHTML = all ? `<span style="color:var(--good)">ถูกครบทุกช่อง 🎉</span>` : `ถูก ${ok}/${ins.length} ช่อง · ช่องสีแดงมีค่าที่ถูกเขียนไว้ใต้ช่อง`;
-      if (!counted){ counted = true; const s2 = st[type] || {ok:0, n:0}; s2.n++; if (all) s2.ok++; st[type] = s2; store.set("dst-calc", st); markDay(); app.querySelector(".calcStat").textContent = `${title}: ถูกครบ ${s2.ok}/${s2.n} ข้อ`; }
+    let shownRows = (type === "frag" && hideCount) ? 1 : (P.table ? P.table.rows.length : 0);
+    let counted = false, checked = false, savedRows = [];
+    const renderBody = () => {
+      const answers = [];
+      const fld = (label, i) => `<label class="fld"><span>${label}</span><input class="cin" data-i="${i}" autocomplete="off" inputmode="decimal" spellcheck="false"><span class="fix"></span></label>`;
+      let html = "";
+      if (type === "frag"){
+        html += `<div class="fragSub">
+          <button class="fchip fp" style="--c1:var(--mint);--c2:var(--sky)" data-fp="q1" aria-pressed="${fragPreset === "q1"}">ตัวอย่าง Quiz 1 (4,000B / MTU 1,500)</button>
+          <button class="fchip fp" style="--c1:var(--mint);--c2:var(--sky)" data-fp="q2" aria-pressed="${fragPreset === "q2"}">ตัวอย่าง Quiz 2 (3,200B / MTU 1,000 · ID 8888)</button>
+          <button class="fchip fp" style="--c1:var(--mint);--c2:var(--sky)" data-fp="rand" aria-pressed="${fragPreset === "rand"}">สุ่มโจทย์ใหม่</button>
+          <button class="fchip" id="fhide" style="--c1:var(--sun);--c2:var(--sun)" aria-pressed="${hideCount}">ฝึกนับจำนวนชิ้น (ไม่บอกแถว)</button>
+          <a class="btn" href="#fraglearn" style="text-decoration:none;color:inherit;height:38px">◈ สอนทำโจทย์นี้ทีละขั้น</a>
+        </div>`;
+      }
+      if (P.overview) html += P.overview;
+      html += `<p class="prob">${P.text}</p>`;
+      if (P.singles){ html += `<div class="fgrid">${P.singles.map(f => { answers.push(f.ans); return fld(f.label, answers.length - 1); }).join("")}</div>`; }
+      if (P.table){
+        const totalRows = Math.max(shownRows, 0);
+        const clsArr = P.table.colCls || [], hintArr = P.table.colHints || [];
+        let rowsHtml = "";
+        for (let rIdx = 0; rIdx < totalRows; rIdx++){
+          const rowObj = P.table.rows[rIdx];
+          const rowName = rowObj ? rowObj.name : `ชิ้นที่ ${rIdx + 1}`;
+          rowsHtml += `<tr><td>${esc(rowName)}</td>${P.table.cols.map((_, cIdx) => {
+            const ansVal = rowObj ? rowObj.cells[cIdx] : null;
+            answers.push(ansVal);
+            const wideCls = clsArr[cIdx] || (String(ansVal || "").includes(" - ") ? " wide" : "");
+            const ph = hintArr[cIdx] ? ` placeholder="${esc(hintArr[cIdx])}"` : "";
+            return `<td><input class="cin${wideCls}" data-i="${answers.length - 1}" data-r="${rIdx}" data-c="${cIdx}" autocomplete="off" spellcheck="false"${ph}><div class="fix"></div></td>`;
+          }).join("")}</tr>`;
+        }
+        html += `<div class="ctabWrap" style="margin-top:${P.singles ? 16 : 6}px"><table class="ctab"><thead><tr><th></th>${P.table.cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
+        if (type === "frag" && hideCount){
+          html += `<div class="fragRowCtrl"><button type="button" class="btn" id="fadd">+ เพิ่มชิ้น</button><button type="button" class="btn" id="frem" ${shownRows <= 1 ? "disabled" : ""}>− ลบชิ้น</button><span>ขณะนี้มี ${shownRows} แถว</span></div>`;
+        }
+      }
+      if (P.after){ html += `<div class="fgrid" style="margin-top:16px">${P.after.map(f => { answers.push(f.ans); return fld(f.label, answers.length - 1); }).join("")}</div>`; }
+      return {html, answers};
     };
-    document.getElementById("cstep").onclick = e => { const b = document.getElementById("csteps"); if (b.innerHTML){ b.innerHTML = ""; e.currentTarget.textContent = "ดูวิธีทำ"; return; } b.innerHTML = `<div class="steps"><ol>${P.steps.map(t => `<li>${t}</li>`).join("")}</ol></div>`; e.currentTarget.textContent = "ซ่อนวิธีทำ"; };
-    document.getElementById("cnew").onclick = draw;
-    app.querySelectorAll(".fchip").forEach(b => b.onclick = () => { type = b.dataset.k; store.set("dst-calc-type", type); draw(); });
+    const paint = (keepValues, regrade) => {
+      const prevVals = keepValues ? [...app.querySelectorAll(".cin")].map(x => x.value) : [];
+      const {html, answers} = renderBody();
+      const head = opts.isFragPage
+        ? `<div class="phead" style="--c1:var(--mint);--c2:var(--sky)"><div><h1>ฝึกคำนวณ IP Fragmentation</h1><p>โจทย์แนวเดียวกับสไลด์ 4-20 (4,000B / MTU 1,500) และสไลด์ 3,200B (IP ID 8888) พร้อมสุ่มโจทย์ใหม่</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#fraglearn" style="text-decoration:none;color:inherit">◈ สอนทำทีละขั้น</a><a class="btn" href="#calc" style="text-decoration:none;color:inherit"># คำนวณ Network ทั้งหมด</a><a class="btn" href="#net-calc" style="text-decoration:none;color:inherit">🧮 สรุปสูตร</a><a class="btn" href="#net-4" style="text-decoration:none;color:inherit">อ่าน Ch 4</a></div></div>
+          <div class="calcTop"><span class="calcStat" style="margin-left:0">Fragmentation: ถูกครบ ${sc.ok}/${sc.n} ข้อ</span></div>`
+        : `<div class="phead" style="--c1:var(--mint);--c2:var(--sky)"><div><h1>ฝึกคำนวณ Network</h1><p>โจทย์สุ่มใหม่ทุกครั้ง แนวเดียวกับ Quiz 3 · กรอกแล้วกดตรวจ ช่องไหนผิดจะบอกค่าที่ถูก</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#fraglearn" style="text-decoration:none;color:inherit">สอน Fragmentation</a><a class="btn" href="#learn" style="text-decoration:none;color:inherit">สอน VLSM ทีละขั้น</a><a class="btn" href="#paper" style="text-decoration:none;color:inherit">ข้อสอบเสมือนจริง</a><a class="btn" href="#net-q3" style="text-decoration:none;color:inherit">อ่านวิธีคิด</a></div></div>
+          <div class="calcTop"><div class="fchips">${CALC.map(([k, n]) => `<button class="fchip tk" style="--c1:var(--mint);--c2:var(--sky)" data-k="${k}" aria-pressed="${k === type}">${n}</button>`).join("")}</div><span class="calcStat">${title}: ถูกครบ ${sc.ok}/${sc.n} ข้อ</span></div>`;
+      app.innerHTML = `${head}
+        <div class="panel" style="--c1:var(--mint);--c2:var(--sky)">${html}
+          <div class="calcBtns"><button class="btn pri" id="cchk">ตรวจคำตอบ</button><button class="btn" id="cstep">ดูวิธีทำ</button><button class="btn" id="cnew">${type === "frag" ? "สุ่มโจทย์ใหม่" : "โจทย์ใหม่"}</button></div>
+          <div class="calcRes" id="cres"></div><div id="cdiag"></div><div id="csteps"></div></div>
+        <p style="color:var(--muted);font-size:13.5px">${type === "frag" ? "พิมพ์ตัวเลขตรงๆ เช่น <code>976</code> หรือ <code>1,480</code> · ช่วง Byte พิมพ์ <code>0 - 975</code>, <code>0-975</code> หรือ <code>0 ถึง 975</code> ก็ได้" : "พิมพ์ตัวเลขหรือ IP ตรงๆ เช่น <code>976</code>, <code>255.255.255.192</code>, <code>/26</code> หรือ <code>26</code> ก็ได้"}</p>`;
+      const ins = [...app.querySelectorAll(".cin")];
+      if (keepValues) ins.forEach((x, idx) => { if (prevVals[idx] !== undefined) x.value = prevVals[idx]; else if (savedRows[+x.dataset.r]?.[+x.dataset.c]) x.value = savedRows[+x.dataset.r][+x.dataset.c]; });
+      ins.forEach((x, k) => x.onkeydown = e => { if (e.key === "Enter"){ e.preventDefault(); (ins[k + 1] || document.getElementById("cchk")).focus(); } });
+      const grade = () => {
+        checked = true;
+        let ok = 0;
+        ins.forEach(x => {
+          const a = answers[+x.dataset.i];
+          const extra = a === null;
+          const good = !extra && normCalc(x.value) === normCalc(a) && x.value.trim() !== "";
+          x.classList.toggle("ok", good); x.classList.toggle("no", !good);
+          if (good) ok++;
+          x.parentElement.querySelector(".fix").textContent = good ? "" : (extra ? `✓ เกิน (มี ${P.n} ชิ้น)` : "✓ " + a);
+        });
+        const colsLen = P.table ? P.table.cols.length : 0;
+        const missingRows = (type === "frag" && P.table && shownRows < P.n) ? (P.n - shownRows) : 0;
+        const totalSlots = ins.length + missingRows * colsLen;
+        const all = ok === totalSlots && missingRows === 0;
+        document.getElementById("cres").innerHTML = all
+          ? `<span style="color:var(--good)">ถูกครบทุกช่อง 🎉</span>`
+          : missingRows
+            ? `ถูก ${ok}/${totalSlots} ช่อง · ยังเพิ่มแถวไม่ครบ (กรอก ${shownRows} จากทั้งหมด ${P.n} ชิ้น — ดูแผนภาพเฉลยด้านล่าง)`
+            : `ถูก ${ok}/${totalSlots} ช่อง · ช่องสีแดงมีค่าที่ถูกเขียนไว้ใต้ช่อง`;
+        if (P.diagram) document.getElementById("cdiag").innerHTML = P.diagram;
+        if (!counted){
+          counted = true;
+          const s2 = st[type] || {ok:0, n:0};
+          s2.n++; if (all) s2.ok++;
+          st[type] = s2; store.set("dst-calc", st); markDay();
+          app.querySelector(".calcStat").textContent = `${opts.isFragPage ? "Fragmentation" : title}: ถูกครบ ${s2.ok}/${s2.n} ข้อ`;
+        }
+      };
+      document.getElementById("cchk").onclick = grade;
+      document.getElementById("cstep").onclick = e => {
+        const b = document.getElementById("csteps");
+        if (b.innerHTML){ b.innerHTML = ""; if (!checked) document.getElementById("cdiag").innerHTML = ""; e.currentTarget.textContent = "ดูวิธีทำ"; return; }
+        b.innerHTML = `<div class="steps"><ol>${P.steps.map(t => `<li>${t}</li>`).join("")}</ol></div>`;
+        if (P.diagram && !document.getElementById("cdiag").innerHTML) document.getElementById("cdiag").innerHTML = P.diagram;
+        e.currentTarget.textContent = "ซ่อนวิธีทำ";
+      };
+      document.getElementById("cnew").onclick = () => {
+        if (type === "frag"){ fragPreset = "rand"; store.set("dst-frag-preset", "rand"); }
+        draw();
+      };
+      app.querySelectorAll(".fchip.tk").forEach(b => b.onclick = () => {
+        type = b.dataset.k; store.set("dst-calc-type", type); draw();
+      });
+      app.querySelectorAll(".fchip.fp").forEach(b => b.onclick = () => {
+        fragPreset = b.dataset.fp; store.set("dst-frag-preset", fragPreset); draw();
+      });
+      const fhide = document.getElementById("fhide");
+      if (fhide) fhide.onclick = () => { hideCount = !hideCount; store.set("dst-frag-hide", hideCount); draw(); };
+      const fadd = document.getElementById("fadd"), frem = document.getElementById("frem");
+      const saveTable = () => {
+        savedRows = [];
+        ins.forEach(x => { if (x.dataset.r !== undefined){ const r = +x.dataset.r; savedRows[r] = savedRows[r] || []; savedRows[r][+x.dataset.c] = x.value; } });
+      };
+      if (fadd) fadd.onclick = () => { saveTable(); if (shownRows < 8){ shownRows++; paint(true, checked); } };
+      if (frem) frem.onclick = () => { saveTable(); if (shownRows > 1){ shownRows--; paint(true, checked); } };
+      if (regrade) grade();
+    };
+    paint(false, false);
+  };
+  draw();
+  scrollTo(0, 0);
+}
+function renderCalc(tabArg){
+  setCrumbs([{t:"Computer Networks", href:"#net"}, {t:"ฝึกคำนวณ"}]);
+  if (tabArg && CALC.some(c => c[0] === tabArg)) store.set("dst-calc-type", tabArg);
+  mountCalcView({type:tabArg && CALC.some(c => c[0] === tabArg) ? tabArg : null, isFragPage:false});
+}
+function renderFrag(presetArg){
+  setCrumbs([{t:"Computer Networks", href:"#net"}, {t:"ฝึก IP Fragmentation"}]);
+  const preset = ["q1", "q2", "rand"].includes(presetArg) ? presetArg : null;
+  if (preset) store.set("dst-frag-preset", preset);
+  mountCalcView({type:"frag", isFragPage:true, preset});
+}
+function buildFragLesson(P){
+  const S = [];
+  S.push({tag:"เริ่ม", title:"อ่านโจทย์และวางแผน (2 ขั้น)", body:`<p>${P.text.split(" จงหาค่าต่อไปนี้")[0]}</p>${P.overview}<p>เราจะทำ 2 ขั้นเหมือนในสไลด์:</p><p><b>ขั้นที่ 1:</b> หาขนาด Data Payload สูงสุดต่อ 1 Fragment (ต้อง<b>หาร 8 ลงตัว</b>!) และหาจำนวน Fragments<br><b>ขั้นที่ 2:</b> แบ่งชิ้นส่วนทีละชิ้น หา Data Payload, ช่วง Byte, Total Length, MF Flag และ Fragment Offset</p>`});
+  if (P.totalMode){
+    S.push({tag:"ขั้นที่ 1 · แปลงขนาด", title:"แยก Data Payload ออกจาก IP Datagram", body:`<p>โจทย์บอกขนาด <b>IP Datagram</b> (รวม IP Header ${P.hdr} Bytes แล้ว) จึงต้องลบ Header ออกก่อนจึงจะได้ Data จริง</p><p><code>Data = ${fmtN(P.totalSize)} − ${P.hdr}</code></p>`,
+      ask:`Data Payload จริง = ? (bytes)`, ans:P.data, cell:null, hint:`${P.totalSize} - ${P.hdr}`, ok:`${fmtN(P.totalSize)} − ${P.hdr} = <b>${fmtN(P.data)} Bytes</b>`});
+  }
+  S.push({tag:"ขั้นที่ 1 · ลบ Header", title:"หาพื้นที่ว่างสำหรับใส่ Data ต่อ 1 แพ็กเก็ต", body:`<p>แต่ละแพ็กเก็ตมีขนาดสูงสุด <b>MTU = ${fmtN(P.mtu)} Bytes</b> แต่ต้องกันพื้นที่ให้ IP Header <b>${P.hdr} Bytes</b></p><p><code>พื้นที่ใส่ Data = MTU − IP Header = ${fmtN(P.mtu)} − ${P.hdr}</code></p>`,
+    ask:`${fmtN(P.mtu)} − ${P.hdr} = ? (bytes)`, ans:P.raw, cell:null, hint:`${P.mtu} - ${P.hdr}`, ok:`${fmtN(P.mtu)} − ${P.hdr} = <b>${fmtN(P.raw)} Bytes</b>`});
+  const divStr = +(P.raw / 8).toFixed(3);
+  const ceilMax = Math.ceil(P.raw / 8) * 8;
+  S.push({tag:"ขั้นที่ 1 · กฎหาร 8 ลงตัว", title:"ปรับ Max Data Payload ให้หารด้วย 8 ลงตัว", body:`<p>⚠️ <b>ข้อควรระวัง:</b> ค่า Fragment Offset นับเป็นหน่วยละ <b>8 Bytes</b> ดังนั้น Data ของทุกชิ้น (ยกเว้นชิ้นสุดท้าย) <b>ต้องหารด้วย 8 ลงตัวเสมอ!</b></p>
+    <p>ลองหารดู: <code>${fmtN(P.raw)} ÷ 8 = ${divStr}</code> ${P.divisible ? "(หาร 8 ลงตัวพอดี ✓)" : `(ไม่ลงตัว!) → ต้อง<b>ปัดเศษลง</b>เป็น ${Math.floor(P.raw / 8)} × 8 (ห้ามปัดขึ้นเป็น ${ceilMax} เพราะ ${ceilMax} + ${P.hdr} = ${ceilMax + P.hdr} เกิน MTU ${P.mtu}!)`}</p>`,
+    ask:`Max Data ต่อ 1 Fragment ที่ใช้ได้ = ? (bytes)`, ans:P.max, cell:null, hint:`${Math.floor(P.raw / 8)} × 8`, ok:`Max Data = <b>${fmtN(P.max)} Bytes</b>`});
+  S.push({tag:"ขั้นที่ 1 · จำนวนชิ้น", title:"แพ็กเก็ตนี้จะถูกแบ่งออกเป็นกี่ชิ้น (Fragments)?", body:`<p>มี Data ทั้งหมด <b>${fmtN(P.data)} Bytes</b> และใส่ได้ชิ้นละสูงสุด <b>${fmtN(P.max)} Bytes</b></p><p><code>จำนวนชิ้น = ceil(${fmtN(P.data)} ÷ ${fmtN(P.max)})</code> (มีเศษปัดขึ้นเสมอ)</p>`,
+    ask:`จำนวน Fragments ทั้งหมด = ? (ชิ้น)`, ans:P.n, cell:null, hint:`${P.data} / ${P.max} = ${(P.data / P.max).toFixed(2)}`, ok:`แบ่งได้ทั้งหมด <b>${P.n} Fragments</b>`});
+  if (P.id !== null){
+    S.push({tag:"ขั้นที่ 1 · IP ID", title:"หมายเลข Identification ของทุกชิ้น", body:`<p>ทุก Fragment ที่แตกมาจากแพ็กเก็ตเดียวกันต้องถือหมายเลข <b>IP ID เดิม</b> เพื่อให้ปลายทางจับกลุ่มประกอบกลับได้ถูกต้อง</p>`,
+      ask:`IP ID ของทุก Fragment = ?`, ans:P.id, cell:null, ok:`ทุกชิ้นมี <b>IP ID = ${P.id}</b> เหมือนกันทั้งหมด`});
+  }
+  P.rows.forEach(r => {
+    const isLast = r.idx === P.n - 1;
+    const remTxt = r.idx === 0
+      ? `ข้อมูลทั้งหมดมี <b>${fmtN(P.data)} Bytes</b>`
+      : `ข้อมูลที่เหลือจากชิ้นก่อนหน้า: <code>${fmtN(r.remBefore)} Bytes</code>`;
+    S.push({tag:`ขั้นที่ 2 · ${r.name}`, title:`Data Payload ของ ${r.name}${isLast ? " (ชิ้นสุดท้าย)" : ""}`, body:`<p>${remTxt}</p><p>${isLast ? `เหลือน้อยกว่าหรือเท่ากับ ${fmtN(P.max)} Bytes แล้ว → ใส่ที่เหลือทั้งหมดในชิ้นสุดท้ายได้เลย` : `ยังเกิน ${fmtN(P.max)} Bytes → ตัดใส่ชิ้นนี้ได้สูงสุด ${fmtN(P.max)} Bytes`}</p>`,
+      ask:`Data Payload ของ ${r.name} = ? (bytes)`, ans:r.d, cell:[r.idx, "d"], ok:`Data Payload = <b>${fmtN(r.d)} Bytes</b>`});
+    S.push({tag:`ขั้นที่ 2 · ${r.name}`, title:`ช่วง Byte ของ ${r.name}`, body:`<p>เริ่มที่ <b>Byte ${fmtN(r.st)}</b> และมีขนาด <b>${fmtN(r.d)} Bytes</b></p><p><code>Byte สุดท้าย = เริ่มต้น + Data − 1 = ${r.st} + ${r.d} − 1 = ${r.end}</code></p>`,
+      ask:`ช่วง Byte ของ ${r.name} (พิมพ์แบบ เริ่ม - จบ)`, ans:r.range, cell:[r.idx, "range"], hint:`${r.st} - ${r.end}`, ok:`ช่วงข้อมูล: <b>Byte ${fmtN(r.st)} ถึง ${fmtN(r.end)}</b>`});
+    S.push({tag:`ขั้นที่ 2 · ${r.name}`, title:`Total Length ของ ${r.name}`, body:`<p>ทุก Fragment ต้องมี IP Header ขนาด <b>${P.hdr} Bytes</b> แนบไปด้วยเสมอ</p><p><code>Total Length = Data + ${P.hdr} = ${r.d} + ${P.hdr}</code></p>`,
+      ask:`Total Length ของ ${r.name} = ? (bytes)`, ans:r.total, cell:[r.idx, "total"], hint:`${r.d} + ${P.hdr}`, ok:`Total Length = ${r.d} + ${P.hdr} = <b>${fmtN(r.total)} Bytes</b>`});
+    S.push({tag:`ขั้นที่ 2 · ${r.name}`, title:`ค่า MF Flag ของ ${r.name}`, body:`<p><b>MF (More Fragments):</b> ตอบ <code>1</code> ถ้ายังมีชิ้นถัดไป · ตอบ <code>0</code> ถ้าเป็นชิ้นสุดท้ายแล้ว</p><p>${isLast ? "ชิ้นนี้ใส่ข้อมูลที่เหลือหมดแล้ว ไม่มีชิ้นต่อ" : `หลังจากชิ้นนี้ยังเหลือข้อมูลอีก ${fmtN(r.remAfter)} Bytes`}</p>`,
+      ask:`MF Flag ของ ${r.name} = ? (1 หรือ 0)`, ans:r.mf, cell:[r.idx, "mf"], ok:`MF Flag = <b>${r.mf}</b> (${isLast ? "ชิ้นสุดท้ายแล้ว" : "ยังมีชิ้นถัดไป"})`});
+    S.push({tag:`ขั้นที่ 2 · ${r.name}`, title:`Fragment Offset ของ ${r.name}`, body:`<p>Offset นับตำแหน่ง Byte เริ่มต้นเป็นหน่วยละ <b>8 Bytes</b></p><p><code>Fragment Offset = Byte เริ่มต้น ÷ 8 = ${fmtN(r.st)} ÷ 8</code></p>`,
+      ask:`Fragment Offset ของ ${r.name} = ?`, ans:r.offset, cell:[r.idx, "offset"], hint:`${r.st} / 8`, ok:`Fragment Offset = ${fmtN(r.st)} / 8 = <b>${r.offset}</b>`});
+  });
+  S.push({tag:"เสร็จ", title:"ทำครบทุกชิ้นแล้ว 🎉", body:`<p>สรุปสูตรจำเข้าห้องสอบ: <b>Max Data = floor((MTU − 20) / 8) × 8 → ช่วง Byte = เริ่ม .. เริ่ม + Data − 1 → Total = Data + 20 → MF = 1 (ท้าย = 0) → Offset = เริ่ม / 8</b></p>${P.diagram}`, end:true});
+  return S;
+}
+function renderFragLearn(arg){
+  setCrumbs([{t:"Computer Networks", href:"#net"}, {t:"สอนทำ Fragmentation ทีละขั้น"}]);
+  const pickSpec = k => k === "q1" ? {...FRAG_PRESETS.q1} : k === "q2" ? {...FRAG_PRESETS.q2} : k === "rand" ? genFragSpec("rand") : (lastFragSpec ? {...lastFragSpec} : {...FRAG_PRESETS.q1});
+  let P = buildFragProblem(pickSpec(arg)), S = buildFragLesson(P), i = 0, done = {};
+  const COLS = [["d", "Data (B)"], ["range", "ช่วง Byte"], ["total", "Total Length"], ["mf", "MF Flag"], ["offset", "Offset"]];
+  const table = () => {
+    const st = S[i], cur = st.cell ? st.cell.join(":") : "";
+    return `<div class="lrnTab"><table><thead><tr><th>ชิ้นที่</th>${COLS.map(c => `<th>${c[1]}</th>`).join("")}</tr></thead><tbody>${P.rows.map((r, rIdx) => `<tr><td>${esc(r.name)}</td>${COLS.map(([k]) => {
+      const key = rIdx + ":" + k, f = Object.keys(done).some(j => S[j].cell && S[j].cell.join(":") === key);
+      return `<td class="${f ? "f" : "e"}${cur === key ? " now" : ""}">${f ? esc(k === "range" ? r.range : r[k]) : (cur === key ? "?" : "·")}</td>`;
+    }).join("")}</tr>`).join("")}</tbody></table></div>`;
+  };
+  const draw = () => {
+    const st = S[i], solved = !!done[i] || st.ans === undefined;
+    app.innerHTML = `<div class="phead"><div><h1>สอนทำทีละขั้น: IP Fragmentation</h1><p>ไล่ทำทีละขั้นตามสไลด์ (Max Data หาร 8 ลงตัว → ช่วง Byte → Total → MF → Offset)</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="fq1">Quiz 1 (4,000B)</button><button class="btn" id="fq2">Quiz 2 (3,200B · ID 8888)</button><button class="btn" id="fnew">สุ่มโจทย์ใหม่</button><a class="btn" href="#frag" style="text-decoration:none;color:inherit">ไปฝึกกรอกทั้งตาราง</a></div></div>
+      <div class="lrnProg"><span>ขั้น ${i + 1}/${S.length}</span><span class="meter"><i style="width:${(i + 1) / S.length * 100}%"></i></span></div>
+      <div class="lrnCard" style="--c1:var(--mint)"><span class="tag">${st.tag}</span><h3>${st.title}</h3><div class="body">${st.body}</div>
+        ${st.ans !== undefined ? `<div class="ask">${st.ask}</div>
+          <div class="lrnRow"><input class="cin" id="lin" autocomplete="off" spellcheck="false" ${done[i] ? `value="${esc(String(st.ans))}" disabled` : ""}><button class="btn pri" id="lchk" ${done[i] ? "hidden" : ""}>ตรวจ</button>${st.hint && !done[i] ? `<button class="btn" id="lhint">คำใบ้</button>` : ""}${!done[i] ? `<button class="btn" id="lshow">ดูคำตอบ</button>` : ""}</div>
+          <div id="lfb">${done[i] ? `<div class="lrnFb ok"><span class="h">✓ </span>${st.ok}</div>` : ""}</div>` : ""}
+        <div class="lrnNav"><button class="btn" id="lprev" ${i ? "" : "disabled"}>← ย้อน</button>${st.end ? `<button class="btn pri" id="lagain">สุ่มโจทย์ใหม่</button>` : `<button class="btn pri" id="lnext" ${solved ? "" : "disabled"}>ถัดไป →</button>`}</div></div>
+      <div class="phead" style="margin:4px 0 8px"><div><h1 style="font-size:18px">ตาราง Fragmentation (เติมขึ้นเรื่อยๆ)</h1></div></div>${table()}
+      <p class="lrnSide">ช่องสีเหลือง = ช่องที่กำลังหาอยู่ · ช่วง Byte พิมพ์แบบ <code>0 - 975</code> หรือ <code>0-975</code></p>`;
+    const inp = document.getElementById("lin"), fb = document.getElementById("lfb");
+    const pass = shown => { done[i] = true; fb.innerHTML = `<div class="lrnFb ok"><span class="h">${shown ? "คำตอบ: " : "✓ ถูกต้อง! "}</span>${st.ok}</div>`; if (!shown) markDay(); draw(); };
+    if (inp && !done[i]){
+      inp.focus({preventScroll:true});
+      inp.onkeydown = e => { if (e.key === "Enter") document.getElementById("lchk").click(); };
+      document.getElementById("lchk").onclick = () => {
+        if (inp.value.trim() !== "" && normCalc(inp.value) === normCalc(st.ans)) pass(false);
+        else fb.innerHTML = `<div class="lrnFb no"><span class="h">ยังไม่ใช่</span> ลองอีกครั้ง${st.hint ? " หรือกดคำใบ้" : ""}</div>`;
+      };
+      const hb = document.getElementById("lhint"); if (hb) hb.onclick = () => { fb.innerHTML = `<div class="lrnFb no" style="background:color-mix(in srgb,var(--sun) 14%,var(--surface));border-color:color-mix(in srgb,var(--sun) 40%,transparent)"><span class="h" style="color:inherit">💡 </span>${st.hint}</div>`; };
+      document.getElementById("lshow").onclick = () => pass(true);
+    }
+    const nx = document.getElementById("lnext"); if (nx){ nx.onclick = () => { i++; draw(); }; if (solved && !inp) nx.focus({preventScroll:true}); }
+    if (done[i] && nx) nx.focus({preventScroll:true});
+    document.getElementById("lprev").onclick = () => { if (i){ i--; draw(); } };
+    const restart = k => { P = buildFragProblem(pickSpec(k)); S = buildFragLesson(P); i = 0; done = {}; draw(); };
+    document.getElementById("fq1").onclick = () => { history.replaceState(null, "", "#fraglearn:q1"); restart("q1"); };
+    document.getElementById("fq2").onclick = () => { history.replaceState(null, "", "#fraglearn:q2"); restart("q2"); };
+    document.getElementById("fnew").onclick = () => { history.replaceState(null, "", "#fraglearn:rand"); restart("rand"); };
+    const ag = document.getElementById("lagain"); if (ag) ag.onclick = () => restart("rand");
   };
   draw();
   scrollTo(0, 0);
@@ -3978,6 +4277,9 @@ function route(){
       || (t === "exam" && (h === "exam" || (h.startsWith("exam:") && h !== "exam:q2")))
       || (t === "match" && h.startsWith("match:"))
       || (t === "bvalearn" && h.startsWith("bvalearn"))
+      || (t === "frag" && h.startsWith("frag") && !h.startsWith("fraglearn"))
+      || (t === "fraglearn" && h.startsWith("fraglearn"))
+      || (t === "calc" && h.startsWith("calc"))
       || (t === "wblab" && h.startsWith("wblab"))
       || (t === "utest" && h === "utest")
       || (t === "utest:lab12" && h.startsWith("utest:") && h !== "utest");
@@ -3998,7 +4300,9 @@ function route(){
   if (h === "search") return renderSearch();
   if (h === "cards") return renderCards();
   if (h === "exam" || h.startsWith("exam:")) return renderExam(h.startsWith("exam:") ? h.slice(5) : null);
-  if (h === "calc") return renderCalc();
+  if (h === "frag" || h.startsWith("frag:")) return renderFrag(h.startsWith("frag:") ? h.slice(5) : null);
+  if (h === "fraglearn" || h.startsWith("fraglearn:")) return renderFragLearn(h.startsWith("fraglearn:") ? h.slice(10) : null);
+  if (h === "calc" || h.startsWith("calc:")) return renderCalc(h.startsWith("calc:") ? h.slice(5) : null);
   if (h === "bvalearn" || h.startsWith("bvalearn:")) return renderBvaLearn(h.startsWith("bvalearn:") ? h.slice(9) : null);
   if (h === "utest" || h.startsWith("utest:")) return renderUtest(h.startsWith("utest:") ? h.slice(6) : null);
   if (h === "learn" || /^learn-\d+$/.test(h)) return renderLearn(h.startsWith("learn-") ? +h.slice(6) : 0);

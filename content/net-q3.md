@@ -53,6 +53,8 @@ Fragment Offset  = byte เริ่มต้น / 8
 
 > ⚠️ อ่านโจทย์ให้ดีว่าให้ **"data payload"** หรือ **"datagram ขนาด X (รวม header)"** · ถ้ารวม header ต้องลบ 20 ก่อนจึงจะได้ data จริง เช่น datagram 4000 → data 3980
 
+> ⭐ ฝึกทำทั้ง 2 โจทย์นี้ + โจทย์สุ่มได้ที่ **[ฝึก IP Fragmentation (#frag)](#frag)** และ **[สอนทำทีละขั้น (#fraglearn)](#fraglearn)**
+
 ## 3. Prefix (/CIDR) → Subnet Mask และจำนวน IP
 
 ```text

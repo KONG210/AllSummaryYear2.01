@@ -228,6 +228,8 @@ total length = data + 20
 MF = 1 ทุกชิ้น ยกเว้นชิ้นสุดท้าย
 ```
 
+> ⭐ **ฝึกทำโจทย์แนวสไลด์ทั้ง 2 ข้อนี้ได้ที่ [หน้าฝึก IP Fragmentation (#frag)](#frag) หรือ [สอนทำทีละขั้น (#fraglearn)](#fraglearn)**
+
 ### 🔹 Protocol Field (กำหนดโดย IANA)
 
 | Protocol | เลข | ใช้จริง |
